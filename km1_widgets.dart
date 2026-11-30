@@ -2256,12 +2256,13 @@ class Km1Badge extends StatelessWidget {
       Km1BadgeAppearance.warning => (c.warningTint, c.warningInk),
       Km1BadgeAppearance.neutral => (c.strokeSubtle, c.ink),
     };
-    return Container(
-      constraints: const BoxConstraints(minHeight: 20),
-      padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm),
+    // 高さ 20（文字 16 + 上下 2）。幅は文字に合わせ、親の幅に広げない / 20 high, as wide as its text
+    return DecoratedBox(
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Km1Radius.circular)),
-      alignment: Alignment.center,
-      child: Text(label, style: Km1Text.caption1.copyWith(color: fg, fontWeight: FontWeight.w600, height: 16 / 12)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm, vertical: 2),
+        child: Text(label, style: Km1Text.caption1.copyWith(color: fg, fontWeight: FontWeight.w600, height: 16 / 12)),
+      ),
     );
   }
 }
