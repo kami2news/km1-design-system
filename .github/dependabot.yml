@@ -5,6 +5,12 @@ updates:
     directory: /gen
     schedule: { interval: weekly }
     groups: { gen: { patterns: ['*'] } }
+    # React は 18 に固定する。19 には見本の描画に使う UMD 版がなく、部品（bundle.js）も 18 前提（D43）
+    ignore:
+      - dependency-name: 'react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'react-dom'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: npm
     directory: /office
     schedule: { interval: weekly }
