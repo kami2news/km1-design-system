@@ -20,6 +20,7 @@ ALLOW = {
     '.km1-combo__list': '候補の一覧は内容の上に開く', '.km1-pop__panel': 'ポップオーバーは内容の上に開く', '.km1-tip__bubble': 'ツールチップは内容の上に出る',
     '.km1-sort__item--grabbed': '並べ替え中の行は指で持ち上げている', '.km1-slider__input::-webkit-slider-thumb': 'つまみは溝の上に乗っている',
     '.km1-igrid__check': '写真の上に重なるチェックを読めるようにする',
+    '.km1-card': 'カードは画面の地（canvas）の上に置く面。小さな影で地から一段上げ、まとまりを示す（D44）',
 }
 css = open(os.path.join(ROOT, 'components', 'bundle.css'), encoding='utf-8').read()
 css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)

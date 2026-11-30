@@ -67,3 +67,7 @@ Flutter: `Km1ListItem`（`title`・`description`・`meta`・`leading`・`trailin
 行数、見出しが h3 で件数つき、まとまりの名前、主操作と補助操作が入れ子でない、ピンの `aria-pressed`、`scroll-padding-top`、固定見出し（7 項目、320・360・1366px・ダーク 1024px で合格）。axe 違反 0。
 
 **理由:** 同じ種類のものから 1 つ選ぶ。縦 1 列で、ざっと上から読める。比べるなら Table に回す。
+
+## 分類の帯 / Category band
+
+`ListItem` に `category`（`cat-teal` などの分類色のトークン名）を渡すと、行の左端に幅 `stroke-accent` の帯が出る。分類名は必ず `description` などの文字でも出す（色だけでは見分けられない人がいるため）。全部の行に同じアイコンを並べるより、分類の帯のほうが区別に役立つ（D44）。

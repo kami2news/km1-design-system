@@ -218,6 +218,10 @@
       "$value": "#42342b",
       "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。"
     },
+    "canvas": {
+      "$value": "{color.gray-8}",
+      "$description": "画面の地。カードやパネル（surface）をこの上に置き、面の重なりで区切る。"
+    },
     "surface": {
       "$value": "{color.gray-16}",
       "$description": "ページ・カード・ダイアログの標準背景。ink / ink-secondary / ink-tertiary / brand-ink / danger-ink の下地。"

@@ -8,12 +8,12 @@ var PIN='M10.12 3.14c.61-1.22 2.24-1.49 3.2-.52l4.06 4.05c.97.97.7 2.6-.52 3.2l-
 function Pin(p){var s=React.useState(!!p.on);return h('button',{type:'button',className:'km1-btn km1-btn--subtle km1-btn--icon','aria-pressed':s[0]?'true':'false','aria-label':p.label+' をピン留め',title:'ピン留め',onClick:function(){s[1](!s[0]);}},I(s[0]?PINF:PIN));}
 ReactDOM.createRoot(document.getElementById('r')).render(h(F.List,{label:'今週の予定',maxHeight:440},
   h(F.ListSection,{title:'11 月 14 日（土）',count:2,sticky:true},
-    h(F.ListItem,{leading:I(CAL),title:'環境化学 第 8 回',description:'W9-324',meta:'10:45',onClick:function(){},trailing:h(Pin,{label:'環境化学 第 8 回',on:true})}),
-    h(F.ListItem,{leading:I(CAL),title:'アルバイト',description:'駅前店',meta:'17:00',onClick:function(){},trailing:h(Pin,{label:'アルバイト'})})),
+    h(F.ListItem,{category:'cat-teal',title:'環境化学 第 8 回',description:'授業・W9-324',meta:'10:45',onClick:function(){},trailing:h(Pin,{label:'環境化学 第 8 回',on:true})}),
+    h(F.ListItem,{category:'cat-dark-orange',title:'アルバイト',description:'バイト・駅前店',meta:'17:00',onClick:function(){},trailing:h(Pin,{label:'アルバイト'})})),
   h(F.ListSection,{title:'11 月 15 日（日）',count:3,sticky:true},
-    h(F.ListItem,{leading:I(CAL),title:'レポート提出',description:'締切 23:59・オンライン提出',meta:'締切',onClick:function(){},trailing:h(Pin,{label:'レポート提出'})}),
-    h(F.ListItem,{leading:I(CAL),title:'買い物',meta:'午後',onClick:function(){},trailing:h(Pin,{label:'買い物'})}),
-    h(F.ListItem,{leading:I(CAL),title:'読書会',description:'オンライン',meta:'20:00',onClick:function(){},trailing:h(Pin,{label:'読書会'})})),
+    h(F.ListItem,{category:'cat-berry',title:'レポート提出',description:'締め切り・23:59・オンライン提出',meta:h(F.Badge,{appearance:'danger'},'今日まで'),onClick:function(){},trailing:h(Pin,{label:'レポート提出'})}),
+    h(F.ListItem,{category:'cat-gray',title:'買い物',description:'個人',meta:'午後',onClick:function(){},trailing:h(Pin,{label:'買い物'})}),
+    h(F.ListItem,{category:'cat-gray',title:'読書会',description:'個人・オンライン',meta:'20:00',onClick:function(){},trailing:h(Pin,{label:'読書会'})})),
   h(F.ListSection,{title:'11 月 16 日（月）',count:1,sticky:true},
-    h(F.ListItem,{leading:I(CAL),title:'地球物理学',description:'S2-201',meta:'13:20',onClick:function(){},trailing:h(Pin,{label:'地球物理学'})}))));
+    h(F.ListItem,{category:'cat-teal',title:'地球物理学',description:'授業・S2-201',meta:'13:20',onClick:function(){},trailing:h(Pin,{label:'地球物理学'})}))));
 </script>

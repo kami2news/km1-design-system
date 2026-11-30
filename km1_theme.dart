@@ -24,6 +24,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     required this.redDarkTint,
     required this.greenDarkTint,
     required this.orangeDarkTint,
+    required this.canvas,
     required this.surface,
     required this.surfaceSubtle,
     required this.surfaceMuted,
@@ -64,6 +65,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
   final Color redDarkTint;
   final Color greenDarkTint;
   final Color orangeDarkTint;
+  final Color canvas;
   final Color surface;
   final Color surfaceSubtle;
   final Color surfaceMuted;
@@ -104,6 +106,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     redDarkTint: Color(0xFF3E2E2F),
     greenDarkTint: Color(0xFF273627),
     orangeDarkTint: Color(0xFF42342B),
+    canvas: Color(0xFFF5F5F5),
     surface: Color(0xFFFFFFFF),
     surfaceSubtle: Color(0xFFFAFAFA),
     surfaceMuted: Color(0xFFF5F5F5),
@@ -145,6 +148,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     redDarkTint: Color(0xFF3E2E2F),
     greenDarkTint: Color(0xFF273627),
     orangeDarkTint: Color(0xFF42342B),
+    canvas: Color(0xFF141414),
     surface: Color(0xFF292929),
     surfaceSubtle: Color(0xFF1F1F1F),
     surfaceMuted: Color(0xFF141414),
@@ -187,6 +191,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     Color? redDarkTint,
     Color? greenDarkTint,
     Color? orangeDarkTint,
+    Color? canvas,
     Color? surface,
     Color? surfaceSubtle,
     Color? surfaceMuted,
@@ -227,6 +232,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
         redDarkTint: redDarkTint ?? this.redDarkTint,
         greenDarkTint: greenDarkTint ?? this.greenDarkTint,
         orangeDarkTint: orangeDarkTint ?? this.orangeDarkTint,
+        canvas: canvas ?? this.canvas,
         surface: surface ?? this.surface,
         surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
         surfaceMuted: surfaceMuted ?? this.surfaceMuted,
@@ -271,6 +277,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
       redDarkTint: Color.lerp(redDarkTint, other.redDarkTint, t)!,
       greenDarkTint: Color.lerp(greenDarkTint, other.greenDarkTint, t)!,
       orangeDarkTint: Color.lerp(orangeDarkTint, other.orangeDarkTint, t)!,
+      canvas: Color.lerp(canvas, other.canvas, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
       surfaceSubtle: Color.lerp(surfaceSubtle, other.surfaceSubtle, t)!,
       surfaceMuted: Color.lerp(surfaceMuted, other.surfaceMuted, t)!,

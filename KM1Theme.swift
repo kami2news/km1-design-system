@@ -42,6 +42,7 @@ public enum Km1Color {
     public static let redDarkTint = km1Dynamic(0x3E2E2F, 0x3E2E2F)
     public static let greenDarkTint = km1Dynamic(0x273627, 0x273627)
     public static let orangeDarkTint = km1Dynamic(0x42342B, 0x42342B)
+    public static let canvas = km1Dynamic(0xF5F5F5, 0x141414)
     public static let surface = km1Dynamic(0xFFFFFF, 0x292929)
     public static let surfaceSubtle = km1Dynamic(0xFAFAFA, 0x1F1F1F)
     public static let surfaceMuted = km1Dynamic(0xF5F5F5, 0x141414)
