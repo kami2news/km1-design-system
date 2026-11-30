@@ -18,7 +18,7 @@
 
 ## 2. 色 / Color
 
-- **色**: 画面の地は `canvas`、その上のカードやパネルは `surface`（D44）。面は `surface` を基準に `surface-subtle` → `surface-muted` → `surface-sunken` と奥へ。文字の濃さは `ink` と `ink-secondary`（#616161）の 2 段だけ（段が近いと主と従の区別がつかないため。`ink-tertiary` は互換のため同じ値で残す）。メインカラーは紺の `#10218B`（`brand`＝塗り、`brand-stroke`＝縁・下線、`brand-ink`＝文字・リンク）で、1 画面でプライマリボタンは 1 つ。ブランド塗りの上は `on-brand`。情報は `info-*`、ステータスは `danger` / `success-ink` / `warning-ink` と各 `-tint`。
+- **色**: 画面の地は `surface`（白）で、まとまりは罫で区切る（D47）。`canvas` はアプリの外枠の地。主役の帯は `brand-band` に `on-brand`、帯の中の罫は `on-brand-subtle`。面は `surface` を基準に `surface-subtle` → `surface-muted` → `surface-sunken` と奥へ。文字の濃さは `ink` と `ink-secondary`（#616161）の 2 段だけ（段が近いと主と従の区別がつかないため。`ink-tertiary` は互換のため同じ値で残す）。メインカラーは紺の `#10218B`（`brand`＝塗り、`brand-stroke`＝縁・下線、`brand-ink`＝文字・リンク）で、1 画面でプライマリボタンは 1 つ。ブランド塗りの上は `on-brand`。情報は `info-*`、ステータスは `danger` / `success-ink` / `warning-ink` と各 `-tint`。
 - **境界線**: 装飾は `stroke` / `stroke-subtle`、操作できる要素は `stroke-strong`。`stroke` は surface の上で 3:1 に満たないため、操作の識別には使わない。
 - **選択時の縁**: チェック・ラジオ・スイッチ・タブの選択表示の縁と下線は、塗り（`brand`）ではなく `brand-stroke` を使う。ダークでも背景に対して 3:1 以上を保つため。
 - **分類色**: `cat-*` の 18 色は、利用者が付ける分類のためだけの色。帯と淡い塗りにだけ使う。使い方は「画面の組み立て」セクション。
@@ -160,8 +160,8 @@ Noto Sans JP と Hind は Google Fonts から読み込む（自前配信にす�
 
 ## 5. 角丸・影・線 / Radius, shadow and stroke
 
-- **角丸**: 標準は `radius-md`（4px）。カード・Alert・ポップオーバーは `radius-lg`、ダイアログは `radius-xl`。`radius-circular` はバッジ・アバター・スイッチだけ。
-- **影**: 面の高さを示すときだけ。カードは `shadow-2` と `stroke-subtle` の縁（D44。縁だけのカードは下書きの枠に見え、地との区別も弱いため）、メニュー `shadow-8`、ポップオーバー `shadow-16`、ダイアログ `shadow-28`。ダークでは影より `stroke` で境界を示す。
+- **角丸**: 標準は `radius-md`（4px）。カードと主役の帯も `radius-md`（案内表示の板のように角を立てる。D47）。Alert・ポップオーバーは `radius-lg`、ダイアログは `radius-xl`。状態の札は `radius-sm`。`radius-circular` はアバター・スイッチだけ。
+- **影**: 面の高さを示すときだけ。カードは影を付けず縁で示す（浮いていないため。D47）、メニュー `shadow-8`、ポップオーバー `shadow-16`、ダイアログ `shadow-28`。ダークでは影より `stroke` で境界を示す。
 - **線の太さ**: 境界線は `stroke-thin`（1px）、フォーカス・選択の下線は `stroke-thick`（2px）、分類色の帯は `stroke-accent`（4px）。入力欄は四辺 1px で下辺だけ `stroke-strong`、フォーカスで下辺が 2px の `brand-stroke` になる。
 
 ## 6. 状態とフォーカス / States and focus

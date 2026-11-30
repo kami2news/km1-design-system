@@ -418,13 +418,12 @@ abstract final class Km1Theme {
       cardTheme: CardThemeData(
         color: c.surface,
         surfaceTintColor: Colors.transparent,
-        // 薄い縁と小さな影で地（canvas）から一段上げる（D44）/ subtle stroke and a small shadow
-        elevation: 1,
-        shadowColor: const Color.fromRGBO(0, 0, 0, 0.28),
+        // 縁 1px・角 4px・影なし（D47）/ 1px stroke, 4px corners, no shadow
+        elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Km1Radius.lg),
-          side: BorderSide(color: c.strokeSubtle),
+          borderRadius: BorderRadius.circular(Km1Radius.md),
+          side: BorderSide(color: c.stroke),
         ),
       ),
       dialogTheme: DialogThemeData(

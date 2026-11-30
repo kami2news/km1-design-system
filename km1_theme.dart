@@ -45,6 +45,8 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     required this.brandHover,
     required this.brandPressed,
     required this.onBrand,
+    required this.onBrandSubtle,
+    required this.brandBand,
     required this.brandInk,
     required this.brandTint,
     required this.brandStroke,
@@ -86,6 +88,8 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
   final Color brandHover;
   final Color brandPressed;
   final Color onBrand;
+  final Color onBrandSubtle;
+  final Color brandBand;
   final Color brandInk;
   final Color brandTint;
   final Color brandStroke;
@@ -127,6 +131,8 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     brandHover: Color(0xFF0C1A6E),
     brandPressed: Color(0xFF081257),
     onBrand: Color(0xFFFFFFFF),
+    onBrandSubtle: Color(0xFF707AB9),
+    brandBand: Color(0xFF10218B),
     brandInk: Color(0xFF10218B),
     brandTint: Color(0xFFECEFFC),
     brandStroke: Color(0xFF10218B),
@@ -169,6 +175,8 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     brandHover: Color(0xFF4A5FE0),
     brandPressed: Color(0xFF2C3FB8),
     onBrand: Color(0xFFFFFFFF),
+    onBrandSubtle: Color(0xFF707AB9),
+    brandBand: Color(0xFF10218B),
     brandInk: Color(0xFF99A6FF),
     brandTint: Color(0xFF333543),
     brandStroke: Color(0xFF7A8CF5),
@@ -212,6 +220,8 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     Color? brandHover,
     Color? brandPressed,
     Color? onBrand,
+    Color? onBrandSubtle,
+    Color? brandBand,
     Color? brandInk,
     Color? brandTint,
     Color? brandStroke,
@@ -253,6 +263,8 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
         brandHover: brandHover ?? this.brandHover,
         brandPressed: brandPressed ?? this.brandPressed,
         onBrand: onBrand ?? this.onBrand,
+        onBrandSubtle: onBrandSubtle ?? this.onBrandSubtle,
+        brandBand: brandBand ?? this.brandBand,
         brandInk: brandInk ?? this.brandInk,
         brandTint: brandTint ?? this.brandTint,
         brandStroke: brandStroke ?? this.brandStroke,
@@ -298,6 +310,8 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
       brandHover: Color.lerp(brandHover, other.brandHover, t)!,
       brandPressed: Color.lerp(brandPressed, other.brandPressed, t)!,
       onBrand: Color.lerp(onBrand, other.onBrand, t)!,
+      onBrandSubtle: Color.lerp(onBrandSubtle, other.onBrandSubtle, t)!,
+      brandBand: Color.lerp(brandBand, other.brandBand, t)!,
       brandInk: Color.lerp(brandInk, other.brandInk, t)!,
       brandTint: Color.lerp(brandTint, other.brandTint, t)!,
       brandStroke: Color.lerp(brandStroke, other.brandStroke, t)!,
@@ -848,13 +862,12 @@ abstract final class Km1Theme {
       cardTheme: CardThemeData(
         color: c.surface,
         surfaceTintColor: Colors.transparent,
-        // 薄い縁と小さな影で地（canvas）から一段上げる（D44）/ subtle stroke and a small shadow
-        elevation: 1,
-        shadowColor: const Color.fromRGBO(0, 0, 0, 0.28),
+        // 縁 1px・角 4px・影なし（D47）/ 1px stroke, 4px corners, no shadow
+        elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Km1Radius.lg),
-          side: BorderSide(color: c.strokeSubtle),
+          borderRadius: BorderRadius.circular(Km1Radius.md),
+          side: BorderSide(color: c.stroke),
         ),
       ),
       dialogTheme: DialogThemeData(

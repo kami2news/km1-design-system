@@ -29,21 +29,24 @@ html{font-family:var(--font-sans)}
 .km1-input:disabled{background:var(--surface-muted);color:var(--ink-disabled);cursor:not-allowed}
 .km1-hint{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
 .km1-hint--error{color:var(--danger-ink)}
-.km1-card{box-sizing:border-box;padding:var(--space-lg);border:1px solid var(--stroke-subtle);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-2);color:var(--ink);font-family:var(--font-sans)}
-/* 強調のカード（D44）: 画面の主役 1 つにだけ使う。影でなく色の面で目を引く / accent card: one per screen */
-.km1-card--accent{background:var(--brand-tint);border-color:transparent;box-shadow:none}
-.km1-card--flat{box-shadow:none}
+.km1-card{box-sizing:border-box;padding:var(--space-lg);border:1px solid var(--stroke);border-radius:var(--radius-md);background:var(--surface);color:var(--ink);font-family:var(--font-sans)}
+/* 主役の帯（D47）: 画面でいちばん見てほしいもの 1 つだけ。紺の塗りに白い文字、案内表示のように大きな数字を載せる
+   Lead band: one per screen, brand fill with on-brand text */
+.km1-card--accent{background:var(--brand-band);border-color:var(--brand-band);color:var(--on-brand)}
+.km1-card--accent .km1-card__title{font:600 12px/18px var(--font-sans);margin:0 0 var(--space-md);padding-bottom:var(--space-sm);border-bottom:1px solid var(--on-brand-subtle)}
+.km1-card--flat{border-color:transparent}
 .km1-card--interactive{cursor:pointer;transition:border-color var(--duration-faster) var(--curve-easy-ease),background-color var(--duration-faster) var(--curve-easy-ease)}
 .km1-card--interactive:hover{background:var(--surface-hover);border-color:var(--stroke-strong)}
 .km1-card--interactive:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
 .km1-card__title{margin:0 0 var(--space-xs);font:600 16px/24px var(--font-sans)}
-.km1-badge{display:inline-flex;align-items:center;box-sizing:border-box;min-height:20px;padding:0 var(--space-sm);border-radius:var(--radius-circular);border:1px solid transparent;font:600 12px/16px var(--font-sans)}
+.km1-badge{display:inline-flex;align-items:center;box-sizing:border-box;min-height:20px;padding:0 var(--space-sm-nudge);border-radius:var(--radius-sm);border:1px solid transparent;font:600 12px/16px var(--font-sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 塗るのは brand と danger（今すぐ）だけ。ほかは文字の色と太さで示し、余白を持たない（D47）/ only brand and danger are filled */
 .km1-badge--brand{background:var(--brand);color:var(--on-brand)}
-.km1-badge--subtle{background:var(--brand-tint);color:var(--brand-ink)}
-.km1-badge--danger{background:var(--danger-tint);color:var(--danger-ink)}
-.km1-badge--success{background:var(--success-tint);color:var(--success-ink)}
-.km1-badge--warning{background:var(--warning-tint);color:var(--warning-ink)}
-.km1-badge--outline,.km1-badge--neutral{background:var(--stroke-subtle);color:var(--ink)}
+.km1-badge--subtle{color:var(--brand-ink);padding:0}
+.km1-badge--danger{background:var(--danger);color:var(--on-brand)}
+.km1-badge--success{color:var(--success-ink);padding:0}
+.km1-badge--warning{color:var(--warning-ink);padding:0}
+.km1-badge--outline,.km1-badge--neutral{color:var(--ink-secondary);font-weight:400;padding:0}
 .km1-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .km1-req{color:var(--danger-ink)}
 .km1-check{display:inline-flex;align-items:center;min-height:var(--control-height);gap:var(--space-sm);font:400 14px/20px var(--font-sans);color:var(--ink);cursor:pointer}
@@ -172,7 +175,7 @@ html{font-family:var(--font-sans)}
 .km1-table{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);color:var(--ink);background:var(--surface)}
 .km1-table__caption{padding:var(--space-md) var(--space-md);text-align:left;font-weight:600;caption-side:top}
 .km1-table th,.km1-table td{height:var(--control-height);padding:var(--space-xs) var(--space-md);border-bottom:1px solid var(--stroke-subtle);text-align:left;vertical-align:middle;box-sizing:border-box}
-.km1-table thead th{border-bottom-color:var(--stroke-strong);color:var(--ink-secondary);font-weight:600;white-space:nowrap}
+.km1-table thead th{border-bottom:var(--stroke-thick) solid var(--ink);color:var(--ink-secondary);font-weight:600;white-space:nowrap}
 .km1-table tbody th{font-weight:600}
 .km1-table tbody tr:last-child>*{border-bottom:0}
 .km1-table tbody tr:hover>*{background:var(--surface-hover)}
@@ -531,6 +534,8 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-list,.km1-lsec__list{list-style:none;margin:0;padding:0;font-family:var(--font-sans);color:var(--ink)}
 .km1-list--scroll{overflow:auto;scroll-padding-top:calc(var(--control-height) + var(--space-sm))}
 .km1-list--dividers>.km1-li+.km1-li,.km1-list--dividers .km1-lsec__list>.km1-li+.km1-li{border-top:1px solid var(--stroke-subtle)}
+/* まとまりの最後の行の下にも細い罫を引いて閉じる（D47）/ close each group with a hairline */
+.km1-list--dividers>.km1-li:last-child,.km1-list--dividers .km1-lsec__list>.km1-li:last-child{border-bottom:1px solid var(--stroke-subtle)}
 .km1-li{display:flex;align-items:stretch;min-height:var(--control-height);position:relative}
 .km1-li__primary{flex:1;min-width:0;display:flex;align-items:center;gap:var(--space-md);padding:var(--space-sm-nudge) var(--space-lg);border:0;background:transparent;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer;min-height:var(--control-height);box-sizing:border-box}
 .km1-li__primary--static{cursor:default}
@@ -546,11 +551,17 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-li__check{flex:none;display:flex;align-items:center;justify-content:center;width:var(--control-height);min-height:var(--control-height);padding-left:var(--space-xs);cursor:pointer}
 .km1-li--selected{background:var(--brand-tint);box-shadow:inset 3px 0 0 var(--brand)}
 /* 分類の帯（D44）: 行の左端に分類色の帯。色だけで伝えず、分類名を文字でも出す / category band, always paired with text */
-.km1-li--cat>.km1-li__primary{box-shadow:inset var(--stroke-accent) 0 0 var(--km1-cat)}
-.km1-li--cat.km1-li--selected>.km1-li__primary,.km1-li--cat>.km1-li__primary[aria-current]{box-shadow:inset var(--stroke-accent) 0 0 var(--brand)}
-.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-md) var(--space-lg) var(--space-xs);font:600 14px/20px var(--font-sans);color:var(--ink)}
-.km1-lsec+.km1-lsec .km1-lsec__head{margin-top:var(--space-sm);border-top:1px solid var(--stroke-subtle)}
-.km1-lsec__count,.km1-lsec__note{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.km1-li__cat{flex:none;align-self:flex-start;width:var(--stroke-accent);height:20px;background:var(--km1-cat)}
+.km1-li__time{flex:none;min-width:3.25em;font:600 16px/24px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink);align-self:flex-start}
+/* 時刻の列がある行は、1 行目の高さ（24px）にそろえる / rows with a time column align to its first line */
+.km1-li__time~.km1-li__cat,.km1-li__time~.km1-li__text,.km1-li__time~.km1-li__meta{align-self:flex-start;margin-top:2px}
+/* 2 行の行を 52px（一覧の 2 行の高さ）に保つため、題名と説明の間は詰める / keep two-line rows at 52px */
+.km1-li__time~.km1-li__text{gap:0}
+@media (forced-colors:active){.km1-li__cat{background:CanvasText}}
+.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-lg) var(--space-lg) var(--space-sm-nudge);font:600 16px/24px var(--font-sans);color:var(--ink);border-bottom:var(--stroke-thick) solid var(--ink)}
+.km1-lsec+.km1-lsec .km1-lsec__head{margin-top:var(--space-sm)}
+.km1-lsec__count{font:600 14px/20px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink-secondary)}
+.km1-lsec__note{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
 .km1-lsec__head--sticky{position:sticky;top:0;z-index:1;background:var(--surface)}
 @media (forced-colors:active){.km1-li--selected{outline:2px solid Highlight;outline-offset:-2px}}
 /* ExpansionEditor */
@@ -727,3 +738,5 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 :is(th,td)>.km1-link:only-child{display:inline-block;min-height:24px;line-height:24px}
 /* 予定の中の行は予定の幅を超えない。超えると「…」が出る前に外の箱で切れる / rows inside an event never exceed its width, so the ellipsis shows */
 .km1-tg__ev>*{max-width:100%;min-width:0}
+/* 数字（D47）: 時刻・日付・件数は欧文の書体で桁をそろえる / tabular numerals for times, dates and counts */
+.km1-num{font-family:var(--font-sans-en);font-variant-numeric:tabular-nums}

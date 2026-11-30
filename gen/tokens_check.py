@@ -68,6 +68,13 @@ if '--md' in sys.argv or '--write-doc' in sys.argv:
 else:
     print('mismatch' if bad else 'all aliases match', bad)
     for r in rows: print(r[0],'->',r[1],r[2],r[3][:3],r[4])
+# 色の値は #rrggbb か別名だけ（Flutter・WinUI・Compose・SwiftUI の生成物は rgba() を読めない）
+# colour values must be #rrggbb or an alias: the native generators cannot read rgba()
+import json as _json, re as _re0
+for _x in _json.load(open(P+'tokens.json',encoding='utf-8'))['color']['tokens']:
+    _v=_x['value']; _vs=[_v] if isinstance(_v,str) else list(_v.values())
+    for _y in _vs:
+        if not _re0.fullmatch(r'#[0-9a-fA-F]{6}|\{[a-z0-9-]+\}',_y): print('FAIL color:',_x['name'],_y,'— #rrggbb か {別名} にする'); bad=True
 # 動きの値の出どころは tokens.json だけ（D12）/ motion values come only from tokens.json
 import re as _re
 _css=open(P+'components/bundle.css',encoding='utf-8').read()

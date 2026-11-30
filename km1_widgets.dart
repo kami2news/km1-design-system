@@ -2161,14 +2161,18 @@ class Km1ListItem extends StatelessWidget {
     this.onSelectedChanged,
     this.category,
     this.metaWidget,
+    this.time,
   });
+
+  /// 時刻・日付。左の列に桁をそろえて出す（D47）/ time or date column with tabular figures
+  final String? time;
 
   final String title;
   final String? description;
   final String? meta;
 
-  /// 分類の色（Km1Category.teal など）。行の左端に帯を出す。分類名は description などの文字でも出す（D44）
-  /// Category color: draws a band at the row start; always also name the category in text
+  /// 分類の色（Km1Category.teal など）。題名の前に短い縦の帯（4×20）を出す。分類名は description などの文字でも出す（D47）
+  /// Category color: a short 4×20 mark before the title; always also name the category in text
   final Color? category;
 
   /// 右側に置く部品（Km1Badge など）。meta より優先 / Trailing-meta widget such as a Km1Badge; wins over meta
@@ -2193,17 +2197,35 @@ class Km1ListItem extends StatelessWidget {
           constraints: BoxConstraints(minHeight: context.km1Target),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.smNudge),
-            child: Row(children: [
+            child: Row(crossAxisAlignment: time != null ? CrossAxisAlignment.start : CrossAxisAlignment.center, children: [
               if (leading != null) ...[IconTheme(data: IconThemeData(color: c.inkSecondary, size: Km1Size.iconMd), child: leading!), const SizedBox(width: Km1Space.md)],
+              if (time != null) ...[
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 52),
+                  child: Text(time!, style: Km1Text.subtitle2.copyWith(color: c.ink, fontFeatures: const [FontFeature.tabularFigures()])),
+                ),
+                const SizedBox(width: Km1Space.md),
+              ],
+              if (category != null) ...[
+                Padding(
+                  padding: EdgeInsets.only(top: time != null ? 2 : 0),
+                  child: Container(width: Km1Size.strokeAccent, height: 20, color: category),
+                ),
+                const SizedBox(width: Km1Space.md),
+              ],
               Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                  Text(title, style: Km1Text.body1.copyWith(color: c.ink)),
-                  if (description != null) const SizedBox(height: Km1Space.xxs),
-                  if (description != null) Text(description!, style: Km1Text.caption1.copyWith(color: c.inkSecondary)),
-                ]),
+                // 時刻の列がある行は、1 行目の高さ（24）にそろえる / align to the time column's first line
+                child: Padding(
+                  padding: EdgeInsets.only(top: time != null ? 2 : 0),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                    Text(title, style: Km1Text.body1.copyWith(color: c.ink)),
+                    if (description != null && time == null) const SizedBox(height: Km1Space.xxs),
+                    if (description != null) Text(description!, style: Km1Text.caption1.copyWith(color: c.inkSecondary)),
+                  ]),
+                ),
               ),
-              if (metaWidget != null) ...[const SizedBox(width: Km1Space.sm), metaWidget!]
-              else if (meta != null) ...[const SizedBox(width: Km1Space.sm), Text(meta!, style: Km1Text.caption1.copyWith(color: c.inkSecondary))],
+              if (metaWidget != null) ...[const SizedBox(width: Km1Space.sm), Padding(padding: EdgeInsets.only(top: time != null ? 2 : 0), child: metaWidget!)]
+              else if (meta != null) ...[const SizedBox(width: Km1Space.sm), Padding(padding: EdgeInsets.only(top: time != null ? 2 : 0), child: Text(meta!, style: Km1Text.caption1.copyWith(color: c.inkSecondary)))],
             ]),
           ),
         ),
@@ -2212,9 +2234,7 @@ class Km1ListItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: selected ? c.brandTint : null,
-        border: selected
-            ? Border(left: BorderSide(color: c.brand, width: category != null ? Km1Size.strokeAccent : 3))
-            : (category != null ? Border(left: BorderSide(color: category!, width: Km1Size.strokeAccent)) : null),
+        border: selected ? Border(left: BorderSide(color: c.brand, width: 3)) : null,
       ),
       child: Row(children: [
         if (selectable)
@@ -2248,28 +2268,29 @@ class Km1Badge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.km1;
-    final (Color bg, Color fg) = switch (appearance) {
-      Km1BadgeAppearance.brand => (c.brand, c.onBrand),
-      Km1BadgeAppearance.subtle => (c.brandTint, c.brandInk),
-      Km1BadgeAppearance.danger => (c.dangerTint, c.dangerInk),
-      Km1BadgeAppearance.success => (c.successTint, c.successInk),
-      Km1BadgeAppearance.warning => (c.warningTint, c.warningInk),
-      Km1BadgeAppearance.neutral => (c.strokeSubtle, c.ink),
+    // 塗るのは brand と danger（今すぐ）だけ。ほかは文字の色（D47）/ only brand and danger are filled
+    final (Color? bg, Color fg, FontWeight w) = switch (appearance) {
+      Km1BadgeAppearance.brand => (c.brand, c.onBrand, FontWeight.w600),
+      Km1BadgeAppearance.danger => (c.danger, c.onBrand, FontWeight.w600),
+      Km1BadgeAppearance.subtle => (null, c.brandInk, FontWeight.w600),
+      Km1BadgeAppearance.success => (null, c.successInk, FontWeight.w600),
+      Km1BadgeAppearance.warning => (null, c.warningInk, FontWeight.w600),
+      Km1BadgeAppearance.neutral => (null, c.inkSecondary, FontWeight.w400),
     };
-    // 高さ 20（文字 16 + 上下 2）。幅は文字に合わせ、親の幅に広げない / 20 high, as wide as its text
+    // 高さ 20（文字 16 + 上下 2）。幅は文字に合わせ、親の幅に広げない。角は 2px / 20 high, hugs its text, 2px corners
     return DecoratedBox(
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Km1Radius.circular)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Km1Radius.sm)),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm, vertical: 2),
-        child: Text(label, style: Km1Text.caption1.copyWith(color: fg, fontWeight: FontWeight.w600, height: 16 / 12)),
+        padding: EdgeInsets.symmetric(horizontal: bg == null ? 0 : Km1Space.smNudge, vertical: 2),
+        child: Text(label, style: Km1Text.caption1.copyWith(color: fg, fontWeight: w, height: 16 / 12, fontFeatures: const [FontFeature.tabularFigures()])),
       ),
     );
   }
 }
 
-/// カード。画面の地（Km1Colors.canvas）の上に、薄い縁と小さな影で置く。
-/// accent は画面の主役 1 つだけ（brandTint の面、影なし）（D44）。
-/// Card on the canvas with a subtle stroke and shadow-2; accent = the one main item per screen.
+/// カード。押して開くもの・並べて比べるものに使う。縁 1px・角 4px・影なし（D47）。
+/// accent は主役の帯（brandBand の紺に白い文字）で、1 画面に 1 つだけ。
+/// Card for openable or comparable items; accent = the lead band, one per screen.
 class Km1Card extends StatelessWidget {
   const Km1Card({super.key, required this.child, this.title, this.accent = false, this.padding = const EdgeInsets.all(Km1Space.lg)});
 
@@ -2284,18 +2305,28 @@ class Km1Card extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: accent ? c.brandTint : c.surface,
-        borderRadius: BorderRadius.circular(Km1Radius.lg),
-        border: accent ? null : Border.all(color: c.strokeSubtle),
-        boxShadow: accent ? null : Km1Shadow.shadow2,
+        color: accent ? c.brandBand : c.surface,
+        borderRadius: BorderRadius.circular(Km1Radius.md),
+        border: accent ? null : Border.all(color: c.stroke),
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-        if (title != null) ...[
-          Semantics(header: true, child: Text(title!, style: Km1Text.subtitle2.copyWith(color: accent ? c.brandInk : c.ink))),
-          const SizedBox(height: Km1Space.sm),
-        ],
-        child,
-      ]),
+      child: DefaultTextStyle.merge(
+        style: TextStyle(color: accent ? c.onBrand : c.ink),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          if (title != null && accent) ...[
+            // 主役の帯の小見出し: 12/18・600 と白い細い罫（D47）/ lead band label over a hairline
+            Container(
+              padding: const EdgeInsets.only(bottom: Km1Space.sm),
+              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.onBrandSubtle))),
+              child: Semantics(header: true, child: Text(title!, style: Km1Text.caption1.copyWith(color: c.onBrand, fontWeight: FontWeight.w600))),
+            ),
+            const SizedBox(height: Km1Space.md),
+          ] else if (title != null) ...[
+            Semantics(header: true, child: Text(title!, style: Km1Text.subtitle2.copyWith(color: c.ink))),
+            const SizedBox(height: Km1Space.xs),
+          ],
+          child,
+        ]),
+      ),
     );
   }
 }
@@ -2313,12 +2344,16 @@ class Km1ListSectionHeader extends StatelessWidget {
     final c = context.km1;
     return Semantics(
       header: true,
+      // 見出しの下に太い罫（D47 案内表示）/ heading over a thick rule
       child: Container(
-        color: c.surface,
-        padding: const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.md, Km1Space.lg, Km1Space.xs),
+        decoration: BoxDecoration(color: c.surface, border: Border(bottom: BorderSide(color: c.ink, width: Km1Size.strokeThick))),
+        padding: const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.lg, Km1Space.lg, Km1Space.smNudge),
         child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-          Text(title, style: Km1Text.body1Strong.copyWith(color: c.ink)),
-          if (count != null) ...[const SizedBox(width: Km1Space.sm), Text('$count 件', style: Km1Text.caption1.copyWith(color: c.inkSecondary))],
+          Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink)),
+          if (count != null) ...[
+            const SizedBox(width: Km1Space.sm),
+            Text('$count 件', style: Km1Text.body1Strong.copyWith(color: c.inkSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
+          ],
         ]),
       ),
     );

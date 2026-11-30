@@ -834,11 +834,13 @@ function ListItem(p){
   var selOn=ctx.selectable&&p.id!=null,isSel=selOn&&(ctx.selected||[]).indexOf(p.id)>=0;
   function toggle(){var s=ctx.selected||[];if(ctx.onSelectionChange)ctx.onSelectionChange(isSel?s.filter(function(x){return x!==p.id;}):s.concat([p.id]));}
   var body=[p.leading?h('span',{key:'l',className:'km1-li__lead'},p.leading):null,
+    p.time?h('span',{key:'tm',className:'km1-li__time'},p.time):null,
+    p.category?h('span',{key:'c',className:'km1-li__cat','aria-hidden':'true'}):null,
     h('span',{key:'t',className:'km1-li__text'},h('span',{className:'km1-li__title'},p.title),p.description?h('span',{className:'km1-li__desc'},p.description):null),
     p.meta?h('span',{key:'m',className:'km1-li__meta'},p.meta):null];
   // 無効のときはフォーカスできるが押しても何もしない（KM1 の「無効」の規則）/ disabled: focusable but inert
   function act(e){if(p.disabled){e.preventDefault();return;}if(p.onClick)p.onClick(e);}
-  // 分類の帯（D44）: category は分類色のトークン名（cat-teal など）/ category band from a cat-* token
+  // 分類のしるし（D47）: category は分類色のトークン名（cat-teal など）。文字の頭に短い縦の帯 / category mark from a cat-* token
   var catCls=p.category?'km1-li--cat':null,catSt=p.category?{'--km1-cat':'var(--'+p.category+')'}:undefined;
   // 選ぶモード（selectable）では行全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない。
   // 「開く」と「まとめて選ぶ」を同じ行に同時に出すと、押して何が起きるか分からないため（D31）
