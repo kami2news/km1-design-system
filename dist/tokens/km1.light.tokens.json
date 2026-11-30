@@ -303,8 +303,8 @@
       "$description": "brand / brand-hover / brand-pressed の上の文字・アイコン。"
     },
     "on-brand-subtle": {
-      "$value": "rgba(255,255,255,0.4)",
-      "$description": "主役の帯（brand の塗り）の中の区切りの罫。文字には使わない。"
+      "$value": "#707ab9",
+      "$description": "主役の帯（brand-band の紺）の中の区切りの罫。白を 40% 重ねた色を不透明で持つ（どの OS でも同じに出すため）。文字には使わない。"
     },
     "brand-band": {
       "$value": "{color.brand-700}",

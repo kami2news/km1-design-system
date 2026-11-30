@@ -60,7 +60,7 @@
       <SolidColorBrush x:Key="KM1BrandHoverBrush" Color="#FF0C1A6E" />
       <SolidColorBrush x:Key="KM1BrandPressedBrush" Color="#FF081257" />
       <SolidColorBrush x:Key="KM1OnBrandBrush" Color="#FFFFFFFF" />
-      <SolidColorBrush x:Key="KM1OnBrandSubtleBrush" Color="#FFRGBA(255,255,255,0.4)" />
+      <SolidColorBrush x:Key="KM1OnBrandSubtleBrush" Color="#FF707AB9" />
       <SolidColorBrush x:Key="KM1BrandBandBrush" Color="#FF10218B" />
       <SolidColorBrush x:Key="KM1BrandInkBrush" Color="#FF10218B" />
       <SolidColorBrush x:Key="KM1BrandTintBrush" Color="#FFECEFFC" />
@@ -113,7 +113,7 @@
       <SolidColorBrush x:Key="KM1BrandHoverBrush" Color="#FF4A5FE0" />
       <SolidColorBrush x:Key="KM1BrandPressedBrush" Color="#FF2C3FB8" />
       <SolidColorBrush x:Key="KM1OnBrandBrush" Color="#FFFFFFFF" />
-      <SolidColorBrush x:Key="KM1OnBrandSubtleBrush" Color="#FFRGBA(255,255,255,0.4)" />
+      <SolidColorBrush x:Key="KM1OnBrandSubtleBrush" Color="#FF707AB9" />
       <SolidColorBrush x:Key="KM1BrandBandBrush" Color="#FF10218B" />
       <SolidColorBrush x:Key="KM1BrandInkBrush" Color="#FF99A6FF" />
       <SolidColorBrush x:Key="KM1BrandTintBrush" Color="#FF333543" />

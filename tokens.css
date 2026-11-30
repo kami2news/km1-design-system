@@ -77,7 +77,7 @@
   --brand-hover:var(--brand-800);
   --brand-pressed:var(--brand-900);
   --on-brand:var(--gray-100);
-  --on-brand-subtle:rgba(255,255,255,0.4);
+  --on-brand-subtle:#707ab9;
   --brand-band:var(--brand-700);
   --brand-ink:var(--brand-700);
   --brand-tint:var(--brand-50);
@@ -260,7 +260,7 @@
   --brand-hover:var(--brand-400);
   --brand-pressed:var(--brand-600);
   --on-brand:var(--gray-100);
-  --on-brand-subtle:rgba(255,255,255,0.4);
+  --on-brand-subtle:#707ab9;
   --brand-band:var(--brand-700);
   --brand-ink:var(--brand-200);
   --brand-tint:var(--brand-dark-tint);
@@ -371,7 +371,7 @@
   --brand-hover:var(--brand-400);
   --brand-pressed:var(--brand-600);
   --on-brand:var(--gray-100);
-  --on-brand-subtle:rgba(255,255,255,0.4);
+  --on-brand-subtle:#707ab9;
   --brand-band:var(--brand-700);
   --brand-ink:var(--brand-200);
   --brand-tint:var(--brand-dark-tint);
