@@ -250,6 +250,10 @@
       "$value": "{color.gray-88}",
       "$description": "surface 上のコントロールの押下背景。"
     },
+    "fill-neutral": {
+      "$value": "{color.gray-94}",
+      "$description": "面の上に置く中立の塗り（相手の吹き出しなど）。ダークでは面より明るくする。surface-muted はダークで面より暗く、へこんだ穴に見えるため、塗りには使わない（D49）。"
+    },
     "ink": {
       "$value": "{color.gray-14}",
       "$description": "本文・見出しの標準文字色。surface と surface-subtle の上。"

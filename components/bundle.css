@@ -740,3 +740,71 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-tg__ev>*{max-width:100%;min-width:0}
 /* 数字（D47）: 時刻・日付・件数は欧文の書体で桁をそろえる / tabular numerals for times, dates and counts */
 .km1-num{font-family:var(--font-sans-en);font-variant-numeric:tabular-nums}
+/* 主役の数字（塗らない）（D49）: 主役の帯を使うほどでない画面の大きな数字。小見出し・数字・単位 / unfilled lead figure */
+.km1-fig{display:flex;flex-direction:column;gap:var(--space-xxs);color:var(--ink);font-family:var(--font-sans)}
+.km1-fig__label{font:600 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.km1-fig__value{font:600 40px/52px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.km1-fig__unit{font:600 20px/28px var(--font-sans);margin-left:var(--space-xs)}
+.km1-fig__sub{font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
+/* ===== 2026-12-01 置き換えの検証で足した部品（D50）===== */
+/* Segmented: 枠で囲んだ横並び。選んだものは紺の塗りに白い文字 / boxed row, the chosen option in navy */
+.km1-seg{display:inline-flex;border:1px solid var(--stroke-strong);border-radius:var(--radius-md);overflow:hidden;font-family:var(--font-sans);background:var(--surface)}
+.km1-seg__opt{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);min-height:var(--control-height);min-width:var(--control-height);padding:0 var(--space-md);border:0;border-left:1px solid var(--stroke);background:transparent;color:var(--ink);font:400 14px/20px var(--font-sans);cursor:pointer}
+.km1-seg__opt:first-child{border-left:0}
+.km1-seg__opt:hover{background:var(--surface-hover)}
+.km1-seg__opt--on,.km1-seg__opt--on:hover{background:var(--brand);color:var(--on-brand);font-weight:600}
+.km1-seg__opt:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-4px}
+@media (forced-colors:active){.km1-seg__opt--on{background:Highlight;color:HighlightText}}
+/* PeriodPager: ‹ 期間 › / previous, label, next */
+.km1-period{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);font-family:var(--font-sans)}
+.km1-period__label{margin:0;flex:1;text-align:center;font:600 20px/28px var(--font-sans);color:var(--ink);font-variant-numeric:tabular-nums}
+/* Meter: 量の棒。脇役は chart-context、超えたら danger、言いたいものは brand / context by default, danger when over */
+.km1-meter{display:flex;flex-direction:column;gap:var(--space-xs);font-family:var(--font-sans);color:var(--ink)}
+.km1-meter__row{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-md)}
+.km1-meter__label{font:400 14px/20px var(--font-sans)}
+.km1-meter__value{font:600 14px/20px var(--font-sans-en);font-variant-numeric:tabular-nums;white-space:nowrap}
+.km1-meter__track{position:relative;height:8px;border-radius:var(--radius-circular);background:var(--surface-pressed);overflow:hidden}
+.km1-meter--compact .km1-meter__track{height:4px}
+.km1-meter__bar{position:absolute;top:0;bottom:0;border-radius:var(--radius-circular)}
+.km1-meter__bar--context{background:var(--chart-context)}.km1-meter__bar--brand{background:var(--brand-stroke)}.km1-meter__bar--danger{background:var(--danger)}
+@media (forced-colors:active){.km1-meter__bar{background:CanvasText}}
+/* Timeline: 時刻の列・線・中身。止まる所は輪、区間は色の線 / time column, rail, body */
+.km1-tl{list-style:none;margin:0;padding:0;font-family:var(--font-sans);color:var(--ink)}
+.km1-tl__item{display:grid;grid-template-columns:3.25em 12px 1fr;column-gap:var(--space-md);min-height:var(--space-target)}
+.km1-tl__time{font:600 16px/24px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.km1-tl__rail{position:relative}
+.km1-tl__rail::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:var(--stroke-accent);background:var(--km1-tl,transparent)}
+.km1-tl__item--stop .km1-tl__rail::after{content:"";position:absolute;left:0;top:6px;width:8px;height:8px;box-sizing:content-box;border:2px solid var(--ink);border-radius:50%;background:var(--surface)}
+.km1-tl__item--current .km1-tl__rail::after{background:var(--brand);border-color:var(--brand)}
+.km1-tl__body{display:flex;flex-direction:column;padding-bottom:var(--space-sm)}
+.km1-tl__item--leg .km1-tl__body{padding:var(--space-sm) 0 var(--space-md)}
+.km1-tl__title{margin:0;font:400 14px/20px var(--font-sans)}
+.km1-tl__item--stop .km1-tl__title{font:600 16px/24px var(--font-sans)}
+.km1-tl__desc{margin:0;font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.km1-tl__icon{display:inline-flex;vertical-align:-3px;margin-right:var(--space-xs);color:var(--ink-secondary)}
+.km1-tl__item--stop .km1-tl__rail::before{background:linear-gradient(var(--km1-tl-a,transparent) 0 12px,var(--km1-tl-b,transparent) 12px)}
+.km1-tl__item--walk .km1-tl__rail::before{background:repeating-linear-gradient(var(--ink-secondary) 0 3px,transparent 3px 7px)}
+@media (forced-colors:active){.km1-tl__rail::before{background:CanvasText}}
+/* ScrollStrip: 横に送る列。端が切れて見えることで、続きがあると分かる / the cut-off edge shows there is more */
+.km1-strip{overflow-x:auto;overscroll-behavior-x:contain;border-bottom:1px solid var(--stroke-subtle);font-family:var(--font-sans);color:var(--ink)}
+.km1-strip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.km1-strip__list{display:flex;list-style:none;margin:0;padding:0}
+.km1-strip__cell{flex:none;width:56px;display:flex;flex-direction:column;align-items:center;gap:var(--space-xs);padding:var(--space-sm) 0}
+.km1-strip__cell--current{box-shadow:inset 0 var(--stroke-thick) 0 var(--brand)}
+.km1-strip__top{font:400 12px/18px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink-secondary)}
+.km1-strip__cell--current .km1-strip__top{color:var(--ink);font-weight:600}
+.km1-strip__main{font:600 16px/24px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.km1-strip__sub{font:400 12px/18px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--info-ink)}
+/* Conversation・Message: 自分は右で紺、相手は左で中立の塗り（ダークでも面より明るい fill-neutral）/ own right in navy, others left */
+.km1-conv{display:flex;flex-direction:column;gap:var(--space-md);font-family:var(--font-sans);color:var(--ink)}
+.km1-conv__day{margin:var(--space-sm) 0;align-self:center;font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.km1-msg{max-width:80%;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-xxs);align-self:flex-start}
+.km1-msg--me{align-self:flex-end;align-items:flex-end}
+.km1-msg__sender{font:600 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.km1-msg__bubble{margin:0;padding:var(--space-sm) var(--space-md);border-radius:var(--radius-md);background:var(--fill-neutral);color:var(--ink);font:400 14px/24px var(--font-sans);overflow-wrap:anywhere}
+.km1-msg--me .km1-msg__bubble{background:var(--brand-band);color:var(--on-brand)}
+.km1-msg__meta{font:400 12px/18px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink-secondary)}
+@media (forced-colors:active){.km1-msg__bubble{border:1px solid CanvasText}}
+/* お金（D50）: 増えたものだけ success-ink。減ったものは ink のまま（赤は急ぐもの専用）/ only gains are colored */
+.km1-money{font-family:var(--font-sans-en);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.km1-money--plus{color:var(--success-ink)}

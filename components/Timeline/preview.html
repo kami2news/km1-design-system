@@ -1,0 +1,13 @@
+<!-- @dsCard group="Data" height=400 -->
+<div id="r" style="padding:16px;max-width:420px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+ReactDOM.createRoot(document.getElementById('r')).render(h(F.Timeline,{label:'みなと駅からさくら台までの経路',items:[
+  {time:'10:12',title:'みなと駅',description:'2 番線',current:true},
+  {kind:'leg',color:'cat-blue',icon:'train',title:'みなと線 快速 さくら台行き',description:'6 駅・22 分・前から 3 両目が乗換に近い'},
+  {time:'10:34',title:'中央公園駅',description:'乗換 5 分・1 番線から 4 番線'},
+  {kind:'leg',color:'cat-pumpkin',icon:'train',title:'丘の上線 各駅停車',description:'4 駅・12 分'},
+  {time:'10:46',title:'丘の上駅',description:'東口'},
+  {kind:'leg',icon:'walk',title:'歩く',description:'5 分・350 m'},
+  {time:'10:51',title:'さくら台'}]}));
+</script>

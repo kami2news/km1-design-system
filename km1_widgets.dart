@@ -10,7 +10,8 @@
 //   Km1TagPicker, Km1SortableList,
 //   Km1Form, Km1FormGroup, Km1FormGrid, Km1FullSpan, Km1ConditionalField, Km1ErrorSummary, Km1FormActions,
 //   Km1ListItem, Km1ListSectionHeader, Km1ContextualActionBar, Km1ExpansionEditor, Km1ExpansionEditorGroup, Km1StepFlow,
-//   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card
+//   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
+//   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -3043,4 +3044,400 @@ class Km1CategoryLegend extends StatelessWidget {
           : Wrap(spacing: Km1Space.lg, runSpacing: Km1Space.sm, children: items),
     );
   }
+}
+
+// ---------------------------------------------------------------------------
+// D50: 実在の画面を置き換えて足りなかった部品 / components found missing when re-making real screens
+
+const List<FontFeature> _km1Tab = [FontFeature.tabularFigures()];
+
+/// 金額。円は数のあとに改行しない空き、負は − (U+2212)。sign: true で + も付ける。
+/// Yen amount: no-break space before 円, U+2212 for minus; sign adds + for gains.
+String km1FormatYen(num n, {bool sign = false, bool unit = true}) {
+  final v = n.round().abs().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',');
+  final s = n < 0 ? '−' : (sign && n > 0 ? '+' : '');
+  return '$s$v${unit ? ' 円' : ''}';
+}
+
+class Km1SegmentOption<T> {
+  const Km1SegmentOption(this.value, this.label, {this.icon});
+  final T value;
+  final String label;
+  final IconData? icon;
+}
+
+/// 切り替え（2〜4 個から 1 つ）。並べ方・表示の単位など、同じ内容の見え方を変えるときに使う。
+/// 選んだものは紺の塗りに白い文字。中身ごと入れ替えるなら Tab を使う。
+/// Segmented control (pick 1 of 2–4) for changing how the same content is shown; use tabs to swap content.
+class Km1Segmented<T> extends StatelessWidget {
+  const Km1Segmented({super.key, required this.options, required this.value, required this.onChanged, required this.label});
+  final List<Km1SegmentOption<T>> options;
+  final T value;
+  final ValueChanged<T> onChanged;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final h = context.km1Target;
+    return Semantics(
+      container: true,
+      label: label,
+      child: Container(
+        decoration: BoxDecoration(border: Border.all(color: c.strokeStrong), borderRadius: BorderRadius.circular(Km1Radius.md), color: c.surface),
+        clipBehavior: Clip.antiAlias,
+        child: IntrinsicHeight(
+          child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            for (var i = 0; i < options.length; i++) ...[
+              if (i > 0) VerticalDivider(width: 1, thickness: 1, color: c.stroke),
+              _seg(c, h, options[i]),
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _seg(Km1Colors c, double h, Km1SegmentOption<T> o) {
+    final on = o.value == value;
+    final fg = on ? c.onBrand : c.ink;
+    return Semantics(
+      inMutuallyExclusiveGroup: true,
+      checked: on,
+      button: true,
+      label: o.label,
+      excludeSemantics: true,
+      child: Material(
+        color: on ? c.brand : Colors.transparent,
+        child: InkWell(
+          onTap: () => onChanged(o.value),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: h, minWidth: h),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Km1Space.md),
+              child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+                if (o.icon != null) ...[Icon(o.icon, size: Km1Size.iconSm, color: fg), const SizedBox(width: Km1Space.xs)],
+                Text(o.label, style: Km1Text.body1.copyWith(color: fg, fontWeight: on ? FontWeight.w600 : FontWeight.w400)),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 期間を送る（月・週・日）。左右の矢印と、まん中に期間の名前。名前が変わると読み上げる。
+/// Period pager: previous/next arrows around the period name, which is announced when it changes.
+class Km1PeriodPager extends StatelessWidget {
+  const Km1PeriodPager({super.key, required this.label, this.onPrev, this.onNext, this.unit = '月'});
+  final String label;
+  final VoidCallback? onPrev;
+  final VoidCallback? onNext;
+  final String unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Row(children: [
+      IconButton(onPressed: onPrev, tooltip: '前の$unit', icon: Icon(Km1Icons.chevronLeft, size: Km1Size.iconMd, color: onPrev == null ? c.inkDisabled : c.ink)),
+      Expanded(
+        child: Semantics(
+          liveRegion: true,
+          child: Text(label, textAlign: TextAlign.center, style: Km1Text.subtitle1.copyWith(color: c.ink, fontFeatures: _km1Tab)),
+        ),
+      ),
+      IconButton(onPressed: onNext, tooltip: '次の$unit', icon: Icon(Km1Icons.chevronRight, size: Km1Size.iconMd, color: onNext == null ? c.inkDisabled : c.ink)),
+    ]);
+  }
+}
+
+enum Km1MeterTone { context, brand }
+
+/// 範囲の中の量（予算に対する額、気温の幅）。上限を超えたら赤。工程の進み具合は Km1Progress。
+/// range を渡すと low〜high の帯になる。
+/// Meter: an amount within a range; turns danger when over max. Pass range for a low–high band.
+class Km1Meter extends StatelessWidget {
+  const Km1Meter({super.key, required this.label, this.value = 0, this.min = 0, this.max = 100, this.range, this.valueText, this.tone = Km1MeterTone.context, this.compact = false});
+  final String label;
+  final double value;
+  final double min;
+  final double max;
+  final (double, double)? range;
+  final String? valueText;
+  final Km1MeterTone tone;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final span = (max - min).abs() < 1e-9 ? 1.0 : max - min;
+    double clamp(double v) => v.clamp(min, max).toDouble();
+    final lo = range?.$1 ?? min;
+    final hi = range?.$2 ?? value;
+    final over = range == null && value > max;
+    final left = (clamp(lo) - min) / span;
+    final width = (clamp(hi) - clamp(lo)) / span;
+    final bar = over ? c.danger : (tone == Km1MeterTone.brand ? c.brandStroke : c.chartContext);
+    final vt = valueText ?? (range != null ? '${_n(lo)}〜${_n(hi)}' : _n(value));
+    final track = SizedBox(
+      height: compact ? 4 : 8,
+      child: LayoutBuilder(builder: (context, k) => Stack(children: [
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: c.surfacePressed, borderRadius: BorderRadius.circular(Km1Radius.circular)))),
+            Positioned(
+              left: k.maxWidth * left, top: 0, bottom: 0, width: k.maxWidth * width,
+              child: DecoratedBox(decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(Km1Radius.circular))),
+            ),
+          ])),
+    );
+    return Semantics(
+      label: label,
+      value: vt,
+      excludeSemantics: compact,
+      child: compact
+          ? track
+          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+                Expanded(child: Text(label, style: Km1Text.body1.copyWith(color: c.ink))),
+                const SizedBox(width: Km1Space.md),
+                Text(vt, style: Km1Text.body1Strong.copyWith(color: c.ink, fontFeatures: _km1Tab)),
+              ]),
+              const SizedBox(height: Km1Space.xs),
+              ExcludeSemantics(child: track),
+            ]),
+    );
+  }
+
+  static String _n(double v) => v == v.roundToDouble() ? v.round().toString() : v.toString();
+}
+
+/// 経路・経過の 1 行。stop は止まる所（点）、leg は進む区間（線）。leg で color を省くと点線（歩く）。
+/// One timeline row: stop = a dot, leg = a rail; a leg without color is dotted (walking).
+class Km1TimelineItem {
+  const Km1TimelineItem.stop(this.title, {this.time, this.description, this.current = false}) : leg = false, color = null, icon = null;
+  const Km1TimelineItem.leg(this.title, {this.description, this.color, this.icon}) : leg = true, time = null, current = false;
+  final bool leg;
+  final String title;
+  final String? time;
+  final String? description;
+  final Color? color;
+  final IconData? icon;
+  final bool current;
+}
+
+/// 縦に並ぶ経路・経過（乗換、配送の状況、履歴）。左に時刻、まん中に点と線。
+/// Vertical route or history: times on the left, dots and rails in the middle.
+class Km1Timeline extends StatelessWidget {
+  const Km1Timeline({super.key, required this.items, this.label});
+  final List<Km1TimelineItem> items;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    Color? legColor(int i) => (i >= 0 && i < items.length && items[i].leg) ? items[i].color : null;
+    return Semantics(
+      container: true,
+      label: label,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        for (var i = 0; i < items.length; i++)
+          IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              SizedBox(
+                width: 52,
+                child: Text(items[i].time ?? '', style: Km1Text.body2.copyWith(color: c.ink, fontWeight: FontWeight.w600, fontFeatures: _km1Tab)),
+              ),
+              const SizedBox(width: Km1Space.md),
+              SizedBox(
+                width: 12,
+                child: ExcludeSemantics(
+                  child: CustomPaint(
+                    painter: _Km1RailPainter(
+                      stop: !items[i].leg,
+                      current: items[i].current,
+                      color: items[i].leg ? items[i].color : null,
+                      walk: items[i].leg && items[i].color == null,
+                      above: legColor(i - 1),
+                      below: legColor(i + 1),
+                      ink: c.ink,
+                      dot: c.surface,
+                      brand: c.brand,
+                      dash: c.inkSecondary,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: Km1Space.md),
+              Expanded(
+                child: Padding(
+                  padding: items[i].leg ? const EdgeInsets.fromLTRB(0, Km1Space.sm, 0, Km1Space.md) : const EdgeInsets.only(bottom: Km1Space.sm),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      if (items[i].icon != null) ...[Icon(items[i].icon, size: Km1Size.iconSm, color: c.inkSecondary), const SizedBox(width: Km1Space.xs)],
+                      Flexible(
+                        child: Text(items[i].title,
+                            style: items[i].leg ? Km1Text.body1.copyWith(color: c.ink) : Km1Text.subtitle2.copyWith(color: c.ink, height: 24 / 16)),
+                      ),
+                    ]),
+                    if (items[i].description != null) Text(items[i].description!, style: Km1Text.caption1.copyWith(color: c.inkSecondary)),
+                  ]),
+                ),
+              ),
+            ]),
+          ),
+      ]),
+    );
+  }
+}
+
+class _Km1RailPainter extends CustomPainter {
+  _Km1RailPainter({required this.stop, required this.current, required this.color, required this.walk, required this.above, required this.below, required this.ink, required this.dot, required this.brand, required this.dash});
+  final bool stop, current, walk;
+  final Color? color, above, below;
+  final Color ink, dot, brand, dash;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const x = 5.0, w = Km1Size.strokeAccent;
+    void rail(double y0, double y1, Color col) => canvas.drawRect(Rect.fromLTRB(x - w / 2 + 1, y0, x + w / 2 + 1, y1), Paint()..color = col);
+    if (stop) {
+      if (above != null) rail(0, 12, above!);
+      if (below != null) rail(12, size.height, below!);
+      final center = const Offset(6, 12);
+      canvas.drawCircle(center, 5, Paint()..color = current ? brand : dot);
+      canvas.drawCircle(center, 5, Paint()..color = current ? brand : ink..style = PaintingStyle.stroke..strokeWidth = 2);
+    } else if (walk) {
+      for (var y = 0.0; y < size.height; y += 7) {
+        rail(y, (y + 3).clamp(0, size.height).toDouble(), dash);
+      }
+    } else if (color != null) {
+      rail(0, size.height, color!);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Km1RailPainter o) => o.stop != stop || o.current != current || o.color != color || o.walk != walk || o.above != above || o.below != below || o.ink != ink;
+}
+
+class Km1StripCell {
+  const Km1StripCell({required this.top, required this.main, this.sub, this.icon, this.current = false, this.semanticLabel});
+  final String top;
+  final String main;
+  final String? sub;
+  final IconData? icon;
+  final bool current;
+  final String? semanticLabel;
+}
+
+/// 横に送る小さな列（1 時間ごとの天気など）。いまの列は上に紺の線。
+/// Horizontally scrolling strip of small cells (hourly weather); the current cell has a navy top line.
+class Km1ScrollStrip extends StatelessWidget {
+  const Km1ScrollStrip({super.key, required this.cells, required this.label});
+  final List<Km1StripCell> cells;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Semantics(
+      container: true,
+      label: label,
+      child: DecoratedBox(
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.strokeSubtle))),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(children: [
+            for (final x in cells)
+              Semantics(
+                label: x.semanticLabel ?? [x.top, x.main, if (x.sub != null) x.sub!].join('、'),
+                selected: x.current,
+                excludeSemantics: true,
+                child: Container(
+                  width: 56,
+                  padding: const EdgeInsets.symmetric(vertical: Km1Space.sm),
+                  decoration: BoxDecoration(border: Border(top: BorderSide(color: x.current ? c.brand : Colors.transparent, width: Km1Size.strokeThick))),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(x.top, style: Km1Text.caption1.copyWith(color: x.current ? c.ink : c.inkSecondary, fontWeight: x.current ? FontWeight.w600 : FontWeight.w400, fontFeatures: _km1Tab)),
+                    if (x.icon != null) ...[const SizedBox(height: Km1Space.xs), Icon(x.icon, size: Km1Size.iconMd, color: c.inkSecondary)],
+                    const SizedBox(height: Km1Space.xs),
+                    Text(x.main, style: Km1Text.body2.copyWith(color: c.ink, fontWeight: FontWeight.w600, fontFeatures: _km1Tab)),
+                    if (x.sub != null) ...[const SizedBox(height: Km1Space.xs), Text(x.sub!, style: Km1Text.caption1.copyWith(color: c.infoInk, fontFeatures: _km1Tab))],
+                  ]),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// 会話の 1 発言。自分は右・紺（brandBand）、相手は左・中立の塗り（fillNeutral）。
+/// One message: own messages right on brandBand, others left on fillNeutral.
+class Km1Message extends StatelessWidget {
+  const Km1Message({super.key, required this.text, this.me = false, this.sender, this.time, this.status});
+  final String text;
+  final bool me;
+  final String? sender;
+  final String? time;
+  final String? status;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final meta = [if (time != null) time!, if (status != null) status!].join(' ');
+    return Semantics(
+      container: true,
+      label: '${me ? '自分' : (sender ?? '相手')}: $text${meta.isEmpty ? '' : '、$meta'}',
+      excludeSemantics: true,
+      child: Align(
+        alignment: me ? Alignment.centerRight : Alignment.centerLeft,
+        child: FractionallySizedBox(
+          widthFactor: 0.8,
+          alignment: me ? Alignment.centerRight : Alignment.centerLeft,
+          child: Column(crossAxisAlignment: me ? CrossAxisAlignment.end : CrossAxisAlignment.start, children: [
+            if (!me && sender != null) Text(sender!, style: Km1Text.caption1.copyWith(color: c.inkSecondary, fontWeight: FontWeight.w600)),
+            if (!me && sender != null) const SizedBox(height: Km1Space.xxs),
+            DecoratedBox(
+              decoration: BoxDecoration(color: me ? c.brandBand : c.fillNeutral, borderRadius: BorderRadius.circular(Km1Radius.md)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Km1Space.md, vertical: Km1Space.sm),
+                child: Text(text, style: Km1Text.body1Para.copyWith(color: me ? c.onBrand : c.ink)),
+              ),
+            ),
+            if (meta.isNotEmpty) ...[
+              const SizedBox(height: Km1Space.xxs),
+              Text(meta, style: Km1Text.caption1.copyWith(color: c.inkSecondary, fontFeatures: _km1Tab)),
+            ],
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// 会話の日付の区切り / Day divider inside a conversation
+class Km1DayDivider extends StatelessWidget {
+  const Km1DayDivider(this.label, {super.key});
+  final String label;
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: Km1Space.sm),
+        child: Center(child: Text(label, style: Km1Text.caption1.copyWith(color: context.km1.inkSecondary))),
+      );
+}
+
+/// 会話の並び。発言の間は 12。/ Conversation column, 12 between messages.
+class Km1Conversation extends StatelessWidget {
+  const Km1Conversation({super.key, required this.children, this.label = '会話'});
+  final List<Widget> children;
+  final String label;
+  @override
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        label: label,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: Km1Space.md), children[i]],
+        ]),
+      );
 }

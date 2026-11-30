@@ -1,7 +1,7 @@
 {
   "web": {
-    "cards": 50,
-    "components": 60,
+    "cards": 58,
+    "components": 68,
     "hooks": [
       "useForm",
       "useSelection"
@@ -56,7 +56,15 @@
       "ExpansionEditor",
       "StepFlow",
       "BottomSheet",
-      "ImageGrid"
+      "ImageGrid",
+      "Segmented",
+      "PeriodPager",
+      "Meter",
+      "Timeline",
+      "ScrollStrip",
+      "Conversation",
+      "Message",
+      "DayDivider"
     ],
     "componentNames": [
       "Accordion",
@@ -75,6 +83,8 @@
       "Combobox",
       "ConditionalField",
       "ContextualActionBar",
+      "Conversation",
+      "DayDivider",
       "Dialog",
       "Drawer",
       "EmptyState",
@@ -95,13 +105,18 @@
       "ListSection",
       "ListSectionHeader",
       "Menu",
+      "Message",
+      "Meter",
       "Nav",
       "PATTERNS",
       "Pagination",
+      "PeriodPager",
       "Popover",
       "Progress",
       "RadioGroup",
+      "ScrollStrip",
       "SearchBox",
+      "Segmented",
       "Select",
       "Skeleton",
       "Slider",
@@ -115,6 +130,7 @@
       "TagPicker",
       "Textarea",
       "TimeGrid",
+      "Timeline",
       "Timetable",
       "Toast",
       "Toolbar",
@@ -122,7 +138,7 @@
     ]
   },
   "flutter": {
-    "widgets": 33,
+    "widgets": 41,
     "names": [
       "Km1EmptyState",
       "Km1Progress",
@@ -156,7 +172,15 @@
       "Km1CategoryMark",
       "Km1CategoryLegend",
       "Km1Badge",
-      "Km1Card"
+      "Km1Card",
+      "Km1Segmented",
+      "Km1PeriodPager",
+      "Km1Meter",
+      "Km1Timeline",
+      "Km1ScrollStrip",
+      "Km1Conversation",
+      "Km1Message",
+      "Km1DayDivider"
     ]
   }
 }

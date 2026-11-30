@@ -1710,30 +1710,102 @@ abstract final class Km1Icons {
   static const IconData viewMonth24 = IconData(0xE352, fontFamily: _family);
   /// 月の表示 / Month view（24px filled）
   static const IconData viewMonth24Filled = IconData(0xE353, fontFamily: _family);
+  /// 晴れ / Sunny（20px regular）
+  static const IconData weatherSunny = IconData(0xE354, fontFamily: _family);
+  /// 晴れ / Sunny（20px filled）
+  static const IconData weatherSunnyFilled = IconData(0xE355, fontFamily: _family);
+  /// 晴れ / Sunny（16px regular）
+  static const IconData weatherSunny16 = IconData(0xE356, fontFamily: _family);
+  /// 晴れ / Sunny（16px filled）
+  static const IconData weatherSunny16Filled = IconData(0xE357, fontFamily: _family);
+  /// 晴れ / Sunny（24px regular）
+  static const IconData weatherSunny24 = IconData(0xE358, fontFamily: _family);
+  /// 晴れ / Sunny（24px filled）
+  static const IconData weatherSunny24Filled = IconData(0xE359, fontFamily: _family);
+  /// 曇り / Cloudy（20px regular）
+  static const IconData weatherCloudy = IconData(0xE35A, fontFamily: _family);
+  /// 曇り / Cloudy（20px filled）
+  static const IconData weatherCloudyFilled = IconData(0xE35B, fontFamily: _family);
+  /// 曇り / Cloudy（16px regular）
+  static const IconData weatherCloudy16 = IconData(0xE35C, fontFamily: _family);
+  /// 曇り / Cloudy（16px filled）
+  static const IconData weatherCloudy16Filled = IconData(0xE35D, fontFamily: _family);
+  /// 曇り / Cloudy（24px regular）
+  static const IconData weatherCloudy24 = IconData(0xE35E, fontFamily: _family);
+  /// 曇り / Cloudy（24px filled）
+  static const IconData weatherCloudy24Filled = IconData(0xE35F, fontFamily: _family);
+  /// 雨 / Rain（20px regular）
+  static const IconData weatherRain = IconData(0xE360, fontFamily: _family);
+  /// 雨 / Rain（20px filled）
+  static const IconData weatherRainFilled = IconData(0xE361, fontFamily: _family);
+  /// 雨 / Rain（16px regular）
+  static const IconData weatherRain16 = IconData(0xE362, fontFamily: _family);
+  /// 雨 / Rain（16px filled）
+  static const IconData weatherRain16Filled = IconData(0xE363, fontFamily: _family);
+  /// 雨 / Rain（24px regular）
+  static const IconData weatherRain24 = IconData(0xE364, fontFamily: _family);
+  /// 雨 / Rain（24px filled）
+  static const IconData weatherRain24Filled = IconData(0xE365, fontFamily: _family);
+  /// 雪 / Snow（20px regular）
+  static const IconData weatherSnow = IconData(0xE366, fontFamily: _family);
+  /// 雪 / Snow（20px filled）
+  static const IconData weatherSnowFilled = IconData(0xE367, fontFamily: _family);
+  /// 雪 / Snow（16px regular）
+  static const IconData weatherSnow16 = IconData(0xE368, fontFamily: _family);
+  /// 雪 / Snow（16px filled）
+  static const IconData weatherSnow16Filled = IconData(0xE369, fontFamily: _family);
+  /// 雪 / Snow（24px regular）
+  static const IconData weatherSnow24 = IconData(0xE36A, fontFamily: _family);
+  /// 雪 / Snow（24px filled）
+  static const IconData weatherSnow24Filled = IconData(0xE36B, fontFamily: _family);
+  /// 電車 / Train（20px regular）
+  static const IconData train = IconData(0xE36C, fontFamily: _family);
+  /// 電車 / Train（20px filled）
+  static const IconData trainFilled = IconData(0xE36D, fontFamily: _family);
+  /// 電車 / Train（16px regular）
+  static const IconData train16 = IconData(0xE36E, fontFamily: _family);
+  /// 電車 / Train（16px filled）
+  static const IconData train16Filled = IconData(0xE36F, fontFamily: _family);
+  /// 電車 / Train（24px regular）
+  static const IconData train24 = IconData(0xE370, fontFamily: _family);
+  /// 電車 / Train（24px filled）
+  static const IconData train24Filled = IconData(0xE371, fontFamily: _family);
+  /// 徒歩 / Walk（20px regular）
+  static const IconData walk = IconData(0xE372, fontFamily: _family);
+  /// 徒歩 / Walk（20px filled）
+  static const IconData walkFilled = IconData(0xE373, fontFamily: _family);
+  /// 徒歩 / Walk（16px regular）
+  static const IconData walk16 = IconData(0xE374, fontFamily: _family);
+  /// 徒歩 / Walk（16px filled）
+  static const IconData walk16Filled = IconData(0xE375, fontFamily: _family);
+  /// 徒歩 / Walk（24px regular）
+  static const IconData walk24 = IconData(0xE376, fontFamily: _family);
+  /// 徒歩 / Walk（24px filled）
+  static const IconData walk24Filled = IconData(0xE377, fontFamily: _family);
   /// 文字の大きさ / Text size（20px regular）
-  static const IconData textSize = IconData(0xE354, fontFamily: _family);
+  static const IconData textSize = IconData(0xE378, fontFamily: _family);
   /// 文字の大きさ / Text size（20px filled）
-  static const IconData textSizeFilled = IconData(0xE355, fontFamily: _family);
+  static const IconData textSizeFilled = IconData(0xE379, fontFamily: _family);
   /// 文字の大きさ / Text size（16px regular）
-  static const IconData textSize16 = IconData(0xE356, fontFamily: _family);
+  static const IconData textSize16 = IconData(0xE37A, fontFamily: _family);
   /// 文字の大きさ / Text size（16px filled）
-  static const IconData textSize16Filled = IconData(0xE357, fontFamily: _family);
+  static const IconData textSize16Filled = IconData(0xE37B, fontFamily: _family);
   /// 文字の大きさ / Text size（24px regular）
-  static const IconData textSize24 = IconData(0xE358, fontFamily: _family);
+  static const IconData textSize24 = IconData(0xE37C, fontFamily: _family);
   /// 文字の大きさ / Text size（24px filled）
-  static const IconData textSize24Filled = IconData(0xE359, fontFamily: _family);
+  static const IconData textSize24Filled = IconData(0xE37D, fontFamily: _family);
   /// 絞り込みを解除 / Clear filters（20px regular）
-  static const IconData filterDismiss = IconData(0xE35A, fontFamily: _family);
+  static const IconData filterDismiss = IconData(0xE37E, fontFamily: _family);
   /// 絞り込みを解除 / Clear filters（20px filled）
-  static const IconData filterDismissFilled = IconData(0xE35B, fontFamily: _family);
+  static const IconData filterDismissFilled = IconData(0xE37F, fontFamily: _family);
   /// 絞り込みを解除 / Clear filters（16px regular）
-  static const IconData filterDismiss16 = IconData(0xE35C, fontFamily: _family);
+  static const IconData filterDismiss16 = IconData(0xE380, fontFamily: _family);
   /// 絞り込みを解除 / Clear filters（16px filled）
-  static const IconData filterDismiss16Filled = IconData(0xE35D, fontFamily: _family);
+  static const IconData filterDismiss16Filled = IconData(0xE381, fontFamily: _family);
   /// 絞り込みを解除 / Clear filters（24px regular）
-  static const IconData filterDismiss24 = IconData(0xE35E, fontFamily: _family);
+  static const IconData filterDismiss24 = IconData(0xE382, fontFamily: _family);
   /// 絞り込みを解除 / Clear filters（24px filled）
-  static const IconData filterDismiss24Filled = IconData(0xE35F, fontFamily: _family);
+  static const IconData filterDismiss24Filled = IconData(0xE383, fontFamily: _family);
   @Deprecated('calendar を使う / use calendar')
   static const IconData calendarEmpty = calendar;
   @Deprecated('calendarFilled を使う / use calendarFilled')

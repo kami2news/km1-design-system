@@ -64,6 +64,7 @@
   --surface-sunken:var(--gray-94);
   --surface-hover:var(--gray-96);
   --surface-pressed:var(--gray-88);
+  --fill-neutral:var(--gray-94);
   --ink:var(--gray-14);
   --ink-secondary:var(--gray-38);
   --ink-tertiary:var(--gray-38);
@@ -249,6 +250,7 @@
   --surface-sunken:var(--gray-4);
   --surface-hover:var(--gray-22);
   --surface-pressed:var(--gray-12);
+  --fill-neutral:var(--gray-22);
   --ink:var(--gray-100);
   --ink-secondary:var(--gray-68);
   --ink-tertiary:var(--gray-68);
@@ -362,6 +364,7 @@
   --surface-sunken:var(--gray-4);
   --surface-hover:var(--gray-22);
   --surface-pressed:var(--gray-12);
+  --fill-neutral:var(--gray-22);
   --ink:var(--gray-100);
   --ink-secondary:var(--gray-68);
   --ink-tertiary:var(--gray-68);

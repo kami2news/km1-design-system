@@ -1,20 +1,20 @@
 # KM1 部品カタログ / Component catalog
 
-見本 68 件を 15 のグループに分けて載せる。各部品の説明は部品フォルダの `README.md`、動く見本は `preview.html`。画像は `gen/shoot_previews.js` で撮ったもの（左がライト、右がダーク）。PDF 版は `dist/KM1_部品カタログ.pdf`。
+見本 74 件を 15 のグループに分けて載せる。各部品の説明は部品フォルダの `README.md`、動く見本は `preview.html`。画像は `gen/shoot_previews.js` で撮ったもの（左がライト、右がダーク）。PDF 版は `dist/KM1_部品カタログ.pdf`。
 ## 目次 / Contents
 
 - **表紙 / Cover**: [Cover](#cover)
 - **操作 / Actions**: [Button](#button)・[Chip](#chip)・[Menu](#menu)・[Toolbar](#toolbar)
 - **入力 / Forms**: [Checkbox](#checkbox)・[Combobox](#combobox)・[ConditionalField](#conditionalfield)・[ErrorSummary](#errorsummary)・[FileUpload](#fileupload)・[FormGrid](#formgrid)・[FormGroup](#formgroup)・[Input](#input)・[RadioGroup](#radiogroup)・[SearchBox](#searchbox)・[Select](#select)・[Slider](#slider)・[SpinButton](#spinbutton)・[Switch](#switch)・[TagPicker](#tagpicker)・[Textarea](#textarea)
 - **一覧と選択 / Lists and selection**: [BottomSheet](#bottomsheet)・[ContextualActionBar](#contextualactionbar)・[ExpansionEditor](#expansioneditor)・[ImageGrid](#imagegrid)・[List](#list)・[StepFlow](#stepflow)
-- **データ / Data**: [Avatar](#avatar)・[CategoryPattern](#categorypattern)・[SortableList](#sortablelist)・[Table](#table)
-- **日付と時間 / Date and time**: [Calendar](#calendar)・[TimeGrid](#timegrid)・[Timetable](#timetable)
-- **ナビゲーション / Navigation**: [Breadcrumb](#breadcrumb)・[Link](#link)・[Nav](#nav)・[Pagination](#pagination)・[Tabs](#tabs)
+- **データ / Data**: [Avatar](#avatar)・[CategoryPattern](#categorypattern)・[Conversation](#conversation)・[ScrollStrip](#scrollstrip)・[SortableList](#sortablelist)・[Table](#table)・[Timeline](#timeline)
+- **日付と時間 / Date and time**: [Calendar](#calendar)・[PeriodPager](#periodpager)・[TimeGrid](#timegrid)・[Timetable](#timetable)
+- **ナビゲーション / Navigation**: [Breadcrumb](#breadcrumb)・[Link](#link)・[Nav](#nav)・[Pagination](#pagination)・[Segmented](#segmented)・[Tabs](#tabs)
 - **入れ物 / Containers**: [Accordion](#accordion)
 - **面 / Surfaces**: [Card](#card)
 - **重ねて出すもの / Overlays**: [Dialog](#dialog)・[Drawer](#drawer)・[Popover](#popover)・[Tooltip](#tooltip)
 - **知らせ / Feedback**: [EmptyState](#emptystate)・[Progress](#progress)・[Skeleton](#skeleton)・[Spinner](#spinner)・[Toast](#toast)
-- **状態 / Status**: [Alert](#alert)・[Badge](#badge)
+- **状態 / Status**: [Alert](#alert)・[Badge](#badge)・[Meter](#meter)
 - **アイコン / Icons**: [AppIcon](#appicon)・[Icon](#icon)
 - **画面の例 / Screen patterns**: [ScreenAddEvent](#screenaddevent)・[ScreenListEdit](#screenlistedit)・[ScreenOffline](#screenoffline)・[ScreenToday](#screentoday)
 - **記録と早見図 / Records and guides**: [CompareBottomSheet](#comparebottomsheet)・[CompareExpansion](#compareexpansion)・[CompareFAB](#comparefab)・[CompareGrid](#comparegrid)・[CompareList](#comparelist)・[CompareSelection](#compareselection)・[CompareStepper](#comparestepper)・[Density](#density)・[IconTrial](#icontrial)・[SelectionGuide](#selectionguide)
@@ -207,6 +207,18 @@
 
 <table><tr><td valign="top"><img src="CategoryPattern/preview.png" alt="CategoryPattern の見本（ライト）/ CategoryPattern preview, light" width="420"></td><td valign="top"><img src="CategoryPattern/preview-dark.png" alt="CategoryPattern の見本（ダーク）/ CategoryPattern preview, dark" width="420"></td></tr></table>
 
+### Conversation
+
+会話の一覧（`Conversation`）と、その 1 通（`Message`）。自分は右で紺、相手は左で中立の塗り。 → [Conversation/](Conversation/)
+
+<table><tr><td valign="top"><img src="Conversation/preview.png" alt="Conversation の見本（ライト）/ Conversation preview, light" width="420"></td><td valign="top"><img src="Conversation/preview-dark.png" alt="Conversation の見本（ダーク）/ Conversation preview, dark" width="420"></td></tr></table>
+
+### ScrollStrip
+
+横に送る小さな列。1 時間ごとの天気のように、同じ形の小さな値が時間順に続くもの。 → [ScrollStrip/](ScrollStrip/)
+
+<table><tr><td valign="top"><img src="ScrollStrip/preview.png" alt="ScrollStrip の見本（ライト）/ ScrollStrip preview, light" width="420"></td><td valign="top"><img src="ScrollStrip/preview-dark.png" alt="ScrollStrip の見本（ダーク）/ ScrollStrip preview, dark" width="420"></td></tr></table>
+
 ### SortableList
 
 順番を入れ替えられる一覧。優先順位、表示の順番、手順の並べ替えに使う。 → [SortableList/](SortableList/)
@@ -219,6 +231,12 @@
 
 <table><tr><td valign="top"><img src="Table/preview.png" alt="Table の見本（ライト）/ Table preview, light" width="420"></td><td valign="top"><img src="Table/preview-dark.png" alt="Table の見本（ダーク）/ Table preview, dark" width="420"></td></tr></table>
 
+### Timeline
+
+縦に並ぶ経路や経過。点は止まる所（駅・状況の変わり目）、色の線は進む区間。 → [Timeline/](Timeline/)
+
+<table><tr><td valign="top"><img src="Timeline/preview.png" alt="Timeline の見本（ライト）/ Timeline preview, light" width="420"></td><td valign="top"><img src="Timeline/preview-dark.png" alt="Timeline の見本（ダーク）/ Timeline preview, dark" width="420"></td></tr></table>
+
 
 ## 日付と時間 / Date and time
 
@@ -227,6 +245,12 @@
 月の表から日付を 1 つ選ぶ。予定のある日に印を付けられる。 → [Calendar/](Calendar/)
 
 <table><tr><td valign="top"><img src="Calendar/preview.png" alt="Calendar の見本（ライト）/ Calendar preview, light" width="420"></td><td valign="top"><img src="Calendar/preview-dark.png" alt="Calendar の見本（ダーク）/ Calendar preview, dark" width="420"></td></tr></table>
+
+### PeriodPager
+
+前・次の期間（月・週・日）に送る。真ん中に期間の名前、両側に送るボタン。 → [PeriodPager/](PeriodPager/)
+
+<table><tr><td valign="top"><img src="PeriodPager/preview.png" alt="PeriodPager の見本（ライト）/ PeriodPager preview, light" width="420"></td><td valign="top"><img src="PeriodPager/preview-dark.png" alt="PeriodPager の見本（ダーク）/ PeriodPager preview, dark" width="420"></td></tr></table>
 
 ### TimeGrid
 
@@ -266,6 +290,12 @@
 長い一覧をページに分けたときの、ページの移動。 → [Pagination/](Pagination/)
 
 <table><tr><td valign="top"><img src="Pagination/preview.png" alt="Pagination の見本（ライト）/ Pagination preview, light" width="420"></td><td valign="top"><img src="Pagination/preview-dark.png" alt="Pagination の見本（ダーク）/ Pagination preview, dark" width="420"></td></tr></table>
+
+### Segmented
+
+その場の並べ方や表示を切り替える、枠で囲んだ横並びの選択肢。選んだものは紺の塗りに白い文字。 → [Segmented/](Segmented/)
+
+<table><tr><td valign="top"><img src="Segmented/preview.png" alt="Segmented の見本（ライト）/ Segmented preview, light" width="420"></td><td valign="top"><img src="Segmented/preview-dark.png" alt="Segmented の見本（ダーク）/ Segmented preview, dark" width="420"></td></tr></table>
 
 ### Tabs
 
@@ -365,6 +395,12 @@
 状態や件数を示す小さな札。角は `radius-sm`（2px）。 → [Badge/](Badge/)
 
 <table><tr><td valign="top"><img src="Badge/preview.png" alt="Badge の見本（ライト）/ Badge preview, light" width="420"></td><td valign="top"><img src="Badge/preview-dark.png" alt="Badge の見本（ダーク）/ Badge preview, dark" width="420"></td></tr></table>
+
+### Meter
+
+範囲の中の量を示す棒。予算に対する使った額、気温の最低から最高まで。 → [Meter/](Meter/)
+
+<table><tr><td valign="top"><img src="Meter/preview.png" alt="Meter の見本（ライト）/ Meter preview, light" width="420"></td><td valign="top"><img src="Meter/preview-dark.png" alt="Meter の見本（ダーク）/ Meter preview, dark" width="420"></td></tr></table>
 
 
 ## アイコン / Icons

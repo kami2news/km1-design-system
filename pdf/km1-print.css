@@ -64,10 +64,9 @@ pre{background:#f5f5f5;border:1px solid #e0e0e0;border-radius:4px;padding:3mm;wh
    Short documents (≤4 pages of content): a title block on page 1, no cover, no page break per chapter */
 .titleblock{margin:0 0 7mm;padding-bottom:3mm;border-bottom:2pt solid #242424}
 .titleblock .kicker{font-size:9pt;font-weight:700;color:#616161}
-.titleblock .title{font-size:24pt;font-weight:700;line-height:1.3;margin-top:1mm}
+.titleblock .title{font-size:24pt;font-weight:700;line-height:1.3;margin:1mm 0 0;padding:0;border:0;color:#242424}   /* 題名は h1。章は h2 から（D49）/ the title is the h1; chapters start at h2 */
 .titleblock .meta{display:flex;justify-content:space-between;gap:6mm;margin-top:2mm;font-size:9pt;color:#616161}
 body.short .chapter{break-before:auto;margin-top:9mm}
-body.short h1{font-size:15pt;padding-bottom:1.5mm;border-bottom-width:1.5pt;margin-bottom:4mm}
 body.short .colophon{margin-top:9mm;padding-top:2mm;border-top:0.5pt solid #d1d1d1;font-size:8.5pt;color:#616161;break-inside:avoid}
 body.short .colophon p{margin:0.5mm 0}
 .cover .meta{position:absolute;bottom:0;left:0;right:0;font-size:9pt}
@@ -77,3 +76,68 @@ body.short .colophon p{margin:0.5mm 0}
 .toc li a{color:#242424;text-decoration:none}
 .toc li::after{content:"";order:1;flex:1;border-bottom:1px dotted #bdbdbd}
 .toc .pg{order:2;font-variant-numeric:tabular-nums;color:#424242}
+
+/* ===== D51: 紙の文書の型（実在の PDF を置き換えて足りなかったもの）/ paper document patterns ===== */
+
+/* 危険・警告・注意（3 段）。言葉と記号で区別し、色は補助。白黒でも語で読める
+   Hazard notices in three levels; the signal word and symbol carry the meaning, color supports it */
+.hazard{border:1pt solid var(--hz);margin:4mm 0;break-inside:avoid}
+.hazard__head{display:flex;align-items:center;gap:2mm;background:var(--hz);color:var(--hz-ink);font-size:11pt;font-weight:700;line-height:1;padding:1.6mm 3mm;letter-spacing:.1em}
+.hazard__head::before{content:"";width:5mm;height:4.4mm;flex:none;background:var(--hz-ink);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath fill-rule='evenodd' d='M10 0 20 18H0ZM9 6h2l-.3 6.5H9.3ZM10 13.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath fill-rule='evenodd' d='M10 0 20 18H0ZM9 6h2l-.3 6.5H9.3ZM10 13.6a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.hazard__body{padding:2mm 3mm}
+.hazard__body p{margin:0.8mm 0}
+.hazard--danger{--hz:#B10E1C;--hz-ink:#fff}     /* danger（白と 7.1:1）: 死亡・重傷のおそれが差し迫っている */
+.hazard--warning{--hz:#BC4B09;--hz-ink:#fff}    /* warning-ink（白と 5.1:1）: 死亡・重傷のおそれがある */
+.hazard--caution{--hz:#EAA300;--hz-ink:#242424} /* cat-marigold（ink と 7.2:1）: 軽いけが・物の損害のおそれ */
+
+/* 紙に書いてもらう用紙（PDF のフォームではない）。書く欄は高さ 9mm 以上、下の罫だけ
+   Paper forms to write on by hand (not fillable PDF forms); write-in fields ≥9mm tall */
+.pform{margin:2mm 0 4mm}
+.pform__row{display:grid;grid-template-columns:34mm 1fr;align-items:end;column-gap:3mm;min-height:10mm;border-bottom:0.5pt solid #d1d1d1;break-inside:avoid}
+.pform__label{padding:1.5mm 0;font-size:9pt;font-weight:700;line-height:1.4;align-self:center}
+.pform__label .hint{display:block;font-weight:400;color:#616161;font-size:8pt}
+.pform__write{min-height:9mm;border-bottom:1pt solid #242424;margin-bottom:1.5mm}
+.pform__write--tall{min-height:24mm}
+.pform__row:has(.pform__write--tall){align-items:start}.pform__row:has(.pform__write--tall) .pform__label{align-self:start;padding-top:2mm}
+.pform__write--short{max-width:40mm}
+.pform__choices{display:flex;flex-wrap:wrap;gap:2mm 6mm;padding:2mm 0}
+.req{display:inline-block;margin-left:1.5mm;padding:0 1mm;border:0.75pt solid #B10E1C;color:#B10E1C;font-size:7.5pt;font-weight:700;line-height:1.3;vertical-align:1px}   /* 必須（文字で示す）*/
+.box{display:inline-block;width:4mm;height:4mm;border:1pt solid #242424;vertical-align:-0.8mm;margin-right:1.5mm;box-sizing:border-box}
+.box--on{background:#242424}   /* 記入例で選んだ印 / filled in the example only */
+.pform__group{margin:5mm 0 1mm;font-size:10pt;font-weight:700;border-bottom:1pt solid #242424;padding-bottom:1mm}
+/* 記入例: 書いた文字は紺で、上に「記入例」と出す / filled-in example, shown in brand-ink */
+.pform--example .pform__write{color:#10218B;font-size:11pt;padding:1mm 1mm 0.5mm}
+.example-band{display:inline-block;border:1pt solid #10218B;color:#10218B;font-size:9pt;font-weight:700;padding:0.5mm 2mm;margin-bottom:2mm}
+/* 事務の処理欄は表でなく格子。破線で区切り、書く人に「書かない」とわかるように
+   Office-use area as a dashed-off grid, not a table */
+.office{margin-top:6mm;border-top:1pt dashed #616161;padding-top:2mm;break-inside:avoid}
+.office__title{font-size:8pt;font-weight:700;color:#616161;margin-bottom:1.5mm}
+.office__grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);border:0.5pt solid #616161}
+.office__cell{min-height:14mm;border-left:0.5pt solid #616161;padding:1mm 1.5mm;font-size:7.5pt;color:#616161}
+.office__cell:first-child{border-left:0}
+
+/* 請求書・見積書: 宛先と発行者、主役の帯（請求金額）、品目の表、税率ごとの内訳、支払いの欄
+   Invoices and estimates: parties, lead band, items, tax by rate, payment block */
+.parties{display:grid;grid-template-columns:1fr auto;gap:10mm;margin:0 0 6mm;align-items:start}
+.parties__to{font-size:13pt;font-weight:700;border-bottom:1pt solid #242424;padding-bottom:1mm}
+.parties__to small{font-size:10pt;margin-left:2mm}
+.parties__from{font-size:9pt;line-height:1.6;text-align:right}
+.parties__from .reg{font-variant-numeric:tabular-nums}
+table.taxsum{width:auto;margin-left:auto;min-width:95mm}
+table.taxsum th,table.taxsum td{padding:1mm 2mm}
+.mark-reduced::after{content:"※";margin-left:0.5mm}   /* 軽減税率の対象 / reduced-rate item */
+.pay{display:grid;grid-template-columns:26mm 1fr;row-gap:1mm;column-gap:3mm;font-size:9pt;border-top:1pt solid #242424;padding-top:2mm;margin-top:5mm;break-inside:avoid}
+.pay dt{font-weight:700} .pay dd{margin:0}
+
+/* 図つきの手順: 番号・文・図の 3 列。1 手順を 1 ページの中に収める
+   Steps with figures: number, text, figure; a step never splits across pages */
+ol.steps{list-style:none;padding:0;margin:3mm 0;counter-reset:step}
+ol.steps>li{counter-increment:step;display:grid;grid-template-columns:9mm 1fr 52mm;column-gap:4mm;padding:3mm 0;border-bottom:0.5pt solid #d1d1d1;break-inside:avoid;margin:0}
+ol.steps>li::before{content:counter(step);font-size:18pt;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+ol.steps>li>.steps__text>:first-child{margin-top:0}
+ol.steps>li>figure{margin:0}
+ol.steps>li>figure>svg,ol.steps>li>figure>img{box-sizing:border-box;width:100%;height:auto}
+ol.steps>li.steps--nofig{grid-template-columns:9mm 1fr}
+.steps__text b{font-size:10.5pt}

@@ -15,7 +15,7 @@ PAIRS = [
     ('ink-tertiary', ['surface', 'surface-subtle'], 4.5, '文字'),
     ('on-brand', ['brand', 'danger', 'brand-band'], 4.5, '文字（主役の帯・今すぐのバッジ）'),
     ('brand-ink', ['surface', 'surface-subtle', 'brand-tint'], 4.5, '文字（リンク・強調のカード・バッジ）'),
-    ('ink', ['canvas', 'brand-tint', 'stroke-subtle'], 4.5, '文字（画面の地・強調のカード・中立のバッジ）'),
+    ('ink', ['canvas', 'brand-tint', 'stroke-subtle', 'fill-neutral'], 4.5, '文字（画面の地・強調のカード・中立のバッジ）'),
     ('ink-secondary', ['canvas', 'brand-tint'], 4.5, '補足の文字'),
     ('info-ink', ['surface', 'info-tint'], 4.5, '文字'),
     ('danger-ink', ['surface', 'danger-tint'], 4.5, '文字'),

@@ -29,10 +29,17 @@ step "見本の描画 / render previews" python3 gen/render_previews.py "$WORK/r
 step "Web の自動検査（axe・キーボード・320px・再発防止・シナリオ）/ web tests" node gen/web_test.js "$WORK/rc"
 step "精度の監査（3 つの幅で全要素の値を 16 項目）/ precision audit" node gen/precision_audit.js "$WORK/rc"
 step "部品の寸法 / sizes" python3 gen/sizecheck.py
+step "CSS の名前の重なり / CSS name collisions" python3 gen/csscheck.py
 # 3. Office と PDF / Office and PDF
-# PDF の作った例を作って調べる（短い文書・数と単位の改行・空きページ）/ build and check the sample PDF
-sample() { local c="${CHROME:-$(command -v google-chrome || command -v chromium)}"; "$c" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --generate-pdf-document-outline --export-tagged-pdf --print-to-pdf="$WORK/sample-raw.pdf" "file://$PWD/pdf/sample-report.html" 2>/dev/null && python3 pdf/km1_finish.py "$WORK/sample-raw.pdf" "$WORK/sample.pdf" --title "秋祭り 出店の売上報告" --lang ja >/dev/null && python3 pdf/pdfcheck.py "$WORK/sample.pdf" | tail -1 && python3 pdf/pdfcheck.py "$WORK/sample.pdf" >/dev/null; }
-step "PDF の作った例 / sample PDF" sample
+# PDF の作った例（pdf/sample-*.html すべて）を作って調べる（短い文書・数と単位の改行・空きページ・はみ出し）
+# build and check every sample PDF (pdf/sample-*.html)
+sample() { local c="${CHROME:-$(command -v google-chrome || command -v chromium)}" r=0 f n t
+  for f in pdf/sample-*.html; do n="$(basename "$f" .html)"; t="$(python3 -c "import re,sys;print(re.search(r'<title>(.*?)</title>',open(sys.argv[1],encoding='utf-8').read()).group(1))" "$f")"
+    "$c" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --generate-pdf-document-outline --export-tagged-pdf --print-to-pdf="$WORK/$n-raw.pdf" "file://$PWD/$f" 2>/dev/null &&
+    python3 pdf/km1_finish.py "$WORK/$n-raw.pdf" "$WORK/$n.pdf" --title "$t" --lang ja >/dev/null || { echo "FAIL $n: 書き出せない / export failed"; r=1; continue; }
+    echo "$n: $(python3 pdf/pdfcheck.py "$WORK/$n.pdf" | tail -1)"; python3 pdf/pdfcheck.py "$WORK/$n.pdf" >/dev/null || r=1
+  done; return $r; }
+step "PDF の作った例（すべて）/ sample PDFs" sample
 office() { mkdir -p "$WORK/office" && (cd office && node km1_docx.js "$WORK/office" && node km1_pptx.js "$WORK/office") >/dev/null && python3 office/officecheck.py "$WORK"/office/*; }
 step "Office のひな形 / Office templates" office
 pdfs() { local r=0; for f in dist/*.pdf; do python3 pdf/pdfcheck.py "$f" | tail -1; python3 pdf/pdfcheck.py "$f" >/dev/null || r=1; done; return $r; }

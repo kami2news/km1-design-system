@@ -1,5 +1,13 @@
 # 変更履歴 / Changelog
 
+## 2026-12-01 — 実在の画面と PDF で確かめる / Re-making real screens and PDFs
+
+- **作り直して確かめた:** よくあるアプリの画面（乗換・天気・家計簿・会話）と PDF（請求書・取扱説明書・申込書）を KM1 で作り直し、足りないものを 3 回に分けて足した。
+- **不具合と主役の帯（D49）:** `Button` の `icon` にアイコンの名前を渡せるようにした。中立の塗り `fill-neutral` を足した。主役の帯は「その数で次にすることが決まる」ときだけ使う。図と説明の組 `.km1-fig` を足した。短い文書の題名を `h1` にし、章は `h2` から。
+- **部品とアイコン（D50）:** `Segmented`（切り替え）・`PeriodPager`（月や週を送る）・`Meter`（予算や気温の幅）・`Timeline`（乗換・経過）・`ScrollStrip`（1 時間ごとの天気）・`Conversation`（会話）と `formatYen` を足した。Flutter にも同じものを足した（`Km1Segmented` ほか）。アイコンに天気 4 つ・電車・歩くを足して 150 個になった。金額の書き方を `content.md` §5 に書いた。CSS の部品の名前の重なりを `csscheck.py` で落とす。
+- **PDF の型（D51）:** 請求書・見積書、危険・警告・注意、図つきの手順、紙に書いてもらう用紙、最後のページのはみ出しの決まりを `documents.md` に足し、`km1-print.css` にクラスを足した。作った例 `pdf/sample-invoice.html`・`sample-manual.html`・`sample-form.html` を足し、`check_all.sh` は `pdf/sample-*.html` をすべて PDF にして検査する。
+- D48 の変更（PR #27 の後に入れたもの）もこの版に入っている。
+
 ## 2026-12-01 — 作った例の穴を塞ぐ / Closing gaps found in a real sample
 
 - **再発しないように（D48）:** 架空の売上報告を作って見つかった問題を、決まりと検査に入れた。

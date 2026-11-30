@@ -1,4 +1,4 @@
-export interface ButtonProps { /** 外にある form の id（type="submit" のとき）/ id of a form outside the button */ form?: string; /** 4 種類（D28）。'outline' は secondary、'transparent' は subtle に読み替える（互換）/ four kinds; old names are aliases */ appearance?: 'primary'|'secondary'|'subtle'|'danger'|'outline'|'transparent'; size?: 'small'|'medium'|'large'; disabled?: boolean; icon?: React.ReactNode; type?: 'button'|'submit'; onClick?: () => void; children?: React.ReactNode; 'aria-label'?: string; 'aria-describedby'?: string }
+export interface ButtonProps { /** 外にある form の id（type="submit" のとき）/ id of a form outside the button */ form?: string; /** 4 種類（D28）。'outline' は secondary、'transparent' は subtle に読み替える（互換）/ four kinds; old names are aliases */ appearance?: 'primary'|'secondary'|'subtle'|'danger'|'outline'|'transparent'; size?: 'small'|'medium'|'large'; disabled?: boolean; /** アイコンの名前（'send'）か部品。名前なら大きさはボタンに合わせる。文字がないときは aria-label が要る（D49）*/ icon?: React.ReactNode | IconName; type?: 'button'|'submit'; onClick?: () => void; children?: React.ReactNode; 'aria-label'?: string; 'aria-describedby'?: string }
 export interface InputProps { label?: string; required?: boolean; value?: string; defaultValue?: string; placeholder?: string; hint?: string; error?: string; disabled?: boolean; type?: string; id?: string; name?: string; autoComplete?: string; inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode']; span?: 'full'; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void; onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void }
 export interface CheckboxProps { name?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; id?: string; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void; children?: React.ReactNode }
 export interface LinkProps { href: string; external?: boolean; onClick?: () => void; children?: React.ReactNode }
@@ -156,7 +156,7 @@ export declare function CategoryLegend(props: CategoryLegendProps): JSX.Element;
 
 /** KM1 のアイコンの名前（KM1-ICO-001）/ KM1 icon names */
 /** 'calendar-empty' は 'calendar' の別名（非推奨）/ 'calendar-empty' is a deprecated alias of 'calendar' */
-export type IconName = 'timetable' | 'add' | 'subtract' | 'dismiss' | 'check' | 'chevron-down' | 'chevron-up' | 'chevron-left' | 'chevron-right' | 'arrow-up' | 'arrow-down' | 'arrow-left' | 'arrow-right' | 'sort' | 'sort-up' | 'sort-down' | 'edit' | 'delete' | 'copy' | 'search' | 'filter' | 'settings' | 'more' | 'more-vertical' | 'drag' | 'menu' | 'home' | 'open-external' | 'link' | 'share' | 'save' | 'download' | 'upload' | 'document' | 'folder' | 'image' | 'tag' | 'person' | 'people' | 'mail' | 'chat' | 'notification' | 'star' | 'eye' | 'eye-off' | 'lock' | 'help' | 'warning' | 'calendar' | 'clock' | 'flag' | 'location' | 'offline' | 'sync' | 'undo' | 'history' | 'print' | 'pin' | 'briefcase' | 'deadline' | 'due-today' | 'tentative' | 'canceled' | 'repeat-weekly' | 'view-day' | 'view-week' | 'view-agenda' | 'shift-work' | 'room-change' | 'submit' | 'exam' | 'status-info' | 'status-success' | 'status-warning' | 'status-error' | 'density-compact' | 'density-regular' | 'density-spacious' | 'cart' | 'receipt' | 'store' | 'product' | 'discount' | 'money' | 'wallet' | 'payment-card' | 'qr-code' | 'ticket' | 'waiting' | 'calculator' | 'barcode-scan' | 'calendar-add' | 'reminder' | 'note' | 'attach' | 'send' | 'phone' | 'globe' | 'camera' | 'person-add' | 'sign-out' | 'sign-in' | 'refresh' | 'list' | 'grid' | 'table' | 'chart' | 'bookmark' | 'heart' | 'cloud' | 'wifi' | 'light-mode' | 'dark-mode' | 'keyboard' | 'zoom-in' | 'zoom-out' | 'expand' | 'collapse' | 'play' | 'pause' | 'mic' | 'volume' | 'map' | 'building' | 'school' | 'book' | 'redo' | 'paste' | 'select-all' | 'key' | 'shield' | 'folder-open' | 'archive' | 'contact-card' | 'bus' | 'weather' | 'task-list' | 'notification-off' | 'lock-open' | 'timer' | 'sparkle' | 'view-month' | 'text-size' | 'filter-dismiss' | 'calendar-empty';
+export type IconName = 'timetable' | 'add' | 'subtract' | 'dismiss' | 'check' | 'chevron-down' | 'chevron-up' | 'chevron-left' | 'chevron-right' | 'arrow-up' | 'arrow-down' | 'arrow-left' | 'arrow-right' | 'sort' | 'sort-up' | 'sort-down' | 'edit' | 'delete' | 'copy' | 'search' | 'filter' | 'settings' | 'more' | 'more-vertical' | 'drag' | 'menu' | 'home' | 'open-external' | 'link' | 'share' | 'save' | 'download' | 'upload' | 'document' | 'folder' | 'image' | 'tag' | 'person' | 'people' | 'mail' | 'chat' | 'notification' | 'star' | 'eye' | 'eye-off' | 'lock' | 'help' | 'warning' | 'calendar' | 'clock' | 'flag' | 'location' | 'offline' | 'sync' | 'undo' | 'history' | 'print' | 'pin' | 'briefcase' | 'deadline' | 'due-today' | 'tentative' | 'canceled' | 'repeat-weekly' | 'view-day' | 'view-week' | 'view-agenda' | 'shift-work' | 'room-change' | 'submit' | 'exam' | 'status-info' | 'status-success' | 'status-warning' | 'status-error' | 'density-compact' | 'density-regular' | 'density-spacious' | 'cart' | 'receipt' | 'store' | 'product' | 'discount' | 'money' | 'wallet' | 'payment-card' | 'qr-code' | 'ticket' | 'waiting' | 'calculator' | 'barcode-scan' | 'calendar-add' | 'reminder' | 'note' | 'attach' | 'send' | 'phone' | 'globe' | 'camera' | 'person-add' | 'sign-out' | 'sign-in' | 'refresh' | 'list' | 'grid' | 'table' | 'chart' | 'bookmark' | 'heart' | 'cloud' | 'wifi' | 'light-mode' | 'dark-mode' | 'keyboard' | 'zoom-in' | 'zoom-out' | 'expand' | 'collapse' | 'play' | 'pause' | 'mic' | 'volume' | 'map' | 'building' | 'school' | 'book' | 'redo' | 'paste' | 'select-all' | 'key' | 'shield' | 'folder-open' | 'archive' | 'contact-card' | 'bus' | 'weather' | 'task-list' | 'notification-off' | 'lock-open' | 'timer' | 'sparkle' | 'view-month' | 'text-size' | 'filter-dismiss' | 'calendar-empty' | 'weather-sunny' | 'weather-cloudy' | 'weather-rain' | 'weather-snow' | 'train' | 'walk';
 export interface IconProps { name: IconName; /** 'fluent' で導入前の形（比べるとき）/ show the previous Fluent shape */ variant?: 'km1' | 'fluent'; /** 16・20（標準）・24。32 は 24 の形を拡大 / 32 enlarges the 24 drawing */ size?: 16 | 20 | 24 | 32; filled?: boolean; /** 単独で意味を持つときだけ。ボタンの中なら付けない / only when the icon stands alone */ label?: string; className?: string }
 export declare function Icon(props: IconProps): JSX.Element;
 /** 名前と日本語の名前の一覧 / names with Japanese labels */
@@ -164,3 +164,31 @@ export declare const ICONS: Record<IconName, string>;
 
 /** KM1 B 案のアイコンを全体で切り替える（'fluent' で元に戻す）/ switch KM1 B icons app-wide */
 export declare function setIconStyle(style: 'km1' | 'fluent'): void;
+
+// ===== 2026-12-01 置き換えの検証で足した部品（D50）/ components added after the replacement study =====
+export interface SegmentedOption { value: string; label: string; icon?: IconName }
+/** その場の並べ方・表示の切り替え（中身の面を切り替えるなら Tabs）/ switch order or view in place; panels use Tabs */
+export interface SegmentedProps { label: string; options: SegmentedOption[]; value?: string; defaultValue?: string; onChange?: (value: string) => void; className?: string }
+export declare function Segmented(props: SegmentedProps): JSX.Element;
+/** 前・次の期間に送る。unit は「月」「週」「日」/ step periods; unit names the period */
+export interface PeriodPagerProps { label: string; unit?: string; onPrev?: () => void; onNext?: () => void; hasPrev?: boolean; hasNext?: boolean; prevLabel?: string; nextLabel?: string; className?: string }
+export declare function PeriodPager(props: PeriodPagerProps): JSX.Element;
+/** 範囲の中の量。value か range（[下, 上]）。max を超えると danger。tone は 'context'（既定）か 'brand' / an amount within a range */
+export interface MeterProps { label: string; value?: number; range?: [number, number]; min?: number; max?: number; valueText?: string; tone?: 'context' | 'brand'; compact?: boolean; className?: string }
+export declare function Meter(props: MeterProps): JSX.Element;
+/** kind: 'stop'（止まる所、既定）か 'leg'（区間）。color は区間の線の分類色トークン / stops and legs */
+export interface TimelineItem { kind?: 'stop' | 'leg'; time?: string; title: React.ReactNode; description?: React.ReactNode; color?: string; icon?: IconName; current?: boolean }
+export interface TimelineProps { label?: string; items: TimelineItem[]; className?: string }
+export declare function Timeline(props: TimelineProps): JSX.Element;
+export interface ScrollStripItem { key?: string; top: React.ReactNode; main: React.ReactNode; sub?: React.ReactNode; icon?: IconName; current?: boolean }
+/** 横に送る小さな列。label は必須（枠にフォーカスが入り、読み上げる）/ label is required */
+export interface ScrollStripProps { label: string; items: ScrollStripItem[]; className?: string }
+export declare function ScrollStrip(props: ScrollStripProps): JSX.Element;
+export interface ConversationProps { label?: string; children?: React.ReactNode; className?: string }
+export declare function Conversation(props: ConversationProps): JSX.Element;
+/** from: 'me'（右・紺）か 'other'（左）。status は「既読」など / own or other message */
+export interface MessageProps { from?: 'me' | 'other'; sender?: string; time?: string; status?: string; children?: React.ReactNode; className?: string }
+export declare function Message(props: MessageProps): JSX.Element;
+export declare function DayDivider(props: { children?: React.ReactNode }): JSX.Element;
+/** お金の書き方: 桁区切り、符号 + と −（U+2212）、「円」の前は改行しない空白（D50）/ yen formatting */
+export declare function formatYen(n: number, opt?: { sign?: boolean; unit?: boolean }): string;

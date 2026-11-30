@@ -49,6 +49,7 @@ public enum Km1Color {
     public static let surfaceSunken = km1Dynamic(0xF0F0F0, 0x0A0A0A)
     public static let surfaceHover = km1Dynamic(0xF5F5F5, 0x383838)
     public static let surfacePressed = km1Dynamic(0xE0E0E0, 0x1F1F1F)
+    public static let fillNeutral = km1Dynamic(0xF0F0F0, 0x383838)
     public static let ink = km1Dynamic(0x242424, 0xFFFFFF)
     public static let inkSecondary = km1Dynamic(0x616161, 0xADADAD)
     public static let inkTertiary = km1Dynamic(0x616161, 0xADADAD)

@@ -136,6 +136,10 @@ IMPORT = {  # KM1 の名前: (Fluent の名前, 日本語, English)
  'task-list': ('task_list_ltr', 'タスク', 'Tasks'), 'notification-off': ('alert_off', '通知オフ', 'Notifications off'),
  'lock-open': ('lock_open', 'ロック解除', 'Unlocked'), 'timer': ('timer', 'タイマー', 'Timer'),
  'sparkle': ('sparkle', '自動処理', 'Automatic'), 'view-month': ('calendar_month', '月の表示', 'Month view'),
+ # 追加 3（2026-12-01、置き換えの検証から。D50）/ additions 3, from the replacement study
+ 'weather-sunny': ('weather_sunny', '晴れ', 'Sunny'), 'weather-cloudy': ('weather_cloudy', '曇り', 'Cloudy'),
+ 'weather-rain': ('weather_rain', '雨', 'Rain'), 'weather-snow': ('weather_snow', '雪', 'Snow'),
+ 'train': ('vehicle_subway', '電車', 'Train'), 'walk': ('person_walking', '徒歩', 'Walk'),
  'text-size': ('text_font_size', '文字の大きさ', 'Text size'), 'filter-dismiss': ('filter_dismiss', '絞り込みを解除', 'Clear filters'),
 }
 # KM1 B 案（調整版）の原図は km1_bdefs.py / KM1 B drawings live in km1_bdefs.py
