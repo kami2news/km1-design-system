@@ -3244,8 +3244,8 @@ class Km1Timeline extends StatelessWidget {
           IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               SizedBox(
-                width: 52,
-                child: Text(items[i].time ?? '', style: Km1Text.body2.copyWith(color: c.ink, fontWeight: FontWeight.w600, fontFeatures: _km1Tab)),
+                width: 52 * MediaQuery.textScalerOf(context).scale(1),
+                child: Text(items[i].time ?? '', maxLines: 1, softWrap: false, overflow: TextOverflow.visible, style: Km1Text.body2.copyWith(color: c.ink, fontWeight: FontWeight.w600, fontFeatures: _km1Tab)),
               ),
               const SizedBox(width: Km1Space.md),
               SizedBox(
