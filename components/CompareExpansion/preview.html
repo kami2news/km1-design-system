@@ -25,7 +25,7 @@
 var KM1IMG=(function(){function s(bg,fg,sun){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="'+bg+'"/><circle cx="'+sun+'" cy="34" r="12" fill="#fff" opacity=".8"/><path d="M0 120 L50 60 L80 90 L110 50 L160 110 L160 120Z" fill="'+fg+'"/></svg>');}
 return [s('#9fb7d9','#3d5a80',120),s('#f2c7a5','#8a5a44',40),s('#b8d8be','#3f6b4a',90),s('#cfc6e6','#5b4e8c',130),s('#e6d3a3','#7a6230',60),s('#a9d6e5','#2a6f97',100)];})();
 
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 function Demo(){var v=React.useState('山田 花子'),d=React.useState('山田 花子');return h('div',null,
  h(F.ExpansionEditor,{title:'表示名',summary:v[0],defaultOpen:true,dirty:v[0]!==d[0],onSave:function(){v[1](d[0]);return true;},onCancel:function(){d[1](v[0]);}},h(F.Input,{label:'表示名',value:d[0],onChange:function(e){d[1](e.target.value);},hint:'時間割とシフトに表示されます。'})),
  h(F.ExpansionEditor,{title:'通知のタイミング',summary:'30 分前',onSave:function(){return true;}},h(F.Select,{label:'通知のタイミング',options:[{value:'30',label:'30 分前'}]})));}

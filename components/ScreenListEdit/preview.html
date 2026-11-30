@@ -7,7 +7,7 @@
 <!-- 狭い画面（640px 未満）では一覧と詳細を別の画面にし、詳細から「戻る」（「画面の組み立て」の一覧・詳細）。一覧の行は押すと開く。まとめて消すときだけ「まとめて選ぶ」で選ぶモードに入る（D31）。主役は選んだ授業の中身。名前を上に大きく、教室と時限は「登録内容」に 1 回だけ出す（同じ値を 2 回並べない）-->
 <div id="r"></div>
 <script>
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 var START=[{id:'a',name:'地球化学',room:'W9-324',day:'月 2 限'},{id:'b',name:'気象学',room:'S2-201',day:'水 1 限'},{id:'c',name:'統計演習',room:'W8-101',day:'金 4 限'},{id:'d',name:'環境化学',room:'W9-324',day:'木 3 限'}];
 function Screen(){
   var narrow=React.useState(function(){return window.matchMedia('(max-width: 639px)').matches;});
@@ -20,7 +20,7 @@ function Screen(){
     data[1](data[0].filter(function(x){return !s.isSelected(x.id);}));if(gone.some(function(x){return x.id===cur[0];}))cur[1](null);s.clear();mode[1](false);dlg[1](false);toast[1](gone.length+' 件を削除しました');}
   // 狭い画面: 開いた授業があれば詳細だけ、なければ一覧だけ / narrow: detail when one is open, otherwise the list
   var showList=!narrow[0]||!cur[0],showDetail=!narrow[0]||!!cur[0];
-  function back(){var id=cur[0];cur[1](null);setTimeout(function(){var b=document.querySelector('.le-row-'+id+' .f2-li__primary');if(b)b.focus();},0);}
+  function back(){var id=cur[0];cur[1](null);setTimeout(function(){var b=document.querySelector('.le-row-'+id+' .km1-li__primary');if(b)b.focus();},0);}
   return h('div',{className:'le'},
     showList?h('section',{className:'le__pane','aria-labelledby':'le-l'},h('div',{className:'le__head'},h('h2',{id:'le-l',className:'le__h'},'授業（'+data[0].length+' 件）'),
         h(F.Button,{appearance:'subtle',icon:h(F.Icon,{name:mode[0]?'check':'select-all'}),onClick:function(){if(mode[0])s.clear();mode[1](!mode[0]);}},mode[0]?'選び終える':'まとめて選ぶ')),

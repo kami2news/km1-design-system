@@ -25,7 +25,7 @@
 var KM1IMG=(function(){function s(bg,fg,sun){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="'+bg+'"/><circle cx="'+sun+'" cy="34" r="12" fill="#fff" opacity=".8"/><path d="M0 120 L50 60 L80 90 L110 50 L160 110 L160 120Z" fill="'+fg+'"/></svg>');}
 return [s('#9fb7d9','#3d5a80',120),s('#f2c7a5','#8a5a44',40),s('#b8d8be','#3f6b4a',90),s('#cfc6e6','#5b4e8c',130),s('#e6d3a3','#7a6230',60),s('#a9d6e5','#2a6f97',100)];})();
 
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 var S=[{id:'a',title:'参加者'},{id:'b',title:'日時'},{id:'c',title:'持ち物',optional:true},{id:'d',title:'確認'}];
 function Demo(){var a=React.useState('b');var i=S.findIndex(function(s){return s.id===a[0];});return h(F.StepFlow,{label:'見学の申し込み',steps:S,active:a[0],completed:['a'],onStepChange:a[1],onBack:function(){a[1](S[i-1].id);},onNext:function(){a[1](S[i+1].id);},onFinish:function(){}},h(F.Input,{label:'日付',type:'date',defaultValue:'2026-11-20'}));}
 ReactDOM.createRoot(document.getElementById('km1')).render(h(Demo));

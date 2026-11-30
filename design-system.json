@@ -6,7 +6,7 @@
     "at": "2026-11-11T03:04:00Z"
   },
   "title": "KM1",
-  "namespace": "Fluent2",
+  "namespace": "KM1",
   "libraries": [
     {
       "name": "react",

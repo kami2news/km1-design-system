@@ -1,22 +1,21 @@
 # 運用の決まり / Governance
 
 KM1 に何を入れ、何を入れないかを決める手続きと、変更・互換性・出典の扱い。判断を変えるときも、ここの手続きに従う。
-*How KM1 decides what goes in, and how changes, compatibility and sources are handled—including reversing a decision.*
 
 ## 1. 判断の状態 / Decision states
 
-| 状態 / State | 意味 / Meaning | 次に進む条件 / To move on |
+| 状態 | 意味 | 次に進む条件 |
 |---|---|---|
-| 提案 / Proposed | 案があるだけ | 目的・使う条件・既存との重複を書く |
-| 保留 / On hold | 判断の材料が足りない | 足りない材料（比較・利用テスト・技術の制約）を書き、そろったら再検討 |
-| 試行 / Trial | 条件つきで一部の画面だけに使う | 期間と、比べる指標を決める。終わったら採用か不採用 |
-| 採用 / Adopted | 標準。部品・トークン・規則になっている | 変えるときは 3 章の手続き |
-| 不採用 / Rejected | 理由を書いて入れない | 前提が変わったら「提案」から出し直す |
-| 廃止予定 / Deprecated | まだ使えるが、次の版で外す | 代わりを書き、1 つの版のあいだは残す |
+| 提案 | 案があるだけ | 目的・使う条件・既存との重複を書く |
+| 保留 | 判断の材料が足りない | 足りない材料（比較・利用テスト・技術の制約）を書き、そろったら再検討 |
+| 試行 | 条件つきで一部の画面だけに使う | 期間と、比べる指標を決める。終わったら採用か不採用 |
+| 採用 | 標準。部品・トークン・規則になっている | 変えるときは 3 章の手続き |
+| 不採用 | 理由を書いて入れない | 前提が変わったら「提案」から出し直す |
+| 廃止予定 | まだ使えるが、次の版で外す | 代わりを書き、1 つの版のあいだは残す |
 
 ## 2. 判断の記録 / Decision log
 
-| # | 対象 / Subject | 状態 | 日付 | 理由・条件 / Reason | 出典の章 |
+| # | 対象 | 状態 | 日付 | 理由・条件 | 出典の章 |
 |---|---|---|---|---|---|
 | D1 | FAB（浮いた丸いボタン） | 不採用（2026-11-13 に再確認） | 2026-11-12 以前 | 内容と重なる・読む順と位置がずれる・アイコンだけでは意味が伝わらない。採るなら、今の配置と比べる利用テストを先にする | KM1 × M1 |
 | D2 | Ripple（波紋） | 不採用 | 2026-11-12 以前 | 動かしてよいのは色・影・不透明度と 8px までの移動だけ。押した時は色の変化で伝える | 画面の組み立て › 動き |
@@ -45,7 +44,7 @@ KM1 に何を入れ、何を入れないかを決める手続きと、変更・�
 | D26 | 取り消せない操作の確認ボタンは `danger`（赤の文字）にし、`primary` にしない。見出しに対象の名前を入れる | 採用 | 2026-11-24 | 紺の `primary` は「こちらを選んでほしい」という合図。消す操作を勧める形にしない。何が消えるかは名前で分かるようにする | Dialog・Button |
 | D27 | 入力例はプレースホルダに入れず `hint` に「例：」で書く。数字と単位・助数詞の間は半角あける（「第 8 回」「3 件」） | 採用 | 2026-11-24 | プレースホルダは入力を始めると消え、薄い文字は入力済みに見える。数字の書き方がそろわないのは「ムラ」 | Input・見本の文言 |
 | D28 | ボタンを 4 種類（`primary`・`secondary`・`subtle`・`danger`）にまとめる。`outline` は `secondary`、`transparent` は `subtle` に読み替える。「キャンセル」は `secondary` | 採用 | 2026-11-25 | `secondary` と `outline` は面の色だけ、`subtle` と `transparent` は文字の色だけが違い、使い分けの理由が言えなかった。紺の文字のキャンセルは、やめる操作をいちばん目立たせてしまう | Button・Dialog・Flutter |
-| D29 | 全部品の README に「理由 / Why」の行を書いた。これからは行がないと `reasoncheck.py` が FAIL にする | 採用 | 2026-11-25 | 理由を言えない形を増やさないため。なぜなぜのリストから写した | 運用 |
+| D29 | 全部品の README に「理由」の行を書いた。これからは行がないと `reasoncheck.py` が FAIL にする | 採用 | 2026-11-25 | 理由を言えない形を増やさないため。なぜなぜのリストから写した | 運用 |
 | D30 | 同じ値を 1 つの画面に 2 回並べない（見出しの下の要約と、その下の表など） | 採用 | 2026-11-25 | 同じことを 2 回読ませるのは「無駄」。どちらが正か迷わせる | 画面の例 |
 | D31 | 一覧では「開く」と「まとめて選ぶ」を同時に出さない。まとめて選ぶのは「まとめて選ぶ」で入るモードにし、そのあいだ行は押すと選ぶ | 採用 | 2026-11-26 | 行の左にチェック、行の本体に開く操作があると、押した場所で結果が変わり、どちらも「選ぶ」と呼ばれて取り違える。今開いている行と、チェックした行の印（左の紺の線）も重なっていた | List・ScreenListEdit・Flutter |
 | D32 | 枠なしのボタン（`subtle`）には必ずアイコンを付ける | 採用 | 2026-11-26 | 枠も塗りもない太字だけでは、見出しやラベルと見分けがつかず、押せると分からない | Button・部品の中のボタン |
@@ -57,52 +56,41 @@ KM1 に何を入れ、何を入れないかを決める手続きと、変更・�
 | D38 | 精度の監査（`gen/precision_audit.js`）を検査に入れる。全部の見本を PC（1280px）とスマホ（375px）で描き、すべての要素の実際の値（文字の組・折り返し・色・余白・角丸・縁・書体・1 行の長さ・左端）を決まりと照らし、外れがあれば FAIL | 採用 | 2026-11-26 | 目で数枚を見る評価では、1px のずれ・スマホだけの崩れ・決まりの外の値（3px の角丸、28px の字下げ、Consolas の直書きなど）を見落とした。例外は理由つきで監査の中に書く | 運用 |
 | D39 | 文書を組み直す: 入口（README）・原則・言葉・基礎の章立てにし、決まりの理由からほかの組織の名前を外す。Fluent 2 は土台とアイコンのライセンスとしてだけ書く | 採用 | 2026-11-26 | 決まりが「どこかがそうしているから」ではなく、それ自体の理由で立つようにする。読む順を 4 層（何を作るか → 画面 → 部品 → 値）にそろえる | 全文書 |
 | D40 | 押す場所と重なり: 押せるものは 24px 以上で、押せる範囲を重ねない。締め切りは見えている高さを時間の幅として予定の列分けに入れる。写真の格子も選ぶモードではタイル全体で選ぶ（D31 と同じ）。狭い画面の一覧・詳細は別の画面にし、見本は主役の状態から始める | 採用 | 2026-11-27 | 精度の監査を広げて見つけた: 締め切りが下の予定に重なって押せず読めない、写真の選択のチェックが開く操作の上に重なる、表のリンクの押せる高さ 17px、スマホで一覧と詳細が縦に積まれて「画面の組み立て」の決まりと違う、オフラインの見本がオフラインの状態を見せていない | TimeGrid・ImageGrid・表・ScreenListEdit・ScreenOffline・Flutter |
+| D41 | Web の名前を KM1 にする: 部品の入れ物 `window.Fluent2` → `window.KM1`、クラスの頭 `f2-` → `km1-`（CSS 変数 `--f2-*` も `--km1-*`） | 採用 | 2026-11-30 | 土台の名前が残っていると、KM1 が Fluent 2 そのものに見える。今使っているアプリは Flutter で、Web の名前に頼っていないため、今なら壊すものがない | bundle.js・bundle.css・見本・検査・文書 |
+| D42 | 文書の英語は見出しと部品の名前だけにする。本文の英訳の行、表の「日本語 / English」、トークンの用途の英訳は消す | 採用 | 2026-11-30 | 同じ内容を 2 度読ませていて、文書が長く探しにくい。読む人は日本語で読む。見出しの英語は、英語で探す人の手がかりとして残す | 全文書・tokens.json の用途 |
 | D14 | KM1 本体のライセンス | 採用 | 2026-11-18 | MIT License。著作権表示は `LICENSE` に書き、名前はそこにだけ出す。PDF と Office には個人名を書かず、ライセンスの一文（notices 2.6）だけ載せる | 第三者表記 |
 
 ## 3. 判断を変える手続き / Changing a decision
 
 1. **提案を書く:** 何を・なぜ変えるか、前の判断の理由のどれが変わったか。導入の記録（`adoption.md`）の穴 A1〜 から起こすときは、その番号を書く。
-   *Write what changes and which earlier reason no longer holds.*
 2. **影響を調べる:** 使っている部品と画面（`gen/tokens_check.py` の影響の表、`inventory.json`）、各 OS への影響。
-   *Map the impact with the impact table and inventory.*
 3. **比べる:** 今の形と新しい形を同じ画面で並べる見本を作る。操作に関わるものは利用テストか、少なくとも利用シナリオ（「検証」）で確かめる。
-   *Compare side by side; for interaction changes, test with users or at least the scenarios.*
 4. **決める:** 持ち主が決める。決めたら 2 章に記録し、変更履歴に書く。
-   *The owner decides; record it here and in the changelog.*
 5. **移す:** 互換性の規則（4 章）に従って、廃止予定の期間をおく。
-   *Migrate per the compatibility rules.*
 
 ## 4. 互換性 / Compatibility
 
 - **壊さない変更（いつでも可）:** 部品に任意の属性を足す、トークンを足す、文書を直す、見た目の不具合を直す。
-  *Non-breaking: optional props, new tokens, doc fixes, visual bug fixes.*
 - **壊す変更（廃止予定を経る）:** 属性やトークンの名前を変える・消す、既定の見た目を変える、DOM の構造を変えて利用側の CSS が効かなくなる。1 つの版で「廃止予定」と書き、次の版で外す。
-  *Breaking changes (renaming/removing props or tokens, changing defaults or DOM) go through one edition as deprecated.*
 - **確かめ方:** 既定の見た目は、全部の見本を変更の前後で画素ごとに比べる（動きは止める）。操作は利用シナリオと部品ごとの検査を流す。
-  *Verify with before/after pixel comparison of all previews (animations frozen) plus scenario and component checks.*
 - **版の名前:** `KM1 YYYY-MM-DD`（その日の最後の公開）。変更履歴の見出しと同じ。
-  *Editions are named by date, matching changelog headings.*
 - **版のタグとリリース:** 公開するたびに Git のタグ `km1-YYYY-MM-DD` を付け、PDF の表紙の版とソースのコミットを結ぶ。タグは付け直さない（使う側が固定した版が変わってしまうため）。同じ日にもう一度公開するときは `km1-YYYY-MM-DD.2` とする。タグごとに GitHub の Release を作り、`dist/` の配布物（PDF・ひな形・アイコンと模様の zip・DTCG のトークン）を添付し、変更履歴のその日の節を本文にする。手順は `CONTRIBUTING.md`。
-  *Tag every publish `km1-YYYY-MM-DD` (never move a tag; use `.2` for a second publish that day) and create a GitHub Release with the `dist/` files and that day's changelog. Steps in `CONTRIBUTING.md`.*
 
 ## 5. 出典の扱い / Sources
 
-| 出典 / Source | 状態 / Status | 扱い / How it is used |
+| 出典 | 状態 | 扱い |
 |---|---|---|
 | Fluent 2・Fluent System Icons | 確認済み（公式サイト・リポジトリ） | 土台（部品の振る舞い・トークンの構造と値）と、アイコンのもとの絵（MIT） |
 | WCAG 2.2・W3C APG・ISO 9241-210・Nielsen・各 OS の指針 | 確認済み | 規則の根拠（「原則」5 章） |
 | Carbon・M1・Spectrum 2 | 確認済み（2026-11-13 に公式ページを参照） | 考え方だけを参考にする。見た目は取り込まない |
 
 - KM1 の決まりは、それ自体の理由で立つように書く。ほかの組織の名前を、決まりの理由として書かない（D39）。外の規格は、理由を確かめられる根拠として「原則」5 章に書く。
-  *Each rule stands on its own reason; other organizations are never cited as the reason (D39). External standards are listed in Principles §5.*
 
 - 出典を足すときは、「参考文献」（`references.md`）の当てはまる節に、URL・使っているところ・章を書き、各章の出典の行はその節を指す。参照した日付が 2026-11 でなければ書く。原典を見ていないものは「未確認」と書き、根拠として使わない。
-  *Add sources to the matching section of `references.md` (URL, use, chapter) and point the chapter there; note the access date if not November 2026. Mark unseen originals as unverified and don't rely on them.*
 
 ## 6. 保留と提案の期限 / Deadlines (KM1-GOV-002)
 
 開いている判断（提案・保留・試行）には、次の確認日と「決まらないときの既定」を置く。放っておいても、既定の側に倒れるだけで、壊れない。確認は `gen/govcheck.py` で流す。日付は仮置きで、持ち主が変えてよい。
-*Every open decision (proposed, on hold, trial) has a next review date and a default if nothing is decided. Dates are provisional; the owner may change them. Run `gen/govcheck.py`.*
 
 | 判断 | 状態 | 次の確認日 | 担当 | 決まらないときの既定 | 決める条件 |
 |---|---|---|---|---|---|
@@ -114,23 +102,18 @@ KM1 に何を入れ、何を入れないかを決める手続きと、変更・�
 ## 7. 理由の確認 / Reason review
 
 「原則」の軸「理由を言える」の手続き。部品・画面を足すとき、変えるときに必ず通す。
-*The procedure for axis 3. Required whenever a part or screen is added or changed.*
 
-1. **理由を一文で書く:** 部品の `README.md` の最初の段落のあとに「**理由 / Why:**」の行を置き、なぜこの形かを一文で書く。書けない形は置かない。
-   *Write a one-sentence "Why" line in the part's README; if you can't, the form goes.*
+1. **理由を一文で書く:** 部品の `README.md` の最初の段落のあとに「**理由:**」の行を置き、なぜこの形かを一文で書く。書けない形は置かない。
 2. **問いに答える:** 次の問いに全部「はい」と答えられること。
-   *Answer yes to every question:*
-   - これを消したら、誰かが困るか（部品は、いま使う画面がなくても、いつか困るなら残す。D20）。 / *Would anyone miss it, now or later? (D20)*
-   - 既定値を、理由なくそのまま使っていないか。 / *No default kept without a reason?*
-   - 同じことを 3 つ以上の手段で言っていないか（状態はアイコンと言葉の 2 つ、色は 1 か所）。 / *No message said three ways or more?*
-   - 見本の文言は本物の内容か。 / *Is the sample copy real content?*
-   - 優先の順番（アクセシビリティ → 見やすい → わかりやすい → 個性）に反していないか。 / *Does it respect the order of priority?*
+   - これを消したら、誰かが困るか（部品は、いま使う画面がなくても、いつか困るなら残す。D20）。
+   - 既定値を、理由なくそのまま使っていないか。
+   - 同じことを 3 つ以上の手段で言っていないか（状態はアイコンと言葉の 2 つ、色は 1 か所）。
+   - 見本の文言は本物の内容か。
+   - 優先の順番（アクセシビリティ → 見やすい → わかりやすい → 個性）に反していないか。
 3. **型を疑う:** 次の形は、AI が作る平均的な画面に多く、理由なく置かれやすい。使うときは理由の行にその理由を書く。
-   *These forms are common in averaged, AI-made screens; using one needs its own reason:*
-   - 真ん中に大きなアイコン・見出し・説明・ボタンを積んだ空の状態 / *the centred big-icon empty state*
-   - 同じ大きさ・同じ重さのカードの並び / *rows of equal-weight cards*
-   - 浮いていない面への影、縁と影の両方 / *shadows on parts that don't float; border plus shadow*
-   - 色の面・色の縁・色の文字・アイコンを全部重ねた知らせ / *alerts with tint, coloured border, coloured text and icon all at once*
-   - 部品や見本を説明する文言（「クリックできるカード」） / *copy that describes the part itself*
+   - 真ん中に大きなアイコン・見出し・説明・ボタンを積んだ空の状態
+   - 同じ大きさ・同じ重さのカードの並び
+   - 浮いていない面への影、縁と影の両方
+   - 色の面・色の縁・色の文字・アイコンを全部重ねた知らせ
+   - 部品や見本を説明する文言（「クリックできるカード」）
 4. **機械の確認:** `python3 gen/reasoncheck.py`。浮いていない部品の影と見本の文言は FAIL、理由の行がない部品は件数を WARN で出す。人の確認の代わりにはならない。
-   *`gen/reasoncheck.py` fails shadows on non-floating parts and self-describing sample copy, and counts parts without a Why line. It does not replace the human review.*

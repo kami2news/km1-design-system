@@ -15,7 +15,7 @@
 .ae__rows li.is-new .ae__n{font-weight:600}
 </style>
 <script>
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 var REQ=function(m){return function(v){return (v==null||String(v).trim()==='')?m:null;};};
 var DAYS={'2026-11-14':'11 月 14 日（金）','2026-11-15':'11 月 15 日（土）'};
 function dayLabel(d){return DAYS[d]||d.slice(5).replace('-','/');}
@@ -39,7 +39,7 @@ function Screen(){
         return h('li',{key:it.id,className:n?'is-new':null},h('time',{className:'ae__t'},it.start),h('span',{className:'ae__n'},it.title),n?h('span',{className:'ae__new'},'追加しました'):h('span',null));})));}),
     h(F.Drawer,{open:open[0],onClose:close,title:'予定を追加',
       actions:h(React.Fragment,null,h(F.Button,{onClick:close},'キャンセル'),h(F.Button,{appearance:'primary',type:'submit',form:'add-form'},busy[0]?'追加中…':'追加する'))},
-      h('form',{id:'add-form',className:'f2-form f2-form--contained',noValidate:true,onSubmit:function(e){tries[1](tries[0]+1);save(e);}},
+      h('form',{id:'add-form',className:'km1-form km1-form--contained',noValidate:true,onSubmit:function(e){tries[1](tries[0]+1);save(e);}},
         h(F.ErrorSummary,{errors:f.errors,focusKey:tries[0]}),
         h(F.Input,Object.assign({label:'タイトル',required:true},f.field('title'))),
         h(F.FormGrid,{columns:2},h(F.Input,Object.assign({label:'日付',type:'date',required:true},f.field('date'))),h(F.Input,Object.assign({label:'開始',type:'time',required:true},f.field('start')))),

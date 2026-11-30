@@ -1,7 +1,7 @@
 <!-- @dsCard group="Data" height=640 -->
 <div id="r" style="padding:16px"></div>
 <script>
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 var COLS=['blue','cornflower','cyan','teal','seafoam','green','lime','marigold','pumpkin','dark-orange','red','cranberry','pink','berry','purple','grape','brown','gray'];
 var JA={solid:'塗り',horizontal:'横線',vertical:'縦線',diagonal:'斜線',grid:'格子',crosshatch:'斜め格子',dots:'点',checker:'市松'};
 var cap={font:'600 14px/20px var(--font-sans)',margin:'0 0 8px'};
@@ -11,7 +11,7 @@ var BARS=[{label:'授業',v:18},{label:'バイト',v:12},{label:'サークル',v
 function Bars(){return h('div',{role:'img','aria-label':'1 週間の時間の内訳の棒グラフ。授業 18 時間、バイト 12 時間、サークル 6 時間、その他 9 時間',style:{display:'flex',gap:'16px',alignItems:'flex-end',height:'132px'}},
   BARS.map(function(b,i){var s=F.categoryStyle(i);return h('div',{key:i,style:{display:'flex',flexDirection:'column',alignItems:'center',gap:'4px',width:'48px'}},
     h('span',{style:{font:'600 12px/16px var(--font-sans)'}},b.v+' 時間'),
-    h('span',{className:'f2-pat f2-pat--lg','data-pattern':s.pattern,style:{'--f2-cat':'var(--cat-'+s.color+')',display:'block',width:'48px',height:(b.v*5)+'px',border:'1px solid var(--stroke-strong)',boxSizing:'border-box'}}),
+    h('span',{className:'km1-pat km1-pat--lg','data-pattern':s.pattern,style:{'--km1-cat':'var(--cat-'+s.color+')',display:'block',width:'48px',height:(b.v*5)+'px',border:'1px solid var(--stroke-strong)',boxSizing:'border-box'}}),
     h('span',{style:{font:'400 12px/16px var(--font-sans)'}},b.label));}));}
 function App(){
  return h('div',{style:{display:'flex',flexDirection:'column',gap:'24px'}},

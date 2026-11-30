@@ -46,14 +46,14 @@ if '--md' in sys.argv or '--write-doc' in sys.argv:
     buf=io.StringIO()
     _print=print
     def print(*a,**k): _print(*a,file=buf,**k)
-    print('| 基本トークン / Primitive | 用途トークン / Role token | 値 | 状態 / Status | 使っている場所 / Used by |')
+    print('| 基本トークン | 用途トークン | 値 | 状態 | 使っている場所 |')
     print('|---|---|---|---|---|')
     for ref,n,v,d,via in rows:
         u='; '.join(via) if via else ('`'+'`, `'.join(d)+'`' if d else '画面の規則（「画面の組み立て」）で使う。部品のコードではまだ使っていない / page rules only')
-        st='適用済 / applied' if (via or d) else '定義済 / defined'
+        st='適用済' if (via or d) else '定義済'
         print(f'| `{ref}` | `{n}` | {v} | {st} | {u} |')
     print()
-    print('| 基本トークンを変えると / If you change | 変わる用途トークン / Role tokens that follow |')
+    print('| 基本トークンを変えると | 変わる用途トークン |')
     print('|---|---|')
     by={}
     for ref,n,v,d,via in rows: by.setdefault(ref,[]).append(n)

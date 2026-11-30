@@ -1,6 +1,6 @@
 /* KM1 tokens.css — tokens.json から自動生成。直接編集しない。 / Generated from tokens.json; do not edit by hand.
  使い方 / Usage: <html lang="ja"> に読み込む。ダークは <html data-theme="dark">、固定しないときは OS の設定に従う。
- 部品のクラス（.f2-btn など）は components/bundle.css を併用する。 / Pair with components/bundle.css for component classes. */
+ 部品のクラス（.km1-btn など）は components/bundle.css を併用する。 / Pair with components/bundle.css for component classes. */
 :root{
   --gray-100:#ffffff;
   --gray-98:#fafafa;
@@ -391,13 +391,13 @@
   --cat-gray:#7a7574;
 }
 }
-.f2-text-display{font:600 68px/84px var(--font-sans)}
-.f2-text-large-title{font:600 40px/52px var(--font-sans)}
-.f2-text-title{font:600 28px/36px var(--font-sans)}
-.f2-text-subtitle-1{font:600 20px/28px var(--font-sans)}
-.f2-text-subtitle-2{font:600 16px/24px var(--font-sans)}
-.f2-text-body-2{font:400 16px/26px var(--font-sans)}
-.f2-text-body-1{font:400 14px/20px var(--font-sans)}
-.f2-text-body-1-para{font:400 14px/24px var(--font-sans)}
-.f2-text-body-1-strong{font:600 14px/20px var(--font-sans)}
-.f2-text-caption-1{font:400 12px/18px var(--font-sans)}
+.km1-text-display{font:600 68px/84px var(--font-sans)}
+.km1-text-large-title{font:600 40px/52px var(--font-sans)}
+.km1-text-title{font:600 28px/36px var(--font-sans)}
+.km1-text-subtitle-1{font:600 20px/28px var(--font-sans)}
+.km1-text-subtitle-2{font:600 16px/24px var(--font-sans)}
+.km1-text-body-2{font:400 16px/26px var(--font-sans)}
+.km1-text-body-1{font:400 14px/20px var(--font-sans)}
+.km1-text-body-1-para{font:400 14px/24px var(--font-sans)}
+.km1-text-body-1-strong{font:600 14px/20px var(--font-sans)}
+.km1-text-caption-1{font:400 12px/18px var(--font-sans)}

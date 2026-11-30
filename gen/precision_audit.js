@@ -44,7 +44,7 @@ SPACE.add(1);
 // 決まった足し算の値 / composed values with a stated formula
 const COMPOSED = new Set([
   36,   // 入力欄の中のアイコンの場所 = space-md-nudge 10 + icon-sm 16 + space-md-nudge 10 / room for an icon inside a field
-  48,   // フォームの組の間 = space-xxxl 32 + space-lg 16（.f2-form）/ gap between form groups
+  48,   // フォームの組の間 = space-xxxl 32 + space-lg 16（.km1-form）/ gap between form groups
 ]);
 // 文字色 / text colours from the colour tokens
 function hex2rgb(h) { const n = parseInt(h.slice(1), 16); return `rgb(${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255})`; }
@@ -62,7 +62,7 @@ for (const m of ['light', 'dark']) for (const n of Object.keys(tok)) {
 
 function inPage() {
   const out = [], hits = [], gaps = [];
-  const vis = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 1 && r.height > 1 && !e.closest('.f2-sr') && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity !== 0; };
+  const vis = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 1 && r.height > 1 && !e.closest('.km1-sr') && cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity !== 0; };
   const label = e => (e.tagName.toLowerCase() + ([...e.classList].slice(0, 2).map(c => '.' + c).join(''))) + (e.id ? '#' + e.id : '');
   const pathOf = e => { const a = []; for (let x = e; x && x !== document.body && a.length < 3; x = x.parentElement) a.unshift(label(x)); return a.join(' > '); };
   for (const e of document.body.querySelectorAll('*')) {
@@ -105,7 +105,7 @@ function inPage() {
     const ff = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
     const half = Math.min(rect.width, rect.height) / 2;
     out.push({ clip: clip || clipByParent, rad, bw, ff, half, path: pathOf(e), text: own.slice(0, 30), field: isField, fs: parseFloat(cs.fontSize), lh: cs.lineHeight, fw: cs.fontWeight, color: cs.color,
-      lines, width, blockW: rect.width, align: cs.textAlign, heading: /^H[1-6]$/.test(e.tagName) || e.getAttribute('role') === 'heading' || /title|heading|__name|__h\b/.test(e.className) || !!e.closest('h1,h2,h3,h4,h5,h6,caption,legend'), centered: /flex|grid/.test(cs.display) && /center/.test(cs.justifyContent + cs.justifyItems), textLeft: (() => { if (!own) return null; const r = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { r.selectNodeContents(n); const q = r.getClientRects()[0]; if (q) return Math.round(q.left * 2) / 2; } return null; })(), selfAlign: (() => { const pcs = e.parentElement ? getComputedStyle(e.parentElement) : null; return pcs && /flex|grid/.test(pcs.display) ? (cs.justifySelf + ' ' + cs.alignSelf + ' ' + cs.marginLeft) : ''; })(), left: Math.round(rect.left * 2) / 2, sp, region: (e.closest('section,article,[role=dialog],dialog,form,.f2-card,ul,ol,table') ? pathOf(e.closest('section,article,[role=dialog],dialog,form,.f2-card,ul,ol,table')) : 'body') });
+      lines, width, blockW: rect.width, align: cs.textAlign, heading: /^H[1-6]$/.test(e.tagName) || e.getAttribute('role') === 'heading' || /title|heading|__name|__h\b/.test(e.className) || !!e.closest('h1,h2,h3,h4,h5,h6,caption,legend'), centered: /flex|grid/.test(cs.display) && /center/.test(cs.justifyContent + cs.justifyItems), textLeft: (() => { if (!own) return null; const r = document.createRange(); for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { r.selectNodeContents(n); const q = r.getClientRects()[0]; if (q) return Math.round(q.left * 2) / 2; } return null; })(), selfAlign: (() => { const pcs = e.parentElement ? getComputedStyle(e.parentElement) : null; return pcs && /flex|grid/.test(pcs.display) ? (cs.justifySelf + ' ' + cs.alignSelf + ' ' + cs.marginLeft) : ''; })(), left: Math.round(rect.left * 2) / 2, sp, region: (e.closest('section,article,[role=dialog],dialog,form,.km1-card,ul,ol,table') ? pathOf(e.closest('section,article,[role=dialog],dialog,form,.km1-card,ul,ol,table')) : 'body') });
   }
   // 押せるもの / pressable things
   const SEL = 'button,a[href],input:not([type=hidden]),select,textarea,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],summary,[tabindex]:not([tabindex="-1"])';
@@ -158,7 +158,7 @@ function inPage() {
         for (const o of res.hits) {
           if (o.i <= h.i || h.anc.includes(o.i)) continue;
           // 入力欄の中の消すボタン（検索欄）は、欄の文字の範囲の外に置いてある / a clear button sits inside the field's padding, outside its text area
-          if (/f2-search__/.test(h.path + o.path)) continue;
+          if (/km1-search__/.test(h.path + o.path)) continue;
           const ix = Math.min(h.x + h.w, o.x + o.w) - Math.max(h.x, o.x), iy = Math.min(h.y + h.h, o.y + o.h) - Math.max(h.y, o.y);
           if (ix > 1 && iy > 1) addH('OVERLAP', h, `「${o.text}」と ${Math.round(ix)}×${Math.round(iy)}px 重なる`);
         }
@@ -173,7 +173,7 @@ function inPage() {
         // AppIcon は OS の切り抜きの形を写したもの（KM1 の角丸ではない）/ AppIcon mimics OS masks
         if (name !== 'AppIcon') for (const r of new Set(e.rad)) if (r > 0 && !RADII.has(r) && Math.abs(r - e.half) > 0.5 && r < 9999) add('RADIUS', e, `${r}px`);
         // ラジオの選んだ印は太い縁で描く（部品の作り）/ the radio's checked dot is drawn with a thick border
-        if (!/f2-radio__dot/.test(e.path)) for (const w of new Set(e.bw)) if (!BORDERS.has(w)) add('BORDER', e, `${w}px`);
+        if (!/km1-radio__dot/.test(e.path)) for (const w of new Set(e.bw)) if (!BORDERS.has(w)) add('BORDER', e, `${w}px`);
         for (const [k, v] of Object.entries(e.sp)) {
           if (!SPACE.has(Math.abs(v)) && !COMPOSED.has(Math.abs(v))) add('SPACE', e, `${k} ${v}px`);
         }

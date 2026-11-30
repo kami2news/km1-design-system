@@ -25,7 +25,7 @@
 var KM1IMG=(function(){function s(bg,fg,sun){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="'+bg+'"/><circle cx="'+sun+'" cy="34" r="12" fill="#fff" opacity=".8"/><path d="M0 120 L50 60 L80 90 L110 50 L160 110 L160 120Z" fill="'+fg+'"/></svg>');}
 return [s('#9fb7d9','#3d5a80',120),s('#f2c7a5','#8a5a44',40),s('#b8d8be','#3f6b4a',90),s('#cfc6e6','#5b4e8c',130),s('#e6d3a3','#7a6230',60),s('#a9d6e5','#2a6f97',100)];})();
 
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 document.querySelectorAll('.m1 [style*="IMG"]').forEach(function(el,i){el.style.backgroundImage='url("'+KM1IMG[i]+'")';});
 ReactDOM.createRoot(document.getElementById('km1')).render(h(F.ImageGrid,{label:'観測写真',minTileWidth:140,items:'ABCD'.split('').map(function(c,i){return {id:c,src:KM1IMG[i],alt:'観測地点 '+c+' の風景写真',caption:'観測地点 '+c,meta:'11/0'+(3+i)};}),onOpen:function(){}}));
 </script>

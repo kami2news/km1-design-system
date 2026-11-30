@@ -12,7 +12,7 @@ def colors(theme,indent='  '):
     return ''.join(f'{indent}--{x["name"]}:{val(x["value"],theme)};\n' for x in t['color']['tokens'])
 o='/* KM1 tokens.css — tokens.json から自動生成。直接編集しない。 / Generated from tokens.json; do not edit by hand.\n'
 o+=' 使い方 / Usage: <html lang="ja"> に読み込む。ダークは <html data-theme="dark">、固定しないときは OS の設定に従う。\n'
-o+=' 部品のクラス（.f2-btn など）は components/bundle.css を併用する。 / Pair with components/bundle.css for component classes. */\n'
+o+=' 部品のクラス（.km1-btn など）は components/bundle.css を併用する。 / Pair with components/bundle.css for component classes. */\n'
 o+=':root{\n'+colors('light')
 for fam in('spacing','radius','size','layer','opacity'):
     o+=''.join(f'  --{x["name"]}:{x["value"]};\n' for x in t[fam]['tokens'])
@@ -27,6 +27,6 @@ o+='[data-theme="dark"]{\n'+colors('dark')+'}\n'
 o+='@media (prefers-color-scheme:dark){\n:root:not([data-theme="light"]){\n'+colors('dark')+'}\n}\n'
 for g in t['type']['groups']:
     for s in g['styles']:
-        o+=f'.f2-text-{s["name"]}{{font:{s["fontWeight"]} {s["fontSize"]}/{s["lineHeight"]} var(--font-sans)}}\n'
+        o+=f'.km1-text-{s["name"]}{{font:{s["fontWeight"]} {s["fontSize"]}/{s["lineHeight"]} var(--font-sans)}}\n'
 open(P+'tokens.css','w').write(o)
 print(len(o),o.count('--'))

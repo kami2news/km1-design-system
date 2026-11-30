@@ -1,10 +1,10 @@
 <!-- @dsCard group="Lists and selection" height=520 -->
 <div id="r" style="padding:16px;min-height:480px;position:relative"></div>
 <script>
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 function Demo(){var o=React.useState(false);
   return h('div',null,
-    h('p',{className:'f2-hint',style:{marginTop:0}},'スマホ幅では下から、640px 以上では中央のダイアログとして開きます。'),
+    h('p',{className:'km1-hint',style:{marginTop:0}},'スマホ幅では下から、640px 以上では中央のダイアログとして開きます。'),
     h(F.Button,{onClick:function(){o[1](true);}},'並び順を変える'),
     h(F.BottomSheet,{open:o[0],onClose:function(){o[1](false);},title:'並び順',
       actions:h(React.Fragment,null,h(F.Button,{onClick:function(){o[1](false);}},'キャンセル'),h(F.Button,{appearance:'primary',onClick:function(){o[1](false);}},'適用'))},

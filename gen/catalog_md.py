@@ -34,7 +34,6 @@ if __name__ == '__main__':
     o = ['# KM1 部品カタログ / Component catalog', '',
          f'見本 {total} 件を {len(gs)} のグループに分けて載せる。各部品の説明は部品フォルダの `README.md`、動く見本は `preview.html`。'
          '画像は `gen/shoot_previews.js` で撮ったもの（左がライト、右がダーク）。PDF 版は `dist/KM1_部品カタログ.pdf`。',
-         f'*{total} previews in {len(gs)} groups. Each folder has a README and a live `preview.html`; light on the left, dark on the right. PDF: `dist/KM1_部品カタログ.pdf`.*', '',
          '## 目次 / Contents', '']
     for g, lab, ns in gs:
         a = re.sub(r'[^\w\- ]', '', lab.lower()).strip().replace(' ', '-')

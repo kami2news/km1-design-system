@@ -2462,7 +2462,7 @@ class Km1Step {
   final bool editable;
 }
 
-/// 1 行の編集欄（[Km1ExpansionEditor]）をまとまりとして並べる。となりどうしは縁を 1 本で共有し、外側の角だけ丸める（Web の `.f2-xe + .f2-xe` と同じ）。
+/// 1 行の編集欄（[Km1ExpansionEditor]）をまとまりとして並べる。となりどうしは縁を 1 本で共有し、外側の角だけ丸める（Web の `.km1-xe + .km1-xe` と同じ）。
 /// Stacks [Km1ExpansionEditor]s as one group: neighbours share a border and only the outer corners are rounded (same as Web).
 class Km1ExpansionEditorGroup extends StatelessWidget {
   const Km1ExpansionEditorGroup({super.key, required this.children});

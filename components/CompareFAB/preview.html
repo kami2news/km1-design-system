@@ -25,7 +25,7 @@
 var KM1IMG=(function(){function s(bg,fg,sun){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="'+bg+'"/><circle cx="'+sun+'" cy="34" r="12" fill="#fff" opacity=".8"/><path d="M0 120 L50 60 L80 90 L110 50 L160 110 L160 120Z" fill="'+fg+'"/></svg>');}
 return [s('#9fb7d9','#3d5a80',120),s('#f2c7a5','#8a5a44',40),s('#b8d8be','#3f6b4a',90),s('#cfc6e6','#5b4e8c',130),s('#e6d3a3','#7a6230',60),s('#a9d6e5','#2a6f97',100)];})();
 
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 ReactDOM.createRoot(document.getElementById('km1')).render(h('div',{style:{maxWidth:320,border:'1px solid var(--stroke-subtle)'}},
  h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'8px 16px',borderBottom:'1px solid var(--stroke-subtle)'}},h('h2',{style:{margin:0,font:'600 20px/28px var(--font-sans)'}},'予定'),h(F.Button,{appearance:'primary'},'＋ 予定を追加')),
  h(F.List,{label:'予定'},['環境化学 第 8 回','アルバイト','レポート提出','読書会'].map(function(t){return h(F.ListItem,{key:t,title:t,onClick:function(){}});}))));

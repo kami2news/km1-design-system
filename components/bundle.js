@@ -1,94 +1,94 @@
-/* @ds-bundle: {"format":4,"namespace":"Fluent2","components":[{"name":"Button"},{"name":"Input"},{"name":"Checkbox"},{"name":"Link"},{"name":"Alert"},{"name":"Card"},{"name":"Badge"},{"name":"Select"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"Tabs"},{"name":"Dialog"},{"name":"Textarea"},{"name":"Chip"},{"name":"Progress"},{"name":"Spinner"},{"name":"Toast"},{"name":"Menu"},{"name":"Table"},{"name":"Nav"},{"name":"Calendar"},{"name":"Timetable"},{"name":"Tooltip"},{"name":"Pagination"},{"name":"EmptyState"},{"name":"SearchBox"},{"name":"Combobox"},{"name":"Slider"},{"name":"SpinButton"},{"name":"Accordion"},{"name":"Drawer"},{"name":"Breadcrumb"},{"name":"Skeleton"},{"name":"FileUpload"},{"name":"Avatar"},{"name":"TimeGrid"},{"name":"Toolbar"},{"name":"Popover"},{"name":"TagPicker"},{"name":"SortableList"},{"name":"FormGroup"},{"name":"FormGrid"},{"name":"ConditionalField"},{"name":"ErrorSummary"},{"name":"ContextualActionBar"},{"name":"List"},{"name":"ExpansionEditor"},{"name":"StepFlow"},{"name":"BottomSheet"},{"name":"ImageGrid"}]} */
+/* @ds-bundle: {"format":4,"namespace":"KM1","components":[{"name":"Button"},{"name":"Input"},{"name":"Checkbox"},{"name":"Link"},{"name":"Alert"},{"name":"Card"},{"name":"Badge"},{"name":"Select"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"Tabs"},{"name":"Dialog"},{"name":"Textarea"},{"name":"Chip"},{"name":"Progress"},{"name":"Spinner"},{"name":"Toast"},{"name":"Menu"},{"name":"Table"},{"name":"Nav"},{"name":"Calendar"},{"name":"Timetable"},{"name":"Tooltip"},{"name":"Pagination"},{"name":"EmptyState"},{"name":"SearchBox"},{"name":"Combobox"},{"name":"Slider"},{"name":"SpinButton"},{"name":"Accordion"},{"name":"Drawer"},{"name":"Breadcrumb"},{"name":"Skeleton"},{"name":"FileUpload"},{"name":"Avatar"},{"name":"TimeGrid"},{"name":"Toolbar"},{"name":"Popover"},{"name":"TagPicker"},{"name":"SortableList"},{"name":"FormGroup"},{"name":"FormGrid"},{"name":"ConditionalField"},{"name":"ErrorSummary"},{"name":"ContextualActionBar"},{"name":"List"},{"name":"ExpansionEditor"},{"name":"StepFlow"},{"name":"BottomSheet"},{"name":"ImageGrid"}]} */
 (function(){
 var h=window.React.createElement;
 var uid=0;
 function cx(){return Array.prototype.filter.call(arguments,Boolean).join(' ');}
-function nextId(p){uid+=1;return 'f2-'+p+'-'+uid;}
+function nextId(p){uid+=1;return 'km1-'+p+'-'+uid;}
 function Button(p){
   var a=p.appearance||'secondary',s=p.size||'medium',dis=!!p.disabled;
   a={outline:'secondary',transparent:'subtle'}[a]||a;  // 4 種類にまとめた（D28）。古い名前は近いものに読み替える / merged into four kinds; old names map to the nearest
   return h('button',{type:p.type||'button',form:p.form,'aria-disabled':dis?'true':undefined,'aria-label':p['aria-label'],'aria-describedby':p['aria-describedby'],
     onClick:function(e){if(dis){e.preventDefault();return;}if(p.onClick)p.onClick(e);},
-    className:cx('f2-btn','f2-btn--'+a,s==='small'&&'f2-btn--sm',s==='large'&&'f2-btn--lg',dis&&'f2-btn--disabled',p.className)},p.icon,p.children);
+    className:cx('km1-btn','km1-btn--'+a,s==='small'&&'km1-btn--sm',s==='large'&&'km1-btn--lg',dis&&'km1-btn--disabled',p.className)},p.icon,p.children);
 }
 function describedBy(id,hint,error){var a=[];if(hint)a.push(id+'-hint');if(error)a.push(id+'-error');return a.length?a.join(' '):undefined;}
 function Input(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('input');
   var id=idRef.current,invalid=!!p.error;
-  return h('div',{className:'f2-field'},
-    p.label?h('label',{className:'f2-label',htmlFor:id},p.label,p.required?h('span',{className:'f2-req','aria-hidden':'true'},' ※必須'):null):null,
-    p.hint?h('span',{id:id+'-hint',className:'f2-hint'},p.hint):null,
-    h('input',{id:id,name:p.name,className:'f2-input',type:p.type||'text',value:p.value,defaultValue:p.defaultValue,placeholder:p.placeholder,autoComplete:p.autoComplete,inputMode:p.inputMode,
+  return h('div',{className:'km1-field'},
+    p.label?h('label',{className:'km1-label',htmlFor:id},p.label,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null):null,
+    p.hint?h('span',{id:id+'-hint',className:'km1-hint'},p.hint):null,
+    h('input',{id:id,name:p.name,className:'km1-input',type:p.type||'text',value:p.value,defaultValue:p.defaultValue,placeholder:p.placeholder,autoComplete:p.autoComplete,inputMode:p.inputMode,
       disabled:p.disabled,required:p.required,onChange:p.onChange,onBlur:p.onBlur,'aria-invalid':invalid?'true':undefined,'aria-describedby':describedBy(id,p.hint,p.error)}),
-    p.error?h('span',{id:id+'-error',className:'f2-hint f2-hint--error'},p.error):null);
+    p.error?h('span',{id:id+'-error',className:'km1-hint km1-hint--error'},p.error):null);
 }
 function Checkbox(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('check');
-  return h('label',{className:cx('f2-check',p.disabled&&'f2-check--disabled'),htmlFor:idRef.current},
-    h('input',{id:idRef.current,name:p.name,type:'checkbox',className:'f2-check__box',checked:p.checked,defaultChecked:p.defaultChecked,disabled:p.disabled,onChange:p.onChange}),
-    h('span',{className:'f2-check__label'},p.children));
+  return h('label',{className:cx('km1-check',p.disabled&&'km1-check--disabled'),htmlFor:idRef.current},
+    h('input',{id:idRef.current,name:p.name,type:'checkbox',className:'km1-check__box',checked:p.checked,defaultChecked:p.defaultChecked,disabled:p.disabled,onChange:p.onChange}),
+    h('span',{className:'km1-check__label'},p.children));
 }
 function Link(p){
-  return h('a',{href:p.href,className:cx('f2-link',p.className),target:p.external?'_blank':undefined,rel:p.external?'noopener noreferrer':undefined,onClick:p.onClick},
-    p.children,p.external?h('span',{className:'f2-sr'},'（新しいタブで開く / opens in a new tab）'):null);
+  return h('a',{href:p.href,className:cx('km1-link',p.className),target:p.external?'_blank':undefined,rel:p.external?'noopener noreferrer':undefined,onClick:p.onClick},
+    p.children,p.external?h('span',{className:'km1-sr'},'（新しいタブで開く / opens in a new tab）'):null);
 }
 var ICON={get info(){return kiPath('status-info',20,true);},get success(){return kiPath('status-success',20,true);},get warning(){return kiPath('status-warning',20,true);},get danger(){return kiPath('status-error',20,true);}};
 var LABEL={info:'情報',success:'成功',warning:'注意',danger:'エラー'};
 function Alert(p){
   var k=p.status||'info', urgent=(k==='danger'||k==='warning');
-  return h('div',{className:cx('f2-alert','f2-alert--'+k,p.className),role:urgent?'alert':'status'},
-    h('svg',{className:'f2-alert__icon',width:20,height:20,viewBox:'0 0 20 20','aria-hidden':'true',focusable:'false'},h('path',{d:ICON[k],fill:'currentColor'})),
-    h('div',{className:'f2-alert__body'},
-      h('p',{className:'f2-alert__title'},h('span',{className:'f2-alert__kind'},(p.label||LABEL[k])+'：'),p.title),
-      p.children?h('div',{className:'f2-alert__text'},p.children):null),
-    typeof p.onClose==='function'?h('button',{type:'button',className:'f2-alert__close','aria-label':'閉じる',title:'閉じる',onClick:p.onClose},
+  return h('div',{className:cx('km1-alert','km1-alert--'+k,p.className),role:urgent?'alert':'status'},
+    h('svg',{className:'km1-alert__icon',width:20,height:20,viewBox:'0 0 20 20','aria-hidden':'true',focusable:'false'},h('path',{d:ICON[k],fill:'currentColor'})),
+    h('div',{className:'km1-alert__body'},
+      h('p',{className:'km1-alert__title'},h('span',{className:'km1-alert__kind'},(p.label||LABEL[k])+'：'),p.title),
+      p.children?h('div',{className:'km1-alert__text'},p.children):null),
+    typeof p.onClose==='function'?h('button',{type:'button',className:'km1-alert__close','aria-label':'閉じる',title:'閉じる',onClick:p.onClose},
       icon16('dismiss')):null);
 }
 function Card(p){
   var inter=typeof p.onClick==='function',Tag='h'+(p.headingLevel||3);
-  return h('div',{className:cx('f2-card',inter&&'f2-card--interactive',p.className),'data-density':p.density,onClick:p.onClick,
+  return h('div',{className:cx('km1-card',inter&&'km1-card--interactive',p.className),'data-density':p.density,onClick:p.onClick,
     role:inter?'button':undefined,tabIndex:inter?0:undefined,
     onKeyDown:inter?function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onClick(e);}}:undefined},
-    p.title?h(Tag,{className:'f2-card__title'},p.title):null,p.children);
+    p.title?h(Tag,{className:'km1-card__title'},p.title):null,p.children);
 }
 function Badge(p){
-  return h('span',{className:cx('f2-badge','f2-badge--'+(p.appearance||'brand'),p.className)},p.children);
+  return h('span',{className:cx('km1-badge','km1-badge--'+(p.appearance||'brand'),p.className)},p.children);
 }
 function Select(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('select');
   var id=idRef.current,invalid=!!p.error;
-  return h('div',{className:'f2-field'},
-    p.label?h('label',{className:'f2-label',htmlFor:id},p.label,p.required?h('span',{className:'f2-req','aria-hidden':'true'},' ※必須'):null):null,
-    p.hint?h('span',{id:id+'-hint',className:'f2-hint'},p.hint):null,
-    h('select',{id:id,name:p.name,className:'f2-select',value:p.value,defaultValue:p.defaultValue,disabled:p.disabled,required:p.required,onChange:p.onChange,onBlur:p.onBlur,
+  return h('div',{className:'km1-field'},
+    p.label?h('label',{className:'km1-label',htmlFor:id},p.label,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null):null,
+    p.hint?h('span',{id:id+'-hint',className:'km1-hint'},p.hint):null,
+    h('select',{id:id,name:p.name,className:'km1-select',value:p.value,defaultValue:p.defaultValue,disabled:p.disabled,required:p.required,onChange:p.onChange,onBlur:p.onBlur,
       'aria-invalid':invalid?'true':undefined,'aria-describedby':describedBy(id,p.hint,p.error)},
       (p.options||[]).map(function(o){return h('option',{key:o.value,value:o.value,disabled:o.disabled},o.label);})),
-    p.error?h('span',{id:id+'-error',className:'f2-hint f2-hint--error'},p.error):null);
+    p.error?h('span',{id:id+'-error',className:'km1-hint km1-hint--error'},p.error):null);
 }
 function RadioGroup(p){
   var nameRef=React.useRef(null); if(!nameRef.current) nameRef.current=p.name||nextId('radio');
   var name=nameRef.current,gid=p.id||name+'-group',desc=[p.hint?gid+'-hint':null,p.error?gid+'-error':null].filter(Boolean).join(' ')||undefined;
-  return h('fieldset',{id:gid,className:cx('f2-radiogroup',p.error&&'f2-radiogroup--error'),disabled:p.disabled,'aria-required':p.required?'true':undefined,'aria-describedby':desc,'aria-invalid':p.error?'true':undefined},
-    h('legend',{className:'f2-radiogroup__legend'},p.legend,p.required?h('span',{className:'f2-req','aria-hidden':'true'},' ※必須'):null),
-    p.hint?h('span',{id:gid+'-hint',className:'f2-hint'},p.hint):null,
+  return h('fieldset',{id:gid,className:cx('km1-radiogroup',p.error&&'km1-radiogroup--error'),disabled:p.disabled,'aria-required':p.required?'true':undefined,'aria-describedby':desc,'aria-invalid':p.error?'true':undefined},
+    h('legend',{className:'km1-radiogroup__legend'},p.legend,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null),
+    p.hint?h('span',{id:gid+'-hint',className:'km1-hint'},p.hint):null,
     (p.options||[]).map(function(o){
       var oid=name+'-'+o.value, dis=p.disabled||o.disabled;
-      return h('label',{key:o.value,className:cx('f2-radio',dis&&'f2-radio--disabled'),htmlFor:oid},
-        h('input',{id:oid,type:'radio',className:'f2-radio__dot',name:name,value:o.value,disabled:o.disabled,
+      return h('label',{key:o.value,className:cx('km1-radio',dis&&'km1-radio--disabled'),htmlFor:oid},
+        h('input',{id:oid,type:'radio',className:'km1-radio__dot',name:name,value:o.value,disabled:o.disabled,
           checked:p.value===undefined?undefined:p.value===o.value,defaultChecked:p.defaultValue===undefined?undefined:p.defaultValue===o.value,onChange:p.onChange}),
         h('span',null,o.label));
     }),
-    p.error?h('span',{id:gid+'-error',className:'f2-hint f2-hint--error'},p.error):null);
+    p.error?h('span',{id:gid+'-error',className:'km1-hint km1-hint--error'},p.error):null);
 }
 function Switch(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('switch');
   var st=React.useState(!!p.defaultChecked),inner=st[0],setInner=st[1];
   var ctrl=p.checked!==undefined, on=ctrl?p.checked:inner;
-  return h('label',{className:cx('f2-switch',p.disabled&&'f2-switch--disabled'),htmlFor:idRef.current},
-    h('input',{id:idRef.current,type:'checkbox',role:'switch',className:'f2-switch__track',checked:on,disabled:p.disabled,
+  return h('label',{className:cx('km1-switch',p.disabled&&'km1-switch--disabled'),htmlFor:idRef.current},
+    h('input',{id:idRef.current,type:'checkbox',role:'switch',className:'km1-switch__track',checked:on,disabled:p.disabled,
       onChange:function(e){if(!ctrl)setInner(e.target.checked);if(p.onChange)p.onChange(e);}}),
     h('span',null,p.children),
-    h('span',{className:'f2-switch__state','aria-hidden':'true'},on?(p.onLabel||'オン'):(p.offLabel||'オフ')));
+    h('span',{className:'km1-switch__state','aria-hidden':'true'},on?(p.onLabel||'オン'):(p.offLabel||'オフ')));
 }
 function Tabs(p){
   var items=p.items||[], st=React.useState(p.defaultValue||(items[0]&&items[0].value)), inner=st[0], setInner=st[1];
@@ -102,15 +102,15 @@ function Tabs(p){
     else if(e.key==='Home')j=0; else if(e.key==='End')j=n-1;
     if(j!==null){e.preventDefault();select(items[j].value,true);}
   }
-  return h('div',{className:cx('f2-tabs',p.className)},
-    h('div',{className:'f2-tablist',role:'tablist','aria-label':p.label},
+  return h('div',{className:cx('km1-tabs',p.className)},
+    h('div',{className:'km1-tablist',role:'tablist','aria-label':p.label},
       items.map(function(it,i){var sel=it.value===cur;
         return h('button',{key:it.value,type:'button',role:'tab',id:base.current+'-t-'+it.value,'aria-selected':sel?'true':'false',
-          'aria-controls':base.current+'-p-'+it.value,tabIndex:sel?0:-1,className:'f2-tab',
+          'aria-controls':base.current+'-p-'+it.value,tabIndex:sel?0:-1,className:'km1-tab',
           ref:function(el){refs.current[it.value]=el;},onClick:function(){select(it.value,false);},onKeyDown:function(e){onKey(e,i);}},it.label);})),
     items.map(function(it){var sel=it.value===cur;
       return h('div',{key:it.value,role:'tabpanel',id:base.current+'-p-'+it.value,'aria-labelledby':base.current+'-t-'+it.value,
-        className:'f2-tabpanel',hidden:!sel,tabIndex:sel?0:undefined},it.content);}));
+        className:'km1-tabpanel',hidden:!sel,tabIndex:sel?0:undefined},it.content);}));
 }
 function Dialog(p){
   var ref=React.useRef(null), tid=React.useRef(null); if(!tid.current) tid.current=nextId('dialog-title');
@@ -119,10 +119,10 @@ function Dialog(p){
     if(p.open&&!d.open){ if(d.showModal) d.showModal(); else d.setAttribute('open',''); keepSafeFocus(d); }
     if(!p.open&&d.open){ if(d.close) d.close(); else d.removeAttribute('open'); }
   },[p.open]);
-  return h('dialog',{ref:ref,className:cx('f2-dialog',p.className),'aria-labelledby':tid.current,onCancel:function(e){e.preventDefault();if(p.onClose)p.onClose();}},
-    h('h2',{id:tid.current,className:'f2-dialog__title'},p.title),
-    h('div',{className:'f2-dialog__body'},p.children),
-    p.actions?h(ActionRow,{className:'f2-dialog__actions'},p.actions):null);
+  return h('dialog',{ref:ref,className:cx('km1-dialog',p.className),'aria-labelledby':tid.current,onCancel:function(e){e.preventDefault();if(p.onClose)p.onClose();}},
+    h('h2',{id:tid.current,className:'km1-dialog__title'},p.title),
+    h('div',{className:'km1-dialog__body'},p.children),
+    p.actions?h(ActionRow,{className:'km1-dialog__actions'},p.actions):null);
 }
 /* Fluent System Icons (MIT) の 16px Regular のパス / 16px Regular paths from Fluent System Icons (MIT) */
 var I16={};
@@ -143,7 +143,7 @@ function kbSize(size){return size<=16?'16':size<=20?'20':'24';}
 function KmB(p){
   var b=KB[p.name],size=p.size||20,k=kbSize(size);
   var gid=React.useRef(null); if(!gid.current) gid.current=nextId('km1-tint');   // インスタンスごとに一意 / unique per instance
-  var a={className:cx('f2-icon','f2-icon--b',p.className),width:size,height:size,viewBox:'0 0 20 20',focusable:'false'};
+  var a={className:cx('km1-icon','km1-icon--b',p.className),width:size,height:size,viewBox:'0 0 20 20',focusable:'false'};
   if(p.label){a.role='img';a['aria-label']=p.label;}else a['aria-hidden']='true';
   var kids=[];
   if(b.tint){
@@ -159,29 +159,29 @@ function Icon(p){
   var fl=(p.variant==='fluent'||ICON_STYLE==='fluent')&&KF[p.name];        // 導入前の Fluent の形（比べるときだけ）/ previous Fluent shape, for comparison
   if(KB[p.name]&&!p.filled&&!fl) return h(KmB,p);
   var size=p.size||20,base=fl?20:size<=16?16:size<=20?20:24,d=fl?KF[p.name][p.filled?1:0]:kiPath(p.name,size,p.filled);
-  var a={className:cx('f2-icon',p.className),width:size,height:size,viewBox:'0 0 '+base+' '+base,focusable:'false'};
+  var a={className:cx('km1-icon',p.className),width:size,height:size,viewBox:'0 0 '+base+' '+base,focusable:'false'};
   if(p.label){a.role='img';a['aria-label']=p.label;}else a['aria-hidden']='true';
   return h('svg',a,h('path',{d:d,fill:'currentColor'}));
 }
-function icon16(k,cls){var m=(KI_OLD[k]||k).split(':');if(KB[m[0]])return h(Icon,{name:m[0],size:16,filled:m[1]==='filled',className:cx('f2-icon--inherit',cls)});return h('svg',{className:cls,width:16,height:16,viewBox:'0 0 16 16','aria-hidden':'true',focusable:'false'},h('path',{d:kiPath(m[0],16,m[1]==='filled'),fill:'currentColor'}));}
+function icon16(k,cls){var m=(KI_OLD[k]||k).split(':');if(KB[m[0]])return h(Icon,{name:m[0],size:16,filled:m[1]==='filled',className:cx('km1-icon--inherit',cls)});return h('svg',{className:cls,width:16,height:16,viewBox:'0 0 16 16','aria-hidden':'true',focusable:'false'},h('path',{d:kiPath(m[0],16,m[1]==='filled'),fill:'currentColor'}));}
 function Textarea(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('textarea');
   var id=idRef.current,invalid=!!p.error,max=p.maxLength;
   var st=React.useState((p.value!=null?p.value:(p.defaultValue||'')).length),len=p.value!=null?String(p.value).length:st[0];
   var desc=[describedBy(id,p.hint,p.error),max?id+'-count':null].filter(Boolean).join(' ')||undefined;
-  return h('div',{className:'f2-field'},
-    p.label?h('label',{className:'f2-label',htmlFor:id},p.label,p.required?h('span',{className:'f2-req','aria-hidden':'true'},' ※必須'):null):null,
-    p.hint?h('span',{id:id+'-hint',className:'f2-hint'},p.hint):null,
-    h('textarea',{id:id,name:p.name,onBlur:p.onBlur,className:'f2-input f2-textarea',rows:p.rows||4,value:p.value,defaultValue:p.defaultValue,placeholder:p.placeholder,
+  return h('div',{className:'km1-field'},
+    p.label?h('label',{className:'km1-label',htmlFor:id},p.label,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null):null,
+    p.hint?h('span',{id:id+'-hint',className:'km1-hint'},p.hint):null,
+    h('textarea',{id:id,name:p.name,onBlur:p.onBlur,className:'km1-input km1-textarea',rows:p.rows||4,value:p.value,defaultValue:p.defaultValue,placeholder:p.placeholder,
       disabled:p.disabled,required:p.required,'aria-invalid':(invalid||(max&&len>max))?'true':undefined,'aria-describedby':desc,
       onChange:function(e){st[1](e.target.value.length);if(p.onChange)p.onChange(e);}}),
-    max?h('span',{id:id+'-count',className:cx('f2-hint','f2-count',len>max&&'f2-hint--error')},len>max?(len-max)+' 文字超えています（'+len+' / '+max+'）':len+' / '+max):null,
-    p.error?h('span',{id:id+'-error',className:'f2-hint f2-hint--error'},p.error):null);
+    max?h('span',{id:id+'-count',className:cx('km1-hint','km1-count',len>max&&'km1-hint--error')},len>max?(len-max)+' 文字超えています（'+len+' / '+max+'）':len+' / '+max):null,
+    p.error?h('span',{id:id+'-error',className:'km1-hint km1-hint--error'},p.error):null);
 }
 function Chip(p){
   var sel=!!p.selected;
-  return h('button',{type:'button',className:cx('f2-chip',sel&&'f2-chip--selected',p.className),'aria-pressed':sel?'true':'false',onClick:p.onClick},
-    sel?icon16('check','f2-chip__check'):null,p.children);
+  return h('button',{type:'button',className:cx('km1-chip',sel&&'km1-chip--selected',p.className),'aria-pressed':sel?'true':'false',onClick:p.onClick},
+    sel?icon16('check','km1-chip__check'):null,p.children);
 }
 function fmtRemaining(sec){
   if(sec==null) return null;
@@ -203,22 +203,22 @@ function Progress(p){
   if(p.elapsed!=null&&p.remaining===undefined) parts.push(fmtElapsed(p.elapsed));
   var txt=parts.join('・')||'処理中';
   var live=steps?steps[si]:null;
-  return h('div',{className:cx('f2-progress',p.status&&'f2-progress--'+p.status,steps&&'f2-progress--steps',p.className)},
-    h('div',{className:'f2-progress__head'},h('span',{id:idRef.current,className:'f2-progress__label'},p.label),h('span',{className:'f2-progress__value'},txt)),
-    h('div',{className:cx('f2-progress__track',ind&&'f2-progress__track--ind'),role:'progressbar','aria-labelledby':idRef.current,
+  return h('div',{className:cx('km1-progress',p.status&&'km1-progress--'+p.status,steps&&'km1-progress--steps',p.className)},
+    h('div',{className:'km1-progress__head'},h('span',{id:idRef.current,className:'km1-progress__label'},p.label),h('span',{className:'km1-progress__value'},txt)),
+    h('div',{className:cx('km1-progress__track',ind&&'km1-progress__track--ind'),role:'progressbar','aria-labelledby':idRef.current,
       'aria-valuemin':ind?undefined:0,'aria-valuemax':ind?undefined:max,'aria-valuenow':ind?undefined:v,'aria-valuetext':txt},
-      h('div',{className:'f2-progress__bar',style:ind?undefined:{width:pct+'%'}})),
-    steps?h('ol',{className:'f2-progress__steps'},steps.map(function(s,i){
+      h('div',{className:'km1-progress__bar',style:ind?undefined:{width:pct+'%'}})),
+    steps?h('ol',{className:'km1-progress__steps'},steps.map(function(s,i){
       var st=i<si?'done':i===si?'current':'todo';
-      return h('li',{key:i,className:'f2-progress__step f2-progress__step--'+st,'aria-current':st==='current'?'step':undefined},
-        h('span',{className:'f2-progress__mark','aria-hidden':'true'},st==='done'?icon16('check'):null),
-        h('span',null,s,h('span',{className:'f2-sr'},st==='done'?'（完了）':st==='current'?'（実行中）':'（未着手）')));})):null,
-    live?h('span',{className:'f2-sr',role:'status','aria-live':'polite'},live):null,
-    typeof p.onCancel==='function'?h('div',{className:'f2-progress__actions'},h('button',{type:'button',className:'f2-btn f2-btn--secondary',onClick:p.onCancel},'キャンセル')):null);
+      return h('li',{key:i,className:'km1-progress__step km1-progress__step--'+st,'aria-current':st==='current'?'step':undefined},
+        h('span',{className:'km1-progress__mark','aria-hidden':'true'},st==='done'?icon16('check'):null),
+        h('span',null,s,h('span',{className:'km1-sr'},st==='done'?'（完了）':st==='current'?'（実行中）':'（未着手）')));})):null,
+    live?h('span',{className:'km1-sr',role:'status','aria-live':'polite'},live):null,
+    typeof p.onCancel==='function'?h('div',{className:'km1-progress__actions'},h('button',{type:'button',className:'km1-btn km1-btn--secondary',onClick:p.onCancel},'キャンセル')):null);
 }
 function Spinner(p){
-  return h('span',{className:cx('f2-spinner',p.className),role:'status'},
-    h('span',{className:'f2-spinner__ring','aria-hidden':'true'}),h('span',{className:p.hideLabel?'f2-sr':'f2-spinner__label'},p.label||'読み込み中'));
+  return h('span',{className:cx('km1-spinner',p.className),role:'status'},
+    h('span',{className:'km1-spinner__ring','aria-hidden':'true'}),h('span',{className:p.hideLabel?'km1-sr':'km1-spinner__label'},p.label||'読み込み中'));
 }
 function Toast(p){
   var k=p.status||'info',dur=p.duration||0,onClose=p.onClose;
@@ -226,13 +226,13 @@ function Toast(p){
     if(!p.open||!dur||typeof onClose!=='function') return;
     var t=setTimeout(onClose,dur); return function(){clearTimeout(t);};
   },[p.open,dur]);
-  if(!p.open) return h('div',{className:'f2-toast-region',role:'status','aria-live':'polite'});
-  return h('div',{className:'f2-toast-region',role:'status','aria-live':'polite'},
-    h('div',{className:cx('f2-toast','f2-toast--'+k,p.className)},
-      h('svg',{className:'f2-toast__icon',width:20,height:20,viewBox:'0 0 20 20','aria-hidden':'true',focusable:'false'},h('path',{d:ICON[k],fill:'currentColor'})),
-      h('span',{className:'f2-toast__text'},h('span',{className:'f2-sr'},LABEL[k]+'：'),p.children),
-      p.action?h('button',{type:'button',className:'f2-toast__action',onClick:p.action.onClick},p.action.label):null,
-      typeof onClose==='function'?h('button',{type:'button',className:'f2-alert__close f2-toast__close','aria-label':'閉じる',title:'閉じる',onClick:onClose},icon16('dismiss')):null));
+  if(!p.open) return h('div',{className:'km1-toast-region',role:'status','aria-live':'polite'});
+  return h('div',{className:'km1-toast-region',role:'status','aria-live':'polite'},
+    h('div',{className:cx('km1-toast','km1-toast--'+k,p.className)},
+      h('svg',{className:'km1-toast__icon',width:20,height:20,viewBox:'0 0 20 20','aria-hidden':'true',focusable:'false'},h('path',{d:ICON[k],fill:'currentColor'})),
+      h('span',{className:'km1-toast__text'},h('span',{className:'km1-sr'},LABEL[k]+'：'),p.children),
+      p.action?h('button',{type:'button',className:'km1-toast__action',onClick:p.action.onClick},p.action.label):null,
+      typeof onClose==='function'?h('button',{type:'button',className:'km1-alert__close km1-toast__close','aria-label':'閉じる',title:'閉じる',onClick:onClose},icon16('dismiss')):null));
 }
 function Menu(p){
   var st=React.useState(false),open=st[0],setOpen=st[1];
@@ -261,21 +261,21 @@ function Menu(p){
     else if(e.key==='Escape'){e.preventDefault();close(true);}
     else if(e.key==='Tab'){setOpen(false);}
   }
-  return h('span',{className:cx('f2-menu',p.className),ref:wrap},
-    h('button',{type:'button',ref:btn,id:base.current+'-b',className:cx('f2-btn','f2-btn--'+(p.appearance||'secondary'),p.iconOnly&&'f2-btn--icon'),
+  return h('span',{className:cx('km1-menu',p.className),ref:wrap},
+    h('button',{type:'button',ref:btn,id:base.current+'-b',className:cx('km1-btn','km1-btn--'+(p.appearance||'secondary'),p.iconOnly&&'km1-btn--icon'),
       'aria-haspopup':'menu','aria-expanded':open?'true':'false','aria-controls':open?base.current+'-m':undefined,'aria-label':p.iconOnly?p.label:undefined,
       onClick:function(){if(open){setOpen(false);}else{pending.current=0;setOpen(true);}},onKeyDown:onBtnKey},
-      p.icon,p.iconOnly?null:p.label,p.iconOnly?null:icon16('chevron','f2-menu__chev')),
-    open?h('div',{id:base.current+'-m',className:cx('f2-menu__list',p.align==='end'&&'f2-menu__list--end'),role:'menu','aria-labelledby':base.current+'-b'},
+      p.icon,p.iconOnly?null:p.label,p.iconOnly?null:icon16('chevron','km1-menu__chev')),
+    open?h('div',{id:base.current+'-m',className:cx('km1-menu__list',p.align==='end'&&'km1-menu__list--end'),role:'menu','aria-labelledby':base.current+'-b'},
       items.map(function(it,i){
-        return h('button',{key:i,type:'button',role:'menuitem',tabIndex:-1,className:cx('f2-menu__item',it.danger&&'f2-menu__item--danger',it.disabled&&'f2-menu__item--disabled'),
+        return h('button',{key:i,type:'button',role:'menuitem',tabIndex:-1,className:cx('km1-menu__item',it.danger&&'km1-menu__item--danger',it.disabled&&'km1-menu__item--disabled'),
           'aria-disabled':it.disabled?'true':undefined,ref:function(el){refs.current[i]=el;},onKeyDown:function(e){onItemKey(e,i);},
           onClick:function(){if(it.disabled)return;close(true);if(it.onSelect)it.onSelect();}},it.icon,h('span',null,it.label));})):null);
 }
 function TableCheck(p){
   var ref=React.useRef(null);
   React.useEffect(function(){if(ref.current)ref.current.indeterminate=!!p.indeterminate;},[p.indeterminate]);
-  return h('label',{className:'f2-table__check'},h('input',{ref:ref,type:'checkbox',className:'f2-check__box',checked:!!p.checked,'aria-label':p.label,onChange:p.onChange}));
+  return h('label',{className:'km1-table__check'},h('input',{ref:ref,type:'checkbox',className:'km1-check__box',checked:!!p.checked,'aria-label':p.label,onChange:p.onChange}));
 }
 function Table(p){
   var cols=p.columns||[],rows=p.rows||[],sort=p.sort,sel=p.selected||[],selOn=!!p.selectable;
@@ -285,33 +285,33 @@ function Table(p){
   function setSel(n){if(p.onSelectionChange)p.onSelectionChange(n);}
   function toggle(id){setSel(sel.indexOf(id)>=0?sel.filter(function(x){return x!==id;}):sel.concat([id]));}
   var span=cols.length+(selOn?1:0);
-  return h('div',{className:cx('f2-table-outer',p.className),'data-density':p.density},
+  return h('div',{className:cx('km1-table-outer',p.className),'data-density':p.density},
     selOn?h(ContextualActionBar,{count:nSel,actions:(p.bulkActions||[]).map(function(a){return {label:a.label,icon:a.icon,danger:a.danger,onClick:function(){a.onClick(sel.slice());}};}),onClear:function(){setSel([]);}}):null,
-    h('div',{className:'f2-table-wrap',role:'region','aria-label':p.caption,tabIndex:0},
-    h('table',{className:cx('f2-table',p.striped&&'f2-table--striped',selOn&&'f2-table--selectable')},
-      h('caption',{className:p.hideCaption?'f2-sr':'f2-table__caption'},p.caption),
+    h('div',{className:'km1-table-wrap',role:'region','aria-label':p.caption,tabIndex:0},
+    h('table',{className:cx('km1-table',p.striped&&'km1-table--striped',selOn&&'km1-table--selectable')},
+      h('caption',{className:p.hideCaption?'km1-sr':'km1-table__caption'},p.caption),
       h('thead',null,h('tr',null,
-        selOn?h('th',{scope:'col',className:'f2-table__checkcell'},h(TableCheck,{label:'すべて選択',checked:all,indeterminate:nSel>0&&!all,onChange:function(){setSel(all?[]:ids.slice());}})):null,
+        selOn?h('th',{scope:'col',className:'km1-table__checkcell'},h(TableCheck,{label:'すべて選択',checked:all,indeterminate:nSel>0&&!all,onChange:function(){setSel(all?[]:ids.slice());}})):null,
         cols.map(function(c){
         var act=sort&&sort.key===c.key,dir=act?sort.direction:null;
-        return h('th',{key:c.key,scope:'col',className:c.align==='end'?'f2-table__num':undefined,'aria-sort':c.sortable?(dir==='asc'?'ascending':dir==='desc'?'descending':'none'):undefined},
-          c.sortable?h('button',{type:'button',className:'f2-table__sort',onClick:function(){if(p.onSort)p.onSort({key:c.key,direction:act&&dir==='asc'?'desc':'asc'});}},
-            c.label,icon16(dir==='asc'?'sortUp':dir==='desc'?'sortDown':'sort','f2-table__sorticon')):c.label);}))),
+        return h('th',{key:c.key,scope:'col',className:c.align==='end'?'km1-table__num':undefined,'aria-sort':c.sortable?(dir==='asc'?'ascending':dir==='desc'?'descending':'none'):undefined},
+          c.sortable?h('button',{type:'button',className:'km1-table__sort',onClick:function(){if(p.onSort)p.onSort({key:c.key,direction:act&&dir==='asc'?'desc':'asc'});}},
+            c.label,icon16(dir==='asc'?'sortUp':dir==='desc'?'sortDown':'sort','km1-table__sorticon')):c.label);}))),
       h('tbody',null,rows.length?rows.map(function(r,i){var id=rid(r,i),on=sel.indexOf(id)>=0;
-        return h('tr',{key:id,className:on?'f2-table__row--selected':undefined,'aria-selected':selOn?(on?'true':'false'):undefined},
-          selOn?h('td',{className:'f2-table__checkcell'},h(TableCheck,{label:rowName(r)+' を選択',checked:on,onChange:function(){toggle(id);}})):null,
+        return h('tr',{key:id,className:on?'km1-table__row--selected':undefined,'aria-selected':selOn?(on?'true':'false'):undefined},
+          selOn?h('td',{className:'km1-table__checkcell'},h(TableCheck,{label:rowName(r)+' を選択',checked:on,onChange:function(){toggle(id);}})):null,
           cols.map(function(c,j){
           var Tag=j===0&&p.rowHeader!==false?'th':'td';
-          return h(Tag,{key:c.key,scope:Tag==='th'?'row':undefined,className:c.align==='end'?'f2-table__num':undefined},c.render?c.render(r):r[c.key]);}));})
-        :h('tr',null,h('td',{colSpan:span,className:'f2-table__empty'},p.empty||'データがありません'))))));
+          return h(Tag,{key:c.key,scope:Tag==='th'?'row':undefined,className:c.align==='end'?'km1-table__num':undefined},c.render?c.render(r):r[c.key]);}));})
+        :h('tr',null,h('td',{colSpan:span,className:'km1-table__empty'},p.empty||'データがありません'))))));
 }
 function Nav(p){
   var items=p.items||[],o=p.orientation||'auto';
-  return h('nav',{className:cx('f2-nav','f2-nav--'+o,p.className),'aria-label':p.label},
-    h('ul',{className:'f2-nav__list'},items.map(function(it){var sel=it.value===p.value;
-      return h('li',{key:it.value,className:'f2-nav__li'},h(it.href?'a':'button',{type:it.href?undefined:'button',href:it.href,className:cx('f2-nav__item',sel&&'f2-nav__item--selected'),
+  return h('nav',{className:cx('km1-nav','km1-nav--'+o,p.className),'aria-label':p.label},
+    h('ul',{className:'km1-nav__list'},items.map(function(it){var sel=it.value===p.value;
+      return h('li',{key:it.value,className:'km1-nav__li'},h(it.href?'a':'button',{type:it.href?undefined:'button',href:it.href,className:cx('km1-nav__item',sel&&'km1-nav__item--selected'),
         'aria-current':sel?'page':undefined,onClick:function(e){if(p.onChange)p.onChange(it.value,e);}},
-        h('span',{className:'f2-nav__icon','aria-hidden':'true'},sel&&it.iconSelected?it.iconSelected:it.icon),h('span',{className:'f2-nav__label'},it.label)));})));
+        h('span',{className:'km1-nav__icon','aria-hidden':'true'},sel&&it.iconSelected?it.iconSelected:it.icon),h('span',{className:'km1-nav__label'},it.label)));})));
 }
 
 var WD=['日','月','火','水','木','金','土'];
@@ -341,42 +341,42 @@ function Calendar(p){
   for(i=1;i<=days;i++){cur.push(new Date(y,m,i));if(cur.length===7){weeks.push(cur);cur=[];}}
   if(cur.length){while(cur.length<7)cur.push(null);weeks.push(cur);}
   var title=y+'年'+(m+1)+'月',marks=p.marks||{},tIso=iso(today),sIso=sel?iso(sel):null;
-  return h('div',{className:cx('f2-cal',p.className)},
-    h('div',{className:'f2-cal__head'},
-      h('button',{type:'button',className:'f2-btn f2-btn--subtle f2-btn--icon','aria-label':'前の月',onClick:function(){shiftMonth(-1,false);}},icon16('prev')),
-      h('h3',{className:'f2-cal__title','aria-live':'polite'},title),
-      h('button',{type:'button',className:'f2-btn f2-btn--subtle f2-btn--icon','aria-label':'次の月',onClick:function(){shiftMonth(1,false);}},icon16('next'))),
-    h('table',{className:'f2-cal__grid',role:'grid','aria-label':(p.label?p.label+' ':'')+title,ref:grid,onKeyDown:onKey},
+  return h('div',{className:cx('km1-cal',p.className)},
+    h('div',{className:'km1-cal__head'},
+      h('button',{type:'button',className:'km1-btn km1-btn--subtle km1-btn--icon','aria-label':'前の月',onClick:function(){shiftMonth(-1,false);}},icon16('prev')),
+      h('h3',{className:'km1-cal__title','aria-live':'polite'},title),
+      h('button',{type:'button',className:'km1-btn km1-btn--subtle km1-btn--icon','aria-label':'次の月',onClick:function(){shiftMonth(1,false);}},icon16('next'))),
+    h('table',{className:'km1-cal__grid',role:'grid','aria-label':(p.label?p.label+' ':'')+title,ref:grid,onKeyDown:onKey},
       h('thead',null,h('tr',null,[0,1,2,3,4,5,6].map(function(n){var w=(n+ws)%7;
-        return h('th',{key:n,scope:'col',abbr:WD[w]+'曜日',className:cx(w===0&&'f2-cal__sun',w===6&&'f2-cal__sat')},WD[w]);}))),
+        return h('th',{key:n,scope:'col',abbr:WD[w]+'曜日',className:cx(w===0&&'km1-cal__sun',w===6&&'km1-cal__sat')},WD[w]);}))),
       h('tbody',null,weeks.map(function(wk,wi){return h('tr',{key:wi},wk.map(function(dt,di){
         if(!dt)return h('td',{key:di,role:'gridcell'});
         var s=iso(dt),isSel=s===sIso,isT=s===tIso,isF=s===st[0],dis=out(dt),mk=marks[s];
         return h('td',{key:di,role:'gridcell','aria-selected':isSel?'true':'false'},
-          h('button',{type:'button',tabIndex:isF?0:-1,className:cx('f2-cal__day',isSel&&'f2-cal__day--selected',isT&&'f2-cal__day--today',dis&&'f2-cal__day--disabled'),
+          h('button',{type:'button',tabIndex:isF?0:-1,className:cx('km1-cal__day',isSel&&'km1-cal__day--selected',isT&&'km1-cal__day--today',dis&&'km1-cal__day--disabled'),
             'aria-current':isT?'date':undefined,'aria-disabled':dis?'true':undefined,
             'aria-label':(m+1)+'月'+dt.getDate()+'日（'+WD[dt.getDay()]+'）'+(isT?' 今日':'')+(mk?' 予定 '+mk+' 件':''),
             onClick:function(){if(dis)return;setFocus(dt);if(p.onChange)p.onChange(s);}},
-            h('span',{'aria-hidden':'true'},dt.getDate()),mk?h('span',{className:'f2-cal__mark','aria-hidden':'true'}):null));}));}))));
+            h('span',{'aria-hidden':'true'},dt.getDate()),mk?h('span',{className:'km1-cal__mark','aria-hidden':'true'}):null));}));}))));
 }
 function Timetable(p){
   var days=p.days||['月','火','水','木','金'],periods=p.periods||[],items=p.items||[],map={};
   items.forEach(function(it){map[it.day+'-'+it.period]=it;});
-  return h('div',{className:cx('f2-table-wrap','f2-tt-wrap',p.className),role:'region','aria-label':p.caption,tabIndex:0},
+  return h('div',{className:cx('km1-table-wrap','km1-tt-wrap',p.className),role:'region','aria-label':p.caption,tabIndex:0},
     // 1 日の列は 128px より狭くしない（5 字の授業名が 1 行に入る幅）。狭い画面では横に送る（表は WCAG 1.4.10 の 2 次元の例外）/ day columns never below 96px; scroll sideways on phones
-    h('table',{className:'f2-tt',style:{minWidth:104+days.length*128}},
-      h('caption',{className:p.hideCaption?'f2-sr':'f2-table__caption'},p.caption),
-      h('thead',null,h('tr',null,h('th',{scope:'col'},h('span',{className:'f2-sr'},'時限')),days.map(function(dn,i){
-        return h('th',{key:i,scope:'col',className:p.today===i?'f2-tt__today':undefined,'aria-current':p.today===i?'date':undefined},dn,p.today===i?h('span',{className:'f2-sr'},'（今日）'):null);}))),
+    h('table',{className:'km1-tt',style:{minWidth:104+days.length*128}},
+      h('caption',{className:p.hideCaption?'km1-sr':'km1-table__caption'},p.caption),
+      h('thead',null,h('tr',null,h('th',{scope:'col'},h('span',{className:'km1-sr'},'時限')),days.map(function(dn,i){
+        return h('th',{key:i,scope:'col',className:p.today===i?'km1-tt__today':undefined,'aria-current':p.today===i?'date':undefined},dn,p.today===i?h('span',{className:'km1-sr'},'（今日）'):null);}))),
       h('tbody',null,periods.map(function(pe,pi){return h('tr',{key:pi},
-        h('th',{scope:'row',className:'f2-tt__period'},h('span',{className:'f2-tt__plabel'},pe.label),pe.time?h('span',{className:'f2-tt__ptime'},pe.time):null),
+        h('th',{scope:'row',className:'km1-tt__period'},h('span',{className:'km1-tt__plabel'},pe.label),pe.time?h('span',{className:'km1-tt__ptime'},pe.time):null),
         days.map(function(dn,di){var it=map[di+'-'+pi];
-          if(!it)return h('td',{key:di,className:'f2-tt__cell'},h('span',{className:'f2-sr'},'空き'));
-          var body=[it.pattern?h('span',{key:'t',className:'f2-tt__ithead'},h(CategoryMark,{color:it.cat||'blue',pattern:it.pattern}),h('span',{className:'f2-tt__title'},it.title)):h('span',{key:'t',className:'f2-tt__title'},it.title),it.sub?h('span',{key:'s',className:'f2-tt__sub'},it.sub):null];
-          var style={'--f2-cat':'var(--cat-'+(it.cat||'blue')+')'};
-          return h('td',{key:di,className:'f2-tt__cell'},typeof p.onSelect==='function'
-            ?h('button',{type:'button',className:'f2-tt__item',style:style,onClick:function(){p.onSelect(it);}},body)
-            :h('div',{className:'f2-tt__item',style:style},body));}));}))));
+          if(!it)return h('td',{key:di,className:'km1-tt__cell'},h('span',{className:'km1-sr'},'空き'));
+          var body=[it.pattern?h('span',{key:'t',className:'km1-tt__ithead'},h(CategoryMark,{color:it.cat||'blue',pattern:it.pattern}),h('span',{className:'km1-tt__title'},it.title)):h('span',{key:'t',className:'km1-tt__title'},it.title),it.sub?h('span',{key:'s',className:'km1-tt__sub'},it.sub):null];
+          var style={'--km1-cat':'var(--cat-'+(it.cat||'blue')+')'};
+          return h('td',{key:di,className:'km1-tt__cell'},typeof p.onSelect==='function'
+            ?h('button',{type:'button',className:'km1-tt__item',style:style,onClick:function(){p.onSelect(it);}},body)
+            :h('div',{className:'km1-tt__item',style:style},body));}));}))));
 }
 function Tooltip(p){
   var st=React.useState(false),open=st[0],set=st[1],id=React.useRef(null),t=React.useRef(null);
@@ -385,49 +385,49 @@ function Tooltip(p){
   function hide(){clearTimeout(t.current);set(false);}
   React.useEffect(function(){return function(){clearTimeout(t.current);};},[]);
   var child=React.Children.only(p.children);
-  return h('span',{className:cx('f2-tip',p.className),onMouseEnter:show,onMouseLeave:hide,onFocus:function(){clearTimeout(t.current);set(true);},onBlur:hide,
+  return h('span',{className:cx('km1-tip',p.className),onMouseEnter:show,onMouseLeave:hide,onFocus:function(){clearTimeout(t.current);set(true);},onBlur:hide,
     onKeyDown:function(e){if(e.key==='Escape'&&open){e.stopPropagation();hide();}}},
     React.cloneElement(child,{'aria-describedby':id.current}),
-    h('span',{id:id.current,role:'tooltip',className:cx('f2-tip__bubble',p.position==='bottom'&&'f2-tip__bubble--bottom',p.align==='start'&&'f2-tip__bubble--start',p.align==='end'&&'f2-tip__bubble--end',open&&'f2-tip__bubble--open')},p.content));
+    h('span',{id:id.current,role:'tooltip',className:cx('km1-tip__bubble',p.position==='bottom'&&'km1-tip__bubble--bottom',p.align==='start'&&'km1-tip__bubble--start',p.align==='end'&&'km1-tip__bubble--end',open&&'km1-tip__bubble--open')},p.content));
 }
 function Pagination(p){
   var n=Math.max(1,p.count||1),cur=Math.min(n,Math.max(1,p.page||1)),list=[],i,lo=Math.max(2,cur-1),hi=Math.min(n-1,cur+1);
   if(n<=7){for(i=1;i<=n;i++)list.push(i);}
   else{list.push(1);if(lo>2)list.push('a');for(i=lo;i<=hi;i++)list.push(i);if(hi<n-1)list.push('b');list.push(n);}
   function go(x){if(x<1||x>n||x===cur)return;if(p.onChange)p.onChange(x);}
-  return h('nav',{className:cx('f2-pager',p.className),'aria-label':p.label||'ページ送り'},
-    h('button',{type:'button',className:cx('f2-btn f2-btn--subtle f2-btn--icon',cur===1&&'f2-btn--disabled'),'aria-label':'前のページ','aria-disabled':cur===1?'true':undefined,onClick:function(){go(cur-1);}},icon16('prev')),
-    h('ul',{className:'f2-pager__list'},list.map(function(x){
-      if(typeof x!=='number')return h('li',{key:x,className:'f2-pager__gap','aria-hidden':'true'},'…');
-      return h('li',{key:x},h('button',{type:'button',className:cx('f2-pager__page',x===cur&&'f2-pager__page--current'),'aria-current':x===cur?'page':undefined,
+  return h('nav',{className:cx('km1-pager',p.className),'aria-label':p.label||'ページ送り'},
+    h('button',{type:'button',className:cx('km1-btn km1-btn--subtle km1-btn--icon',cur===1&&'km1-btn--disabled'),'aria-label':'前のページ','aria-disabled':cur===1?'true':undefined,onClick:function(){go(cur-1);}},icon16('prev')),
+    h('ul',{className:'km1-pager__list'},list.map(function(x){
+      if(typeof x!=='number')return h('li',{key:x,className:'km1-pager__gap','aria-hidden':'true'},'…');
+      return h('li',{key:x},h('button',{type:'button',className:cx('km1-pager__page',x===cur&&'km1-pager__page--current'),'aria-current':x===cur?'page':undefined,
         'aria-label':x+' ページ'+(x===cur?'（現在）':''),onClick:function(){go(x);}},x));})),
-    h('span',{className:'f2-pager__status'},cur+' / '+n),
-    h('button',{type:'button',className:cx('f2-btn f2-btn--subtle f2-btn--icon',cur===n&&'f2-btn--disabled'),'aria-label':'次のページ','aria-disabled':cur===n?'true':undefined,onClick:function(){go(cur+1);}},icon16('next')));
+    h('span',{className:'km1-pager__status'},cur+' / '+n),
+    h('button',{type:'button',className:cx('km1-btn km1-btn--subtle km1-btn--icon',cur===n&&'km1-btn--disabled'),'aria-label':'次のページ','aria-disabled':cur===n?'true':undefined,onClick:function(){go(cur+1);}},icon16('next')));
 }
 function EmptyState(p){
-  return h('div',{className:cx('f2-empty',p.className)},
-    p.icon?h('div',{className:'f2-empty__icon','aria-hidden':'true'},p.icon):null,
-    h(p.headingLevel?'h'+p.headingLevel:'h3',{className:'f2-empty__title'},p.title),
-    p.children?h('p',{className:'f2-empty__body'},p.children):null,
-    p.action?h('div',{className:'f2-empty__action'},p.action):null);
+  return h('div',{className:cx('km1-empty',p.className)},
+    p.icon?h('div',{className:'km1-empty__icon','aria-hidden':'true'},p.icon):null,
+    h(p.headingLevel?'h'+p.headingLevel:'h3',{className:'km1-empty__title'},p.title),
+    p.children?h('p',{className:'km1-empty__body'},p.children):null,
+    p.action?h('div',{className:'km1-empty__action'},p.action):null);
 }
 
 var I20={search:'M8.5 3a5.5 5.5 0 0 1 4.23 9.02l4.12 4.13a.5.5 0 0 1-.63.76l-.07-.06-4.13-4.12A5.5 5.5 0 1 1 8.5 3Zm0 1a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z',upload:'M15 3a.5.5 0 0 0 .09-.99H4a.5.5 0 0 0-.09.98L4 3h11ZM9.5 18a.5.5 0 0 0 .5-.41V5.7l3.64 3.65c.17.18.44.2.64.06l.07-.06a.5.5 0 0 0 .06-.63l-.06-.07-4.5-4.5A.5.5 0 0 0 9.6 4h-.1a.5.5 0 0 0-.4.19L4.64 8.65a.5.5 0 0 0 .64.76l.07-.06L9 5.71V17.5c0 .28.22.5.5.5Z',doc:'M6 2a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V7.41c0-.4-.16-.78-.44-1.06l-3.91-3.91A1.5 1.5 0 0 0 10.59 2H6ZM5 4a1 1 0 0 1 1-1h4v3.5c0 .83.67 1.5 1.5 1.5H15v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4Zm9.8 3h-3.3a.5.5 0 0 1-.5-.5V3.2L14.8 7Z'};
-function icon20(k,cls){var n={doc:'document',grip:'drag'}[k]||k;if(KB[n]&&ICON_STYLE==='km1')return h(Icon,{name:n,size:20,className:cx('f2-icon--inherit',cls)});return h('svg',{className:cls,width:20,height:20,viewBox:'0 0 20 20','aria-hidden':'true',focusable:'false'},h('path',{d:I20[k],fill:'currentColor'}));}
-function fieldTop(id,p){return [p.label?h('label',{key:'l',className:cx('f2-label',p.hideLabel&&'f2-sr'),htmlFor:id},p.label,p.required?h('span',{className:'f2-req','aria-hidden':'true'},' ※必須'):null):null,
-  p.hint?h('span',{key:'h',id:id+'-hint',className:'f2-hint'},p.hint):null];}
-function fieldErr(id,p){return p.error?h('span',{id:id+'-error',className:'f2-hint f2-hint--error'},p.error):null;}
+function icon20(k,cls){var n={doc:'document',grip:'drag'}[k]||k;if(KB[n]&&ICON_STYLE==='km1')return h(Icon,{name:n,size:20,className:cx('km1-icon--inherit',cls)});return h('svg',{className:cls,width:20,height:20,viewBox:'0 0 20 20','aria-hidden':'true',focusable:'false'},h('path',{d:I20[k],fill:'currentColor'}));}
+function fieldTop(id,p){return [p.label?h('label',{key:'l',className:cx('km1-label',p.hideLabel&&'km1-sr'),htmlFor:id},p.label,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null):null,
+  p.hint?h('span',{key:'h',id:id+'-hint',className:'km1-hint'},p.hint):null];}
+function fieldErr(id,p){return p.error?h('span',{id:id+'-error',className:'km1-hint km1-hint--error'},p.error):null;}
 function SearchBox(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('search');
   var id=idRef.current,ctl=p.value!=null,st=React.useState(p.defaultValue||''),v=ctl?p.value:st[0],inp=React.useRef(null);
   function set(x,e){if(!ctl)st[1](x);if(p.onChange)p.onChange(x,e);}
-  return h('div',{className:cx('f2-field',p.className)},fieldTop(id,p),
-    h('div',{className:'f2-search',role:'search'},
-      icon20('search','f2-search__icon'),
-      h('input',{id:id,ref:inp,type:'search',className:'f2-input f2-search__input',value:v,placeholder:p.placeholder,'aria-describedby':describedBy(id,p.hint,p.error),
+  return h('div',{className:cx('km1-field',p.className)},fieldTop(id,p),
+    h('div',{className:'km1-search',role:'search'},
+      icon20('search','km1-search__icon'),
+      h('input',{id:id,ref:inp,type:'search',className:'km1-input km1-search__input',value:v,placeholder:p.placeholder,'aria-describedby':describedBy(id,p.hint,p.error),
         onChange:function(e){set(e.target.value,e);},
         onKeyDown:function(e){if(e.key==='Enter'&&p.onSearch){e.preventDefault();p.onSearch(v);}if(e.key==='Escape'&&v){e.preventDefault();set('',e);}}}),
-      v?h('button',{type:'button',className:'f2-search__clear','aria-label':'検索語を消す',onClick:function(e){set('',e);if(inp.current)inp.current.focus();}},icon16('dismiss')):null),
+      v?h('button',{type:'button',className:'km1-search__clear','aria-label':'検索語を消す',onClick:function(e){set('',e);if(inp.current)inp.current.focus();}},icon16('dismiss')):null),
     fieldErr(id,p));
 }
 function Combobox(p){
@@ -450,35 +450,35 @@ function Combobox(p){
     else if(e.key==='End'&&open[0]){e.preventDefault();act[1](n-1);}
     else if(e.key==='Tab'){close(true);}}
   var lid=id+'-list',desc=describedBy(id,p.hint,p.error);
-  return h('div',{className:cx('f2-field',p.className),ref:wrap},fieldTop(id,p),
-    h('div',{className:'f2-combo'},
-      h('input',{id:id,type:'text',className:'f2-input f2-combo__input',role:'combobox','aria-autocomplete':'list','aria-expanded':open[0]?'true':'false','aria-controls':lid,
+  return h('div',{className:cx('km1-field',p.className),ref:wrap},fieldTop(id,p),
+    h('div',{className:'km1-combo'},
+      h('input',{id:id,type:'text',className:'km1-input km1-combo__input',role:'combobox','aria-autocomplete':'list','aria-expanded':open[0]?'true':'false','aria-controls':lid,
         'aria-activedescendant':open[0]&&act[0]>=0&&f[act[0]]?lid+'-'+opts.indexOf(f[act[0]]):undefined,'aria-describedby':desc,'aria-invalid':p.error?'true':undefined,'aria-required':p.required?'true':undefined,
         value:q[0],placeholder:p.placeholder,disabled:p.disabled,autoComplete:'off',
         onChange:function(e){q[1](e.target.value);typed[1](true);open[1](true);act[1](e.target.value?0:-1);},onKeyDown:key,
         onClick:function(){if(!open[0]){open[1](true);}}}),
-      h('button',{type:'button',className:'f2-combo__toggle',tabIndex:-1,'aria-label':'候補を表示','aria-hidden':'true',disabled:p.disabled,
+      h('button',{type:'button',className:'km1-combo__toggle',tabIndex:-1,'aria-label':'候補を表示','aria-hidden':'true',disabled:p.disabled,
         onClick:function(){if(open[0])close(true);else{open[1](true);}var i=document.getElementById(id);if(i)i.focus();}},icon16('chevron')),
-      h('ul',{id:lid,ref:list,role:'listbox','aria-label':p.label,className:cx('f2-combo__list',!open[0]&&'f2-combo__list--closed')},
+      h('ul',{id:lid,ref:list,role:'listbox','aria-label':p.label,className:cx('km1-combo__list',!open[0]&&'km1-combo__list--closed')},
         open[0]?(f.length?f.map(function(o,i){var isSel=sel&&o.value===sel.value;
           return h('li',{key:o.value,id:lid+'-'+opts.indexOf(o),role:'option','aria-selected':isSel?'true':'false','aria-disabled':o.disabled?'true':undefined,
-            className:cx('f2-combo__opt',i===act[0]&&'f2-combo__opt--active',isSel&&'f2-combo__opt--selected',o.disabled&&'f2-combo__opt--disabled'),
+            className:cx('km1-combo__opt',i===act[0]&&'km1-combo__opt--active',isSel&&'km1-combo__opt--selected',o.disabled&&'km1-combo__opt--disabled'),
             onMouseDown:function(e){e.preventDefault();},onClick:function(){pick(o);}},
-            h('span',{className:'f2-combo__check','aria-hidden':'true'},isSel?icon16('check'):null),o.label);})
-          :[h('li',{key:'none',className:'f2-combo__empty',role:'option','aria-disabled':'true','aria-selected':'false'},p.emptyText||'一致する候補がありません')]):null)),
-    h('span',{className:'f2-sr',role:'status','aria-live':'polite'},open[0]&&typed[0]?f.length+' 件の候補':''),
+            h('span',{className:'km1-combo__check','aria-hidden':'true'},isSel?icon16('check'):null),o.label);})
+          :[h('li',{key:'none',className:'km1-combo__empty',role:'option','aria-disabled':'true','aria-selected':'false'},p.emptyText||'一致する候補がありません')]):null)),
+    h('span',{className:'km1-sr',role:'status','aria-live':'polite'},open[0]&&typed[0]?f.length+' 件の候補':''),
     fieldErr(id,p));
 }
 function Slider(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('slider');
   var id=idRef.current,min=p.min==null?0:p.min,max=p.max==null?100:p.max,ctl=p.value!=null,st=React.useState(p.defaultValue!=null?p.defaultValue:min),v=ctl?p.value:st[0];
   var vt=p.valueText?p.valueText(v):String(v)+(p.unit||''),pct=(v-min)/(max-min)*100;
-  return h('div',{className:cx('f2-field','f2-slider',p.className)},
-    h('div',{className:'f2-slider__head'},h('label',{className:'f2-label',htmlFor:id},p.label),h('output',{htmlFor:id,className:'f2-slider__value'},vt)),
-    p.hint?h('span',{id:id+'-hint',className:'f2-hint'},p.hint):null,
-    h('input',{id:id,type:'range',className:'f2-slider__input',min:min,max:max,step:p.step||1,value:v,disabled:p.disabled,'aria-valuetext':vt,'aria-describedby':p.hint?id+'-hint':undefined,
-      style:{'--f2-fill':pct+'%'},onChange:function(e){var x=Number(e.target.value);if(!ctl)st[1](x);if(p.onChange)p.onChange(x,e);}}),
-    p.marks?h('div',{className:'f2-slider__marks','aria-hidden':'true'},h('span',null,p.marks[0]),h('span',null,p.marks[1])):null);
+  return h('div',{className:cx('km1-field','km1-slider',p.className)},
+    h('div',{className:'km1-slider__head'},h('label',{className:'km1-label',htmlFor:id},p.label),h('output',{htmlFor:id,className:'km1-slider__value'},vt)),
+    p.hint?h('span',{id:id+'-hint',className:'km1-hint'},p.hint):null,
+    h('input',{id:id,type:'range',className:'km1-slider__input',min:min,max:max,step:p.step||1,value:v,disabled:p.disabled,'aria-valuetext':vt,'aria-describedby':p.hint?id+'-hint':undefined,
+      style:{'--km1-fill':pct+'%'},onChange:function(e){var x=Number(e.target.value);if(!ctl)st[1](x);if(p.onChange)p.onChange(x,e);}}),
+    p.marks?h('div',{className:'km1-slider__marks','aria-hidden':'true'},h('span',null,p.marks[0]),h('span',null,p.marks[1])):null);
 }
 function SpinButton(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('spin');
@@ -488,10 +488,10 @@ function SpinButton(p){
   function set(x,e){x=clamp(x);if(!ctl)st[1](x);txt[1](String(x));if(p.onChange)p.onChange(x,e);}
   var bad=txt[0]!==''&&isNaN(Number(txt[0].replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);})));
   var err=p.error||(bad?'数字で入力してください。':null);
-  return h('div',{className:cx('f2-field',p.className)},fieldTop(id,p),
-    h('div',{className:'f2-spin'},
-      h('button',{type:'button',className:'f2-spin__btn','aria-label':'1 つ減らす','aria-controls':id,tabIndex:-1,disabled:p.disabled||(min!=null&&v<=min),onClick:function(e){set(v-step,e);}},icon16('sub')),
-      h('input',{id:id,type:'text',inputMode:'decimal',role:'spinbutton',className:'f2-input f2-spin__input','aria-valuenow':v,'aria-valuemin':min,'aria-valuemax':max,
+  return h('div',{className:cx('km1-field',p.className)},fieldTop(id,p),
+    h('div',{className:'km1-spin'},
+      h('button',{type:'button',className:'km1-spin__btn','aria-label':'1 つ減らす','aria-controls':id,tabIndex:-1,disabled:p.disabled||(min!=null&&v<=min),onClick:function(e){set(v-step,e);}},icon16('sub')),
+      h('input',{id:id,type:'text',inputMode:'decimal',role:'spinbutton',className:'km1-input km1-spin__input','aria-valuenow':v,'aria-valuemin':min,'aria-valuemax':max,
         'aria-valuetext':String(v)+(p.unit||''),'aria-invalid':err?'true':undefined,'aria-describedby':[p.hint?id+'-hint':null,err?id+'-error':null,p.unit?id+'-unit':null].filter(Boolean).join(' ')||undefined,
         value:txt[0],disabled:p.disabled,
         onChange:function(e){txt[1](e.target.value);},
@@ -499,44 +499,44 @@ function SpinButton(p){
         onKeyDown:function(e){if(e.key==='ArrowUp'){e.preventDefault();set(v+step,e);}else if(e.key==='ArrowDown'){e.preventDefault();set(v-step,e);}
           else if(e.key==='PageUp'){e.preventDefault();set(v+step*10,e);}else if(e.key==='PageDown'){e.preventDefault();set(v-step*10,e);}
           else if(e.key==='Home'&&min!=null){e.preventDefault();set(min,e);}else if(e.key==='End'&&max!=null){e.preventDefault();set(max,e);}}}),
-      p.unit?h('span',{id:id+'-unit',className:'f2-spin__unit'},p.unit):null,
-      h('button',{type:'button',className:'f2-spin__btn','aria-label':'1 つ増やす','aria-controls':id,tabIndex:-1,disabled:p.disabled||(max!=null&&v>=max),onClick:function(e){set(v+step,e);}},icon16('add'))),
-    err?h('span',{id:id+'-error',className:'f2-hint f2-hint--error'},err):null);
+      p.unit?h('span',{id:id+'-unit',className:'km1-spin__unit'},p.unit):null,
+      h('button',{type:'button',className:'km1-spin__btn','aria-label':'1 つ増やす','aria-controls':id,tabIndex:-1,disabled:p.disabled||(max!=null&&v>=max),onClick:function(e){set(v+step,e);}},icon16('add'))),
+    err?h('span',{id:id+'-error',className:'km1-hint km1-hint--error'},err):null);
 }
 function Accordion(p){
   var base=React.useRef(null); if(!base.current) base.current=nextId('acc');
   var items=p.items||[],st=React.useState(p.defaultOpen||[]),open=st[0],H='h'+(p.headingLevel||3);
   function tog(v){var o=open.indexOf(v)>=0;var n=o?open.filter(function(x){return x!==v;}):(p.multiple===false?[v]:open.concat([v]));st[1](n);if(p.onChange)p.onChange(n);}
-  return h('div',{className:cx('f2-acc',p.className)},items.map(function(it){var o=open.indexOf(it.value)>=0,bid=base.current+'-b-'+it.value,pid=base.current+'-p-'+it.value;
-    return h('div',{key:it.value,className:cx('f2-acc__item',o&&'f2-acc__item--open')},
-      h(H,{className:'f2-acc__heading'},h('button',{type:'button',id:bid,className:'f2-acc__btn','aria-expanded':o?'true':'false','aria-controls':pid,onClick:function(){tog(it.value);}},
-        h('span',{className:'f2-acc__chev','aria-hidden':'true'},icon16('right')),h('span',{className:'f2-acc__title'},it.title),it.meta?h('span',{className:'f2-acc__meta'},it.meta):null)),
-      h('div',{id:pid,role:'region','aria-labelledby':bid,className:'f2-acc__panel',hidden:!o},it.content));}));
+  return h('div',{className:cx('km1-acc',p.className)},items.map(function(it){var o=open.indexOf(it.value)>=0,bid=base.current+'-b-'+it.value,pid=base.current+'-p-'+it.value;
+    return h('div',{key:it.value,className:cx('km1-acc__item',o&&'km1-acc__item--open')},
+      h(H,{className:'km1-acc__heading'},h('button',{type:'button',id:bid,className:'km1-acc__btn','aria-expanded':o?'true':'false','aria-controls':pid,onClick:function(){tog(it.value);}},
+        h('span',{className:'km1-acc__chev','aria-hidden':'true'},icon16('right')),h('span',{className:'km1-acc__title'},it.title),it.meta?h('span',{className:'km1-acc__meta'},it.meta):null)),
+      h('div',{id:pid,role:'region','aria-labelledby':bid,className:'km1-acc__panel',hidden:!o},it.content));}));
 }
 function Drawer(p){
   var ref=React.useRef(null),tid=React.useRef(null); if(!tid.current) tid.current=nextId('drawer-title');
   React.useEffect(function(){var d=ref.current;if(!d)return;if(p.open&&!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','');keepSafeFocus(d);}if(!p.open&&d.open){if(d.close)d.close();else d.removeAttribute('open');}},[p.open]);
-  return h('dialog',{ref:ref,className:cx('f2-drawer',p.position==='start'&&'f2-drawer--start',p.className),'aria-labelledby':tid.current,
+  return h('dialog',{ref:ref,className:cx('km1-drawer',p.position==='start'&&'km1-drawer--start',p.className),'aria-labelledby':tid.current,
       onCancel:function(e){e.preventDefault();if(p.onClose)p.onClose();},onClick:function(e){if(e.target===ref.current&&p.onClose)p.onClose();}},
-    h('div',{className:'f2-drawer__head'},h('h2',{id:tid.current,className:'f2-drawer__title'},p.title),
-      h('button',{type:'button',className:'f2-alert__close f2-drawer__close','aria-label':'閉じる',title:'閉じる',onClick:function(){if(p.onClose)p.onClose();}},icon16('dismiss'))),
-    h('div',{className:'f2-drawer__body'},p.children),
-    p.actions?h(ActionRow,{className:'f2-drawer__actions'},p.actions):null);
+    h('div',{className:'km1-drawer__head'},h('h2',{id:tid.current,className:'km1-drawer__title'},p.title),
+      h('button',{type:'button',className:'km1-alert__close km1-drawer__close','aria-label':'閉じる',title:'閉じる',onClick:function(){if(p.onClose)p.onClose();}},icon16('dismiss'))),
+    h('div',{className:'km1-drawer__body'},p.children),
+    p.actions?h(ActionRow,{className:'km1-drawer__actions'},p.actions):null);
 }
 function Breadcrumb(p){
   var items=p.items||[];
-  return h('nav',{className:cx('f2-crumb',p.className),'aria-label':p.label||'パンくずリスト'},h('ol',{className:'f2-crumb__list'},items.map(function(it,i){var last=i===items.length-1;
-    return h('li',{key:i,className:cx('f2-crumb__item',!last&&i>0&&i<items.length-2&&'f2-crumb__item--mid')},
-      last?h('span',{className:'f2-crumb__current','aria-current':'page'},it.label):h('a',{className:'f2-crumb__link',href:it.href||'#',onClick:it.onClick},it.label),
-      last?null:h('span',{className:'f2-crumb__sep','aria-hidden':'true'},icon16('right')));})));
+  return h('nav',{className:cx('km1-crumb',p.className),'aria-label':p.label||'パンくずリスト'},h('ol',{className:'km1-crumb__list'},items.map(function(it,i){var last=i===items.length-1;
+    return h('li',{key:i,className:cx('km1-crumb__item',!last&&i>0&&i<items.length-2&&'km1-crumb__item--mid')},
+      last?h('span',{className:'km1-crumb__current','aria-current':'page'},it.label):h('a',{className:'km1-crumb__link',href:it.href||'#',onClick:it.onClick},it.label),
+      last?null:h('span',{className:'km1-crumb__sep','aria-hidden':'true'},icon16('right')));})));
 }
 function Skeleton(p){
   var lines=p.lines||3,shape=p.shape||'text';
-  return h('div',{className:cx('f2-skel',p.className),role:'status','aria-live':'polite','aria-busy':'true'},h('span',{className:'f2-sr'},p.label||'読み込み中'),
-    h('div',{className:'f2-skel__body','aria-hidden':'true'},
-      shape==='card'?[h('div',{key:'a',className:'f2-skel__block f2-skel__block--media'}),h('div',{key:'b',className:'f2-skel__line',style:{width:'60%'}}),h('div',{key:'c',className:'f2-skel__line',style:{width:'90%'}})]
-      :shape==='list'?Array.apply(null,{length:lines}).map(function(_,i){return h('div',{key:i,className:'f2-skel__row'},h('div',{className:'f2-skel__circle'}),h('div',{className:'f2-skel__line',style:{width:(80-i*12%40)+'%'}}));})
-      :Array.apply(null,{length:lines}).map(function(_,i){return h('div',{key:i,className:'f2-skel__line',style:{width:i===lines-1?'60%':'100%'}});})));
+  return h('div',{className:cx('km1-skel',p.className),role:'status','aria-live':'polite','aria-busy':'true'},h('span',{className:'km1-sr'},p.label||'読み込み中'),
+    h('div',{className:'km1-skel__body','aria-hidden':'true'},
+      shape==='card'?[h('div',{key:'a',className:'km1-skel__block km1-skel__block--media'}),h('div',{key:'b',className:'km1-skel__line',style:{width:'60%'}}),h('div',{key:'c',className:'km1-skel__line',style:{width:'90%'}})]
+      :shape==='list'?Array.apply(null,{length:lines}).map(function(_,i){return h('div',{key:i,className:'km1-skel__row'},h('div',{className:'km1-skel__circle'}),h('div',{className:'km1-skel__line',style:{width:(80-i*12%40)+'%'}}));})
+      :Array.apply(null,{length:lines}).map(function(_,i){return h('div',{key:i,className:'km1-skel__line',style:{width:i===lines-1?'60%':'100%'}});})));
 }
 function fmtSize(b){return b<1024?b+' B':b<1048576?(Math.round(b/102.4)/10)+' KB':(Math.round(b/104857.6)/10)+' MB';}
 function FileUpload(p){
@@ -545,19 +545,19 @@ function FileUpload(p){
   function add(list){var a=Array.prototype.slice.call(list||[]);var n=p.multiple?files.concat(a):a.slice(0,1);if(!p.files)st[1](n);if(p.onChange)p.onChange(n);}
   function rm(i){var n=files.filter(function(_,k){return k!==i;});if(!p.files)st[1](n);if(p.onChange)p.onChange(n);}
   var desc=[p.hint?id+'-hint':null,p.error?id+'-error':null].filter(Boolean).join(' ')||undefined;
-  return h('div',{className:cx('f2-field',p.className)},
-    h('span',{className:'f2-label',id:id+'-label'},p.label,p.required?h('span',{className:'f2-req','aria-hidden':'true'},' ※必須'):null),
-    p.hint?h('span',{id:id+'-hint',className:'f2-hint'},p.hint):null,
-    h('div',{className:cx('f2-drop',drag[0]&&'f2-drop--over',p.error&&'f2-drop--error'),
+  return h('div',{className:cx('km1-field',p.className)},
+    h('span',{className:'km1-label',id:id+'-label'},p.label,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null),
+    p.hint?h('span',{id:id+'-hint',className:'km1-hint'},p.hint):null,
+    h('div',{className:cx('km1-drop',drag[0]&&'km1-drop--over',p.error&&'km1-drop--error'),
         onDragOver:function(e){e.preventDefault();drag[1](true);},onDragLeave:function(){drag[1](false);},onDrop:function(e){e.preventDefault();drag[1](false);add(e.dataTransfer.files);}},
-      icon20('upload','f2-drop__icon'),
-      h('span',{className:'f2-drop__text'},'ここにファイルをドラッグするか、'),
-      h('label',{htmlFor:id,className:'f2-btn f2-btn--secondary f2-drop__btn'},'ファイルを選ぶ'),
-      h('input',{id:id,ref:inp,type:'file',className:'f2-sr f2-drop__input',accept:p.accept,multiple:p.multiple,'aria-labelledby':id+'-label','aria-describedby':desc,required:p.required,
+      icon20('upload','km1-drop__icon'),
+      h('span',{className:'km1-drop__text'},'ここにファイルをドラッグするか、'),
+      h('label',{htmlFor:id,className:'km1-btn km1-btn--secondary km1-drop__btn'},'ファイルを選ぶ'),
+      h('input',{id:id,ref:inp,type:'file',className:'km1-sr km1-drop__input',accept:p.accept,multiple:p.multiple,'aria-labelledby':id+'-label','aria-describedby':desc,required:p.required,
         onChange:function(e){add(e.target.files);e.target.value='';}})),
-    files.length?h('ul',{className:'f2-files','aria-label':'選んだファイル'},files.map(function(f,i){
-      return h('li',{key:i,className:'f2-files__item'},icon20('doc','f2-files__icon'),h('span',{className:'f2-files__name'},f.name),h('span',{className:'f2-files__size'},fmtSize(f.size||0)),
-        h('button',{type:'button',className:'f2-alert__close','aria-label':f.name+' を外す',onClick:function(){rm(i);}},icon16('dismiss')));})):null,
+    files.length?h('ul',{className:'km1-files','aria-label':'選んだファイル'},files.map(function(f,i){
+      return h('li',{key:i,className:'km1-files__item'},icon20('doc','km1-files__icon'),h('span',{className:'km1-files__name'},f.name),h('span',{className:'km1-files__size'},fmtSize(f.size||0)),
+        h('button',{type:'button',className:'km1-alert__close','aria-label':f.name+' を外す',onClick:function(){rm(i);}},icon16('dismiss')));})):null,
     fieldErr(id,p));
 }
 var AV=['blue','teal','purple','pumpkin','cranberry','green','grape','dark-orange','cornflower','brown'];
@@ -565,8 +565,8 @@ function Avatar(p){
   var name=p.name||'',s=p.size||'md',init=(p.initials||(/^[\x00-\x7F]/.test(name)?name.split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase():name.replace(/\s/g,'').slice(0,1)));
   var hsh=0;for(var i=0;i<name.length;i++)hsh=(hsh*31+name.charCodeAt(i))%997;
   var c=p.color||AV[hsh%AV.length];
-  return h('span',{className:cx('f2-avatar','f2-avatar--'+s,p.className),role:'img','aria-label':p.decorative?undefined:name,'aria-hidden':p.decorative?'true':undefined,style:{'--f2-cat':'var(--cat-'+c+')'}},
-    p.src?h('img',{src:p.src,alt:'',className:'f2-avatar__img'}):h('span',{className:'f2-avatar__initials','aria-hidden':'true'},init));
+  return h('span',{className:cx('km1-avatar','km1-avatar--'+s,p.className),role:'img','aria-label':p.decorative?undefined:name,'aria-hidden':p.decorative?'true':undefined,style:{'--km1-cat':'var(--cat-'+c+')'}},
+    p.src?h('img',{src:p.src,alt:'',className:'km1-avatar__img'}):h('span',{className:'km1-avatar__initials','aria-hidden':'true'},init));
 }
 
 function hm(s){var m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):null;}
@@ -586,30 +586,30 @@ function TimeGrid(p){
   function dayLabel(i){return days[i]?days[i].label:'';}
   // 名前は見えている文字の順（題名・時刻・補足）のあとに日付（WCAG 2.5.3）/ visible text in order, then the day
   function evLabel(e){var timed=e.kind!=='deadline'&&!e.allDay,vis=e.title+(timed?' '+e.start+'〜'+e.end:'')+(e.sub?' '+e.sub:'');return vis+'、'+dayLabel(e.day)+(e.allDay?' 終日':e.kind==='deadline'?' '+e.start+' 締め切り':'');}
-  function body(e){return [e.kind==='deadline'?icon16('flag','f2-tg__flag'):null,e.pattern?h('span',{key:'t',className:'f2-tg__evhead'},h(CategoryMark,{color:e.cat||'blue',pattern:e.pattern}),h('span',{className:'f2-tg__title'},e.title)):h('span',{key:'t',className:'f2-tg__title'},e.title),
-    e.kind!=='deadline'&&!e.allDay?[' ',h('span',{key:'m',className:'f2-tg__time'},e.start+'〜'+e.end)]:null,e.sub?[' ',h('span',{key:'s',className:'f2-tg__sub'},e.sub)]:null];}  // 空白で区切り、文字としてつながらないように / spaces keep words apart in the text
-  function item(e,style,cls){var a={className:cx('f2-tg__ev',e.kind==='deadline'&&'f2-tg__ev--deadline',e.tentative&&'f2-tg__ev--tentative',cls),style:Object.assign({'--f2-cat':'var(--cat-'+(e.cat||'blue')+')'},style),'aria-label':evLabel(e)};
+  function body(e){return [e.kind==='deadline'?icon16('flag','km1-tg__flag'):null,e.pattern?h('span',{key:'t',className:'km1-tg__evhead'},h(CategoryMark,{color:e.cat||'blue',pattern:e.pattern}),h('span',{className:'km1-tg__title'},e.title)):h('span',{key:'t',className:'km1-tg__title'},e.title),
+    e.kind!=='deadline'&&!e.allDay?[' ',h('span',{key:'m',className:'km1-tg__time'},e.start+'〜'+e.end)]:null,e.sub?[' ',h('span',{key:'s',className:'km1-tg__sub'},e.sub)]:null];}  // 空白で区切り、文字としてつながらないように / spaces keep words apart in the text
+  function item(e,style,cls){var a={className:cx('km1-tg__ev',e.kind==='deadline'&&'km1-tg__ev--deadline',e.tentative&&'km1-tg__ev--tentative',cls),style:Object.assign({'--km1-cat':'var(--cat-'+(e.cat||'blue')+')'},style),'aria-label':evLabel(e)};
     return typeof p.onSelect==='function'?h('button',Object.assign({key:e._i,type:'button',onClick:function(){p.onSelect(e);}},a),body(e)):h('div',Object.assign({key:e._i,role:'listitem'},a),body(e));}
   var hours=[];for(var k=sh;k<eh;k++)hours.push(k);
   var total=(eh-sh)*60*ppm;
-  return h('section',{className:cx('f2-tg',days.length===1&&'f2-tg--day',p.className),'aria-label':p.label,style:{'--f2-cols':days.length,'--f2-tg-half':(hh/2)+'px','--f2-tg-height':p.height?p.height+'px':undefined}},
-    h('div',{className:'f2-tg__scroll'},
-      h('div',{className:'f2-tg__inner'},
-        h('div',{className:'f2-tg__head','aria-hidden':'true'},h('div',{className:'f2-tg__corner'}),days.map(function(dd,i){return h('div',{key:i,className:cx('f2-tg__dayhead',i===nowDay&&'f2-tg__dayhead--today')},dd.label);})),
-        allDay.length?h('div',{className:'f2-tg__allday'},h('div',{className:'f2-tg__alllabel','aria-hidden':'true'},'終日'),days.map(function(dd,i){
+  return h('section',{className:cx('km1-tg',days.length===1&&'km1-tg--day',p.className),'aria-label':p.label,style:{'--km1-cols':days.length,'--km1-tg-half':(hh/2)+'px','--km1-tg-height':p.height?p.height+'px':undefined}},
+    h('div',{className:'km1-tg__scroll'},
+      h('div',{className:'km1-tg__inner'},
+        h('div',{className:'km1-tg__head','aria-hidden':'true'},h('div',{className:'km1-tg__corner'}),days.map(function(dd,i){return h('div',{key:i,className:cx('km1-tg__dayhead',i===nowDay&&'km1-tg__dayhead--today')},dd.label);})),
+        allDay.length?h('div',{className:'km1-tg__allday'},h('div',{className:'km1-tg__alllabel','aria-hidden':'true'},'終日'),days.map(function(dd,i){
           var list=allDay.filter(function(e){return e.day===i;});
-          return h('div',{key:i,className:'f2-tg__allcell',role:typeof p.onSelect==='function'?'group':'list','aria-label':dd.label+' 終日'},list.map(function(e){return item(e,{},'f2-tg__ev--allday');}));})):null,
-        h('div',{className:'f2-tg__grid',style:{height:total+'px'}},
-          h('div',{className:'f2-tg__hours','aria-hidden':'true'},hours.map(function(k){return h('div',{key:k,className:'f2-tg__hour',style:{top:((k-sh)*hh)+'px'}},k+':00');})),
+          return h('div',{key:i,className:'km1-tg__allcell',role:typeof p.onSelect==='function'?'group':'list','aria-label':dd.label+' 終日'},list.map(function(e){return item(e,{},'km1-tg__ev--allday');}));})):null,
+        h('div',{className:'km1-tg__grid',style:{height:total+'px'}},
+          h('div',{className:'km1-tg__hours','aria-hidden':'true'},hours.map(function(k){return h('div',{key:k,className:'km1-tg__hour',style:{top:((k-sh)*hh)+'px'}},k+':00');})),
           days.map(function(dd,i){
             // 締め切りは見えている高さ（24px）を時間の幅として、ほかの予定と同じ列分けに入れる。上に重ねると、下の予定が押せず読めない（D40）
             // Deadlines take their visible 24px as a time span and join the same column split; overlaying hides and blocks the event below
             var half=12/ppm,list=layoutDay(timed.filter(function(e){return e.day===i;}).map(function(e){var s=hm(e.start);if(e.kind==='deadline')return Object.assign(e,{_mark:s,_s:s-half,_e:s+half});var en=hm(e.end);return Object.assign(e,{_s:Math.max(s,sh*60),_e:Math.min(Math.max(en,s+1),eh*60)});}).filter(function(e){return e.kind==='deadline'?(e._mark>=sh*60&&e._mark<eh*60):(e._e>sh*60&&e._s<eh*60);}));
-            return h('div',{key:i,className:'f2-tg__col',role:typeof p.onSelect==='function'?'group':'list','aria-label':dd.label+(i===nowDay?'（今日）':'')},
+            return h('div',{key:i,className:'km1-tg__col',role:typeof p.onSelect==='function'?'group':'list','aria-label':dd.label+(i===nowDay?'（今日）':'')},
               list
                 .sort(function(a,b){return a._s-b._s;}).map(function(e){var top=e.kind==='deadline'?(e._mark-sh*60)*ppm-12:(e._s-sh*60)*ppm,ht=Math.max((e._e-e._s)*ppm,20);
                 return item(e,{top:top+'px',height:(e.kind==='deadline'?24:ht)+'px',left:'calc('+(e._col/e._cols*100)+'% + 2px)',width:'calc('+(100/e._cols)+'% - 4px)'});}),
-              i===nowDay&&nowMin!=null&&nowMin>=sh*60&&nowMin<=eh*60?h('div',{className:'f2-tg__now',style:{top:((nowMin-sh*60)*ppm)+'px'},role:'img','aria-label':'現在 '+fmtHm(nowMin)}):null);})))));
+              i===nowDay&&nowMin!=null&&nowMin>=sh*60&&nowMin<=eh*60?h('div',{className:'km1-tg__now',style:{top:((nowMin-sh*60)*ppm)+'px'},role:'img','aria-label':'現在 '+fmtHm(nowMin)}):null);})))));
 }
 
 I20.grip='M7 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm0 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm1 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm5-11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm1 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-1 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z';I20.more='M6.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Zm5 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0ZM15 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z';
@@ -621,15 +621,15 @@ function Toolbar(p){
   function key(e){var k=btns.indexOf(Number(e.currentTarget.getAttribute('data-i')));
     if(e.key==='ArrowRight'){e.preventDefault();move(k+1);}else if(e.key==='ArrowLeft'){e.preventDefault();move(k-1);}
     else if(e.key==='Home'){e.preventDefault();move(0);}else if(e.key==='End'){e.preventDefault();move(btns.length-1);}}
-  return h('div',{className:cx('f2-toolbar',p.className),role:'toolbar','aria-label':p.label},
+  return h('div',{className:cx('km1-toolbar',p.className),role:'toolbar','aria-label':p.label},
     items.map(function(it,i){
-      if(it.separator)return h('span',{key:i,className:cx('f2-toolbar__sep',it.priority==='low'&&'f2-toolbar__low'),role:'separator','aria-orientation':'vertical'});
+      if(it.separator)return h('span',{key:i,className:cx('km1-toolbar__sep',it.priority==='low'&&'km1-toolbar__low'),role:'separator','aria-orientation':'vertical'});
       var isToggle=it.pressed!=null;
       return h('button',{key:i,type:'button','data-i':i,ref:function(el){refs.current[i]=el;},tabIndex:btns[cur]===i?0:-1,
-        className:cx('f2-toolbar__btn',it.iconOnly&&'f2-toolbar__btn--icon',isToggle&&it.pressed&&'f2-toolbar__btn--pressed',it.priority==='low'&&'f2-toolbar__low',it.disabled&&'f2-btn--disabled'),
+        className:cx('km1-toolbar__btn',it.iconOnly&&'km1-toolbar__btn--icon',isToggle&&it.pressed&&'km1-toolbar__btn--pressed',it.priority==='low'&&'km1-toolbar__low',it.disabled&&'km1-btn--disabled'),
         'aria-pressed':isToggle?(it.pressed?'true':'false'):undefined,'aria-disabled':it.disabled?'true':undefined,'aria-label':it.iconOnly?it.label:undefined,title:it.iconOnly?it.label:undefined,
         onKeyDown:key,onFocus:function(){st[1](btns.indexOf(i));},onClick:function(){if(!it.disabled&&it.onClick)it.onClick();}},it.icon,it.iconOnly?null:h('span',null,it.label));}),
-    low.length?h('span',{className:'f2-toolbar__more'},h(Menu,{label:'その他の操作',iconOnly:true,appearance:'subtle',align:'end',icon:icon20('more'),
+    low.length?h('span',{className:'km1-toolbar__more'},h(Menu,{label:'その他の操作',iconOnly:true,appearance:'subtle',align:'end',icon:icon20('more'),
       items:low.map(function(it){return {label:it.label,icon:it.icon,disabled:it.disabled,onSelect:it.onClick};})})):null);
 }
 function Popover(p){
@@ -642,13 +642,13 @@ function Popover(p){
     document.addEventListener('mousedown',out);document.addEventListener('touchstart',out);
     return function(){document.removeEventListener('mousedown',out);document.removeEventListener('touchstart',out);};},[open]);
   var trig=p.trigger||{};
-  return h('span',{className:cx('f2-pop',p.className),ref:wrap,onKeyDown:function(e){if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();set(false,true);}}},
-    h('button',{type:'button',ref:btn,className:cx('f2-btn','f2-btn--'+(trig.appearance||'secondary'),trig.iconOnly&&'f2-btn--icon'),'aria-expanded':open?'true':'false','aria-controls':open?base.current:undefined,
+  return h('span',{className:cx('km1-pop',p.className),ref:wrap,onKeyDown:function(e){if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();set(false,true);}}},
+    h('button',{type:'button',ref:btn,className:cx('km1-btn','km1-btn--'+(trig.appearance||'secondary'),trig.iconOnly&&'km1-btn--icon'),'aria-expanded':open?'true':'false','aria-controls':open?base.current:undefined,
       'aria-haspopup':'dialog','aria-label':trig.iconOnly?trig.label:undefined,onClick:function(){set(!open,false);}},trig.icon,trig.iconOnly?null:trig.label),
-    open?h('div',{id:base.current,ref:panel,role:'dialog','aria-modal':'false','aria-labelledby':base.current+'-t',tabIndex:-1,className:cx('f2-pop__panel',p.align==='end'&&'f2-pop__panel--end')},
-      h('div',{className:'f2-pop__head'},h('h2',{id:base.current+'-t',className:'f2-pop__title'},p.title),
-        h('button',{type:'button',className:'f2-alert__close','aria-label':'閉じる',title:'閉じる',onClick:function(){set(false,true);}},icon16('dismiss'))),
-      h('div',{className:'f2-pop__body'},p.children)):null);
+    open?h('div',{id:base.current,ref:panel,role:'dialog','aria-modal':'false','aria-labelledby':base.current+'-t',tabIndex:-1,className:cx('km1-pop__panel',p.align==='end'&&'km1-pop__panel--end')},
+      h('div',{className:'km1-pop__head'},h('h2',{id:base.current+'-t',className:'km1-pop__title'},p.title),
+        h('button',{type:'button',className:'km1-alert__close','aria-label':'閉じる',title:'閉じる',onClick:function(){set(false,true);}},icon16('dismiss'))),
+      h('div',{className:'km1-pop__body'},p.children)):null);
 }
 function TagPicker(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('tags');
@@ -667,24 +667,24 @@ function TagPicker(p){
     else if(e.key==='Backspace'&&!q[0]&&val.length){rm(val[val.length-1],false);}
     else if(e.key==='Tab'){open[1](false);}}
   var lid=id+'-list',desc=[p.hint?id+'-hint':null,p.error?id+'-error':null].filter(Boolean).join(' ')||undefined;
-  return h('div',{className:cx('f2-field',p.className),ref:wrap},
-    h('label',{className:'f2-label',htmlFor:id},p.label,p.required?h('span',{className:'f2-req','aria-hidden':'true'},' ※必須'):null),
-    p.hint?h('span',{id:id+'-hint',className:'f2-hint'},p.hint):null,
-    h('div',{className:cx('f2-tags',p.error&&'f2-tags--error'),onClick:function(e){if(e.target===e.currentTarget&&inp.current){inp.current.focus();open[1](true);}}},
-      val.length?h('ul',{className:'f2-tags__list','aria-label':'選んだ'+p.label},val.map(function(v){return h('li',{key:v,className:'f2-tags__tag'},
-        h('span',null,lab(v)),h('button',{type:'button',className:'f2-tags__rm','aria-label':lab(v)+' を外す',onClick:function(){rm(v,true);}},icon16('dismiss')));})):null,
-      h('div',{className:'f2-combo f2-tags__combo'},
-        h('input',{id:id,ref:inp,type:'text',className:'f2-tags__input',role:'combobox','aria-autocomplete':'list','aria-expanded':open[0]?'true':'false','aria-controls':lid,
+  return h('div',{className:cx('km1-field',p.className),ref:wrap},
+    h('label',{className:'km1-label',htmlFor:id},p.label,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null),
+    p.hint?h('span',{id:id+'-hint',className:'km1-hint'},p.hint):null,
+    h('div',{className:cx('km1-tags',p.error&&'km1-tags--error'),onClick:function(e){if(e.target===e.currentTarget&&inp.current){inp.current.focus();open[1](true);}}},
+      val.length?h('ul',{className:'km1-tags__list','aria-label':'選んだ'+p.label},val.map(function(v){return h('li',{key:v,className:'km1-tags__tag'},
+        h('span',null,lab(v)),h('button',{type:'button',className:'km1-tags__rm','aria-label':lab(v)+' を外す',onClick:function(){rm(v,true);}},icon16('dismiss')));})):null,
+      h('div',{className:'km1-combo km1-tags__combo'},
+        h('input',{id:id,ref:inp,type:'text',className:'km1-tags__input',role:'combobox','aria-autocomplete':'list','aria-expanded':open[0]?'true':'false','aria-controls':lid,
           'aria-activedescendant':open[0]&&act[0]>=0&&avail[act[0]]?lid+'-'+opts.indexOf(avail[act[0]]):undefined,'aria-describedby':desc,'aria-invalid':p.error?'true':undefined,
           value:q[0],placeholder:val.length?'':p.placeholder,autoComplete:'off',
           onChange:function(e){q[1](e.target.value);open[1](true);act[1](0);},onKeyDown:key,onClick:function(){open[1](true);}}),
-        h('ul',{id:lid,role:'listbox','aria-label':p.label,'aria-multiselectable':'true',className:cx('f2-combo__list',!open[0]&&'f2-combo__list--closed')},
+        h('ul',{id:lid,role:'listbox','aria-label':p.label,'aria-multiselectable':'true',className:cx('km1-combo__list',!open[0]&&'km1-combo__list--closed')},
           open[0]?(avail.length?avail.map(function(o,i){return h('li',{key:o.value,id:lid+'-'+opts.indexOf(o),role:'option','aria-selected':'false',
-            className:cx('f2-combo__opt',i===act[0]&&'f2-combo__opt--active'),onMouseDown:function(e){e.preventDefault();},onClick:function(){add(o);}},
-            h('span',{className:'f2-combo__check','aria-hidden':'true'}),o.label);})
-            :[h('li',{key:'none',className:'f2-combo__empty',role:'option','aria-disabled':'true','aria-selected':'false'},q[0]?'一致する候補がありません':'すべて選びました')]):null))),
-    h('span',{className:'f2-sr',role:'status','aria-live':'polite'},msg[0]),
-    p.error?h('span',{id:id+'-error',className:'f2-hint f2-hint--error'},p.error):null);
+            className:cx('km1-combo__opt',i===act[0]&&'km1-combo__opt--active'),onMouseDown:function(e){e.preventDefault();},onClick:function(){add(o);}},
+            h('span',{className:'km1-combo__check','aria-hidden':'true'}),o.label);})
+            :[h('li',{key:'none',className:'km1-combo__empty',role:'option','aria-disabled':'true','aria-selected':'false'},q[0]?'一致する候補がありません':'すべて選びました')]):null))),
+    h('span',{className:'km1-sr',role:'status','aria-live':'polite'},msg[0]),
+    p.error?h('span',{id:id+'-error',className:'km1-hint km1-hint--error'},p.error):null);
 }
 function SortableList(p){
   var items=p.items||[],grab=React.useState(null),drag=React.useRef(null),over=React.useState(null),msg=React.useState(''),refs=React.useRef({});
@@ -701,37 +701,37 @@ function SortableList(p){
     else if(e.key==='Escape'&&grab[0]!=null){e.preventDefault();var st=start.current;start.current=null;grab[1](null);
       if(st&&i!==st.from){if(p.onChange)p.onChange(st.list);setTimeout(function(){var el=refs.current[st.id];if(el)el.focus();},0);}
       msg[1]((st?(st.list[st.from]||{}).label:lab(i))+' の移動を取り消し、'+((st?st.from:i)+1)+' 番目に戻しました');}}
-  return h('div',{className:cx('f2-sort',p.className),'data-density':p.density},
-    h('span',{id:hid,className:'f2-sr'},'並べ替えるには、項目のつまみで Space を押し、上下の矢印で動かして、もう一度 Space を押します。'),
-    h('ol',{className:'f2-sort__list','aria-label':p.label},items.map(function(it,i){var g=grab[0]===i;
-      return h('li',{key:it.id,className:cx('f2-sort__item',g&&'f2-sort__item--grabbed',over[0]===i&&'f2-sort__item--over'),
+  return h('div',{className:cx('km1-sort',p.className),'data-density':p.density},
+    h('span',{id:hid,className:'km1-sr'},'並べ替えるには、項目のつまみで Space を押し、上下の矢印で動かして、もう一度 Space を押します。'),
+    h('ol',{className:'km1-sort__list','aria-label':p.label},items.map(function(it,i){var g=grab[0]===i;
+      return h('li',{key:it.id,className:cx('km1-sort__item',g&&'km1-sort__item--grabbed',over[0]===i&&'km1-sort__item--over'),
           onDragOver:function(e){e.preventDefault();over[1](i);},onDragLeave:function(){over[1](null);},
           onDrop:function(e){e.preventDefault();over[1](null);if(drag.current!=null)emit(drag.current,i);drag.current=null;}},
-        h('button',{type:'button',ref:function(el){refs.current[it.id]=el;},className:'f2-sort__grip',draggable:true,'aria-describedby':hid,
+        h('button',{type:'button',ref:function(el){refs.current[it.id]=el;},className:'km1-sort__grip',draggable:true,'aria-describedby':hid,
           'aria-label':it.label+'（'+(i+1)+' / '+items.length+'）'+(g?' 持ち上げ中':''),'aria-pressed':g?'true':'false',
           onDragStart:function(e){drag.current=i;try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',it.label);}catch(x){}},
           onKeyDown:function(e){key(e,i);},onBlur:function(){if(grab[0]===i){start.current=null;grab[1](null);}}},icon20('grip')),
-        h('span',{className:'f2-sort__label'},it.label,it.sub?h('span',{className:'f2-sort__sub'},it.sub):null),
-        h('span',{className:'f2-sort__moves'},
-          h('button',{type:'button',className:'f2-sort__move','aria-label':it.label+' を上へ',disabled:i===0,onClick:function(){emit(i,i-1);}},icon16('up')),
-          h('button',{type:'button',className:'f2-sort__move','aria-label':it.label+' を下へ',disabled:i===items.length-1,onClick:function(){emit(i,i+1);}},icon16('down'))));})),
-    h('span',{className:'f2-sr',role:'status','aria-live':'assertive'},msg[0]));
+        h('span',{className:'km1-sort__label'},it.label,it.sub?h('span',{className:'km1-sort__sub'},it.sub):null),
+        h('span',{className:'km1-sort__moves'},
+          h('button',{type:'button',className:'km1-sort__move','aria-label':it.label+' を上へ',disabled:i===0,onClick:function(){emit(i,i-1);}},icon16('up')),
+          h('button',{type:'button',className:'km1-sort__move','aria-label':it.label+' を下へ',disabled:i===items.length-1,onClick:function(){emit(i,i+1);}},icon16('down'))));})),
+    h('span',{className:'km1-sr',role:'status','aria-live':'assertive'},msg[0]));
 }
 /* ---- Forms (KM1-PAT-001) ---- */
 function FormGroup(p){
   var base=React.useRef(null); if(!base.current) base.current=nextId('fgroup');
   var H='h'+(p.headingLevel||2),did=p.description?base.current+'-desc':undefined;
-  if(p.as==='fieldset') return h('fieldset',{className:cx('f2-fgroup','f2-fgroup--fieldset',p.className),'aria-describedby':did},
-    h('legend',{className:'f2-fgroup__title'},p.title),p.description?h('p',{id:did,className:'f2-fgroup__desc'},p.description):null,
-    h('div',{className:'f2-fgroup__body'},p.children));
-  return h('section',{className:cx('f2-fgroup',p.className),'aria-labelledby':base.current+'-t'},
-    h(H,{id:base.current+'-t',className:'f2-fgroup__title'},p.title),p.description?h('p',{id:did,className:'f2-fgroup__desc'},p.description):null,
-    h('div',{className:'f2-fgroup__body'},p.children));
+  if(p.as==='fieldset') return h('fieldset',{className:cx('km1-fgroup','km1-fgroup--fieldset',p.className),'aria-describedby':did},
+    h('legend',{className:'km1-fgroup__title'},p.title),p.description?h('p',{id:did,className:'km1-fgroup__desc'},p.description):null,
+    h('div',{className:'km1-fgroup__body'},p.children));
+  return h('section',{className:cx('km1-fgroup',p.className),'aria-labelledby':base.current+'-t'},
+    h(H,{id:base.current+'-t',className:'km1-fgroup__title'},p.title),p.description?h('p',{id:did,className:'km1-fgroup__desc'},p.description):null,
+    h('div',{className:'km1-fgroup__body'},p.children));
 }
 function FormGrid(p){
-  return h('div',{className:cx('f2-fgrid',p.columns===2&&'f2-fgrid--2',p.className)},React.Children.map(p.children,function(c){
+  return h('div',{className:cx('km1-fgrid',p.columns===2&&'km1-fgrid--2',p.className)},React.Children.map(p.children,function(c){
     if(!c)return c;var full=c.props&&c.props.span==='full';
-    return h('div',{className:cx('f2-fgrid__item',full&&'f2-fgrid__item--full')},c);}));
+    return h('div',{className:cx('km1-fgrid__item',full&&'km1-fgrid__item--full')},c);}));
 }
 function useNarrow(q){var mq=typeof window!=='undefined'&&window.matchMedia?window.matchMedia(q):null;
   var st=React.useState(mq?mq.matches:false);React.useEffect(function(){if(!mq)return;var f=function(){st[1](mq.matches);};
@@ -746,15 +746,15 @@ function ActionRow(p){var narrow=useNarrow('(max-width: 479px)'),kids=actionList
    Initial focus stays on the first button in PC order (the safe action) even when the row is reversed on phones */
 function keepSafeFocus(d){var a=document.activeElement,row=a&&a.closest&&a.closest('[data-reversed="true"]');
   if(row&&d.contains(row)){var b=row.querySelectorAll('button,a[href],input');if(b.length)b[b.length-1].focus();}}
-function FormActions(p){return h(ActionRow,{className:cx('f2-form__actions',p.className)},p.children);}
+function FormActions(p){return h(ActionRow,{className:cx('km1-form__actions',p.className)},p.children);}
 function FormItem(p){return h(React.Fragment,null,p.children);}
 function ConditionalField(p){
   var first=React.useRef(true),msg=React.useState('');
   React.useEffect(function(){if(first.current){first.current=false;return;}
     msg[1](p.show?(p.announce||'入力項目が追加されました'):(p.announceHide||''));},[p.show]);
-  return h('div',{className:cx('f2-cond',p.className),id:p.id},
-    p.show?h('div',{className:'f2-cond__body'},p.children):null,
-    h('span',{className:'f2-sr',role:'status','aria-live':'polite'},msg[0]));
+  return h('div',{className:cx('km1-cond',p.className),id:p.id},
+    p.show?h('div',{className:'km1-cond__body'},p.children):null,
+    h('span',{className:'km1-sr',role:'status','aria-live':'polite'},msg[0]));
 }
 function focusField(id){var el=document.getElementById(id);if(!el)return;
   if(el.tagName==='FIELDSET'){var f=el.querySelector('input:not([disabled]),select,textarea,button');if(f)el=f;}
@@ -763,10 +763,10 @@ function ErrorSummary(p){
   var ref=React.useRef(null),items=p.errors||[],tid=React.useRef(null); if(!tid.current) tid.current=p.id?p.id+'-title':nextId('errsum');
   React.useEffect(function(){if(p.focusKey&&items.length&&ref.current)ref.current.focus();},[p.focusKey]);
   if(!items.length)return null;
-  return h('div',{ref:ref,id:p.id,tabIndex:-1,className:cx('f2-errsum',p.className),role:'region','aria-labelledby':tid.current},
-    h('h2',{id:tid.current,className:'f2-errsum__title'},icon16('errorCircle','f2-errsum__icon'),(p.title||'入力内容を確認してください')+'（'+items.length+' 件）'),
-    h('ul',{className:'f2-errsum__list'},items.map(function(e){return h('li',{key:e.id},
-      h('a',{href:'#'+e.id,className:'f2-link',onClick:function(ev){ev.preventDefault();focusField(e.id);}},e.label+'：'+e.message));})));
+  return h('div',{ref:ref,id:p.id,tabIndex:-1,className:cx('km1-errsum',p.className),role:'region','aria-labelledby':tid.current},
+    h('h2',{id:tid.current,className:'km1-errsum__title'},icon16('errorCircle','km1-errsum__icon'),(p.title||'入力内容を確認してください')+'（'+items.length+' 件）'),
+    h('ul',{className:'km1-errsum__list'},items.map(function(e){return h('li',{key:e.id},
+      h('a',{href:'#'+e.id,className:'km1-link',onClick:function(ev){ev.preventDefault();focusField(e.id);}},e.label+'：'+e.message));})));
 }
 function useForm(cfg){
   cfg=cfg||{};
@@ -815,52 +815,52 @@ function useSelection(initial){
 function ContextualActionBar(p){
   var ref=React.useRef(null),n=p.count||0;
   function clear(){if(p.onClear)p.onClear();if(ref.current)ref.current.focus();}
-  return h('div',{ref:ref,tabIndex:-1,className:cx('f2-bulk',n&&'f2-bulk--on',p.sticky&&'f2-bulk--sticky',p.className),role:n?'group':undefined,'aria-label':n?(p.label||'選択した項目の操作'):undefined},
-    h('span',{className:'f2-bulk__count',role:'status','aria-live':'polite'},n?n+' 件を選択中'+(p.total?'（全 '+p.total+' 件）':''):''),
-    n?h('div',{className:'f2-bulk__actions'},(p.actions||[]).map(function(a,i){
-        return h('button',{key:i,type:'button',className:cx('f2-btn',a.danger?'f2-btn--secondary f2-btn--danger':'f2-btn--secondary'),onClick:a.onClick},a.icon,a.label);}),
-      p.onSelectAll&&p.total&&n<p.total?h('button',{type:'button',className:'f2-btn f2-btn--subtle',onClick:p.onSelectAll},icon16('select-all'),'すべて選択（'+p.total+' 件）'):null,
-      h('button',{type:'button',className:'f2-btn f2-btn--subtle',onClick:clear},icon16('dismiss'),'選択を解除')):null);
+  return h('div',{ref:ref,tabIndex:-1,className:cx('km1-bulk',n&&'km1-bulk--on',p.sticky&&'km1-bulk--sticky',p.className),role:n?'group':undefined,'aria-label':n?(p.label||'選択した項目の操作'):undefined},
+    h('span',{className:'km1-bulk__count',role:'status','aria-live':'polite'},n?n+' 件を選択中'+(p.total?'（全 '+p.total+' 件）':''):''),
+    n?h('div',{className:'km1-bulk__actions'},(p.actions||[]).map(function(a,i){
+        return h('button',{key:i,type:'button',className:cx('km1-btn',a.danger?'km1-btn--secondary km1-btn--danger':'km1-btn--secondary'),onClick:a.onClick},a.icon,a.label);}),
+      p.onSelectAll&&p.total&&n<p.total?h('button',{type:'button',className:'km1-btn km1-btn--subtle',onClick:p.onSelectAll},icon16('select-all'),'すべて選択（'+p.total+' 件）'):null,
+      h('button',{type:'button',className:'km1-btn km1-btn--subtle',onClick:clear},icon16('dismiss'),'選択を解除')):null);
 }
 /* List / ListItem / ListSection / ListSectionHeader */
 var ListCtx=React.createContext(null);
 function List(p){
   var ctx={selectable:!!p.selectable,selected:p.selected||[],onSelectionChange:p.onSelectionChange};
-  return h(ListCtx.Provider,{value:ctx},h('ul',{role:'list',className:cx('f2-list',p.dividers!==false&&'f2-list--dividers',p.maxHeight&&'f2-list--scroll',p.className),
+  return h(ListCtx.Provider,{value:ctx},h('ul',{role:'list',className:cx('km1-list',p.dividers!==false&&'km1-list--dividers',p.maxHeight&&'km1-list--scroll',p.className),
     'aria-label':p.label,style:p.maxHeight?{maxHeight:p.maxHeight}:undefined},p.children));
 }
 function ListItem(p){
   var ctx=React.useContext(ListCtx)||{},base=React.useRef(null); if(!base.current) base.current=nextId('li');
   var selOn=ctx.selectable&&p.id!=null,isSel=selOn&&(ctx.selected||[]).indexOf(p.id)>=0;
   function toggle(){var s=ctx.selected||[];if(ctx.onSelectionChange)ctx.onSelectionChange(isSel?s.filter(function(x){return x!==p.id;}):s.concat([p.id]));}
-  var body=[p.leading?h('span',{key:'l',className:'f2-li__lead'},p.leading):null,
-    h('span',{key:'t',className:'f2-li__text'},h('span',{className:'f2-li__title'},p.title),p.description?h('span',{className:'f2-li__desc'},p.description):null),
-    p.meta?h('span',{key:'m',className:'f2-li__meta'},p.meta):null];
+  var body=[p.leading?h('span',{key:'l',className:'km1-li__lead'},p.leading):null,
+    h('span',{key:'t',className:'km1-li__text'},h('span',{className:'km1-li__title'},p.title),p.description?h('span',{className:'km1-li__desc'},p.description):null),
+    p.meta?h('span',{key:'m',className:'km1-li__meta'},p.meta):null];
   // 無効のときはフォーカスできるが押しても何もしない（KM1 の「無効」の規則）/ disabled: focusable but inert
   function act(e){if(p.disabled){e.preventDefault();return;}if(p.onClick)p.onClick(e);}
   // 選ぶモード（selectable）では行全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない。
   // 「開く」と「まとめて選ぶ」を同じ行に同時に出すと、押して何が起きるか分からないため（D31）
   // In selection mode the whole row labels one checkbox; tapping selects, never opens (D31)
-  if(selOn) return h('li',{className:cx('f2-li',isSel&&'f2-li--selected',p.className)},
-    h('label',{className:'f2-li__primary f2-li__primary--select'},
-      h('span',{className:'f2-li__check'},h('input',{type:'checkbox',className:'f2-check__box',checked:isSel,onChange:toggle})),body));
-  var prim=p.href?h('a',{className:'f2-li__primary',href:p.href,onClick:act,'aria-current':p.current?'page':undefined,'aria-disabled':p.disabled?'true':undefined},body)
-    :p.onClick?h('button',{type:'button',className:'f2-li__primary',onClick:act,'aria-current':p.current?'true':undefined,'aria-disabled':p.disabled?'true':undefined},body)
-    :h('div',{className:'f2-li__primary f2-li__primary--static'},body);
-  return h('li',{className:cx('f2-li',isSel&&'f2-li--selected',p.className)},
+  if(selOn) return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',p.className)},
+    h('label',{className:'km1-li__primary km1-li__primary--select'},
+      h('span',{className:'km1-li__check'},h('input',{type:'checkbox',className:'km1-check__box',checked:isSel,onChange:toggle})),body));
+  var prim=p.href?h('a',{className:'km1-li__primary',href:p.href,onClick:act,'aria-current':p.current?'page':undefined,'aria-disabled':p.disabled?'true':undefined},body)
+    :p.onClick?h('button',{type:'button',className:'km1-li__primary',onClick:act,'aria-current':p.current?'true':undefined,'aria-disabled':p.disabled?'true':undefined},body)
+    :h('div',{className:'km1-li__primary km1-li__primary--static'},body);
+  return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',p.className)},
     prim,
-    p.trailing?h('div',{className:'f2-li__trail'},p.trailing):null);
+    p.trailing?h('div',{className:'km1-li__trail'},p.trailing):null);
 }
 function ListSectionHeader(p){
   var H='h'+(p.headingLevel||3);
-  return h(H,{id:p.id,className:cx('f2-lsec__head',p.sticky&&'f2-lsec__head--sticky',p.className)},
-    h('span',{className:'f2-lsec__title'},p.title),p.count!=null?h('span',{className:'f2-lsec__count'},p.count+' 件'):null,
-    p.note?h('span',{className:'f2-lsec__note'},p.note):null);
+  return h(H,{id:p.id,className:cx('km1-lsec__head',p.sticky&&'km1-lsec__head--sticky',p.className)},
+    h('span',{className:'km1-lsec__title'},p.title),p.count!=null?h('span',{className:'km1-lsec__count'},p.count+' 件'):null,
+    p.note?h('span',{className:'km1-lsec__note'},p.note):null);
 }
 function ListSection(p){
   var base=React.useRef(null); if(!base.current) base.current=nextId('lsec');
-  return h('li',{className:'f2-lsec'},h(ListSectionHeader,{id:base.current,title:p.title,count:p.count,note:p.note,sticky:p.sticky,headingLevel:p.headingLevel}),
-    h('ul',{role:'list',className:'f2-lsec__list','aria-labelledby':base.current},p.children));
+  return h('li',{className:'km1-lsec'},h(ListSectionHeader,{id:base.current,title:p.title,count:p.count,note:p.note,sticky:p.sticky,headingLevel:p.headingLevel}),
+    h('ul',{role:'list',className:'km1-lsec__list','aria-labelledby':base.current},p.children));
 }
 /* ExpansionEditor: その項目だけをその場で編集する（閲覧用の Accordion とは別） */
 function ExpansionEditor(p){
@@ -876,21 +876,21 @@ function ExpansionEditor(p){
     Promise.resolve(r).then(function(ok){setBusy(false);if(ok===false)return;setOpen(false,true);setLive(p.savedMessage||(textOf(p.title)+'を保存しました'));back();},
       function(x){setBusy(false);setErr((x&&x.message)||String(x||'保存できませんでした。もう一度お試しください。'));});}
   function cancel(){if(p.onCancel)p.onCancel();setOpen(false,true);back();}
-  var head=p.readOnly?h('div',{className:'f2-xe__btn f2-xe__btn--static'},h('span',{className:'f2-xe__title'},p.title),h('span',{className:'f2-xe__summary'},p.summary),h('span',{className:'f2-xe__act','aria-hidden':'true'}),
-      p.readOnlyReason?h('span',{className:'f2-xe__ro'},p.readOnlyReason):null)
-    :h('button',{ref:btn,type:'button',id:bid,className:'f2-xe__btn','aria-expanded':open?'true':'false','aria-controls':pid,onClick:function(){setOpen(!open);}},
-      h('span',{className:'f2-xe__title'},p.title),h('span',{className:'f2-xe__summary'},p.summary||'未設定'),
-      h('span',{className:'f2-xe__act','aria-hidden':'true'},open?icon16('chevronUp'):h(React.Fragment,null,icon16('edit'),h('span',null,'編集'))));
-  return h('div',{className:cx('f2-xe',open&&'f2-xe--open',p.className)},
-    h(H,{className:'f2-xe__heading'},head),
-    h('div',{id:pid,role:'region','aria-labelledby':bid,className:'f2-xe__panel',hidden:!open},h('form',{className:'f2-xe__form',onSubmit:save,noValidate:true},
-      h('div',{className:'f2-xe__body'},p.children),
-      err?h('div',{className:'f2-xe__err',role:'alert'},icon16('errorCircle'),h('span',null,err)):null,
-      note?h('p',{className:'f2-xe__note',role:'status'},note):null,
-      h(FormActions,null,h('button',{type:'button',className:'f2-btn f2-btn--secondary',onClick:cancel},'キャンセル'),
-        h('button',{type:'submit',className:cx('f2-btn f2-btn--primary',busy&&'f2-btn--disabled'),'aria-disabled':busy?'true':undefined},
+  var head=p.readOnly?h('div',{className:'km1-xe__btn km1-xe__btn--static'},h('span',{className:'km1-xe__title'},p.title),h('span',{className:'km1-xe__summary'},p.summary),h('span',{className:'km1-xe__act','aria-hidden':'true'}),
+      p.readOnlyReason?h('span',{className:'km1-xe__ro'},p.readOnlyReason):null)
+    :h('button',{ref:btn,type:'button',id:bid,className:'km1-xe__btn','aria-expanded':open?'true':'false','aria-controls':pid,onClick:function(){setOpen(!open);}},
+      h('span',{className:'km1-xe__title'},p.title),h('span',{className:'km1-xe__summary'},p.summary||'未設定'),
+      h('span',{className:'km1-xe__act','aria-hidden':'true'},open?icon16('chevronUp'):h(React.Fragment,null,icon16('edit'),h('span',null,'編集'))));
+  return h('div',{className:cx('km1-xe',open&&'km1-xe--open',p.className)},
+    h(H,{className:'km1-xe__heading'},head),
+    h('div',{id:pid,role:'region','aria-labelledby':bid,className:'km1-xe__panel',hidden:!open},h('form',{className:'km1-xe__form',onSubmit:save,noValidate:true},
+      h('div',{className:'km1-xe__body'},p.children),
+      err?h('div',{className:'km1-xe__err',role:'alert'},icon16('errorCircle'),h('span',null,err)):null,
+      note?h('p',{className:'km1-xe__note',role:'status'},note):null,
+      h(FormActions,null,h('button',{type:'button',className:'km1-btn km1-btn--secondary',onClick:cancel},'キャンセル'),
+        h('button',{type:'submit',className:cx('km1-btn km1-btn--primary',busy&&'km1-btn--disabled'),'aria-disabled':busy?'true':undefined},
           busy?h(Spinner,{hideLabel:true,label:'保存中'}):null,busy?'保存中…':(p.saveLabel||'保存'))))),
-    h('span',{className:'f2-sr',role:'status','aria-live':'polite'},live));
+    h('span',{className:'km1-sr',role:'status','aria-live':'polite'},live));
 }
 /* StepFlow: 順序のある複数の工程（利用者が進める。処理の待ちは Progress） */
 function StepFlow(p){
@@ -899,23 +899,23 @@ function StepFlow(p){
   if(!hid.current) hid.current=p.id?p.id+'-heading':nextId('stepflow');
   React.useEffect(function(){if(first.current){first.current=false;return;}if(hd.current)hd.current.focus();},[p.active]);
   var last=idx===steps.length-1;
-  return h('div',{id:p.id,className:cx('f2-stepflow',p.className)},
-    h('nav',{className:'f2-steps','aria-label':p.label||'手順'},h('ol',{className:'f2-steps__list'},steps.map(function(s,i){
+  return h('div',{id:p.id,className:cx('km1-stepflow',p.className)},
+    h('nav',{className:'km1-steps','aria-label':p.label||'手順'},h('ol',{className:'km1-steps__list'},steps.map(function(s,i){
       var isCur=i===idx,isDone=done.indexOf(s.id)>=0,isErr=errs.indexOf(s.id)>=0;
       var state=isErr?'error':isCur?'current':isDone?'done':'todo';
       var jump=!isCur&&!p.busy&&(lin?(isDone&&s.editable!==false):true);
       var srState={error:'エラーあり',current:'現在の手順',done:'完了',todo:'未完了'}[state];
-      var inner=[h('span',{key:'m',className:'f2-step__mk','aria-hidden':'true'},isErr?icon16('errorCircle'):isDone&&!isCur?icon16('check'):String(i+1)),
-        h('span',{key:'t',className:'f2-step__txt'},h('span',{className:'f2-step__title'},s.title),
-          s.optional?h('span',{className:'f2-step__opt'},'任意'):null,h('span',{className:'f2-sr'},'（'+(i+1)+' / '+steps.length+'、'+srState+'）'))];
-      return h('li',{key:s.id,className:cx('f2-step','f2-step--'+state),'aria-current':isCur?'step':undefined},
-        jump?h('button',{type:'button',className:'f2-step__btn',onClick:function(){if(p.onStepChange)p.onStepChange(s.id);}},inner):h('span',{className:'f2-step__btn f2-step__btn--static'},inner));}))),
-    h('section',{className:'f2-stepflow__body','aria-labelledby':hid.current},
-      h('h2',{id:hid.current,ref:hd,tabIndex:-1,className:'f2-stepflow__heading'},h('span',{className:'f2-stepflow__count'},'手順 '+(idx+1)+' / '+steps.length),cur.title),
-      cur.description?h('p',{className:'f2-stepflow__desc'},cur.description):null,
-      h('div',{className:'f2-stepflow__content'},p.children),
-      h(FormActions,null,idx>0?h('button',{type:'button',className:'f2-btn f2-btn--secondary',onClick:p.onBack},p.backLabel||'戻る'):null,
-        h('button',{type:'button',className:cx('f2-btn f2-btn--primary',p.busy&&'f2-btn--disabled'),'aria-disabled':p.busy?'true':undefined,onClick:function(){if(p.busy)return;(last?p.onFinish:p.onNext)&&(last?p.onFinish:p.onNext)();}},
+      var inner=[h('span',{key:'m',className:'km1-step__mk','aria-hidden':'true'},isErr?icon16('errorCircle'):isDone&&!isCur?icon16('check'):String(i+1)),
+        h('span',{key:'t',className:'km1-step__txt'},h('span',{className:'km1-step__title'},s.title),
+          s.optional?h('span',{className:'km1-step__opt'},'任意'):null,h('span',{className:'km1-sr'},'（'+(i+1)+' / '+steps.length+'、'+srState+'）'))];
+      return h('li',{key:s.id,className:cx('km1-step','km1-step--'+state),'aria-current':isCur?'step':undefined},
+        jump?h('button',{type:'button',className:'km1-step__btn',onClick:function(){if(p.onStepChange)p.onStepChange(s.id);}},inner):h('span',{className:'km1-step__btn km1-step__btn--static'},inner));}))),
+    h('section',{className:'km1-stepflow__body','aria-labelledby':hid.current},
+      h('h2',{id:hid.current,ref:hd,tabIndex:-1,className:'km1-stepflow__heading'},h('span',{className:'km1-stepflow__count'},'手順 '+(idx+1)+' / '+steps.length),cur.title),
+      cur.description?h('p',{className:'km1-stepflow__desc'},cur.description):null,
+      h('div',{className:'km1-stepflow__content'},p.children),
+      h(FormActions,null,idx>0?h('button',{type:'button',className:'km1-btn km1-btn--secondary',onClick:p.onBack},p.backLabel||'戻る'):null,
+        h('button',{type:'button',className:cx('km1-btn km1-btn--primary',p.busy&&'km1-btn--disabled'),'aria-disabled':p.busy?'true':undefined,onClick:function(){if(p.busy)return;(last?p.onFinish:p.onNext)&&(last?p.onFinish:p.onNext)();}},
           p.busy?h(Spinner,{hideLabel:true,label:'処理中'}):null,last?(p.finishLabel||'完了'):(p.nextLabel||'次へ')))));
 }
 /* BottomSheet: 狭い画面で、今の文脈を保ったまま補助の情報や選択肢を出す */
@@ -925,33 +925,33 @@ function BottomSheet(p){
   var modal=p.variant!=='persistent',tid=base.current+'-t';
   React.useEffect(function(){if(!modal)return;var d=ref.current;if(!d)return;if(p.open&&!d.open){setFull(false);if(d.showModal)d.showModal();else d.setAttribute('open','');}
     if(!p.open&&d.open){if(d.close)d.close();else d.removeAttribute('open');}},[p.open]);
-  if(!modal) return h('section',{className:cx('f2-psheet',col&&'f2-psheet--collapsed',p.className),'aria-labelledby':tid},
-    h('div',{className:'f2-sheet__head'},h('h2',{id:tid,className:'f2-sheet__title'},p.title),
-      h('button',{type:'button',className:'f2-alert__close','aria-expanded':col?'false':'true','aria-controls':tid+'-body','aria-label':col?'開く':'たたむ',title:col?'開く':'たたむ',onClick:function(){setCol(!col);}},icon16(col?'chevronUp':'chevron'))),
-    h('div',{id:tid+'-body',className:'f2-sheet__body',hidden:col},p.children));
-  return h('dialog',{ref:ref,className:cx('f2-sheet',full&&'f2-sheet--full',p.className),'aria-labelledby':tid,
+  if(!modal) return h('section',{className:cx('km1-psheet',col&&'km1-psheet--collapsed',p.className),'aria-labelledby':tid},
+    h('div',{className:'km1-sheet__head'},h('h2',{id:tid,className:'km1-sheet__title'},p.title),
+      h('button',{type:'button',className:'km1-alert__close','aria-expanded':col?'false':'true','aria-controls':tid+'-body','aria-label':col?'開く':'たたむ',title:col?'開く':'たたむ',onClick:function(){setCol(!col);}},icon16(col?'chevronUp':'chevron'))),
+    h('div',{id:tid+'-body',className:'km1-sheet__body',hidden:col},p.children));
+  return h('dialog',{ref:ref,className:cx('km1-sheet',full&&'km1-sheet--full',p.className),'aria-labelledby':tid,
       onCancel:function(e){e.preventDefault();if(p.onClose)p.onClose();},onClick:function(e){if(e.target===ref.current&&p.onClose)p.onClose();}},
-    h('div',{className:'f2-sheet__head'},h('h2',{id:tid,className:'f2-sheet__title'},p.title),
-      p.expandable!==false?h('button',{type:'button',className:'f2-btn f2-btn--subtle f2-sheet__expand',onClick:function(){setFull(!full);}},icon16(full?'collapse':'expand'),full?'元の高さに戻す':'全画面に広げる'):null,
-      h('button',{type:'button',className:'f2-alert__close','aria-label':'閉じる',title:'閉じる',onClick:function(){if(p.onClose)p.onClose();}},icon16('dismiss'))),
-    h('div',{className:'f2-sheet__body'},p.children),
-    p.actions?h(ActionRow,{className:'f2-sheet__actions'},p.actions):null);
+    h('div',{className:'km1-sheet__head'},h('h2',{id:tid,className:'km1-sheet__title'},p.title),
+      p.expandable!==false?h('button',{type:'button',className:'km1-btn km1-btn--subtle km1-sheet__expand',onClick:function(){setFull(!full);}},icon16(full?'collapse':'expand'),full?'元の高さに戻す':'全画面に広げる'):null,
+      h('button',{type:'button',className:'km1-alert__close','aria-label':'閉じる',title:'閉じる',onClick:function(){if(p.onClose)p.onClose();}},icon16('dismiss'))),
+    h('div',{className:'km1-sheet__body'},p.children),
+    p.actions?h(ActionRow,{className:'km1-sheet__actions'},p.actions):null);
 }
 /* ImageGrid: 見た目で見分ける画像・ファイルの格子 */
 function ImageGrid(p){
   var items=p.items||[],sel=p.selected||[],selOn=!!p.selectable,fs=React.useState({}),failed=fs[0],setFailed=fs[1];
   function tog(id){var on=sel.indexOf(id)>=0;if(p.onSelectionChange)p.onSelectionChange(on?sel.filter(function(x){return x!==id;}):sel.concat([id]));}
-  return h('ul',{role:'list',className:cx('f2-igrid',selOn&&sel.length&&'f2-igrid--selecting',p.className),'aria-label':p.label,
+  return h('ul',{role:'list',className:cx('km1-igrid',selOn&&sel.length&&'km1-igrid--selecting',p.className),'aria-label':p.label,
       style:{'--ig-min':(p.minTileWidth||160)+'px','--ig-ar':p.aspectRatio||'4 / 3'}},
     items.map(function(it){var on=sel.indexOf(it.id)>=0,bad=!it.src||failed[it.id],name=it.caption||it.alt;
-      var media=h('span',{className:'f2-igrid__media'},bad?h('span',{className:'f2-igrid__fallback'},icon16('image'),h('span',null,it.src?'画像を表示できません':'画像なし'),it.alt?h('span',{className:'f2-sr'},it.alt):null)
+      var media=h('span',{className:'km1-igrid__media'},bad?h('span',{className:'km1-igrid__fallback'},icon16('image'),h('span',null,it.src?'画像を表示できません':'画像なし'),it.alt?h('span',{className:'km1-sr'},it.alt):null)
         :h('img',{src:it.src,alt:it.alt||'',loading:'lazy',decoding:'async',onError:function(){setFailed(function(o){var x=Object.assign({},o);x[it.id]=1;return x;});}}));
-      var cap=it.caption||it.meta?h('span',{className:'f2-igrid__cap'},it.caption?h('span',{className:'f2-igrid__title'},it.caption):null,it.meta?h('span',{className:'f2-igrid__meta'},it.meta):null):null;
-      return h('li',{key:it.id,className:cx('f2-igrid__item',on&&'f2-igrid__item--selected')},
+      var cap=it.caption||it.meta?h('span',{className:'km1-igrid__cap'},it.caption?h('span',{className:'km1-igrid__title'},it.caption):null,it.meta?h('span',{className:'km1-igrid__meta'},it.meta):null):null;
+      return h('li',{key:it.id,className:cx('km1-igrid__item',on&&'km1-igrid__item--selected')},
         // 選ぶモード（selectable）ではタイル全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない（List と同じ。D31）
         // In selection mode the whole tile labels one checkbox; tapping selects, never opens (same as List, D31)
-        selOn?h('label',{className:'f2-igrid__open f2-igrid__open--select'},media,cap,h('span',{className:'f2-igrid__check'},h('input',{type:'checkbox',className:'f2-check__box',checked:on,onChange:function(){tog(it.id);}})))
-        :p.onOpen?h('button',{type:'button',className:'f2-igrid__open',onClick:function(){p.onOpen(it);}},media,cap):h('span',{className:'f2-igrid__open f2-igrid__open--static'},media,cap));}));
+        selOn?h('label',{className:'km1-igrid__open km1-igrid__open--select'},media,cap,h('span',{className:'km1-igrid__check'},h('input',{type:'checkbox',className:'km1-check__box',checked:on,onChange:function(){tog(it.id);}})))
+        :p.onOpen?h('button',{type:'button',className:'km1-igrid__open',onClick:function(){p.onOpen(it);}},media,cap):h('span',{className:'km1-igrid__open km1-igrid__open--static'},media,cap));}));
 }
 
 // ---------- 分類の模様 / Category patterns ----------
@@ -963,14 +963,14 @@ function categoryStyle(i){i=Math.max(0,i|0);return {color:CAT_ORDER[i%CAT_ORDER.
 function CategoryMark(p){
   var pat=PATTERNS.indexOf(p.pattern)>=0?p.pattern:'solid';
   var label=p.label?p.label+'（'+PATTERN_JA[pat]+'）':null;
-  return h('span',{className:cx('f2-catmark','f2-pat',p.size==='md'&&'f2-catmark--md',p.className),'data-pattern':pat,
-    style:{'--f2-cat':'var(--cat-'+(p.color||'blue')+')'},role:label?'img':undefined,'aria-label':label||undefined,'aria-hidden':label?undefined:'true'});
+  return h('span',{className:cx('km1-catmark','km1-pat',p.size==='md'&&'km1-catmark--md',p.className),'data-pattern':pat,
+    style:{'--km1-cat':'var(--cat-'+(p.color||'blue')+')'},role:label?'img':undefined,'aria-label':label||undefined,'aria-hidden':label?undefined:'true'});
 }
 function CategoryLegend(p){
   var items=p.items||[];
-  return h('ul',{className:cx('f2-catlegend',p.vertical&&'f2-catlegend--vertical',p.className),'aria-label':p.label||'凡例'},
+  return h('ul',{className:cx('km1-catlegend',p.vertical&&'km1-catlegend--vertical',p.className),'aria-label':p.label||'凡例'},
     items.map(function(it,i){var d=(it.color&&it.pattern)?it:Object.assign(categoryStyle(i),it);
-      return h('li',{key:i,className:'f2-catlegend__item'},h(CategoryMark,{color:d.color,pattern:d.pattern,size:p.size}),h('span',null,it.label));}));
+      return h('li',{key:i,className:'km1-catlegend__item'},h(CategoryMark,{color:d.color,pattern:d.pattern,size:p.size}),h('span',null,it.label));}));
 }
-window.Fluent2={Icon:Icon,setIconStyle:setIconStyle,ICONS:KI_JA,CategoryMark:CategoryMark,CategoryLegend:CategoryLegend,categoryStyle:categoryStyle,PATTERNS:PATTERNS,useSelection:useSelection,ContextualActionBar:ContextualActionBar,List:List,ListItem:ListItem,ListSection:ListSection,ListSectionHeader:ListSectionHeader,ExpansionEditor:ExpansionEditor,StepFlow:StepFlow,BottomSheet:BottomSheet,ImageGrid:ImageGrid,FormGroup:FormGroup,FormGrid:FormGrid,FormItem:FormItem,FormActions:FormActions,ConditionalField:ConditionalField,ErrorSummary:ErrorSummary,useForm:useForm,Toolbar:Toolbar,Popover:Popover,TagPicker:TagPicker,SortableList:SortableList,TimeGrid:TimeGrid,SearchBox:SearchBox,Combobox:Combobox,Slider:Slider,SpinButton:SpinButton,Accordion:Accordion,Drawer:Drawer,Breadcrumb:Breadcrumb,Skeleton:Skeleton,FileUpload:FileUpload,Avatar:Avatar,formatRemaining:fmtRemaining,formatElapsed:fmtElapsed,EmptyState:EmptyState,Calendar:Calendar,Timetable:Timetable,Tooltip:Tooltip,Pagination:Pagination,Textarea:Textarea,Chip:Chip,Progress:Progress,Spinner:Spinner,Toast:Toast,Menu:Menu,Table:Table,Nav:Nav,Select:Select,RadioGroup:RadioGroup,Switch:Switch,Tabs:Tabs,Dialog:Dialog,Button:Button,Input:Input,Checkbox:Checkbox,Link:Link,Alert:Alert,Card:Card,Badge:Badge};
+window.KM1={Icon:Icon,setIconStyle:setIconStyle,ICONS:KI_JA,CategoryMark:CategoryMark,CategoryLegend:CategoryLegend,categoryStyle:categoryStyle,PATTERNS:PATTERNS,useSelection:useSelection,ContextualActionBar:ContextualActionBar,List:List,ListItem:ListItem,ListSection:ListSection,ListSectionHeader:ListSectionHeader,ExpansionEditor:ExpansionEditor,StepFlow:StepFlow,BottomSheet:BottomSheet,ImageGrid:ImageGrid,FormGroup:FormGroup,FormGrid:FormGrid,FormItem:FormItem,FormActions:FormActions,ConditionalField:ConditionalField,ErrorSummary:ErrorSummary,useForm:useForm,Toolbar:Toolbar,Popover:Popover,TagPicker:TagPicker,SortableList:SortableList,TimeGrid:TimeGrid,SearchBox:SearchBox,Combobox:Combobox,Slider:Slider,SpinButton:SpinButton,Accordion:Accordion,Drawer:Drawer,Breadcrumb:Breadcrumb,Skeleton:Skeleton,FileUpload:FileUpload,Avatar:Avatar,formatRemaining:fmtRemaining,formatElapsed:fmtElapsed,EmptyState:EmptyState,Calendar:Calendar,Timetable:Timetable,Tooltip:Tooltip,Pagination:Pagination,Textarea:Textarea,Chip:Chip,Progress:Progress,Spinner:Spinner,Toast:Toast,Menu:Menu,Table:Table,Nav:Nav,Select:Select,RadioGroup:RadioGroup,Switch:Switch,Tabs:Tabs,Dialog:Dialog,Button:Button,Input:Input,Checkbox:Checkbox,Link:Link,Alert:Alert,Card:Card,Badge:Badge};
 })();
