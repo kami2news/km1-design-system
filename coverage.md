@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 50（公開 60） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 31 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 33 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -85,7 +85,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Spinner` | ◎ | △ `CircularProgressIndicator` | 文言は自分で付ける |
 | `Skeleton` | ◎ | ◎ `Km1Skeleton` | |
 | `EmptyState` | ◎ | ◎ `Km1EmptyState` | |
-| `Badge` | ◎ | △ `Badge` | |
+| `Badge` | ◎ | ◎ `Km1Badge` | 淡い塗り＋濃い文字（D46） |
 
 ### 重ねる・まとめる / Overlays and containers
 
@@ -96,7 +96,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `BottomSheet` | ◎ | ◯ `showKm1BottomSheet` | 640 以上は `Dialog` |
 | `Popover` | ◎ | △ `MenuAnchor` か小さい `showDialog` | |
 | `Tooltip` | ◎ | △ `Tooltip` | |
-| `Card` | ◎ | ◯ `Card` | |
+| `Card` | ◎ | ◎ `Km1Card` | `accent` つき。`Card`（テーマ）も薄い縁＋小さな影（D46） |
 | `Accordion` | ◎ | △ `ExpansionTile` | |
 
 ### データ・一覧と選択 / Data, lists and selection

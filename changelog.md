@@ -1,5 +1,10 @@
 # 変更履歴 / Changelog
 
+## 2026-11-30 — Flutter も色と面に / Flutter color and surfaces
+
+- **Flutter を D44 に合わせる（D46）:** `Km1Card`（`accent` つき）と `Km1Badge` を足した。`Km1ListItem` に分類の帯（`category`）と右側の部品（`metaWidget`）を足した。進み具合の溝は塗りにし、`cardTheme` は薄い縁と小さな影にした。
+- **比べる元の画像の作り直し（D45）:** goldens ワークフローを作業中のブランチで動かすと、作った画像をそのブランチに自動で commit するようにした。main では動かない。
+
 ## 2026-11-30 — 色と面 / Color and surfaces
 
 - **安っぽさとわかりにくさを直す（D44）:** 画面の地 `canvas` を足し、カードは影と薄い縁にした。主役 1 つだけ色の面にする強調のカード（`Card appearance="accent"`）を足した。バッジは枠をやめて淡い塗り＋濃い文字にし、中立の `neutral` を足した。`ListItem` に分類の帯（`category`）を足した。進み具合の溝は線でなく塗りにした。選んでいる行は灰色でなく `brand-tint` にした。

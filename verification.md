@@ -88,9 +88,9 @@ headless Chrome で、選べる List と Table に 500〜5,000 行を表示し�
 
 CI の Flutter のテストは、`verify/flutter/test/goldens/` にある承認済みの画像（アイコンの一覧 6 枚、部品を並べたギャラリー 4 枚）と比べる。ギャラリーはテスト用の書体で文字が四角に描かれるので、文字の形ではなく、部品の位置・大きさ・色の変化を見つけるためのもの。Flutter の版は `check.yml` と `goldens.yml` で同じものに固定し、版を上げるときは画像も作り直す（最新の stable は参考のジョブで試す）。画像が違えば CI は失敗し、違った画像は成果物 `flutter-golden-failures` に出る。`--update-goldens`（画像を作り直す）は通常の CI では使わない。
 
-1. 承認済みの画像を作る・作り直す: GitHub の Actions で「goldens」ワークフローを手で動かす（Run workflow）。CI と同じ ubuntu と Flutter で作るので、手元の OS の書体の違いが入らない。
-2. 成果物 `flutter-goldens-candidate` を落として、6 枚（16・20・24px × ライト・ダーク）を目で確かめる。アイコンが欠けていないか、線の太さ・色が KM1 の決まりどおりか。
-3. よければ `verify/flutter/test/goldens/` に入れて commit する。変更の理由（アイコンを足した、など）を変更履歴に書く。
+1. 承認済みの画像を作る・作り直す: 変更を入れた作業中のブランチで、GitHub の Actions の「goldens」ワークフローを手で動かす（Run workflow で、そのブランチを選ぶ）。CI と同じ ubuntu と Flutter で作るので、手元の OS の書体の違いが入らない。作った画像はそのブランチに自動で commit される（D45。main では動かない）。
+2. PR の「Files changed」で、変わった画像を前後で見比べる。アイコンが欠けていないか、線の太さ・色・面が KM1 の決まりどおりか。成果物 `flutter-goldens-candidate` にも同じ画像が出る。
+3. よければ PR を取り込む。変更の理由（アイコンを足した、など）を変更履歴に書く。
 4. 以後、アイコンや Flutter のテーマを変えて画像が変わると CI が失敗する。意図した変更なら 1〜3 をやり直す。意図しない変更なら直す。
 
 承認済みの画像がまだないあいだは、CI は画像比較を飛ばして警告を出す（ほかのテストは流す）。

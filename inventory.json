@@ -122,7 +122,7 @@
     ]
   },
   "flutter": {
-    "widgets": 31,
+    "widgets": 33,
     "names": [
       "Km1EmptyState",
       "Km1Progress",
@@ -154,7 +154,9 @@
       "showKm1BottomSheet",
       "Km1ImageGrid",
       "Km1CategoryMark",
-      "Km1CategoryLegend"
+      "Km1CategoryLegend",
+      "Km1Badge",
+      "Km1Card"
     ]
   }
 }
