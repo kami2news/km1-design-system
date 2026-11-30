@@ -19,8 +19,8 @@ body{margin:0}
 p,li,td{orphans:2;widows:2}
 p{margin:1.5mm 0 2.5mm}
 .en{display:block;color:#616161;font-size:9pt;line-height:1.55;font-feature-settings:normal}
-h1{font-size:20pt;line-height:1.3;color:#10218B;margin:0 0 6mm;padding-bottom:3mm;border-bottom:2px solid #10218B;font-weight:700}   /* brand-ink */
-h2{font-size:13pt;line-height:1.4;margin:8mm 0 3mm;break-after:avoid;font-weight:700}
+h1{font-size:20pt;line-height:1.3;color:#242424;margin:0 0 6mm;padding-bottom:2.5mm;border-bottom:2pt solid #242424;font-weight:700}   /* ink。案内表示（D47）: 見出しの下に太い罫 */
+h2{font-size:13pt;line-height:1.4;margin:8mm 0 3mm;padding-bottom:1.2mm;border-bottom:1pt solid #242424;break-after:avoid;font-weight:700}
 h3{font-size:11pt;margin:5mm 0 2mm;break-after:avoid;font-weight:700}
 h4{font-size:10pt;margin:4mm 0 1.5mm;break-after:avoid;font-weight:700}
 .chapter{break-before:page}
@@ -29,18 +29,37 @@ a{color:#10218B;text-decoration:underline;text-underline-offset:.15em}
 table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9pt;line-height:1.55}
 thead{display:table-header-group}          /* 見出し行をページごとに繰り返す / repeat header row on each page */
 tr{break-inside:avoid}
-th,td{border:1px solid #d1d1d1;padding:1.6mm 2mm;text-align:left;vertical-align:top;overflow-wrap:anywhere}   /* stroke */
-th{background:#f0f0f0;font-weight:700}
+/* 表は縦の罫を引かず、見出し行の下に太い罫、行の間と最後に細い罫（D47）/ no vertical rules; thick rule under the header */
+th,td{border:0;border-bottom:0.5pt solid #d1d1d1;padding:1.6mm 2mm;text-align:left;vertical-align:top;overflow-wrap:anywhere}   /* stroke */
+thead th{border-bottom:1.5pt solid #242424;font-weight:700;color:#616161}
+tbody th{font-weight:700}
+.num,td.num,th.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+tr.total>*{border-top:1pt solid #242424;font-weight:700}   /* 合計の行は上に罫 / total row */
 figure{margin:3mm 0;break-inside:avoid} figure img{display:block;max-width:100%;border:1px solid #d1d1d1}
 figcaption{font-size:8.5pt;color:#616161;margin-top:1mm}
 code{font-family:"Cascadia Mono","Noto Sans Mono CJK JP",monospace;font-size:8.6pt;background:#f0f0f0;border-radius:3px;padding:0 3px;overflow-wrap:anywhere}
 pre{background:#f5f5f5;border:1px solid #e0e0e0;border-radius:4px;padding:3mm;white-space:pre-wrap;font-size:8.8pt;line-height:1.5;break-inside:avoid}
-.note{border-left:4px solid #10218B;background:#fafafa;padding:2mm 3mm;margin:3mm 0}
+.note{border:0.75pt solid #d1d1d1;border-radius:4px;padding:2mm 3mm;margin:3mm 0}
+/* 主役の帯（D47）: 文書でいちばん伝えたい数字 1 つ。紺の塗りに白い大きな数字 / lead band: brand-band fill, white figures */
+.lead{background:#10218B;color:#fff;border-radius:4px;padding:4mm 5mm;margin:4mm 0 6mm;break-inside:avoid}
+.lead .label{font-size:8.5pt;font-weight:700;padding-bottom:2mm;margin-bottom:3mm;border-bottom:0.75pt solid #707ab9}   /* on-brand-subtle */
+.lead .row{display:flex;align-items:flex-end;gap:8mm}
+.lead .fig{font-size:34pt;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.lead .unit{font-size:11pt;font-weight:700;margin-left:1mm}
+.lead .sub{font-size:9pt;line-height:1.5}
+.lead .side{margin-left:auto;padding-left:5mm;border-left:0.75pt solid #707ab9;text-align:right}
+/* 状態: 塗るのは今すぐのものだけ（D47）/ only urgent status is filled */
+.tag-now{display:inline-block;background:#B10E1C;color:#fff;font-size:8pt;font-weight:700;line-height:1.5;padding:0 1.5mm;border-radius:2px}   /* danger */
+.tag-soon{color:#BC4B09;font-weight:700}   /* warning-ink */
+.cat{display:inline-block;width:1.2mm;height:3.6mm;vertical-align:-0.6mm;margin-right:1.6mm;background:var(--c)}
 /* 表紙 / cover */
-.cover{height:257mm;position:relative}
-.cover .mark{width:22mm;height:6mm;background:#10218B;margin-top:30mm}
-.cover .title{font-size:36pt;font-weight:700;color:#10218B;line-height:1.2;margin-top:10mm}
-.cover .subtitle{font-size:16pt;font-weight:700;margin-top:4mm}
+.cover{height:257mm;position:relative;display:flow-root}   /* flow-root: 帯の上の余白が外にはみ出して 2 ページ目に押し出さないように */
+/* 表紙は上に紺の帯（主役の帯と同じ色）と白い題名 / cover: brand band with the white title */
+.cover .mark{display:none}
+.cover .band{background:#10218B;color:#fff;border-radius:4px;padding:14mm 10mm 12mm;margin-top:24mm}
+.cover .kicker{font-size:9pt;font-weight:700;padding-bottom:2.5mm;margin-bottom:8mm;border-bottom:0.75pt solid #707ab9}
+.cover .title{font-size:32pt;font-weight:700;line-height:1.25}
+.cover .subtitle{font-size:14pt;font-weight:700;margin-top:4mm}
 .cover .meta{position:absolute;bottom:0;left:0;right:0;font-size:9pt}
 /* 目次 / table of contents */
 .toc{break-before:page} .toc ol{list-style:none;padding:0;margin:0}

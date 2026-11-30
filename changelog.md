@@ -5,6 +5,7 @@
 - **見た目の方向を「案内表示」にした（D47）:** 3 案を比べて A 案を採った。地は白にし、まとまりはカードでなく見出しの太い罫と行の細い罫で区切る。主役の帯（`Card appearance="accent"`）は紺の塗りに白い大きな数字。塗る札は `danger` と `brand` だけにし、角を 2px にした。ほかの状態は文字の色。`ListItem` に時刻の列（`time`）を足し、分類は題名の前の短い帯にした。見出しは 16px に太い罫、件数は欧文の書体。カードは影をやめて縁と角 4px に戻した。
 - トークン `brand-band`・`on-brand-subtle` を足した。`canvas` はアプリの外枠だけに使う。
 - Flutter も同じ決まりにした: `Km1Card`（主役の帯・縁 1px・角 4px・影なし）、`Km1Badge`（塗りは brand と danger だけ・角 2px）、`Km1ListItem` の `time` の列と分類のしるし、`Km1ListSectionHeader` の太い罫、`cardTheme` の影をやめた。
+- PDF も同じ決まりにした（`pdf/km1-print.css`）: 見出しは `ink` に罫、表は縦の罫なし・見出し行の下に太い罫・合計の行の上に罫・数字は右そろえ（`.num`）、表紙は紺の帯に白い題名、主役の帯（`.lead`）、状態（`.tag-now`・`.tag-soon`）、分類の印（`.cat`）。作った例として架空の売上報告 `pdf/sample-report.html` を足した。表紙の帯の余白が 2 ページ目にはみ出す不具合も直した。
 
 ## 2026-11-30 — Flutter も色と面に / Flutter color and surfaces
 

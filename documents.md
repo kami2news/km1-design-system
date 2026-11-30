@@ -2,7 +2,7 @@
 
 KM1-DOC-001。KM1 で作る PDF（報告書・資料・手順書・この標準そのもの）の決まり。画面の部品と同じトークンと考え方を、紙の大きさの文書に当てはめる。
 
-道具は `pdf/` にある: 見た目のひな形 `km1-print.css`、見本 `template.html`、仕上げ `km1_finish.py`、検査 `pdfcheck.py`。
+道具は `pdf/` にある: 見た目のひな形 `km1-print.css`、ひな形の骨組み `template.html`、作った例 `sample-report.html`（架空の売上報告）、仕上げ `km1_finish.py`、検査 `pdfcheck.py`。
 
 Word と PowerPoint のファイルそのものの決まりは「Word と PowerPoint の規定」（`office.md`）。
 
@@ -28,10 +28,10 @@ Word と PowerPoint のファイルそのものの決まりは「Word と PowerP
 |---|---|---|---|
 | 本文 | 10pt・標準 | 1.7 | `ink` #242424（15.5:1） |
 | 英語の併記 | 9pt・標準 | 1.55 | `ink-secondary` #616161（6.2:1） |
-| 大見出し H1（章）/ Chapter | 20pt・太字、下に 2pt の線 | 1.3 | `brand-ink` #10218B（13.0:1） |
-| 中見出し H2 / Section | 13pt・太字 | 1.4 | `ink` |
+| 大見出し H1（章）/ Chapter | 20pt・太字、下に 2pt の罫 | 1.3 | `ink`（D47） |
+| 中見出し H2 / Section | 13pt・太字、下に 1pt の罫 | 1.4 | `ink` |
 | 小見出し H3・H4 | 11pt・10pt・太字 | 1.7 | `ink` |
-| 表 | 9pt | 1.55 | `ink`、見出しセルの背景 #f0f0f0（13.6:1） |
+| 表 | 9pt | 1.55 | `ink`、見出し行は `ink-secondary` で塗らない |
 | 柱・ページ番号・図の説明 | 8〜8.5pt | — | `ink-secondary` |
 
 - 書体は KM1 の `Noto Sans JP`（なければ Noto Sans CJK JP）。英数字も同じ書体で揃え、等幅は `code` だけ。フォントは必ず埋め込む（PDF/UA-1、Matterhorn 31-009）。
@@ -42,7 +42,7 @@ Word と PowerPoint のファイルそのものの決まりは「Word と PowerP
 
 - KM1 のライトテーマのトークンだけを使う。PDF にダークテーマは使わない（印刷するとインクが多く、紙では読みにくい）。
 - 色だけで意味を伝えない。白黒で印刷しても、文字・記号・模様で区別できるようにする（WCAG 1.4.1）。状態の色を使うときは「意味の色の使い分け」と同じく、アイコンか言葉を添える。
-- 背景色を印刷させる指定（`print-color-adjust: exact`）を入れる。ただし広い面の塗りは表紙のしるしと見出しセルだけにする。
+- 背景色を印刷させる指定（`print-color-adjust: exact`）を入れる。広い面の塗りは、表紙の帯と、文書でいちばん伝えたい数字を載せる主役の帯（`.lead`）1 つだけにする（D47「案内表示」）。表は縦の罫を引かず、見出し行の下に太い罫、行の間に細い罫、合計の行の上に罫を引く。数字の列は右にそろえ、桁をそろえる（`.num`）。
 - 印刷会社に入稿する PDF（CMYK・トンボ・PDF/X）はこの規定の範囲外。必要になったら印刷会社の指定に従う。
 
 ## 5. 文書の組み立て / Document structure
