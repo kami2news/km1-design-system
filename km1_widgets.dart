@@ -10,7 +10,7 @@
 //   Km1TagPicker, Km1SortableList,
 //   Km1Form, Km1FormGroup, Km1FormGrid, Km1FullSpan, Km1ConditionalField, Km1ErrorSummary, Km1FormActions,
 //   Km1ListItem, Km1ListSectionHeader, Km1ContextualActionBar, Km1ExpansionEditor, Km1ExpansionEditorGroup, Km1StepFlow,
-//   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend
+//   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -207,15 +207,15 @@ class Km1Progress extends StatelessWidget {
           child: ExcludeSemantics(
             child: Container(
               height: 8,
+              // 溝は線でなく塗り（D44）/ filled track, no outline
               decoration: BoxDecoration(
-                border: Border.all(color: c.strokeStrong),
                 borderRadius: BorderRadius.circular(Km1Radius.circular),
               ),
               clipBehavior: Clip.antiAlias,
               child: LinearProgressIndicator(
                 value: value?.clamp(0.0, 1.0),
                 minHeight: 8,
-                backgroundColor: c.surface,
+                backgroundColor: c.surfacePressed,
                 color: c.brandStroke,
               ),
             ),
@@ -2159,11 +2159,20 @@ class Km1ListItem extends StatelessWidget {
     this.selectable = false,
     this.selected = false,
     this.onSelectedChanged,
+    this.category,
+    this.metaWidget,
   });
 
   final String title;
   final String? description;
   final String? meta;
+
+  /// 分類の色（Km1Category.teal など）。行の左端に帯を出す。分類名は description などの文字でも出す（D44）
+  /// Category color: draws a band at the row start; always also name the category in text
+  final Color? category;
+
+  /// 右側に置く部品（Km1Badge など）。meta より優先 / Trailing-meta widget such as a Km1Badge; wins over meta
+  final Widget? metaWidget;
   final Widget? leading;
   final Widget? trailing;
   final VoidCallback? onTap;
@@ -2193,7 +2202,8 @@ class Km1ListItem extends StatelessWidget {
                   if (description != null) Text(description!, style: Km1Text.caption1.copyWith(color: c.inkSecondary)),
                 ]),
               ),
-              if (meta != null) ...[const SizedBox(width: Km1Space.sm), Text(meta!, style: Km1Text.caption1.copyWith(color: c.inkSecondary))],
+              if (metaWidget != null) ...[const SizedBox(width: Km1Space.sm), metaWidget!]
+              else if (meta != null) ...[const SizedBox(width: Km1Space.sm), Text(meta!, style: Km1Text.caption1.copyWith(color: c.inkSecondary))],
             ]),
           ),
         ),
@@ -2202,7 +2212,9 @@ class Km1ListItem extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: selected ? c.brandTint : null,
-        border: selected ? Border(left: BorderSide(color: c.brand, width: 3)) : null,
+        border: selected
+            ? Border(left: BorderSide(color: c.brand, width: category != null ? Km1Size.strokeAccent : 3))
+            : (category != null ? Border(left: BorderSide(color: category!, width: Km1Size.strokeAccent)) : null),
       ),
       child: Row(children: [
         if (selectable)
@@ -2217,6 +2229,72 @@ class Km1ListItem extends StatelessWidget {
           ),
         Expanded(child: primary),
         if (trailing != null) Padding(padding: const EdgeInsets.only(right: Km1Space.xs), child: trailing!),
+      ]),
+    );
+  }
+}
+
+/// バッジの見た目（D44）/ Badge appearance
+enum Km1BadgeAppearance { brand, subtle, danger, success, warning, neutral }
+
+/// 状態のバッジ。枠なしの淡い塗り＋濃い文字。押せない印なので丸い（D19・D44）。
+/// Status badge: tinted fill with strong text, no outline; round because it is not pressable.
+class Km1Badge extends StatelessWidget {
+  const Km1Badge(this.label, {super.key, this.appearance = Km1BadgeAppearance.brand});
+
+  final String label;
+  final Km1BadgeAppearance appearance;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final (Color bg, Color fg) = switch (appearance) {
+      Km1BadgeAppearance.brand => (c.brand, c.onBrand),
+      Km1BadgeAppearance.subtle => (c.brandTint, c.brandInk),
+      Km1BadgeAppearance.danger => (c.dangerTint, c.dangerInk),
+      Km1BadgeAppearance.success => (c.successTint, c.successInk),
+      Km1BadgeAppearance.warning => (c.warningTint, c.warningInk),
+      Km1BadgeAppearance.neutral => (c.strokeSubtle, c.ink),
+    };
+    // 高さ 20（文字 16 + 上下 2）。幅は文字に合わせ、親の幅に広げない / 20 high, as wide as its text
+    return DecoratedBox(
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(Km1Radius.circular)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm, vertical: 2),
+        child: Text(label, style: Km1Text.caption1.copyWith(color: fg, fontWeight: FontWeight.w600, height: 16 / 12)),
+      ),
+    );
+  }
+}
+
+/// カード。画面の地（Km1Colors.canvas）の上に、薄い縁と小さな影で置く。
+/// accent は画面の主役 1 つだけ（brandTint の面、影なし）（D44）。
+/// Card on the canvas with a subtle stroke and shadow-2; accent = the one main item per screen.
+class Km1Card extends StatelessWidget {
+  const Km1Card({super.key, required this.child, this.title, this.accent = false, this.padding = const EdgeInsets.all(Km1Space.lg)});
+
+  final Widget child;
+  final String? title;
+  final bool accent;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: accent ? c.brandTint : c.surface,
+        borderRadius: BorderRadius.circular(Km1Radius.lg),
+        border: accent ? null : Border.all(color: c.strokeSubtle),
+        boxShadow: accent ? null : Km1Shadow.shadow2,
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        if (title != null) ...[
+          Semantics(header: true, child: Text(title!, style: Km1Text.subtitle2.copyWith(color: accent ? c.brandInk : c.ink))),
+          const SizedBox(height: Km1Space.sm),
+        ],
+        child,
       ]),
     );
   }
