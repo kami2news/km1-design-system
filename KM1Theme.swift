@@ -56,6 +56,7 @@ public enum Km1Color {
     public static let stroke = km1Dynamic(0xD1D1D1, 0x666666)
     public static let strokeSubtle = km1Dynamic(0xE0E0E0, 0x525252)
     public static let strokeStrong = km1Dynamic(0x616161, 0xD6D6D6)
+    public static let chartContext = km1Dynamic(0x8A8A8A, 0x8A8A8A)
     public static let iconInk = km1Dynamic(0x657283, 0x9AA7B8)
     public static let iconTintStart = km1Dynamic(0xF6F8FB, 0x3B4452)
     public static let iconTintEnd = km1Dynamic(0xD3DCE7, 0x2A313B)

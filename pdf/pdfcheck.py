@@ -144,6 +144,28 @@ def check(path):
                 if not a.get('/Contents'): nocont += 1
     res('28-KM', False, f'リンク {links} 個（うち /Contents なし {nocont}。PDF/UA-1 では Link 構造要素に入っていれば足りるが、PDF/UA-2 では Contents が要る）/ links', 'INFO')
 
+    # 文字の組み（D48）/ typesetting
+    import subprocess, re as _re
+    try:
+        pages = [subprocess.run(['pdftotext', '-layout', '-f', str(i + 1), '-l', str(i + 1), path, '-'], capture_output=True, text=True).stdout for i in range(n)]
+    except FileNotFoundError:
+        pages = None
+    if pages is not None:
+        UNITS = r'(?:分|秒|時間|時|日|週|か月|ヶ月|月|年|円|人|件|回|個|か所|倍|限|台|枚|冊|本|コマ|点|ページ|行|列|字|px|pt|mm|cm|MB|KB|GB|km|kg|%)'
+        brk = []
+        for i, t in enumerate(pages):
+            L = [x.rstrip() for x in t.split('\n')]
+            for a_, b_ in zip(L, L[1:]):
+                # 折り返し: 前の行が長く（30 字以上）、次の行が左の端から始まる / a real wrap: long line, next starts at the margin
+                if _re.search(r'\s{3,}\d+$', a_): continue   # 目次のページ番号 / TOC page numbers
+                if len(a_.strip()) >= 30 and _re.search(r'\d$', a_) and _re.match(r'\s{0,2}' + UNITS + r'(?![A-Za-z])', b_): brk.append(f'p{i + 1}「…{a_[-8:]}／{b_.strip()[:6]}…」')
+        res('KM-UNITBRK', not brk, ('数と単位が行で分かれている（改行しない空白 U+00A0 を入れる。gen/nbsp.py）: ' + '、'.join(brk[:5]) if brk else '数と単位が行で分かれていない') + ' / number and unit split across lines')
+        # 短い文書の空きページ: 8 ページ以下の文書で、表紙（1 ページ目）以外に文字が 300 字未満のページ
+        # sparse pages in short documents (≤8 pages): any page after the first with under 300 characters
+        if n <= 8:
+            sparse = [i + 1 for i, t in enumerate(pages) if i > 0 and len(_re.sub(r'\s', '', t)) < 300]
+            res('KM-SPARSE', not sparse, (f'中身の少ないページ {sparse}。短い文書は表紙を付けず、章で改ページしない（documents.md §5、body.short）' if sparse else '中身の少ないページはない') + ' / sparse pages in a short document')
+
     # 大きさ / size
     mb = os.path.getsize(path) / 1048576
     res('KM-SIZEMB', mb <= 10 or mb / max(n, 1) <= 0.3, f'{mb:.1f} MB（{n} ページ、1 ページ {mb / max(n, 1) * 1024:.0f} KB）。目安: 10 MB 以下か 1 ページ 300 KB 以下 / size budget', 'WARN')

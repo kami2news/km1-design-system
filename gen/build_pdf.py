@@ -71,9 +71,17 @@ def figures(h, base):
     h = re.sub(r'<p>\s*((?:<img [^>]*>\s*)+)</p>', lambda m: m.group(1), h)   # 段落から出す / unwrap
     return re.sub(r'<img alt="([^"]*)" src="([^"]+)"\s*/?>', rep, h)
 
+from nbsp import fix_text  # noqa: E402
+
+def nbsp_html(h):
+    """文字の部分だけ、数と単位・言葉と数の間を改行しない空白にする。code・pre・タグの中は変えない（D48）
+    No-break spaces around numbers in text only; code, pre and tags are left alone."""
+    parts = re.split(r'(<pre.*?</pre>|<code.*?</code>|<[^>]+>)', h, flags=re.S)
+    return ''.join(p if i % 2 else fix_text(p) for i, p in enumerate(parts))
+
 def md_html(path, shift=0, number=None):
     s = escape_raw_html(open(path, encoding='utf-8').read())
-    h = markdown.markdown(s, extensions=['tables', 'fenced_code', 'sane_lists'])
+    h = nbsp_html(markdown.markdown(s, extensions=['tables', 'fenced_code', 'sane_lists']))
     h = english(figures(h, os.path.dirname(os.path.abspath(path))))
     if shift:   # 見出しを下げる / demote headings
         h = re.sub(r'<(/?)h([1-5])\b', lambda m: f'<{m.group(1)}h{int(m.group(2)) + shift}', h)

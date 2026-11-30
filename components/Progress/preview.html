@@ -4,8 +4,8 @@
 var h=React.createElement,F=window.KM1;
 function App(){
  return h('div',{style:{display:'grid',gap:16,maxWidth:360}},
-  h(F.Progress,{label:'今週のタスク',value:3,max:5,valueText:'3 / 5 件'}),
-  h(F.Progress,{label:'レポート提出まで',value:85,status:'warning',valueText:'残り 2 日'}),
+  h(F.Progress,{label:'今週のタスク',value:3,max:5,valueText:'3 / 5 件'}),
+  h(F.Progress,{label:'レポート提出まで',value:85,status:'warning',valueText:'残り 2 日'}),
   h(Long,null),
   h(F.Progress,{label:'外部の予定表と同期中',steps:['接続する','受け取る','反映する'],step:1,elapsed:80,valueText:'外部のサービスの応答を待っています'}));}
 function Long(){var st=React.useState(0),t=st[0];

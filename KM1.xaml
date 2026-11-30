@@ -53,6 +53,7 @@
       <SolidColorBrush x:Key="KM1StrokeBrush" Color="#FFD1D1D1" />
       <SolidColorBrush x:Key="KM1StrokeSubtleBrush" Color="#FFE0E0E0" />
       <SolidColorBrush x:Key="KM1StrokeStrongBrush" Color="#FF616161" />
+      <SolidColorBrush x:Key="KM1ChartContextBrush" Color="#FF8A8A8A" />
       <SolidColorBrush x:Key="KM1IconInkBrush" Color="#FF657283" />
       <SolidColorBrush x:Key="KM1IconTintStartBrush" Color="#FFF6F8FB" />
       <SolidColorBrush x:Key="KM1IconTintEndBrush" Color="#FFD3DCE7" />
@@ -106,6 +107,7 @@
       <SolidColorBrush x:Key="KM1StrokeBrush" Color="#FF666666" />
       <SolidColorBrush x:Key="KM1StrokeSubtleBrush" Color="#FF525252" />
       <SolidColorBrush x:Key="KM1StrokeStrongBrush" Color="#FFD6D6D6" />
+      <SolidColorBrush x:Key="KM1ChartContextBrush" Color="#FF8A8A8A" />
       <SolidColorBrush x:Key="KM1IconInkBrush" Color="#FF9AA7B8" />
       <SolidColorBrush x:Key="KM1IconTintStartBrush" Color="#FF3B4452" />
       <SolidColorBrush x:Key="KM1IconTintEndBrush" Color="#FF2A313B" />
@@ -150,6 +152,7 @@
       <SolidColorBrush x:Key="KM1StrokeBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1StrokeSubtleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1StrokeStrongBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="KM1ChartContextBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1IconInkBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1IconTintStartBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1IconTintEndBrush" Color="{ThemeResource SystemColorWindowTextColor}" />

@@ -38,6 +38,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     required this.stroke,
     required this.strokeSubtle,
     required this.strokeStrong,
+    required this.chartContext,
     required this.iconInk,
     required this.iconTintStart,
     required this.iconTintEnd,
@@ -81,6 +82,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
   final Color stroke;
   final Color strokeSubtle;
   final Color strokeStrong;
+  final Color chartContext;
   final Color iconInk;
   final Color iconTintStart;
   final Color iconTintEnd;
@@ -124,6 +126,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     stroke: Color(0xFFD1D1D1),
     strokeSubtle: Color(0xFFE0E0E0),
     strokeStrong: Color(0xFF616161),
+    chartContext: Color(0xFF8A8A8A),
     iconInk: Color(0xFF657283),
     iconTintStart: Color(0xFFF6F8FB),
     iconTintEnd: Color(0xFFD3DCE7),
@@ -168,6 +171,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     stroke: Color(0xFF666666),
     strokeSubtle: Color(0xFF525252),
     strokeStrong: Color(0xFFD6D6D6),
+    chartContext: Color(0xFF8A8A8A),
     iconInk: Color(0xFF9AA7B8),
     iconTintStart: Color(0xFF3B4452),
     iconTintEnd: Color(0xFF2A313B),
@@ -213,6 +217,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     Color? stroke,
     Color? strokeSubtle,
     Color? strokeStrong,
+    Color? chartContext,
     Color? iconInk,
     Color? iconTintStart,
     Color? iconTintEnd,
@@ -256,6 +261,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
         stroke: stroke ?? this.stroke,
         strokeSubtle: strokeSubtle ?? this.strokeSubtle,
         strokeStrong: strokeStrong ?? this.strokeStrong,
+        chartContext: chartContext ?? this.chartContext,
         iconInk: iconInk ?? this.iconInk,
         iconTintStart: iconTintStart ?? this.iconTintStart,
         iconTintEnd: iconTintEnd ?? this.iconTintEnd,
@@ -303,6 +309,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
       stroke: Color.lerp(stroke, other.stroke, t)!,
       strokeSubtle: Color.lerp(strokeSubtle, other.strokeSubtle, t)!,
       strokeStrong: Color.lerp(strokeStrong, other.strokeStrong, t)!,
+      chartContext: Color.lerp(chartContext, other.chartContext, t)!,
       iconInk: Color.lerp(iconInk, other.iconInk, t)!,
       iconTintStart: Color.lerp(iconTintStart, other.iconTintStart, t)!,
       iconTintEnd: Color.lerp(iconTintEnd, other.iconTintEnd, t)!,
