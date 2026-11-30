@@ -151,6 +151,12 @@
   --opacity-scrim:40%;
   --opacity-cat-tint-light:14%;
   --opacity-cat-tint-dark:32%;
+  --duration-faster:100ms;
+  --duration-fast:150ms;
+  --duration-normal:200ms;
+  --curve-easy-ease:cubic-bezier(.33,0,.67,1);
+  --curve-decelerate:cubic-bezier(0,0,0,1);
+  --curve-accelerate:cubic-bezier(1,0,1,1);
   --shadow-2:0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
   --shadow-4:0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14);
   --shadow-8:0 0 2px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.14);

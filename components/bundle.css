@@ -3,7 +3,6 @@
    Base contract: KM1 font on the page, form controls inherit it; lowest priority so app styles win */
 html{font-family:var(--font-sans)}
 :where(button,input,select,textarea){font:inherit}
-:root{--duration-faster:100ms;--duration-fast:150ms;--duration-normal:200ms;--curve-easy-ease:cubic-bezier(.33,0,.67,1);--curve-decelerate:cubic-bezier(0,0,0,1);--curve-accelerate:cubic-bezier(1,0,1,1)}
 :root{--control-height:var(--space-target-compact);--control-height-sm:var(--control-sm);--control-height-lg:var(--control-lg)}
 @media (pointer:coarse){:root{--control-height:var(--space-target);--control-height-sm:var(--space-target);--control-height-lg:var(--control-lg-touch)}}
 :root:lang(en){--font-sans:var(--font-sans-en)}

@@ -1,5 +1,9 @@
 # 変更履歴 / Changelog
 
+## 2026-11-30 — 動きの値をトークンに / Motion tokens
+
+- **動きのトークン:** 時間（`duration-*`）と曲線（`curve-*`）を `tokens.json` の族 `duration`・`easing` に移した（D12・P4 を採用）。値は前と同じ。`bundle.css` の宣言を外し、`tokens.css`・Flutter の `Km1Motion`・WinUI・Compose・SwiftUI・DTCG に自動で出る。`bundle.css` に宣言が戻ると `tokens_check.py` が落ちる。
+
 ## 2026-11-30 — 名前を KM1 に・英語を見出しだけに / KM1 names and Japanese-only text
 
 - **Web の名前:** 部品の入れ物を `window.Fluent2` から `window.KM1` に、クラスの頭を `f2-` から `km1-` に変えた（D41）。古い名前は残していない。Web の部品を使うときは、読み込む側の名前も書き換える。

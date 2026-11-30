@@ -68,4 +68,9 @@ if '--md' in sys.argv or '--write-doc' in sys.argv:
 else:
     print('mismatch' if bad else 'all aliases match', bad)
     for r in rows: print(r[0],'->',r[1],r[2],r[3][:3],r[4])
+# 動きの値の出どころは tokens.json だけ（D12）/ motion values come only from tokens.json
+import re as _re
+_css=open(P+'components/bundle.css',encoding='utf-8').read()
+_dup=_re.findall(r'--(?:duration|curve)-[a-z-]+\s*:',_css)
+if _dup: print('FAIL motion: bundle.css で動きの値を宣言している', _dup); bad=True
 sys.exit(1 if bad and '--fix' not in sys.argv else 0)

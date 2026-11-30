@@ -10,6 +10,7 @@
 
 package km1.theme
 
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.RowScope
@@ -221,6 +222,16 @@ object Km1Radius {
     val xl = 8.dp
     val xxl = 12.dp
     val circular = 9999.dp
+}
+
+/** 動き（ミリ秒と曲線）。 / Motion: milliseconds and easing */
+object Km1Motion {
+    const val fasterMs = 100
+    const val fastMs = 150
+    const val normalMs = 200
+    val easyEase = CubicBezierEasing(0.33f, 0f, 0.67f, 1f)
+    val decelerate = CubicBezierEasing(0f, 0f, 0f, 1f)
+    val accelerate = CubicBezierEasing(1f, 0f, 1f, 1f)
 }
 
 /** 文字スタイル（端末の書体。日本語は Noto Sans CJK）/ Text styles on the system font */

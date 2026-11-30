@@ -245,7 +245,7 @@ KM1-M1-001 で追加。M1 の Permissions を下敷きにした。
 
 - 動かしてよいのは色・影・不透明度と、8px までの移動だけ。拡大縮小、跳ねる動き、Material の波紋は使わない。
 - 画面の出入りは「短いフェード + 下から 8px」。`prefers-reduced-motion`（Flutter は `MediaQuery.disableAnimations`）では動きを止める。
-- 値は `duration-*`・`curve-*` トークン。CSS では `components/bundle.css` に変数がある。
+- 値は `duration-*`・`curve-*` トークン（`tokens.json` の族 `duration`・`easing`）。CSS では `tokens.css` に変数があり、Flutter は `Km1Motion`。
 
 ## 重なり順 / Layers
 

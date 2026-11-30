@@ -252,7 +252,7 @@ Noto Sans JP と Hind は Google Fonts から読み込む（自前配信にす�
 ## 9. 画面幅・重なり・動き / Breakpoints, layers and motion
 
 - **画面幅・重なり順**: `breakpoint-*`（480・640・1024・1366px）と `layer-*`（重なり順の 4 段）。使い方は「画面の組み立て」。
-- **モーション**: 色の変化 100ms、切り替え 150ms、出入り 200ms。動かすのは色・影・不透明度と 8px までの移動だけ。`prefers-reduced-motion` では止める。表は「画面の組み立て」セクション。
+- **モーション**: 時間は `duration-faster`（100ms、色の変化）・`duration-fast`（150ms、切り替え・消える）・`duration-normal`（200ms、現れる）、曲線は `curve-easy-ease`・`curve-decelerate`（現れる）・`curve-accelerate`（消える）。値は `tokens.json` の族 `duration`・`easing` にあり、CSS 変数・Flutter の `Km1Motion`・WinUI・Compose・SwiftUI に生成される（D12）。動かすのは色・影・不透明度と 8px までの移動だけ。`prefers-reduced-motion` では止める。使い分けの表は「画面の組み立て」セクション。
 
 ## 10. 見本の図 / Visual reference
 

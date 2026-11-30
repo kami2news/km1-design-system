@@ -1005,6 +1005,60 @@
       "$description": "ダークでの分類色の淡い塗り。"
     }
   },
+  "duration": {
+    "$type": "duration",
+    "duration-faster": {
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "hover・pressed の色の変化。"
+    },
+    "duration-fast": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      },
+      "$description": "スイッチ・下線・チェックの切り替え、消えるとき。"
+    },
+    "duration-normal": {
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "ダイアログ・ポップオーバー・画面が現れるとき。"
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "curve-easy-ease": {
+      "$value": [
+        0.33,
+        0.0,
+        0.67,
+        1.0
+      ],
+      "$description": "その場での変化（色・切り替え）。"
+    },
+    "curve-decelerate": {
+      "$value": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "$description": "現れるとき。"
+    },
+    "curve-accelerate": {
+      "$value": [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "$description": "消えるとき。"
+    }
+  },
   "fontFamily": {
     "$type": "fontFamily",
     "sans": {
