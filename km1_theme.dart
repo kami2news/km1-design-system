@@ -505,23 +505,24 @@ abstract final class Km1Breakpoint {
   static bool useSidebar(BuildContext context) => MediaQuery.sizeOf(context).width >= xl;
 }
 
-/// 動き / Motion（duration・curve）
+/// 動き / Motion（duration・curve。tokens.json の duration・easing から）
 abstract final class Km1Motion {
-  /// hover・pressed の色の変化 / Hover and pressed color changes
+  /// hover・pressed の色の変化。
   static const Duration faster = Duration(milliseconds: 100);
 
-  /// スイッチ・下線・チェックの切り替え / Switch, underline, check toggles
+  /// スイッチ・下線・チェックの切り替え、消えるとき。
   static const Duration fast = Duration(milliseconds: 150);
 
-  /// ダイアログ・ポップオーバー・画面の出入り / Dialog, popover and screen transitions
+  /// ダイアログ・ポップオーバー・画面が現れるとき。
   static const Duration normal = Duration(milliseconds: 200);
 
+  /// その場での変化（色・切り替え）。
   static const Curve easyEase = Cubic(0.33, 0, 0.67, 1);
 
-  /// 現れるとき / Entering
+  /// 現れるとき。
   static const Curve decelerate = Cubic(0, 0, 0, 1);
 
-  /// 消えるとき / Exiting
+  /// 消えるとき。
   static const Curve accelerate = Cubic(1, 0, 1, 1);
 
   /// 出入りで動かしてよい距離の上限 / Max travel for enter and exit

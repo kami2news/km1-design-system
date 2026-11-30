@@ -17,6 +17,8 @@ cats=[n for n in C if n.startswith('cat-')]
 SP={x['name']:px(x['value']) for x in t['spacing']['tokens']}
 RA={x['name']:px(x['value']) for x in t['radius']['tokens']}
 STY=[s for g in t['type']['groups'] for s in g['styles']]
+DU={x['name'].replace('duration-',''):int(x['value'].rstrip('ms')) for x in t['duration']['tokens']}
+EA={x['name'].replace('curve-',''):[float(v) for v in x['value'][13:-1].split(',')] for x in t['easing']['tokens']}
 HEAD_JA='KM1 — tokens.json から自動生成。直接編集しない。 / Generated from tokens.json; do not edit by hand.'
 def h6(x): return x.lstrip('#').upper()
 # ---------------- WinUI 3 ----------------
@@ -46,6 +48,9 @@ f'  <Color x:Key="SystemAccentColorLight3">#FF{h6(res("brand-ink","dark"))}</Col
 '  <!-- 角丸 / Corner radius -->',
 f'  <CornerRadius x:Key="ControlCornerRadius">{int(RA["radius-md"])}</CornerRadius>',
 f'  <CornerRadius x:Key="OverlayCornerRadius">{int(RA["radius-lg"])}</CornerRadius>','',
+'  <!-- 動き（KeySpline の 2 つの制御点）/ Motion -->',
+*[f'  <Duration x:Key="Km1Duration{pascal(n)}">0:0:{v/1000:g}</Duration>' for n,v in DU.items()],
+*[f'  <x:String x:Key="Km1Curve{pascal(n)}">{c[0]:g},{c[1]:g} {c[2]:g},{c[3]:g}</x:String>' for n,c in EA.items()],'',
 '  <!-- 書体: 日本語は Yu Gothic UI（Windows 標準）。Noto Sans JP を同梱するならここを差し替える。',
 '       Typeface: Yu Gothic UI for Japanese; replace if Noto Sans JP is bundled. -->',
 '  <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI Variable Text, Yu Gothic UI, Segoe UI</FontFamily>','',
@@ -93,6 +98,7 @@ k=[f'// {HEAD_JA}','//',
 '//   Icons: com.microsoft.design:fluent-system-icons (Maven Central); not Material Icons.',
 '//   操作領域は Material 3 の既定の 48dp（Android の推奨）をそのまま使う。 / Keep Material 3\'s default 48dp touch targets.',
 '','package km1.theme','',
+'import androidx.compose.animation.core.CubicBezierEasing',
 'import androidx.compose.foundation.BorderStroke',
 'import androidx.compose.foundation.isSystemInDarkTheme',
 'import androidx.compose.foundation.layout.RowScope',
@@ -134,6 +140,8 @@ _a=[e for e in t['platformTarget']['tokens'] if e['name']=='control-target-andro
 k.append('/** 操作領域（Android 48dp、KM1-TOK-001-D）/ Hit area on Android */')
 k.append(f'object Km1PlatformTarget {{ val android = {px(_a["value"]):g}.dp }}'); k.append('')
 k.append('object Km1Radius {'); k+= [f'    val {camel(n.replace("radius-","",1))} = {v:g}.dp' for n,v in RA.items()]; k.append('}'); k.append('')
+k.append('/** 動き（ミリ秒と曲線）。 / Motion: milliseconds and easing */')
+k.append('object Km1Motion {'); k+=[f'    const val {camel(n)}Ms = {v}' for n,v in DU.items()]; k+=[f'    val {camel(n)} = CubicBezierEasing({c[0]:g}f, {c[1]:g}f, {c[2]:g}f, {c[3]:g}f)' for n,c in EA.items()]; k.append('}'); k.append('')
 k.append('/** 文字スタイル（端末の書体。日本語は Noto Sans CJK）/ Text styles on the system font */')
 k.append('object Km1Text {')
 for s in STY:
@@ -257,6 +265,9 @@ sw.append(f'    public static let hitTarget: CGFloat = {px(_i["value"]):g}  // =
 sw.append('/// 用途別の余白（KM1-TOK-001）。Km1Space を指す / Role spacing aliases')
 sw.append('public enum Km1SpaceRole {'); sw+=[f'    public static let {camel(e["name"])}: CGFloat = '+('Km1Space.'+camel(e["ref"].replace("space-","",1)) if e["ref"].startswith("space-") else f'{px(e["value"]):g}') for e in t['spacingRole']['tokens']]; sw.append('}'); sw.append('')
 sw.append('public enum Km1Radius {'); sw+=[f'    public static let {camel(n.replace("radius-","",1))}: CGFloat = {v:g}' for n,v in RA.items()]; sw.append('}'); sw.append('')
+sw.append('/// 動き（秒と曲線）。 / Motion: seconds and easing')
+sw.append('public enum Km1Motion {'); sw+=[f'    public static let {camel(n)}: TimeInterval = {v/1000:g}' for n,v in DU.items()]
+sw+=[f'    public static func {camel(n)}(_ d: TimeInterval) -> Animation {{ .timingCurve({c[0]:g}, {c[1]:g}, {c[2]:g}, {c[3]:g}, duration: d) }}' for n,c in EA.items()]; sw.append('}'); sw.append('')
 REL={'display':'.largeTitle','large-title':'.largeTitle','title':'.title','subtitle-1':'.headline','subtitle-2':'.subheadline','body-2':'.body','body-1':'.body','body-1-strong':'.body','caption-1':'.caption','body-1-para':'.body'}
 W={400:'.regular',500:'.medium',600:'.semibold',700:'.bold'}
 sw.append('/// 文字スタイル。Dynamic Type に合わせて拡大する / Text styles that scale with Dynamic Type')

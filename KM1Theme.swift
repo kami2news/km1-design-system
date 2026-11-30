@@ -141,6 +141,16 @@ public enum Km1Radius {
     public static let circular: CGFloat = 9999
 }
 
+/// 動き（秒と曲線）。 / Motion: seconds and easing
+public enum Km1Motion {
+    public static let faster: TimeInterval = 0.1
+    public static let fast: TimeInterval = 0.15
+    public static let normal: TimeInterval = 0.2
+    public static func easyEase(_ d: TimeInterval) -> Animation { .timingCurve(0.33, 0, 0.67, 1, duration: d) }
+    public static func decelerate(_ d: TimeInterval) -> Animation { .timingCurve(0, 0, 0, 1, duration: d) }
+    public static func accelerate(_ d: TimeInterval) -> Animation { .timingCurve(1, 0, 1, 1, duration: d) }
+}
+
 /// 文字スタイル。Dynamic Type に合わせて拡大する / Text styles that scale with Dynamic Type
 public enum Km1Text {
     /// 同梱するときの書体名 / Bundled font name

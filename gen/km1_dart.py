@@ -122,25 +122,9 @@ o+="""
   static bool useSidebar(BuildContext context) => MediaQuery.sizeOf(context).width >= xl;
 }
 
-/// 動き / Motion（duration・curve）
+/// 動き / Motion（duration・curve。tokens.json の duration・easing から）
 abstract final class Km1Motion {
-  /// hover・pressed の色の変化 / Hover and pressed color changes
-  static const Duration faster = Duration(milliseconds: 100);
-
-  /// スイッチ・下線・チェックの切り替え / Switch, underline, check toggles
-  static const Duration fast = Duration(milliseconds: 150);
-
-  /// ダイアログ・ポップオーバー・画面の出入り / Dialog, popover and screen transitions
-  static const Duration normal = Duration(milliseconds: 200);
-
-  static const Curve easyEase = Cubic(0.33, 0, 0.67, 1);
-
-  /// 現れるとき / Entering
-  static const Curve decelerate = Cubic(0, 0, 0, 1);
-
-  /// 消えるとき / Exiting
-  static const Curve accelerate = Cubic(1, 0, 1, 1);
-
+"""+''.join(f'  /// {x["usage"]}\n  static const Duration {camel(x["name"].replace("duration-",""))} = Duration(milliseconds: {int(x["value"].rstrip("ms"))});\n\n' for x in t['duration']['tokens'])+''.join(f'  /// {x["usage"]}\n  static const Curve {camel(x["name"].replace("curve-",""))} = Cubic({", ".join(("%g" % float(v)) for v in x["value"][13:-1].split(","))});\n' + ('\n' if i<len(t['easing']['tokens'])-1 else '') for i,x in enumerate(t['easing']['tokens']))+"""
   /// 出入りで動かしてよい距離の上限 / Max travel for enter and exit
   static const double maxShift = 8;
 }

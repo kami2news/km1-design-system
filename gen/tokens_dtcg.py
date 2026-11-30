@@ -59,6 +59,12 @@ def build(d, mode):
     grp = out['opacity'] = {'$type': 'number'}
     for t in d['opacity']['tokens']:
         grp[t['name']] = {'$value': float(str(t['value']).rstrip('%')) / 100, '$description': t.get('usage', '')}
+    grp = out['duration'] = {'$type': 'duration'}
+    for t in d['duration']['tokens']:
+        grp[t['name']] = {'$value': {'value': int(t['value'].rstrip('ms')), 'unit': 'ms'}, '$description': t.get('usage', '')}
+    grp = out['easing'] = {'$type': 'cubicBezier'}
+    for t in d['easing']['tokens']:
+        grp[t['name']] = {'$value': [float(x) for x in t['value'][13:-1].split(',')], '$description': t.get('usage', '')}
     fam = out['fontFamily'] = {'$type': 'fontFamily'}
     for k, v in d['type']['families'].items():
         fam[k] = {'$value': [x.strip().strip('"') for x in v.split(',')]}
