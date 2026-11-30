@@ -22,6 +22,7 @@ step "色の組み合わせのコントラスト / contrast pairs" python3 gen/c
 step "部品の数と文書 / counts" python3 gen/sync_counts.py --check
 step "保留と提案の期限 / governance dates" python3 gen/govcheck.py
 step "理由の確認（機械の部分）/ reason review" python3 gen/reasoncheck.py
+step "文字の組み（数と単位・主役の帯）/ typesetting" python3 gen/textcheck.py
 step "アイコン / icons" python3 icons/iconcheck.py icons/km1-icons.json icons/KM1Icons.ttf
 # 2. Web の見本 / web previews
 step "見本の描画 / render previews" python3 gen/render_previews.py "$WORK/rc"
@@ -29,6 +30,9 @@ step "Web の自動検査（axe・キーボード・320px・再発防止・シ�
 step "精度の監査（3 つの幅で全要素の値を 16 項目）/ precision audit" node gen/precision_audit.js "$WORK/rc"
 step "部品の寸法 / sizes" python3 gen/sizecheck.py
 # 3. Office と PDF / Office and PDF
+# PDF の作った例を作って調べる（短い文書・数と単位の改行・空きページ）/ build and check the sample PDF
+sample() { local c="${CHROME:-$(command -v google-chrome || command -v chromium)}"; "$c" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --generate-pdf-document-outline --export-tagged-pdf --print-to-pdf="$WORK/sample-raw.pdf" "file://$PWD/pdf/sample-report.html" 2>/dev/null && python3 pdf/km1_finish.py "$WORK/sample-raw.pdf" "$WORK/sample.pdf" --title "秋祭り 出店の売上報告" --lang ja >/dev/null && python3 pdf/pdfcheck.py "$WORK/sample.pdf" | tail -1 && python3 pdf/pdfcheck.py "$WORK/sample.pdf" >/dev/null; }
+step "PDF の作った例 / sample PDF" sample
 office() { mkdir -p "$WORK/office" && (cd office && node km1_docx.js "$WORK/office" && node km1_pptx.js "$WORK/office") >/dev/null && python3 office/officecheck.py "$WORK"/office/*; }
 step "Office のひな形 / Office templates" office
 pdfs() { local r=0; for f in dist/*.pdf; do python3 pdf/pdfcheck.py "$f" | tail -1; python3 pdf/pdfcheck.py "$f" >/dev/null || r=1; done; return $r; }

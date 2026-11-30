@@ -8,7 +8,7 @@
 <div id="r"></div>
 <script>
 var h=React.createElement,F=window.KM1;
-var START=[{id:'a',name:'地球化学',room:'W9-324',day:'月 2 限'},{id:'b',name:'気象学',room:'S2-201',day:'水 1 限'},{id:'c',name:'統計演習',room:'W8-101',day:'金 4 限'},{id:'d',name:'環境化学',room:'W9-324',day:'木 3 限'}];
+var START=[{id:'a',name:'地球化学',room:'W9-324',day:'月 2 限'},{id:'b',name:'気象学',room:'S2-201',day:'水 1 限'},{id:'c',name:'統計演習',room:'W8-101',day:'金 4 限'},{id:'d',name:'環境化学',room:'W9-324',day:'木 3 限'}];
 function Screen(){
   var narrow=React.useState(function(){return window.matchMedia('(max-width: 639px)').matches;});
   React.useEffect(function(){var m=window.matchMedia('(max-width: 639px)');function f(){narrow[1](m.matches);}m.addEventListener('change',f);return function(){m.removeEventListener('change',f);};},[]);
@@ -17,12 +17,12 @@ function Screen(){
   var draft=React.useState(item?item.room:''),op=React.useState(false);
   React.useEffect(function(){draft[1](item?item.room:'');op[1](false);},[cur[0]]);
   function del(){var gone=data[0].filter(function(x){return s.isSelected(x.id);});undo.current=data[0];
-    data[1](data[0].filter(function(x){return !s.isSelected(x.id);}));if(gone.some(function(x){return x.id===cur[0];}))cur[1](null);s.clear();mode[1](false);dlg[1](false);toast[1](gone.length+' 件を削除しました');}
+    data[1](data[0].filter(function(x){return !s.isSelected(x.id);}));if(gone.some(function(x){return x.id===cur[0];}))cur[1](null);s.clear();mode[1](false);dlg[1](false);toast[1](gone.length+' 件を削除しました');}
   // 狭い画面: 開いた授業があれば詳細だけ、なければ一覧だけ / narrow: detail when one is open, otherwise the list
   var showList=!narrow[0]||!cur[0],showDetail=!narrow[0]||!!cur[0];
   function back(){var id=cur[0];cur[1](null);setTimeout(function(){var b=document.querySelector('.le-row-'+id+' .km1-li__primary');if(b)b.focus();},0);}
   return h('div',{className:'le'},
-    showList?h('section',{className:'le__pane','aria-labelledby':'le-l'},h('div',{className:'le__head'},h('h2',{id:'le-l',className:'le__h'},'授業（'+data[0].length+' 件）'),
+    showList?h('section',{className:'le__pane','aria-labelledby':'le-l'},h('div',{className:'le__head'},h('h2',{id:'le-l',className:'le__h'},'授業（'+data[0].length+' 件）'),
         h(F.Button,{appearance:'subtle',icon:h(F.Icon,{name:mode[0]?'check':'select-all'}),onClick:function(){if(mode[0])s.clear();mode[1](!mode[0]);}},mode[0]?'選び終える':'まとめて選ぶ')),
       mode[0]?h(F.ContextualActionBar,{count:s.count,total:data[0].length,onSelectAll:function(){s.selectAll(data[0].map(function(x){return x.id;}));},onClear:s.clear,actions:[{label:'削除',danger:true,onClick:function(){dlg[1](true);}}]}):null,
       h(F.List,{label:'授業',selectable:mode[0],selected:s.selected,onSelectionChange:s.set},data[0].map(function(x){return h(F.ListItem,{key:x.id,id:x.id,title:x.name,description:x.day,current:!narrow[0]&&x.id===cur[0],className:'le-row-'+x.id,onClick:function(){cur[1](x.id);}});}))):null,
@@ -35,7 +35,7 @@ function Screen(){
           onSave:function(){if(!draft[0].trim())return Promise.reject(new Error('教室を入力してください。例：W9-324'));data[1](data[0].map(function(x){return x.id===item.id?Object.assign({},x,{room:draft[0]}):x;}));return true;},
           onCancel:function(){draft[1](item.room);}},h(F.Input,{label:'教室',value:draft[0],onChange:function(e){draft[1](e.target.value);}})),
         h(F.ExpansionEditor,{title:'時限',summary:item.day,readOnly:true,readOnlyReason:'時間割は大学の登録情報から読み込みます。'}))):h(React.Fragment,null,h('h2',{id:'le-d',className:'le__h',style:{position:'absolute',left:'-9999px'}},'授業の詳細'),h(F.EmptyState,{title:'授業を選んでください'},'左の一覧から選ぶと、教室と時限が出ます。'))):null,
-    h(F.Dialog,{open:dlg[0],onClose:function(){dlg[1](false);},title:s.count+' 件の授業を削除しますか？',
+    h(F.Dialog,{open:dlg[0],onClose:function(){dlg[1](false);},title:s.count+' 件の授業を削除しますか？',
       actions:h(React.Fragment,null,h(F.Button,{onClick:function(){dlg[1](false);}},'キャンセル'),h(F.Button,{appearance:'danger',onClick:del},'削除する'))},data[0].filter(function(x){return s.isSelected(x.id);}).map(function(x){return '「'+x.name+'」';}).join('')+'を一覧から消します。直後なら「元に戻す」で戻せます。'),
     h(F.Toast,{open:!!toast[0],status:'success',onClose:function(){toast[1](null);},action:{label:'元に戻す',onClick:function(){data[1](undo.current);toast[1](null);}}},toast[0]||''));}
 ReactDOM.createRoot(document.getElementById('r')).render(h(Screen));

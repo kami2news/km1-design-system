@@ -26,6 +26,7 @@ PAIRS = [
     ('icon-ink', SURFACES, 3.0, 'アイコン'),
     ('brand-stroke', ['surface', 'surface-pressed'], 3.0, '枠（主ボタン）・進み具合の棒と溝'),
     ('success-ink', ['surface-pressed'], 3.0, '進み具合の棒と溝'),
+    ('chart-context', ['surface'], 3.0, 'グラフの脇役の棒'),
     ('warning-ink', ['surface-pressed'], 3.0, '進み具合の棒と溝'),
     ('danger-ink', ['surface-pressed'], 3.0, '進み具合の棒と溝'),
 ]

@@ -186,9 +186,9 @@ function Chip(p){
 function fmtRemaining(sec){
   if(sec==null) return null;
   if(sec<=0) return '残りわずか';
-  var s5=Math.max(5,Math.ceil(sec/5)*5);if(s5<60) return '残り約 '+s5+' 秒';
-  var m=Math.ceil(sec/60);if(m<60) return '残り約 '+m+' 分';
-  return '残り約 '+Math.round(sec/360)/10+' 時間';
+  var s5=Math.max(5,Math.ceil(sec/5)*5);if(s5<60) return '残り約 '+s5+' 秒';
+  var m=Math.ceil(sec/60);if(m<60) return '残り約 '+m+' 分';
+  return '残り約 '+Math.round(sec/360)/10+' 時間';
 }
 function fmtElapsed(sec){sec=Math.max(0,Math.floor(sec));var m=Math.floor(sec/60),s=sec%60;return ((m?m+'\u00a0分'+(s?'\u00a0':''):'')+(m&&!s?'':s+'\u00a0秒')+'経過');}
 function Progress(p){
@@ -196,7 +196,7 @@ function Progress(p){
   var steps=p.steps||null,si=steps?Math.max(0,Math.min(steps.length-1,p.step||0)):null;
   var max=p.max||100,ind=p.value==null,v=ind?0:Math.max(0,Math.min(max,p.value)),pct=Math.round(v/max*100);
   var parts=[];
-  if(steps) parts.push('工程 '+(si+1)+' / '+steps.length);
+  if(steps) parts.push('工程 '+(si+1)+' / '+steps.length);
   if(p.valueText) parts.push(p.valueText); else if(!ind) parts.push(pct+'%');
   if(p.overdue) parts.push('予定より時間がかかっています');
   else if(p.remaining!==undefined) parts.push(p.remaining==null?'残り時間を計算中':fmtRemaining(p.remaining));
@@ -355,7 +355,7 @@ function Calendar(p){
         return h('td',{key:di,role:'gridcell','aria-selected':isSel?'true':'false'},
           h('button',{type:'button',tabIndex:isF?0:-1,className:cx('km1-cal__day',isSel&&'km1-cal__day--selected',isT&&'km1-cal__day--today',dis&&'km1-cal__day--disabled'),
             'aria-current':isT?'date':undefined,'aria-disabled':dis?'true':undefined,
-            'aria-label':(m+1)+'月'+dt.getDate()+'日（'+WD[dt.getDay()]+'）'+(isT?' 今日':'')+(mk?' 予定 '+mk+' 件':''),
+            'aria-label':(m+1)+'月'+dt.getDate()+'日（'+WD[dt.getDay()]+'）'+(isT?' 今日':'')+(mk?' 予定 '+mk+' 件':''),
             onClick:function(){if(dis)return;setFocus(dt);if(p.onChange)p.onChange(s);}},
             h('span',{'aria-hidden':'true'},dt.getDate()),mk?h('span',{className:'km1-cal__mark','aria-hidden':'true'}):null));}));}))));
 }
@@ -363,7 +363,7 @@ function Timetable(p){
   var days=p.days||['月','火','水','木','金'],periods=p.periods||[],items=p.items||[],map={};
   items.forEach(function(it){map[it.day+'-'+it.period]=it;});
   return h('div',{className:cx('km1-table-wrap','km1-tt-wrap',p.className),role:'region','aria-label':p.caption,tabIndex:0},
-    // 1 日の列は 128px より狭くしない（5 字の授業名が 1 行に入る幅）。狭い画面では横に送る（表は WCAG 1.4.10 の 2 次元の例外）/ day columns never below 96px; scroll sideways on phones
+    // 1 日の列は 128px より狭くしない（5 字の授業名が 1 行に入る幅）。狭い画面では横に送る（表は WCAG 1.4.10 の 2 次元の例外）/ day columns never below 96px; scroll sideways on phones
     h('table',{className:'km1-tt',style:{minWidth:104+days.length*128}},
       h('caption',{className:p.hideCaption?'km1-sr':'km1-table__caption'},p.caption),
       h('thead',null,h('tr',null,h('th',{scope:'col'},h('span',{className:'km1-sr'},'時限')),days.map(function(dn,i){
@@ -400,7 +400,7 @@ function Pagination(p){
     h('ul',{className:'km1-pager__list'},list.map(function(x){
       if(typeof x!=='number')return h('li',{key:x,className:'km1-pager__gap','aria-hidden':'true'},'…');
       return h('li',{key:x},h('button',{type:'button',className:cx('km1-pager__page',x===cur&&'km1-pager__page--current'),'aria-current':x===cur?'page':undefined,
-        'aria-label':x+' ページ'+(x===cur?'（現在）':''),onClick:function(){go(x);}},x));})),
+        'aria-label':x+' ページ'+(x===cur?'（現在）':''),onClick:function(){go(x);}},x));})),
     h('span',{className:'km1-pager__status'},cur+' / '+n),
     h('button',{type:'button',className:cx('km1-btn km1-btn--subtle km1-btn--icon',cur===n&&'km1-btn--disabled'),'aria-label':'次のページ','aria-disabled':cur===n?'true':undefined,onClick:function(){go(cur+1);}},icon16('next')));
 }
@@ -466,7 +466,7 @@ function Combobox(p){
             onMouseDown:function(e){e.preventDefault();},onClick:function(){pick(o);}},
             h('span',{className:'km1-combo__check','aria-hidden':'true'},isSel?icon16('check'):null),o.label);})
           :[h('li',{key:'none',className:'km1-combo__empty',role:'option','aria-disabled':'true','aria-selected':'false'},p.emptyText||'一致する候補がありません')]):null)),
-    h('span',{className:'km1-sr',role:'status','aria-live':'polite'},open[0]&&typed[0]?f.length+' 件の候補':''),
+    h('span',{className:'km1-sr',role:'status','aria-live':'polite'},open[0]&&typed[0]?f.length+' 件の候補':''),
     fieldErr(id,p));
 }
 function Slider(p){
@@ -538,7 +538,7 @@ function Skeleton(p){
       :shape==='list'?Array.apply(null,{length:lines}).map(function(_,i){return h('div',{key:i,className:'km1-skel__row'},h('div',{className:'km1-skel__circle'}),h('div',{className:'km1-skel__line',style:{width:(80-i*12%40)+'%'}}));})
       :Array.apply(null,{length:lines}).map(function(_,i){return h('div',{key:i,className:'km1-skel__line',style:{width:i===lines-1?'60%':'100%'}});})));
 }
-function fmtSize(b){return b<1024?b+' B':b<1048576?(Math.round(b/102.4)/10)+' KB':(Math.round(b/104857.6)/10)+' MB';}
+function fmtSize(b){return b<1024?b+' B':b<1048576?(Math.round(b/102.4)/10)+' KB':(Math.round(b/104857.6)/10)+' MB';}
 function FileUpload(p){
   var idRef=React.useRef(null); if(!idRef.current) idRef.current=p.id||nextId('file');
   var id=idRef.current,st=React.useState([]),files=p.files||st[0],drag=React.useState(false),inp=React.useRef(null);
@@ -609,7 +609,7 @@ function TimeGrid(p){
               list
                 .sort(function(a,b){return a._s-b._s;}).map(function(e){var top=e.kind==='deadline'?(e._mark-sh*60)*ppm-12:(e._s-sh*60)*ppm,ht=Math.max((e._e-e._s)*ppm,20);
                 return item(e,{top:top+'px',height:(e.kind==='deadline'?24:ht)+'px',left:'calc('+(e._col/e._cols*100)+'% + 2px)',width:'calc('+(100/e._cols)+'% - 4px)'});}),
-              i===nowDay&&nowMin!=null&&nowMin>=sh*60&&nowMin<=eh*60?h('div',{className:'km1-tg__now',style:{top:((nowMin-sh*60)*ppm)+'px'},role:'img','aria-label':'現在 '+fmtHm(nowMin)}):null);})))));
+              i===nowDay&&nowMin!=null&&nowMin>=sh*60&&nowMin<=eh*60?h('div',{className:'km1-tg__now',style:{top:((nowMin-sh*60)*ppm)+'px'},role:'img','aria-label':'現在 '+fmtHm(nowMin)}):null);})))));
 }
 
 I20.grip='M7 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm0 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm1 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm5-11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm1 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-1 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z';I20.more='M6.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Zm5 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0ZM15 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z';
@@ -655,7 +655,7 @@ function TagPicker(p){
   var id=idRef.current,opts=p.options||[],val=p.value||[],q=React.useState(''),open=React.useState(false),act=React.useState(-1),wrap=React.useRef(null),inp=React.useRef(null),msg=React.useState('');
   var avail=opts.filter(function(o){return val.indexOf(o.value)<0&&(!q[0]||o.label.toLowerCase().indexOf(q[0].toLowerCase())>=0);});
   function lab(v){var o=opts.filter(function(x){return x.value===v;})[0];return o?o.label:v;}
-  function add(o){if(p.max&&val.length>=p.max){msg[1]('選べるのは '+p.max+' 個までです');return;}if(p.onChange)p.onChange(val.concat([o.value]));q[1]('');act[1](0);msg[1](o.label+' を追加しました');}
+  function add(o){if(p.max&&val.length>=p.max){msg[1]('選べるのは '+p.max+' 個までです');return;}if(p.onChange)p.onChange(val.concat([o.value]));q[1]('');act[1](0);msg[1](o.label+' を追加しました');}
   function rm(v,refocus){if(p.onChange)p.onChange(val.filter(function(x){return x!==v;}));msg[1](lab(v)+' を外しました');if(refocus&&inp.current)inp.current.focus();}
   React.useEffect(function(){if(!open[0])return;function out(e){if(wrap.current&&!wrap.current.contains(e.target)){open[1](false);act[1](-1);}}
     document.addEventListener('mousedown',out);return function(){document.removeEventListener('mousedown',out);};},[open[0]]);
@@ -692,11 +692,11 @@ function SortableList(p){
   var hid=idRef.current+'-help',start=React.useRef(null);   // 持ち上げる前の並び（Esc で戻す）/ order before lifting, restored by Esc
   function lab(i){return items[i]?items[i].label:'';}
   function emit(from,to,say){if(to<0||to>=items.length||from===to)return;var n=items.slice();var x=n.splice(from,1)[0];n.splice(to,0,x);if(p.onChange)p.onChange(n);
-    msg[1](say||(x.label+' を '+(to+1)+' 番目に移動しました（全 '+items.length+' 件）'));
+    msg[1](say||(x.label+' を '+(to+1)+' 番目に移動しました（全 '+items.length+' 件）'));
     setTimeout(function(){var el=refs.current[x.id];if(el)el.focus();},0);}
   function key(e,i){
     if(e.key===' '||e.key==='Enter'){e.preventDefault();if(grab[0]==null){start.current={list:items.slice(),from:i,id:items[i]&&items[i].id};grab[1](i);msg[1](lab(i)+' を持ち上げました。上下の矢印で動かし、Space で置きます。Esc で取り消します。');}
-      else{start.current=null;grab[1](null);msg[1](lab(i)+' を '+(i+1)+' 番目に置きました');}}
+      else{start.current=null;grab[1](null);msg[1](lab(i)+' を '+(i+1)+' 番目に置きました');}}
     else if(grab[0]!=null&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();var to=i+(e.key==='ArrowUp'?-1:1);if(to>=0&&to<items.length){emit(i,to);grab[1](to);}}
     else if(e.key==='Escape'&&grab[0]!=null){e.preventDefault();var st=start.current;start.current=null;grab[1](null);
       if(st&&i!==st.from){if(p.onChange)p.onChange(st.list);setTimeout(function(){var el=refs.current[st.id];if(el)el.focus();},0);}
@@ -764,7 +764,7 @@ function ErrorSummary(p){
   React.useEffect(function(){if(p.focusKey&&items.length&&ref.current)ref.current.focus();},[p.focusKey]);
   if(!items.length)return null;
   return h('div',{ref:ref,id:p.id,tabIndex:-1,className:cx('km1-errsum',p.className),role:'region','aria-labelledby':tid.current},
-    h('h2',{id:tid.current,className:'km1-errsum__title'},icon16('errorCircle','km1-errsum__icon'),(p.title||'入力内容を確認してください')+'（'+items.length+' 件）'),
+    h('h2',{id:tid.current,className:'km1-errsum__title'},icon16('errorCircle','km1-errsum__icon'),(p.title||'入力内容を確認してください')+'（'+items.length+' 件）'),
     h('ul',{className:'km1-errsum__list'},items.map(function(e){return h('li',{key:e.id},
       h('a',{href:'#'+e.id,className:'km1-link',onClick:function(ev){ev.preventDefault();focusField(e.id);}},e.label+'：'+e.message));})));
 }
@@ -816,10 +816,10 @@ function ContextualActionBar(p){
   var ref=React.useRef(null),n=p.count||0;
   function clear(){if(p.onClear)p.onClear();if(ref.current)ref.current.focus();}
   return h('div',{ref:ref,tabIndex:-1,className:cx('km1-bulk',n&&'km1-bulk--on',p.sticky&&'km1-bulk--sticky',p.className),role:n?'group':undefined,'aria-label':n?(p.label||'選択した項目の操作'):undefined},
-    h('span',{className:'km1-bulk__count',role:'status','aria-live':'polite'},n?n+' 件を選択中'+(p.total?'（全 '+p.total+' 件）':''):''),
+    h('span',{className:'km1-bulk__count',role:'status','aria-live':'polite'},n?n+' 件を選択中'+(p.total?'（全 '+p.total+' 件）':''):''),
     n?h('div',{className:'km1-bulk__actions'},(p.actions||[]).map(function(a,i){
         return h('button',{key:i,type:'button',className:cx('km1-btn',a.danger?'km1-btn--secondary km1-btn--danger':'km1-btn--secondary'),onClick:a.onClick},a.icon,a.label);}),
-      p.onSelectAll&&p.total&&n<p.total?h('button',{type:'button',className:'km1-btn km1-btn--subtle',onClick:p.onSelectAll},icon16('select-all'),'すべて選択（'+p.total+' 件）'):null,
+      p.onSelectAll&&p.total&&n<p.total?h('button',{type:'button',className:'km1-btn km1-btn--subtle',onClick:p.onSelectAll},icon16('select-all'),'すべて選択（'+p.total+' 件）'):null,
       h('button',{type:'button',className:'km1-btn km1-btn--subtle',onClick:clear},icon16('dismiss'),'選択を解除')):null);
 }
 /* List / ListItem / ListSection / ListSectionHeader */
@@ -842,7 +842,7 @@ function ListItem(p){
   function act(e){if(p.disabled){e.preventDefault();return;}if(p.onClick)p.onClick(e);}
   // 分類のしるし（D47）: category は分類色のトークン名（cat-teal など）。文字の頭に短い縦の帯 / category mark from a cat-* token
   var catCls=p.category?'km1-li--cat':null,catSt=p.category?{'--km1-cat':'var(--'+p.category+')'}:undefined;
-  // 選ぶモード（selectable）では行全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない。
+  // 選ぶモード（selectable）では行全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない。
   // 「開く」と「まとめて選ぶ」を同じ行に同時に出すと、押して何が起きるか分からないため（D31）
   // In selection mode the whole row labels one checkbox; tapping selects, never opens (D31)
   if(selOn) return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',catCls,p.className),style:catSt},
@@ -858,7 +858,7 @@ function ListItem(p){
 function ListSectionHeader(p){
   var H='h'+(p.headingLevel||3);
   return h(H,{id:p.id,className:cx('km1-lsec__head',p.sticky&&'km1-lsec__head--sticky',p.className)},
-    h('span',{className:'km1-lsec__title'},p.title),p.count!=null?h('span',{className:'km1-lsec__count'},p.count+' 件'):null,
+    h('span',{className:'km1-lsec__title'},p.title),p.count!=null?h('span',{className:'km1-lsec__count'},p.count+' 件'):null,
     p.note?h('span',{className:'km1-lsec__note'},p.note):null);
 }
 function ListSection(p){
@@ -915,7 +915,7 @@ function StepFlow(p){
       return h('li',{key:s.id,className:cx('km1-step','km1-step--'+state),'aria-current':isCur?'step':undefined},
         jump?h('button',{type:'button',className:'km1-step__btn',onClick:function(){if(p.onStepChange)p.onStepChange(s.id);}},inner):h('span',{className:'km1-step__btn km1-step__btn--static'},inner));}))),
     h('section',{className:'km1-stepflow__body','aria-labelledby':hid.current},
-      h('h2',{id:hid.current,ref:hd,tabIndex:-1,className:'km1-stepflow__heading'},h('span',{className:'km1-stepflow__count'},'手順 '+(idx+1)+' / '+steps.length),cur.title),
+      h('h2',{id:hid.current,ref:hd,tabIndex:-1,className:'km1-stepflow__heading'},h('span',{className:'km1-stepflow__count'},'手順 '+(idx+1)+' / '+steps.length),cur.title),
       cur.description?h('p',{className:'km1-stepflow__desc'},cur.description):null,
       h('div',{className:'km1-stepflow__content'},p.children),
       h(FormActions,null,idx>0?h('button',{type:'button',className:'km1-btn km1-btn--secondary',onClick:p.onBack},p.backLabel||'戻る'):null,
@@ -952,7 +952,7 @@ function ImageGrid(p){
         :h('img',{src:it.src,alt:it.alt||'',loading:'lazy',decoding:'async',onError:function(){setFailed(function(o){var x=Object.assign({},o);x[it.id]=1;return x;});}}));
       var cap=it.caption||it.meta?h('span',{className:'km1-igrid__cap'},it.caption?h('span',{className:'km1-igrid__title'},it.caption):null,it.meta?h('span',{className:'km1-igrid__meta'},it.meta):null):null;
       return h('li',{key:it.id,className:cx('km1-igrid__item',on&&'km1-igrid__item--selected')},
-        // 選ぶモード（selectable）ではタイル全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない（List と同じ。D31）
+        // 選ぶモード（selectable）ではタイル全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない（List と同じ。D31）
         // In selection mode the whole tile labels one checkbox; tapping selects, never opens (same as List, D31)
         selOn?h('label',{className:'km1-igrid__open km1-igrid__open--select'},media,cap,h('span',{className:'km1-igrid__check'},h('input',{type:'checkbox',className:'km1-check__box',checked:on,onChange:function(){tog(it.id);}})))
         :p.onOpen?h('button',{type:'button',className:'km1-igrid__open',onClick:function(){p.onOpen(it);}},media,cap):h('span',{className:'km1-igrid__open km1-igrid__open--static'},media,cap));}));
