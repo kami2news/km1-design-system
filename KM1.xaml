@@ -39,6 +39,7 @@
       <SolidColorBrush x:Key="KM1RedDarkTintBrush" Color="#FF3E2E2F" />
       <SolidColorBrush x:Key="KM1GreenDarkTintBrush" Color="#FF273627" />
       <SolidColorBrush x:Key="KM1OrangeDarkTintBrush" Color="#FF42342B" />
+      <SolidColorBrush x:Key="KM1CanvasBrush" Color="#FFF5F5F5" />
       <SolidColorBrush x:Key="KM1SurfaceBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="KM1SurfaceSubtleBrush" Color="#FFFAFAFA" />
       <SolidColorBrush x:Key="KM1SurfaceMutedBrush" Color="#FFF5F5F5" />
@@ -89,6 +90,7 @@
       <SolidColorBrush x:Key="KM1RedDarkTintBrush" Color="#FF3E2E2F" />
       <SolidColorBrush x:Key="KM1GreenDarkTintBrush" Color="#FF273627" />
       <SolidColorBrush x:Key="KM1OrangeDarkTintBrush" Color="#FF42342B" />
+      <SolidColorBrush x:Key="KM1CanvasBrush" Color="#FF141414" />
       <SolidColorBrush x:Key="KM1SurfaceBrush" Color="#FF292929" />
       <SolidColorBrush x:Key="KM1SurfaceSubtleBrush" Color="#FF1F1F1F" />
       <SolidColorBrush x:Key="KM1SurfaceMutedBrush" Color="#FF141414" />
@@ -130,6 +132,7 @@
       <SolidColorBrush x:Key="KM1RedDarkTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="KM1GreenDarkTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="KM1OrangeDarkTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
+      <SolidColorBrush x:Key="KM1CanvasBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1SurfaceBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="KM1SurfaceSubtleBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="KM1SurfaceMutedBrush" Color="{ThemeResource SystemColorWindowColor}" />

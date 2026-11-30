@@ -56,6 +56,7 @@
   --orange-700:#bc4b09;
   --orange-950:#411200;
   --orange-dark-tint:#42342b;
+  --canvas:var(--gray-96);
   --surface:var(--gray-100);
   --surface-subtle:var(--gray-98);
   --surface-muted:var(--gray-96);
@@ -236,6 +237,7 @@
   --orange-700:#bc4b09;
   --orange-950:#411200;
   --orange-dark-tint:#42342b;
+  --canvas:var(--gray-8);
   --surface:var(--gray-16);
   --surface-subtle:var(--gray-12);
   --surface-muted:var(--gray-8);
@@ -344,6 +346,7 @@
   --orange-700:#bc4b09;
   --orange-950:#411200;
   --orange-dark-tint:#42342b;
+  --canvas:var(--gray-8);
   --surface:var(--gray-16);
   --surface-subtle:var(--gray-12);
   --surface-muted:var(--gray-8);

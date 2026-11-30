@@ -24,7 +24,7 @@ function Screen(){
       queue[0].length?h('section',{'aria-labelledby':'of-q'},
         h('h2',{id:'of-q',className:'of__h'},'未送信 '+queue[0].length+' 件'),
         h('p',{className:'of__sub'},'まだほかの端末には出ません。'),
-        h(F.List,{label:'未送信の予定'},queue[0].map(function(t,i){return h(F.ListItem,{key:i,title:t,meta:'未送信'});}))):null),
+        h(F.List,{label:'未送信の予定'},queue[0].map(function(t,i){return h(F.ListItem,{key:i,title:t,meta:h(F.Badge,{appearance:'warning'},'未送信')});}))):null),
     h('section',{'aria-labelledby':'of-l'},
       h('h2',{id:'of-l',className:'of__h'},'予定'),
       on[0]?null:h('p',{className:'of__sub'},stamp+' 時点の内容です。'),

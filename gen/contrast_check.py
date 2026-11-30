@@ -14,7 +14,9 @@ PAIRS = [
     ('ink-secondary', SURFACES, 4.5, '文字'),
     ('ink-tertiary', ['surface', 'surface-subtle'], 4.5, '文字'),
     ('on-brand', ['brand'], 4.5, '文字'),
-    ('brand-ink', ['surface', 'surface-subtle'], 4.5, '文字（リンク）'),
+    ('brand-ink', ['surface', 'surface-subtle', 'brand-tint'], 4.5, '文字（リンク・強調のカード・バッジ）'),
+    ('ink', ['canvas', 'brand-tint', 'stroke-subtle'], 4.5, '文字（画面の地・強調のカード・中立のバッジ）'),
+    ('ink-secondary', ['canvas', 'brand-tint'], 4.5, '補足の文字'),
     ('info-ink', ['surface', 'info-tint'], 4.5, '文字'),
     ('danger-ink', ['surface', 'danger-tint'], 4.5, '文字'),
     ('success-ink', ['surface', 'success-tint'], 4.5, '文字'),
@@ -22,7 +24,10 @@ PAIRS = [
     ('stroke-strong', SURFACES, 3.0, '枠'),
     ('focus-ring', SURFACES, 3.0, 'フォーカス'),
     ('icon-ink', SURFACES, 3.0, 'アイコン'),
-    ('brand-stroke', ['surface'], 3.0, '枠（主ボタン）'),
+    ('brand-stroke', ['surface', 'surface-pressed'], 3.0, '枠（主ボタン）・進み具合の棒と溝'),
+    ('success-ink', ['surface-pressed'], 3.0, '進み具合の棒と溝'),
+    ('warning-ink', ['surface-pressed'], 3.0, '進み具合の棒と溝'),
+    ('danger-ink', ['surface-pressed'], 3.0, '進み具合の棒と溝'),
 ]
 
 

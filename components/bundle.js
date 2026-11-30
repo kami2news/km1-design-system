@@ -46,7 +46,7 @@ function Alert(p){
 }
 function Card(p){
   var inter=typeof p.onClick==='function',Tag='h'+(p.headingLevel||3);
-  return h('div',{className:cx('km1-card',inter&&'km1-card--interactive',p.className),'data-density':p.density,onClick:p.onClick,
+  return h('div',{className:cx('km1-card',inter&&'km1-card--interactive',p.appearance&&p.appearance!=='default'&&'km1-card--'+p.appearance,p.className),'data-density':p.density,onClick:p.onClick,
     role:inter?'button':undefined,tabIndex:inter?0:undefined,
     onKeyDown:inter?function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.onClick(e);}}:undefined},
     p.title?h(Tag,{className:'km1-card__title'},p.title):null,p.children);
@@ -838,16 +838,18 @@ function ListItem(p){
     p.meta?h('span',{key:'m',className:'km1-li__meta'},p.meta):null];
   // 無効のときはフォーカスできるが押しても何もしない（KM1 の「無効」の規則）/ disabled: focusable but inert
   function act(e){if(p.disabled){e.preventDefault();return;}if(p.onClick)p.onClick(e);}
+  // 分類の帯（D44）: category は分類色のトークン名（cat-teal など）/ category band from a cat-* token
+  var catCls=p.category?'km1-li--cat':null,catSt=p.category?{'--km1-cat':'var(--'+p.category+')'}:undefined;
   // 選ぶモード（selectable）では行全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない。
   // 「開く」と「まとめて選ぶ」を同じ行に同時に出すと、押して何が起きるか分からないため（D31）
   // In selection mode the whole row labels one checkbox; tapping selects, never opens (D31)
-  if(selOn) return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',p.className)},
+  if(selOn) return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',catCls,p.className),style:catSt},
     h('label',{className:'km1-li__primary km1-li__primary--select'},
       h('span',{className:'km1-li__check'},h('input',{type:'checkbox',className:'km1-check__box',checked:isSel,onChange:toggle})),body));
   var prim=p.href?h('a',{className:'km1-li__primary',href:p.href,onClick:act,'aria-current':p.current?'page':undefined,'aria-disabled':p.disabled?'true':undefined},body)
     :p.onClick?h('button',{type:'button',className:'km1-li__primary',onClick:act,'aria-current':p.current?'true':undefined,'aria-disabled':p.disabled?'true':undefined},body)
     :h('div',{className:'km1-li__primary km1-li__primary--static'},body);
-  return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',p.className)},
+  return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',catCls,p.className),style:catSt},
     prim,
     p.trailing?h('div',{className:'km1-li__trail'},p.trailing):null);
 }

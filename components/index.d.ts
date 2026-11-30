@@ -3,8 +3,8 @@ export interface InputProps { label?: string; required?: boolean; value?: string
 export interface CheckboxProps { name?: string; checked?: boolean; defaultChecked?: boolean; disabled?: boolean; id?: string; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void; children?: React.ReactNode }
 export interface LinkProps { href: string; external?: boolean; onClick?: () => void; children?: React.ReactNode }
 export interface AlertProps { status?: 'info'|'success'|'warning'|'danger'; title: string; label?: string; onClose?: () => void; children?: React.ReactNode }
-export interface CardProps { /** 密度（既定 regular）。余白だけが変わり、操作領域は変わらない / Density (default regular): spacing only, never targets */ density?: 'compact' | 'regular' | 'spacious'; title?: string; headingLevel?: 2|3|4|5|6; onClick?: () => void; children?: React.ReactNode }
-export interface BadgeProps { appearance?: 'brand'|'subtle'|'danger'|'success'|'warning'|'outline'; children?: React.ReactNode }
+export interface CardProps { /** 密度（既定 regular）。余白だけが変わり、操作領域は変わらない / Density (default regular): spacing only, never targets */ density?: 'compact' | 'regular' | 'spacious'; /** accent は画面の主役 1 つだけ（D44）。flat は影なし / accent: one per screen; flat: no shadow */ appearance?: 'default' | 'accent' | 'flat'; title?: string; headingLevel?: 2|3|4|5|6; onClick?: () => void; children?: React.ReactNode }
+export interface BadgeProps { appearance?: 'brand'|'subtle'|'danger'|'success'|'warning'|'neutral'|'outline'; children?: React.ReactNode }
 export interface SelectOption { value: string; label: string; disabled?: boolean }
 export interface SelectProps { label?: string; required?: boolean; options: SelectOption[]; value?: string; defaultValue?: string; hint?: string; error?: string; disabled?: boolean; id?: string; name?: string; span?: 'full'; onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void; onBlur?: (e: React.FocusEvent<HTMLSelectElement>) => void }
 export interface RadioGroupProps { id?: string; hint?: string; error?: string; span?: 'full'; legend: string; required?: boolean; options: SelectOption[]; value?: string; defaultValue?: string; name?: string; disabled?: boolean; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }
@@ -127,7 +127,7 @@ export interface ContextualActionBarProps { count: number; actions?: ContextualA
 export declare function ContextualActionBar(props: ContextualActionBarProps): JSX.Element;
 export interface ListProps<Id = string | number> { label?: string; selectable?: boolean; selected?: Id[]; onSelectionChange?: (ids: Id[]) => void; dividers?: boolean; maxHeight?: number | string; className?: string; children?: React.ReactNode }
 export declare function List(props: ListProps): JSX.Element;
-export interface ListItemProps { id?: string | number; title: React.ReactNode; description?: React.ReactNode; meta?: React.ReactNode; leading?: React.ReactNode; trailing?: React.ReactNode; onClick?: (e: React.MouseEvent) => void; href?: string; current?: boolean; disabled?: boolean; selectLabel?: string; className?: string }
+export interface ListItemProps { id?: string | number; title: React.ReactNode; description?: React.ReactNode; meta?: React.ReactNode; leading?: React.ReactNode; trailing?: React.ReactNode; onClick?: (e: React.MouseEvent) => void; href?: string; current?: boolean; disabled?: boolean; selectLabel?: string; /** 分類色のトークン名（cat-teal など）。行の左端に帯を出す。分類名は文字でも出す（D44）/ category band */ category?: string; className?: string }
 export declare function ListItem(props: ListItemProps): JSX.Element;
 export interface ListSectionProps { title: React.ReactNode; count?: number; note?: React.ReactNode; sticky?: boolean; headingLevel?: 2 | 3 | 4 | 5; children?: React.ReactNode }
 export declare function ListSection(props: ListSectionProps): JSX.Element;

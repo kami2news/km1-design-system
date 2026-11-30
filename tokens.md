@@ -18,7 +18,7 @@
 
 ## 2. 色 / Color
 
-- **色**: 面は `surface` を基準に `surface-subtle` → `surface-muted` → `surface-sunken` と奥へ。文字の濃さは `ink` と `ink-secondary`（#616161）の 2 段だけ（段が近いと主と従の区別がつかないため。`ink-tertiary` は互換のため同じ値で残す）。メインカラーは紺の `#10218B`（`brand`＝塗り、`brand-stroke`＝縁・下線、`brand-ink`＝文字・リンク）で、1 画面でプライマリボタンは 1 つ。ブランド塗りの上は `on-brand`。情報は `info-*`、ステータスは `danger` / `success-ink` / `warning-ink` と各 `-tint`。
+- **色**: 画面の地は `canvas`、その上のカードやパネルは `surface`（D44）。面は `surface` を基準に `surface-subtle` → `surface-muted` → `surface-sunken` と奥へ。文字の濃さは `ink` と `ink-secondary`（#616161）の 2 段だけ（段が近いと主と従の区別がつかないため。`ink-tertiary` は互換のため同じ値で残す）。メインカラーは紺の `#10218B`（`brand`＝塗り、`brand-stroke`＝縁・下線、`brand-ink`＝文字・リンク）で、1 画面でプライマリボタンは 1 つ。ブランド塗りの上は `on-brand`。情報は `info-*`、ステータスは `danger` / `success-ink` / `warning-ink` と各 `-tint`。
 - **境界線**: 装飾は `stroke` / `stroke-subtle`、操作できる要素は `stroke-strong`。`stroke` は surface の上で 3:1 に満たないため、操作の識別には使わない。
 - **選択時の縁**: チェック・ラジオ・スイッチ・タブの選択表示の縁と下線は、塗り（`brand`）ではなく `brand-stroke` を使う。ダークでも背景に対して 3:1 以上を保つため。
 - **分類色**: `cat-*` の 18 色は、利用者が付ける分類のためだけの色。帯と淡い塗りにだけ使う。使い方は「画面の組み立て」セクション。
@@ -141,7 +141,7 @@ Noto Sans JP と Hind は Google Fonts から読み込む（自前配信にす�
 | 基本トークン | 用途トークン | 値 | 状態 | 使っている場所 |
 |---|---|---|---|---|
 | `space-xxl` | `layout-section-gap` | 24px | 適用済 | `.km1-stepflow` |
-| `space-xxxl` | `layout-region-gap` | 32px | 定義済 | 画面の規則（「画面の組み立て」）で使う。部品のコードではまだ使っていない |
+| `space-xxxl` | `layout-region-gap` | 32px | 定義済 | 画面の規則（「画面の組み立て」）で使う。部品のコードではまだ使っていない / page rules only |
 | `space-md` | `container-card-padding-compact` | 12px | 適用済 | km1-density-container-padding → .km1-card |
 | `space-lg` | `container-card-padding-regular` | 16px | 適用済 | km1-density-container-padding → .km1-card |
 | `space-xxl` | `container-card-padding-spacious` | 24px | 適用済 | km1-density-container-padding → .km1-card |
@@ -161,7 +161,7 @@ Noto Sans JP と Hind は Google Fonts から読み込む（自前配信にす�
 ## 5. 角丸・影・線 / Radius, shadow and stroke
 
 - **角丸**: 標準は `radius-md`（4px）。カード・Alert・ポップオーバーは `radius-lg`、ダイアログは `radius-xl`。`radius-circular` はバッジ・アバター・スイッチだけ。
-- **影**: 面の高さを示すときだけ。カードは影を付けず縁で示す（動かず浮いていないため）、メニュー `shadow-8`、ポップオーバー `shadow-16`、ダイアログ `shadow-28`。ダークでは影より `stroke` で境界を示す。
+- **影**: 面の高さを示すときだけ。カードは `shadow-2` と `stroke-subtle` の縁（D44。縁だけのカードは下書きの枠に見え、地との区別も弱いため）、メニュー `shadow-8`、ポップオーバー `shadow-16`、ダイアログ `shadow-28`。ダークでは影より `stroke` で境界を示す。
 - **線の太さ**: 境界線は `stroke-thin`（1px）、フォーカス・選択の下線は `stroke-thick`（2px）、分類色の帯は `stroke-accent`（4px）。入力欄は四辺 1px で下辺だけ `stroke-strong`、フォーカスで下辺が 2px の `brand-stroke` になる。
 
 ## 6. 状態とフォーカス / States and focus
