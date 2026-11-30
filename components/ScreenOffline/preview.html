@@ -2,11 +2,13 @@
 <div id="r" style="padding:16px;max-width:640px"></div>
 <style>
 /* 主役は「何が送れていないか」。未送信の予定を件数つきで一番上に、送れた内容はその下に */
-.of{display:flex;flex-direction:column;gap:var(--space-xxl);font-family:var(--font-sans);color:var(--ink)}
+.of{display:flex;flex-direction:column;gap:var(--space-xxxl);font-family:var(--font-sans);color:var(--ink)}
 .of h2,.of h3,.of p{margin:0}
-.of__h{font:600 16px/24px var(--font-sans);margin-bottom:var(--space-xs)!important}
-.of__sub{font:400 14px/20px var(--font-sans);color:var(--ink-secondary);margin-bottom:var(--space-sm)!important}
-.of__top{display:flex;flex-direction:column;gap:var(--space-lg)}
+.of__hd{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;padding-bottom:var(--space-sm-nudge);border-bottom:var(--stroke-thick) solid var(--ink)}
+.of__h{font:600 16px/24px var(--font-sans)}
+.of__sub{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.of .km1-li__primary{padding-left:0;padding-right:0}
+.of__top{display:flex;flex-direction:column;gap:var(--space-xxl)}
 </style>
 <script>
 var h=React.createElement,F=window.KM1;
@@ -22,12 +24,12 @@ function Screen(){
     h('div',{className:'of__top'},
       on[0]?null:h(F.Alert,{status:'warning',title:'インターネットに接続されていません'},'追加した予定はこの端末に残し、つながったら自動で送ります。'),
       queue[0].length?h('section',{'aria-labelledby':'of-q'},
-        h('h2',{id:'of-q',className:'of__h'},'未送信 '+queue[0].length+' 件'),
-        h('p',{className:'of__sub'},'まだほかの端末には出ません。'),
+        h('div',{className:'of__hd'},h('h2',{id:'of-q',className:'of__h'},'未送信 '+queue[0].length+' 件'),
+        h('p',{className:'of__sub'},'まだほかの端末には出ません。')),
         h(F.List,{label:'未送信の予定'},queue[0].map(function(t,i){return h(F.ListItem,{key:i,title:t,meta:h(F.Badge,{appearance:'warning'},'未送信')});}))):null),
     h('section',{'aria-labelledby':'of-l'},
-      h('h2',{id:'of-l',className:'of__h'},'予定'),
-      on[0]?null:h('p',{className:'of__sub'},stamp+' 時点の内容です。'),
+      h('div',{className:'of__hd'},h('h2',{id:'of-l',className:'of__h'},'予定'),
+      on[0]?null:h('p',{className:'of__sub'},stamp+' 時点の内容です。')),
       h(F.List,{label:'予定'},items[0].map(function(t,i){return h(F.ListItem,{key:i,title:t});}))),
     h('form',{onSubmit:add,style:{display:'flex',gap:'var(--space-sm)',alignItems:'flex-end'}},h('div',{style:{flex:1}},h(F.Input,{label:'予定を追加',value:text[0],onChange:function(e){text[1](e.target.value);}})),h(F.Button,{type:'submit'},'追加')),
     h(F.Toast,{open:!!toast[0],status:'success',onClose:function(){toast[1](null);}},toast[0]||''));}

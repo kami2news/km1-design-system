@@ -287,7 +287,7 @@
 
 ### Card
 
-関連する情報をまとめる面。`surface` 上に `stroke` の 1px の縁、`radius-lg`、内側は `container-card-padding-regular`（= `space-lg`）。影は付けない。 → [Card/](Card/)
+1 つで完結する内容（押して開くもの、ほかと並べて比べるもの）をまとめる面。`surface` に `stroke` の 1px の縁、`radius-md`、内側は `container-card-padding-regular`（= `space-lg`）。影は付けない。 → [Card/](Card/)
 
 <table><tr><td valign="top"><img src="Card/preview.png" alt="Card の見本（ライト）/ Card preview, light" width="420"></td><td valign="top"><img src="Card/preview-dark.png" alt="Card の見本（ダーク）/ Card preview, dark" width="420"></td></tr></table>
 
@@ -362,7 +362,7 @@
 
 ### Badge
 
-状態や件数を示す小さなラベル。丸型（`radius-circular`）。 → [Badge/](Badge/)
+状態や件数を示す小さな札。角は `radius-sm`（2px）。 → [Badge/](Badge/)
 
 <table><tr><td valign="top"><img src="Badge/preview.png" alt="Badge の見本（ライト）/ Badge preview, light" width="420"></td><td valign="top"><img src="Badge/preview-dark.png" alt="Badge の見本（ダーク）/ Badge preview, dark" width="420"></td></tr></table>
 

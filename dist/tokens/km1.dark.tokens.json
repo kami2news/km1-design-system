@@ -220,7 +220,7 @@
     },
     "canvas": {
       "$value": "{color.gray-8}",
-      "$description": "画面の地。カードやパネル（surface）をこの上に置き、面の重なりで区切る。"
+      "$description": "アプリの外枠（サイドバーの外など）の地。画面の中のまとまりは面でなく罫で区切る（D47）。"
     },
     "surface": {
       "$value": "{color.gray-16}",
@@ -301,6 +301,14 @@
     "on-brand": {
       "$value": "{color.gray-100}",
       "$description": "brand / brand-hover / brand-pressed の上の文字・アイコン。"
+    },
+    "on-brand-subtle": {
+      "$value": "rgba(255,255,255,0.4)",
+      "$description": "主役の帯（brand の塗り）の中の区切りの罫。文字には使わない。"
+    },
+    "brand-band": {
+      "$value": "{color.brand-700}",
+      "$description": "主役の帯の塗り。ダークでも明るくせず紺のまま（明るい青の大きな面は画面の中で浮くため）。上の文字は on-brand。"
     },
     "brand-ink": {
       "$value": "{color.brand-200}",

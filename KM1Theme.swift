@@ -63,6 +63,8 @@ public enum Km1Color {
     public static let brandHover = km1Dynamic(0x0C1A6E, 0x4A5FE0)
     public static let brandPressed = km1Dynamic(0x081257, 0x2C3FB8)
     public static let onBrand = km1Dynamic(0xFFFFFF, 0xFFFFFF)
+    public static let onBrandSubtle = km1Dynamic(0xRGBA(255,255,255,0.4), 0xRGBA(255,255,255,0.4))
+    public static let brandBand = km1Dynamic(0x10218B, 0x10218B)
     public static let brandInk = km1Dynamic(0x10218B, 0x99A6FF)
     public static let brandTint = km1Dynamic(0xECEFFC, 0x333543)
     public static let brandStroke = km1Dynamic(0x10218B, 0x7A8CF5)

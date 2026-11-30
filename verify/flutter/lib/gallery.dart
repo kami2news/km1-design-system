@@ -33,15 +33,17 @@ class _Km1GalleryState extends State<Km1Gallery> {
         const SizedBox(height: Km1Space.lg),
         const Km1Skeleton(),
         const SizedBox(height: Km1Space.lg),
-        // D44・D46: 強調のカード、カード、分類の帯、状態のバッジ
+        // D47: 主役の帯、見出しの太い罫、時刻の列、分類のしるし、状態の札
         const Km1Card(accent: true, title: '次の予定', child: Text('11:00 気象学')),
         const SizedBox(height: Km1Space.sm),
-        Km1Card(
+        Padding(
           padding: EdgeInsets.zero,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Km1ListItem(title: '物理化学', description: '授業・2 限 10:00〜11:40', category: Km1Category.teal, onTap: () {}),
-            Km1ListItem(title: '締め切り: レポート', description: '23:59', leading: const Km1BIcon(Km1BIconName.deadline, filled: true),
-                metaWidget: const Km1Badge('あと 1 日', appearance: Km1BadgeAppearance.danger), onTap: () {}),
+            const Km1ListSectionHeader(title: '締め切り', count: 2),
+            Km1ListItem(time: '11/25', title: 'レポート', description: '授業・17:00 まで', category: Km1Category.teal,
+                metaWidget: const Km1Badge('明日', appearance: Km1BadgeAppearance.danger), onTap: () {}),
+            Km1ListItem(time: '11/27', title: '小テスト', description: '授業・終日', category: Km1Category.teal,
+                metaWidget: const Km1Badge('あと 3 日', appearance: Km1BadgeAppearance.warning), onTap: () {}),
           ]),
         ),
         const SizedBox(height: Km1Space.sm),
