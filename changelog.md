@@ -1,5 +1,9 @@
 # 変更履歴 / Changelog
 
+## 2026-11-30 — React は 18 のまま / Stay on React 18
+
+- 依存の自動更新が React 19 を提案したが（PR #10）、19 には見本の描画に使う UMD 版がなく検査が落ちた。18 に固定し、自動更新でも上げないようにした（D43）。
+
 ## 2026-11-30 — 動きの値をトークンに / Motion tokens
 
 - **動きのトークン:** 時間（`duration-*`）と曲線（`curve-*`）を `tokens.json` の族 `duration`・`easing` に移した（D12・P4 を採用）。値は前と同じ。`bundle.css` の宣言を外し、`tokens.css`・Flutter の `Km1Motion`・WinUI・Compose・SwiftUI・DTCG に自動で出る。`bundle.css` に宣言が戻ると `tokens_check.py` が落ちる。
