@@ -2,7 +2,7 @@
 <div id="r" style="padding:16px"></div>
 <script>
 (function(){
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 var REQ=function(m){return function(v){return (v==null||String(v).trim()==='')?m:null;};};
 function Demo(){
   var sent=React.useState(null),busy=React.useState(false);
@@ -21,7 +21,7 @@ function Demo(){
   });
   var sk=React.useState(0);
   var submit=f.handleSubmit(function(data){busy[1](true);setTimeout(function(){busy[1](false);sent[1](data);},600);});
-  return h('form',{className:'f2-form',noValidate:true,onSubmit:function(e){sk[1](function(x){return x+1;});submit(e);}},
+  return h('form',{className:'km1-form',noValidate:true,onSubmit:function(e){sk[1](function(x){return x+1;});submit(e);}},
     h(F.ErrorSummary,{errors:f.errors,focusKey:sk[0]}),
     h(F.FormGroup,{title:'予定の内容',description:'時間割やシフトに表示されます。'},
       h(F.Input,Object.assign({label:'タイトル',required:true,hint:'例：環境化学 第 8 回'},f.field('title'))),
@@ -45,7 +45,7 @@ function Demo(){
     h(F.FormActions,null,
       h(F.Button,{appearance:'secondary',onClick:function(){sent[1](null);}},'キャンセル'),
       h(F.Button,{appearance:'primary',type:'submit',disabled:busy[0],icon:busy[0]?h(F.Spinner,{hideLabel:true,label:'登録中'}):null},busy[0]?'登録中…':'登録する')),
-    h('div',{role:'status','aria-live':'polite',className:'f2-hint',id:'sent'},sent[0]?'送信した内容: '+JSON.stringify(sent[0]):''));
+    h('div',{role:'status','aria-live':'polite',className:'km1-hint',id:'sent'},sent[0]?'送信した内容: '+JSON.stringify(sent[0]):''));
 }
 ReactDOM.createRoot(document.getElementById('r')).render(h(Demo));
 })();

@@ -1,8 +1,6 @@
 # KM1 部品カタログ / Component catalog
 
 見本 68 件を 15 のグループに分けて載せる。各部品の説明は部品フォルダの `README.md`、動く見本は `preview.html`。画像は `gen/shoot_previews.js` で撮ったもの（左がライト、右がダーク）。PDF 版は `dist/KM1_部品カタログ.pdf`。
-*68 previews in 15 groups. Each folder has a README and a live `preview.html`; light on the left, dark on the right. PDF: `dist/KM1_部品カタログ.pdf`.*
-
 ## 目次 / Contents
 
 - **表紙 / Cover**: [Cover](#cover)
@@ -178,7 +176,7 @@
 
 ### ImageGrid
 
-写真やファイルのように、見た目で見分けるものを格子に並べる。タイル全体が主操作、選択のチェックは別の押し場所。M1 の Grid lists を KM1 に合わせたもの。 → [ImageGrid/](ImageGrid/)
+写真やファイルのように、見た目で見分けるものを格子に並べる。タイル全体が主操作。まとめて選ぶときは選ぶモードにし、タイル全体がチェックになる（D31）。M1 の Grid lists を KM1 に合わせたもの。 → [ImageGrid/](ImageGrid/)
 
 <table><tr><td valign="top"><img src="ImageGrid/preview.png" alt="ImageGrid の見本（ライト）/ ImageGrid preview, light" width="420"></td><td valign="top"><img src="ImageGrid/preview-dark.png" alt="ImageGrid の見本（ダーク）/ ImageGrid preview, dark" width="420"></td></tr></table>
 

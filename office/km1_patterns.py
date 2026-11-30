@@ -3,10 +3,10 @@
 使い方 / Usage: python3 km1_patterns.py <出力フォルダ / out dir>
 
 Office の既定の模様（pattFill の dkHorz など）は 8 × 8 画素の固定の細かい柄で、映すと色がにごって見えるだけになり、
-大きさも変えられない。KM1 では、Web の模様（bundle.css の .f2-pat）と同じ形を、スライドで見分けられる大きさの
+大きさも変えられない。KM1 では、Web の模様（bundle.css の .km1-pat）と同じ形を、スライドで見分けられる大きさの
 画像にして「図を並べて塗る」で使う。
 Office preset patterns are fixed 8 × 8-pixel tiles that read as a muddy tint when projected. KM1 uses picture tiles
-with the same shapes as the web patterns (.f2-pat), sized to be distinguishable on slides.
+with the same shapes as the web patterns (.km1-pat), sized to be distinguishable on slides.
 
 寸法（1pt ＝ KM1 の 1px、office.md §4.5）/ Sizes (1pt = 1 KM1 px):
   繰り返しの間隔 12pt（space-md）、線の太さ 4pt（space-xs）、格子と斜め格子の線 2pt、点の直径 6pt、市松の 1 マス 12pt

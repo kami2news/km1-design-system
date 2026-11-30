@@ -21,7 +21,7 @@ const CLICK = { Drawer: '#r button', BottomSheet: '#r button', Menu: '#r button'
     await p.goto('file://' + path.resolve(dir, f), { waitUntil: 'load' }); await new Promise(r => setTimeout(r, 600));
     if (CLICK[name]) { const el = await p.$(CLICK[name]); if (el) { await el.click(); await new Promise(r => setTimeout(r, 500)); } }
     if (name === 'Toast') await p.evaluate(() => {                  // 画面の中央ではなくボタンのすぐ下に / place under its button
-      const btn = document.querySelector('#r button'), t = document.querySelector('.f2-toast'), reg = document.querySelector('.f2-toast-region');
+      const btn = document.querySelector('#r button'), t = document.querySelector('.km1-toast'), reg = document.querySelector('.km1-toast-region');
       if (!btn || !t) return; const r = btn.getBoundingClientRect();
       const host = reg || t; host.style.position = 'absolute'; host.style.inset = 'auto'; host.style.left = r.left + 'px'; host.style.top = (r.bottom + 8) + 'px';
       host.style.transform = 'none'; host.style.width = 'auto'; t.style.animation = 'none';

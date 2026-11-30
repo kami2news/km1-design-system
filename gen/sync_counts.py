@@ -3,7 +3,7 @@
 
 数える元 / Sources:
 - Web: components/bundle.js の 1 行目（@ds-bundle の components）＝見本のある部品。
-  ほかに window.Fluent2 が公開している大文字始まりの部品（FormActions・ListItem など）とフック（use*）。
+  ほかに window.KM1 が公開している大文字始まりの部品（FormActions・ListItem など）とフック（use*）。
 - Flutter: km1_widgets.dart の冒頭の「部品 / Widgets」の一覧。
 結果を inventory.json に書き、README・platforms の数を書き換える。--check は書き換えずに食い違いを報告し、あれば終了コード 1。
 coverage.md の部品名の一覧が数えた名前とずれていないか、どこかに古い部品数が残っていないかも見る。
@@ -15,7 +15,7 @@ P=_os.environ.get('KM1_PROJECT') or (_os.path.join(_H,'..','project') if _os.pat
 P=_os.path.normpath(P)+'/'
 js=open(P+'components/bundle.js').read()
 cards=[c['name'] for c in json.loads(re.match(r'/\* @ds-bundle: (\{.*?\}) \*/',js).group(1))['components']]
-keys=json.loads(subprocess.run(['node','-e',"global.window={React:require('"+(_os.environ.get('REACT_PATH') or P+'gen/node_modules/react')+"')};global.React=window.React;require('"+P+"components/bundle.js');console.log(JSON.stringify(Object.keys(window.Fluent2)))"],capture_output=True,text=True).stdout)
+keys=json.loads(subprocess.run(['node','-e',"global.window={React:require('"+(_os.environ.get('REACT_PATH') or P+'gen/node_modules/react')+"')};global.React=window.React;require('"+P+"components/bundle.js');console.log(JSON.stringify(Object.keys(window.KM1)))"],capture_output=True,text=True).stdout)
 comps=sorted(k for k in keys if k[0].isupper()); hooks=sorted(k for k in keys if k.startswith('use'))
 dart=open(P+'km1_widgets.dart').read()
 head=dart.split('// 部品 / Widgets:')[1].split('\n//\n')[0]
@@ -27,24 +27,17 @@ inv={'web':{'cards':len(cards),'components':len(comps),'hooks':hooks,'cardNames'
 W,C,F=len(cards),len(comps),len(fl)
 _IJ=json.load(open(P+'icons/km1-icons.json'))['icons']  # リポジトリにある版を読む / read the tracked file
 IN=len(_IJ); IT=sum(1 for e in _IJ.values() if (e.get('b') or {}).get('tint'))
-rules=[('platforms.md',r'plus `km1_widgets\.dart` \(\d+ KM1 widgets\)',f'plus `km1_widgets.dart` ({F} KM1 widgets)',1),
- ('coverage.md',r'見本のある部品 \d+（公開 \d+）',f'見本のある部品 {W}（公開 {C}）',1),
+rules=[('coverage.md',r'見本のある部品 \d+（公開 \d+）',f'見本のある部品 {W}（公開 {C}）',1),
  ('coverage.md',r'KM1 専用の \d+ 部品',f'KM1 専用の {F} 部品',1),
- ('coverage.md',r'Web: \d+ with previews, \d+ exported; Flutter: \d+ KM1 widgets',f'Web: {W} with previews, {C} exported; Flutter: {F} KM1 widgets',1),
- ('README.md',r'(?:\d+ 個と|見本のある部品 \d+ 個（公開している部品は全部で \d+ 個）と)、[^\n]*?を `window\.Fluent2` に収録。',f'見本のある部品 {W} 個（公開している部品は全部で {C} 個）と、フォームの状態をまとめる `useForm`、選択の状態をまとめる `useSelection` を `window.Fluent2` に収録。',1),
- ('README.md',r'\*(?:Fifty|Forty|\d+ components)[^*]*?live in `window\.Fluent2`',f'*{W} components with previews ({C} exported in total) plus the `useForm` and `useSelection` hooks live in `window.Fluent2`',1),
+ ('README.md',r'(?:\d+ 個と|見本のある部品 \d+ 個（公開している部品は全部で \d+ 個）と)、[^\n]*?を `window\.KM1` に収録。',f'見本のある部品 {W} 個（公開している部品は全部で {C} 個）と、フォームの状態をまとめる `useForm`、選択の状態をまとめる `useSelection` を `window.KM1` に収録。',1),
  ('platforms.md',r'\| (?:見本のある部品 \d+（公開 \d+）|\d+ 部品)。自動検査',f'| 見本のある部品 {W}（公開 {C}）。自動検査',1),
  ('platforms.md',r'KM1 専用の \d+ 部品',f'KM1 専用の {F} 部品',3),
  # アイコンの数（km1-icons.json から）/ icon counts from km1-icons.json
  ('icons.md',r'全部のアイコンを KM1 B 案で描く（\d+ 個）',f'全部のアイコンを KM1 B 案で描く（{IN} 個）',1),
- ('icons.md',r'\*Every icon \(\d+\)',f'*Every icon ({IN})',1),
  ('icons.md',r'^全部で \d+ 個。',f'全部で {IN} 個。',1),
- ('icons.md',r'\*\d+ icons, all B',f'*{IN} icons, all B',1),
  ('icons.md',r'淡い面があるのは \d+ 個',f'淡い面があるのは {IT} 個',1),
- ('icons.md',r'; \d+ with the soft tint',f'; {IT} with the soft tint',1),
  ('icons.md',r'（いま \d+ 個: 予定の仲間',f'（いま {IT} 個: 予定の仲間',1),
  ('components/IconTrial/README.md',r'（いま \d+ 個。一覧',f'（いま {IT} 個。一覧',1),
- ('components/IconTrial/README.md',r'\(\d+ icons; see the tint column',f'({IT} icons; see the tint column',1),
 ]
 bad=[]
 if _hdr_bad: bad.append(f'km1_widgets.dart の見出しの部品一覧とファイルの中身が違う / header list differs: {_hdr_bad}')

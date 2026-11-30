@@ -4,423 +4,423 @@
     "$type": "color",
     "gray-100": {
       "$value": "#ffffff",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-98": {
       "$value": "#fafafa",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-96": {
       "$value": "#f5f5f5",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-94": {
       "$value": "#f0f0f0",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-88": {
       "$value": "#e0e0e0",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-84": {
       "$value": "#d6d6d6",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-82": {
       "$value": "#d1d1d1",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-74": {
       "$value": "#bdbdbd",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-68": {
       "$value": "#adadad",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-40": {
       "$value": "#666666",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-38": {
       "$value": "#616161",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-36": {
       "$value": "#5c5c5c",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-32": {
       "$value": "#525252",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-26": {
       "$value": "#424242",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-22": {
       "$value": "#383838",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-16": {
       "$value": "#292929",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-14": {
       "$value": "#242424",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-12": {
       "$value": "#1f1f1f",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-8": {
       "$value": "#141414",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-4": {
       "$value": "#0a0a0a",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "gray-0": {
       "$value": "#000000",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-50": {
       "$value": "#eceffc",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-100": {
       "$value": "#d5dbf7",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-200": {
       "$value": "#99a6ff",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-300": {
       "$value": "#7a8cf5",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-400": {
       "$value": "#4a5fe0",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-500": {
       "$value": "#3a4fd1",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-600": {
       "$value": "#2c3fb8",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-700": {
       "$value": "#10218b",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-800": {
       "$value": "#0c1a6e",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-900": {
       "$value": "#081257",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-950": {
       "$value": "#0d1238",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "brand-dark-tint": {
       "$value": "#333543",
-      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。 / Primitive for dark tints: 16% of the hue's dark ink over #1F1F1F. Reference through semantic tokens."
+      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。"
     },
     "blue-50": {
       "$value": "#ebf3fc",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "blue-400": {
       "$value": "#479ef5",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "blue-700": {
       "$value": "#0f6cbd",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "blue-950": {
       "$value": "#082338",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "blue-dark-tint": {
       "$value": "#253341",
-      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。 / Primitive for dark tints: 16% of the hue's dark ink over #1F1F1F. Reference through semantic tokens."
+      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。"
     },
     "red-50": {
       "$value": "#fdf3f4",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "red-400": {
       "$value": "#e37d80",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "red-600": {
       "$value": "#c50f1f",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "red-700": {
       "$value": "#b10e1c",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "red-950": {
       "$value": "#3b0509",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "red-dark-tint": {
       "$value": "#3e2e2f",
-      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。 / Primitive for dark tints: 16% of the hue's dark ink over #1F1F1F. Reference through semantic tokens."
+      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。"
     },
     "green-50": {
       "$value": "#f1faf1",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "green-400": {
       "$value": "#54b054",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "green-700": {
       "$value": "#107c10",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "green-950": {
       "$value": "#052505",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "green-dark-tint": {
       "$value": "#273627",
-      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。 / Primitive for dark tints: 16% of the hue's dark ink over #1F1F1F. Reference through semantic tokens."
+      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。"
     },
     "orange-50": {
       "$value": "#fff9f5",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "orange-300": {
       "$value": "#faa06b",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "orange-700": {
       "$value": "#bc4b09",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "orange-950": {
       "$value": "#411200",
-      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。 / Primitive color. Do not use in UI directly; reference it through semantic tokens."
+      "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
     "orange-dark-tint": {
       "$value": "#42342b",
-      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。 / Primitive for dark tints: 16% of the hue's dark ink over #1F1F1F. Reference through semantic tokens."
+      "$description": "原色（プリミティブ）。ダークの淡い面用。暗い面（#1F1F1F）に、その色のダークの文字色を 16% だけ混ぜた色。UI には直接使わず、意味づけトークンから参照する。"
     },
     "surface": {
       "$value": "{color.gray-100}",
-      "$description": "ページ・カード・ダイアログの標準背景。ink / ink-secondary / ink-tertiary / brand-ink / danger-ink の下地。 / Default background for pages, cards and dialogs; ground for ink, ink-secondary, ink-tertiary, brand-ink, danger-ink."
+      "$description": "ページ・カード・ダイアログの標準背景。ink / ink-secondary / ink-tertiary / brand-ink / danger-ink の下地。"
     },
     "surface-subtle": {
       "$value": "{color.gray-98}",
-      "$description": "ナビや第2層の背景。surface の背後に敷く面。 / Second-level background such as navigation; sits behind surface."
+      "$description": "ナビや第2層の背景。surface の背後に敷く面。"
     },
     "surface-muted": {
       "$value": "{color.gray-96}",
-      "$description": "アプリ全体の下地、サイドバー、入れ子領域。 / App-wide base, sidebars, nested regions."
+      "$description": "アプリ全体の下地、サイドバー、入れ子領域。"
     },
     "surface-sunken": {
       "$value": "{color.gray-94}",
-      "$description": "最も奥の面。キャンバスの外側、区切り帯。 / Deepest layer: outside the canvas, divider bands."
+      "$description": "最も奥の面。キャンバスの外側、区切り帯。"
     },
     "surface-hover": {
       "$value": "{color.gray-96}",
-      "$description": "surface 上のコントロールのホバー背景。 / Hover background for controls on surface."
+      "$description": "surface 上のコントロールのホバー背景。"
     },
     "surface-pressed": {
       "$value": "{color.gray-88}",
-      "$description": "surface 上のコントロールの押下背景。 / Pressed background for controls on surface."
+      "$description": "surface 上のコントロールの押下背景。"
     },
     "ink": {
       "$value": "{color.gray-14}",
-      "$description": "本文・見出しの標準文字色。surface と surface-subtle の上。 / Default text for body and headings on surface and surface-subtle."
+      "$description": "本文・見出しの標準文字色。surface と surface-subtle の上。"
     },
     "ink-secondary": {
       "$value": "{color.gray-38}",
-      "$description": "補助文字・ラベル・キャプション・プレースホルダ。surface 上で 4.5:1 以上。文字の濃さは ink とこれの 2 段だけにする（段が近いと主と従の区別がつかないため。ink との比はライト 2.6 倍）。 / Secondary text, labels, captions, placeholders; 4.5:1 or more on surface. Text uses only two weights of ink (this and ink) so primary and secondary stay distinct."
+      "$description": "補助文字・ラベル・キャプション・プレースホルダ。surface 上で 4.5:1 以上。文字の濃さは ink とこれの 2 段だけにする（段が近いと主と従の区別がつかないため。ink との比はライト 2.6 倍）。"
     },
     "ink-tertiary": {
       "$value": "{color.gray-38}",
-      "$description": "ink-secondary と同じ値（互換のため残す）。新しく使わない。 / Same value as ink-secondary, kept for compatibility; do not use in new work."
+      "$description": "ink-secondary と同じ値（互換のため残す）。新しく使わない。"
     },
     "ink-disabled": {
       "$value": "{color.gray-74}",
-      "$description": "無効状態の文字。WCAG のコントラスト要件の対象外。入力欄・選択肢は HTML の disabled 属性と、ボタンは aria-disabled（Tab で届き、理由を読み上げられる）と組み合わせる。 / Disabled text; exempt from WCAG contrast. Pair with the HTML disabled attribute on fields and options, and with aria-disabled on buttons (still reachable by Tab so the reason can be read)."
+      "$description": "無効状態の文字。WCAG のコントラスト要件の対象外。入力欄・選択肢は HTML の disabled 属性と、ボタンは aria-disabled（Tab で届き、理由を読み上げられる）と組み合わせる。"
     },
     "stroke": {
       "$value": "{color.gray-82}",
-      "$description": "カード・区切り・ボタンの標準枠線。surface 上で 3:1 に満たない（装飾的境界専用）。操作の識別には stroke-strong を使う。 / Default border for cards, dividers, buttons. below 3:1 on surface: decorative only; use stroke-strong to identify controls."
+      "$description": "カード・区切り・ボタンの標準枠線。surface 上で 3:1 に満たない（装飾的境界専用）。操作の識別には stroke-strong を使う。"
     },
     "stroke-subtle": {
       "$value": "{color.gray-88}",
-      "$description": "区切り線・表の罫線など最も弱い境界。 / Weakest border: dividers, table rules."
+      "$description": "区切り線・表の罫線など最も弱い境界。"
     },
     "stroke-strong": {
       "$value": "{color.gray-38}",
-      "$description": "入力欄の下罫線・チェックボックス枠など操作要素の境界。surface 上で 3:1 以上。 / Borders of interactive elements (input underline, checkbox); 3:1 or more on surface."
+      "$description": "入力欄の下罫線・チェックボックス枠など操作要素の境界。surface 上で 3:1 以上。"
     },
     "icon-ink": {
       "$value": "#657283",
-      "$description": "KM1 B 案のアイコンの通常表示の線と記号（青みのあるグレー）。白地で 4.9:1、ダークの面で 5.95:1。押す・選ぶなどの状態では親の文字色に従う。 / Strokes and marks of KM1 B icons at rest (blue-grey); 4.9:1 on white, 5.95:1 on dark surface. States inherit the parent text color."
+      "$description": "KM1 B 案のアイコンの通常表示の線と記号（青みのあるグレー）。白地で 4.9:1、ダークの面で 5.95:1。押す・選ぶなどの状態では親の文字色に従う。"
     },
     "icon-tint-start": {
       "$value": "#f6f8fb",
-      "$description": "KM1 B 案のアイコンの淡い面（予定・フォルダ・通知）のグラデーションの上端。 / Top of the soft fill gradient in KM1 B icons (calendar, folder, notification)."
+      "$description": "KM1 B 案のアイコンの淡い面（予定・フォルダ・通知）のグラデーションの上端。"
     },
     "icon-tint-end": {
       "$value": "#d3dce7",
-      "$description": "KM1 B 案のアイコンの淡い面のグラデーションの下端。icon-ink との差は 3:1 以上（ライト 3.54:1、ダーク 5.37:1）。 / Bottom of the soft fill gradient; at least 3:1 against icon-ink (3.54:1 light, 5.37:1 dark)."
+      "$description": "KM1 B 案のアイコンの淡い面のグラデーションの下端。icon-ink との差は 3:1 以上（ライト 3.54:1、ダーク 5.37:1）。"
     },
     "brand": {
       "$value": "{color.brand-700}",
-      "$description": "メインカラー（紺の #10218B）。プライマリボタンなど強調面の塗り。on-brand の文字を載せる。 / Main color (navy #10218B). Fill for primary buttons and emphasis; pair with on-brand text."
+      "$description": "メインカラー（紺の #10218B）。プライマリボタンなど強調面の塗り。on-brand の文字を載せる。"
     },
     "brand-hover": {
       "$value": "{color.brand-800}",
-      "$description": "brand のホバー。on-brand 文字を載せる。 / Hover for brand; pair with on-brand text."
+      "$description": "brand のホバー。on-brand 文字を載せる。"
     },
     "brand-pressed": {
       "$value": "{color.brand-900}",
-      "$description": "brand の押下。on-brand 文字を載せる。 / Pressed for brand; pair with on-brand text."
+      "$description": "brand の押下。on-brand 文字を載せる。"
     },
     "on-brand": {
       "$value": "{color.gray-100}",
-      "$description": "brand / brand-hover / brand-pressed の上の文字・アイコン。 / Text and icons on brand, brand-hover, brand-pressed."
+      "$description": "brand / brand-hover / brand-pressed の上の文字・アイコン。"
     },
     "brand-ink": {
       "$value": "{color.brand-700}",
-      "$description": "リンク・強調テキスト・アクセント線。surface 上で 4.5:1 以上。 / Links, emphasized text, accent lines; 4.5:1 or more on surface."
+      "$description": "リンク・強調テキスト・アクセント線。surface 上で 4.5:1 以上。"
     },
     "brand-tint": {
       "$value": "{color.brand-50}",
-      "$description": "選択行・情報バナーの淡い背景。文字は ink。 / Light background for selected rows and info banners; text in ink."
+      "$description": "選択行・情報バナーの淡い背景。文字は ink。"
     },
     "brand-stroke": {
       "$value": "{color.brand-700}",
-      "$description": "選択状態・入力フォーカス下罫線。surface 上で 3:1 以上。 / Selected state and input focus underline; 3:1 or more on surface."
+      "$description": "選択状態・入力フォーカス下罫線。surface 上で 3:1 以上。"
     },
     "focus-ring": {
       "$value": "{color.gray-0}",
-      "$description": "キーボードフォーカスの 2px 実線リング。全ての面の上で 3:1 以上。 / 2px solid keyboard focus ring; 3:1 or more on every surface."
+      "$description": "キーボードフォーカスの 2px 実線リング。全ての面の上で 3:1 以上。"
     },
     "info-ink": {
       "$value": "{color.blue-700}",
-      "$description": "情報メッセージ・補助リンクの文言とアイコン（青）。surface 上で 4.5:1 以上。文言併記。 / Info message text and icons, secondary links (blue); 4.5:1 or more on surface; add a label."
+      "$description": "情報メッセージ・補助リンクの文言とアイコン（青）。surface 上で 4.5:1 以上。文言併記。"
     },
     "info-tint": {
       "$value": "{color.blue-50}",
-      "$description": "情報バナーの背景。文字は ink。 / Info banner background; text in ink."
+      "$description": "情報バナーの背景。文字は ink。"
     },
     "danger": {
       "$value": "{color.red-700}",
-      "$description": "破壊的操作・エラーの塗り。on-brand の文字を載せる。必ず文言かアイコンを併記。 / Fill for destructive actions and errors; pair with on-brand text and a label or icon."
+      "$description": "破壊的操作・エラーの塗り。on-brand の文字を載せる。必ず文言かアイコンを併記。"
     },
     "danger-ink": {
       "$value": "{color.red-700}",
-      "$description": "エラー文言・エラー枠。surface 上で 4.5:1 以上。 / Error text and borders; 4.5:1 or more on surface."
+      "$description": "エラー文言・エラー枠。surface 上で 4.5:1 以上。"
     },
     "danger-tint": {
       "$value": "{color.red-50}",
-      "$description": "エラーバナーの背景。文字は ink。 / Error banner background; text in ink."
+      "$description": "エラーバナーの背景。文字は ink。"
     },
     "success-ink": {
       "$value": "{color.green-700}",
-      "$description": "成功文言・アイコン。surface 上で 4.5:1 以上。文言併記。 / Success text and icons; 4.5:1 or more on surface; add a label."
+      "$description": "成功文言・アイコン。surface 上で 4.5:1 以上。文言併記。"
     },
     "success-tint": {
       "$value": "{color.green-50}",
-      "$description": "成功バナーの背景。文字は ink。 / Success banner background; text in ink."
+      "$description": "成功バナーの背景。文字は ink。"
     },
     "warning-ink": {
       "$value": "{color.orange-700}",
-      "$description": "警告文言・アイコン。surface 上で 4.5:1 以上。文言併記。 / Warning text and icons; 4.5:1 or more on surface; add a label."
+      "$description": "警告文言・アイコン。surface 上で 4.5:1 以上。文言併記。"
     },
     "warning-tint": {
       "$value": "{color.orange-50}",
-      "$description": "警告バナーの背景。文字は ink。 / Warning banner background; text in ink."
+      "$description": "警告バナーの背景。文字は ink。"
     },
     "cat-blue": {
       "$value": "#0f6cbd",
-      "$description": "分類色（ブルー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 5.38:1、ダーク 2.70:1。ダークで 3:1 に満たないので、この色だけで区別させない。 / Category color (Blue). Accent bars and tinted fills only, never text. Against surface: light 5.38:1, dark 2.70:1. Below 3:1 in dark: never the only cue."
+      "$description": "分類色（ブルー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 5.38:1、ダーク 2.70:1。ダークで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-cornflower": {
       "$value": "#4f6bed",
-      "$description": "分類色（コーンフラワー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.51:1、ダーク 3.23:1。 / Category color (Cornflower). Accent bars and tinted fills only, never text. Against surface: light 4.51:1, dark 3.23:1."
+      "$description": "分類色（コーンフラワー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.51:1、ダーク 3.23:1。"
     },
     "cat-cyan": {
       "$value": "#0099bc",
-      "$description": "分類色（シアン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.34:1、ダーク 4.35:1。 / Category color (Cyan). Accent bars and tinted fills only, never text. Against surface: light 3.34:1, dark 4.35:1."
+      "$description": "分類色（シアン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.34:1、ダーク 4.35:1。"
     },
     "cat-teal": {
       "$value": "#038387",
-      "$description": "分類色（ティール）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.56:1、ダーク 3.19:1。 / Category color (Teal). Accent bars and tinted fills only, never text. Against surface: light 4.56:1, dark 3.19:1."
+      "$description": "分類色（ティール）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.56:1、ダーク 3.19:1。"
     },
     "cat-seafoam": {
       "$value": "#00b294",
-      "$description": "分類色（シーフォーム）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 2.69:1、ダーク 5.40:1。ライトで 3:1 に満たないので、この色だけで区別させない。 / Category color (Seafoam). Accent bars and tinted fills only, never text. Against surface: light 2.69:1, dark 5.40:1. Below 3:1 in light: never the only cue."
+      "$description": "分類色（シーフォーム）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 2.69:1、ダーク 5.40:1。ライトで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-green": {
       "$value": "#13a10e",
-      "$description": "分類色（グリーン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.42:1、ダーク 4.25:1。 / Category color (Green). Accent bars and tinted fills only, never text. Against surface: light 3.42:1, dark 4.25:1."
+      "$description": "分類色（グリーン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.42:1、ダーク 4.25:1。"
     },
     "cat-lime": {
       "$value": "#8bbf26",
-      "$description": "分類色（ライム）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 2.19:1、ダーク 6.64:1。ライトで 3:1 に満たないので、この色だけで区別させない。 / Category color (Lime). Accent bars and tinted fills only, never text. Against surface: light 2.19:1, dark 6.64:1. Below 3:1 in light: never the only cue."
+      "$description": "分類色（ライム）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 2.19:1、ダーク 6.64:1。ライトで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-marigold": {
       "$value": "#eaa300",
-      "$description": "分類色（マリーゴールド）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 2.16:1、ダーク 6.75:1。ライトで 3:1 に満たないので、この色だけで区別させない。 / Category color (Marigold). Accent bars and tinted fills only, never text. Against surface: light 2.16:1, dark 6.75:1. Below 3:1 in light: never the only cue."
+      "$description": "分類色（マリーゴールド）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 2.16:1、ダーク 6.75:1。ライトで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-pumpkin": {
       "$value": "#f7630c",
-      "$description": "分類色（パンプキン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.11:1、ダーク 4.67:1。 / Category color (Pumpkin). Accent bars and tinted fills only, never text. Against surface: light 3.11:1, dark 4.67:1."
+      "$description": "分類色（パンプキン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.11:1、ダーク 4.67:1。"
     },
     "cat-dark-orange": {
       "$value": "#ca5010",
-      "$description": "分類色（ダークオレンジ）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.50:1、ダーク 3.23:1。 / Category color (Dark orange). Accent bars and tinted fills only, never text. Against surface: light 4.50:1, dark 3.23:1."
+      "$description": "分類色（ダークオレンジ）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.50:1、ダーク 3.23:1。"
     },
     "cat-red": {
       "$value": "#d13438",
-      "$description": "分類色（レッド）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.93:1、ダーク 2.95:1。ダークで 3:1 に満たないので、この色だけで区別させない。 / Category color (Red). Accent bars and tinted fills only, never text. Against surface: light 4.93:1, dark 2.95:1. Below 3:1 in dark: never the only cue."
+      "$description": "分類色（レッド）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.93:1、ダーク 2.95:1。ダークで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-cranberry": {
       "$value": "#c50f1f",
-      "$description": "分類色（クランベリー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 6.07:1、ダーク 2.40:1。ダークで 3:1 に満たないので、この色だけで区別させない。 / Category color (Cranberry). Accent bars and tinted fills only, never text. Against surface: light 6.07:1, dark 2.40:1. Below 3:1 in dark: never the only cue."
+      "$description": "分類色（クランベリー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 6.07:1、ダーク 2.40:1。ダークで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-pink": {
       "$value": "#e43ba6",
-      "$description": "分類色（ピンク）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.84:1、ダーク 3.79:1。 / Category color (Pink). Accent bars and tinted fills only, never text. Against surface: light 3.84:1, dark 3.79:1."
+      "$description": "分類色（ピンク）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 3.84:1、ダーク 3.79:1。"
     },
     "cat-berry": {
       "$value": "#c239b3",
-      "$description": "分類色（ベリー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.64:1、ダーク 3.14:1。 / Category color (Berry). Accent bars and tinted fills only, never text. Against surface: light 4.64:1, dark 3.14:1."
+      "$description": "分類色（ベリー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.64:1、ダーク 3.14:1。"
     },
     "cat-purple": {
       "$value": "#8764b8",
-      "$description": "分類色（パープル）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.62:1、ダーク 3.15:1。 / Category color (Purple). Accent bars and tinted fills only, never text. Against surface: light 4.62:1, dark 3.15:1."
+      "$description": "分類色（パープル）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.62:1、ダーク 3.15:1。"
     },
     "cat-grape": {
       "$value": "#5c2e91",
-      "$description": "分類色（グレープ）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 9.31:1、ダーク 1.56:1。ダークで 3:1 に満たないので、この色だけで区別させない。 / Category color (Grape). Accent bars and tinted fills only, never text. Against surface: light 9.31:1, dark 1.56:1. Below 3:1 in dark: never the only cue."
+      "$description": "分類色（グレープ）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 9.31:1、ダーク 1.56:1。ダークで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-brown": {
       "$value": "#8e562e",
-      "$description": "分類色（ブラウン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 5.96:1、ダーク 2.44:1。ダークで 3:1 に満たないので、この色だけで区別させない。 / Category color (Brown). Accent bars and tinted fills only, never text. Against surface: light 5.96:1, dark 2.44:1. Below 3:1 in dark: never the only cue."
+      "$description": "分類色（ブラウン）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 5.96:1、ダーク 2.44:1。ダークで 3:1 に満たないので、この色だけで区別させない。"
     },
     "cat-gray": {
       "$value": "#7a7574",
-      "$description": "分類色（グレー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.54:1、ダーク 3.20:1。 / Category color (Gray). Accent bars and tinted fills only, never text. Against surface: light 4.54:1, dark 3.20:1."
+      "$description": "分類色（グレー）。帯と淡い塗りだけに使い、文字には使わない。surface との比はライト 4.54:1、ダーク 3.20:1。"
     }
   },
   "spacing": {
@@ -430,91 +430,91 @@
         "value": 0,
         "unit": "px"
       },
-      "$description": "余白なし。 / No spacing."
+      "$description": "余白なし。"
     },
     "space-xxs": {
       "$value": {
         "value": 2,
         "unit": "px"
       },
-      "$description": "アイコンと極小要素の隙間。 / Gap between icon and tiny elements."
+      "$description": "アイコンと極小要素の隙間。"
     },
     "space-xs": {
       "$value": {
         "value": 4,
         "unit": "px"
       },
-      "$description": "アイコンとラベル、密なインライン間隔。 / Icon-to-label, dense inline gaps."
+      "$description": "アイコンとラベル、密なインライン間隔。"
     },
     "space-sm-nudge": {
       "$value": {
         "value": 6,
         "unit": "px"
       },
-      "$description": "コンパクトなボタンの水平パディング。 / Horizontal padding of compact buttons."
+      "$description": "コンパクトなボタンの水平パディング。"
     },
     "space-sm": {
       "$value": {
         "value": 8,
         "unit": "px"
       },
-      "$description": "隣接コントロール間・リスト項目の内側。 / Between adjacent controls; list item inner."
+      "$description": "隣接コントロール間・リスト項目の内側。"
     },
     "space-md-nudge": {
       "$value": {
         "value": 10,
         "unit": "px"
       },
-      "$description": "標準入力欄の内側余白。 / Inner padding of standard inputs."
+      "$description": "標準入力欄の内側余白。"
     },
     "space-md": {
       "$value": {
         "value": 12,
         "unit": "px"
       },
-      "$description": "ボタンの左右の内側・アイコンと文字の間、カードの中の小さなまとまりの間、compact 密度のコンテナの内側（container-card-padding-compact）。 / Button side padding, icon-to-text gaps, small groups in a card, and compact-density container padding."
+      "$description": "ボタンの左右の内側・アイコンと文字の間、カードの中の小さなまとまりの間、compact 密度のコンテナの内側（container-card-padding-compact）。"
     },
     "space-lg": {
       "$value": {
         "value": 16,
         "unit": "px"
       },
-      "$description": "カード内側パディング・セクション内の標準間隔。 / Card padding; standard gap within a section."
+      "$description": "カード内側パディング・セクション内の標準間隔。"
     },
     "space-xl": {
       "$value": {
         "value": 20,
         "unit": "px"
       },
-      "$description": "大きめのカード内側。 / Larger card padding."
+      "$description": "大きめのカード内側。"
     },
     "space-xxl": {
       "$value": {
         "value": 24,
         "unit": "px"
       },
-      "$description": "セクション間・ダイアログ内側。 / Between sections; dialog padding."
+      "$description": "セクション間・ダイアログ内側。"
     },
     "space-xxxl": {
       "$value": {
         "value": 32,
         "unit": "px"
       },
-      "$description": "ページ余白・大きなブロック間。 / Page margins; large block gaps."
+      "$description": "ページ余白・大きなブロック間。"
     },
     "space-target-compact": {
       "$value": {
         "value": 32,
         "unit": "px"
       },
-      "$description": "マウス操作（PC）の部品の標準の高さ。マウスで押し外さない大きさで、WCAG 2.2 の AA（2.5.8、24px）を満たす。 / Default control height with a mouse (PC), large enough not to miss; meets WCAG 2.2 AA 2.5.8 (24px)."
+      "$description": "マウス操作（PC）の部品の標準の高さ。マウスで押し外さない大きさで、WCAG 2.2 の AA（2.5.8、24px）を満たす。"
     },
     "space-target": {
       "$value": {
         "value": 44,
         "unit": "px"
       },
-      "$description": "タッチ操作（スマホ・タブレット）の操作領域と部品の高さ。WCAG 2.2 の AAA（2.5.5）。 / Hit area and control height on touch devices (phones, tablets); WCAG 2.2 AAA 2.5.5."
+      "$description": "タッチ操作（スマホ・タブレット）の操作領域と部品の高さ。WCAG 2.2 の AAA（2.5.5）。"
     }
   },
   "radius": {
@@ -524,49 +524,49 @@
         "value": 0,
         "unit": "px"
       },
-      "$description": "全画面ダイアログ、端に接する面。 / Full-screen dialogs, edge-touching surfaces."
+      "$description": "全画面ダイアログ、端に接する面。"
     },
     "radius-sm": {
       "$value": {
         "value": 2,
         "unit": "px"
       },
-      "$description": "チェックボックス・タグ。 / Checkboxes, tags."
+      "$description": "チェックボックス・タグ。"
     },
     "radius-md": {
       "$value": {
         "value": 4,
         "unit": "px"
       },
-      "$description": "ボタン・入力欄・メニュー項目（標準）。 / Buttons, inputs, menu items (default)."
+      "$description": "ボタン・入力欄・メニュー項目（標準）。"
     },
     "radius-lg": {
       "$value": {
         "value": 6,
         "unit": "px"
       },
-      "$description": "カード・ポップオーバー。 / Cards, popovers."
+      "$description": "カード・ポップオーバー。"
     },
     "radius-xl": {
       "$value": {
         "value": 8,
         "unit": "px"
       },
-      "$description": "大きなカード・ダイアログ。 / Large cards, dialogs."
+      "$description": "大きなカード・ダイアログ。"
     },
     "radius-xxl": {
       "$value": {
         "value": 12,
         "unit": "px"
       },
-      "$description": "ヒーローカード・シート。 / Hero cards, sheets."
+      "$description": "ヒーローカード・シート。"
     },
     "radius-circular": {
       "$value": {
         "value": 9999,
         "unit": "px"
       },
-      "$description": "バッジ・アバター・スイッチ。 / Badges, avatars, switches (Pill)."
+      "$description": "バッジ・アバター・スイッチ。"
     }
   },
   "size": {
@@ -576,181 +576,181 @@
         "value": 16,
         "unit": "px"
       },
-      "$description": "小さなアイコン（チップ・入力欄の中・キャプション横）。 / Small icons: chips, inside fields, beside captions."
+      "$description": "小さなアイコン（チップ・入力欄の中・キャプション横）。"
     },
     "icon-md": {
       "$value": {
         "value": 20,
         "unit": "px"
       },
-      "$description": "アイコンの標準。ボタン・リスト・タブ。 / Default icon: buttons, lists, tabs."
+      "$description": "アイコンの標準。ボタン・リスト・タブ。"
     },
     "icon-lg": {
       "$value": {
         "value": 24,
         "unit": "px"
       },
-      "$description": "ナビゲーションと上部バーのアイコン。 / Navigation and top-bar icons."
+      "$description": "ナビゲーションと上部バーのアイコン。"
     },
     "icon-xl": {
       "$value": {
         "value": 32,
         "unit": "px"
       },
-      "$description": "空の状態（EmptyState）の案内アイコンだけに使う。操作には使わない。 / Only for the EmptyState guidance icon; never for controls."
+      "$description": "空の状態（EmptyState）の案内アイコンだけに使う。操作には使わない。"
     },
     "stroke-thin": {
       "$value": {
         "value": 1,
         "unit": "px"
       },
-      "$description": "境界線の標準。 / Default border width."
+      "$description": "境界線の標準。"
     },
     "stroke-thick": {
       "$value": {
         "value": 2,
         "unit": "px"
       },
-      "$description": "フォーカスリング、選択中の下線、入力欄フォーカス時の下辺。 / Focus ring, selected underline, focused field bottom edge."
+      "$description": "フォーカスリング、選択中の下線、入力欄フォーカス時の下辺。"
     },
     "stroke-accent": {
       "$value": {
         "value": 4,
         "unit": "px"
       },
-      "$description": "分類色の帯（予定ブロックの左、プレビューカードの上辺）。 / Category accent bar (left of a block, top of a preview card)."
+      "$description": "分類色の帯（予定ブロックの左、プレビューカードの上辺）。"
     },
     "control-sm": {
       "$value": {
         "value": 24,
         "unit": "px"
       },
-      "$description": "PC の small ボタンの高さ（WCAG 2.2 AA の下限）。スマホでは使わず 44px にする。 / Small button height on PC (the WCAG 2.2 AA floor); 44px on touch instead."
+      "$description": "PC の small ボタンの高さ（WCAG 2.2 AA の下限）。スマホでは使わず 44px にする。"
     },
     "control-lg": {
       "$value": {
         "value": 40,
         "unit": "px"
       },
-      "$description": "PC の large ボタンの高さ。 / Large button height on PC."
+      "$description": "PC の large ボタンの高さ。"
     },
     "control-lg-touch": {
       "$value": {
         "value": 48,
         "unit": "px"
       },
-      "$description": "スマホの large ボタンの高さ。 / Large button height on touch."
+      "$description": "スマホの large ボタンの高さ。"
     },
     "dialog-width": {
       "$value": {
         "value": 480,
         "unit": "px"
       },
-      "$description": "ダイアログの標準の幅。 / Default dialog width."
+      "$description": "ダイアログの標準の幅。"
     },
     "dialog-width-sm": {
       "$value": {
         "value": 420,
         "unit": "px"
       },
-      "$description": "確認・小さな設定のダイアログ。 / Confirmations and small settings dialogs."
+      "$description": "確認・小さな設定のダイアログ。"
     },
     "content-width": {
       "$value": {
         "value": 720,
         "unit": "px"
       },
-      "$description": "読み物・フォームの 1 カラムの最大幅。 / Max width of a single reading or form column."
+      "$description": "読み物・フォームの 1 カラムの最大幅。"
     },
     "breakpoint-md": {
       "$value": {
         "value": 480,
         "unit": "px"
       },
-      "$description": "medium の始まり（小さいタブレット）。 / Start of medium (small tablets)."
+      "$description": "medium の始まり（小さいタブレット）。"
     },
     "breakpoint-lg": {
       "$value": {
         "value": 640,
         "unit": "px"
       },
-      "$description": "large の始まり。これ以上で編集をダイアログにする。 / Start of large; from here editing opens in a dialog."
+      "$description": "large の始まり。これ以上で編集をダイアログにする。"
     },
     "breakpoint-xl": {
       "$value": {
         "value": 1024,
         "unit": "px"
       },
-      "$description": "x-large の始まり。これ以上でサイドバーを常時表示する。 / Start of x-large; from here the sidebar stays visible."
+      "$description": "x-large の始まり。これ以上でサイドバーを常時表示する。"
     },
     "breakpoint-xxl": {
       "$value": {
         "value": 1366,
         "unit": "px"
       },
-      "$description": "xx-large の始まり。3 ペインにしてよい幅。 / Start of xx-large; wide enough for three panes."
+      "$description": "xx-large の始まり。3 ペインにしてよい幅。"
     }
   },
   "spacingRole": {
     "$type": "dimension",
     "layout-section-gap": {
       "$value": "{spacing.space-xxl}",
-      "$description": "= space-xxl。ページの中で、見出しのついたセクションどうしの間。部品と部品の間にも使う。Spectrum 2 の layout spacing に当たる。 / Between headed sections on a page, and between components. Corresponds to Spectrum 2 layout spacing."
+      "$description": "= space-xxl。ページの中で、見出しのついたセクションどうしの間。部品と部品の間にも使う。Spectrum 2 の layout spacing に当たる。"
     },
     "layout-region-gap": {
       "$value": "{spacing.space-xxxl}",
-      "$description": "= space-xxxl。ページの中の大きな領域（サイドバーと本文、本文と補助ペイン）の間と、広い画面のページの余白。 / Between page regions (sidebar and content, content and side pane) and page margins on wide screens."
+      "$description": "= space-xxxl。ページの中の大きな領域（サイドバーと本文、本文と補助ペイン）の間と、広い画面のページの余白。"
     },
     "container-card-padding-compact": {
       "$value": "{spacing.space-md}",
-      "$description": "= space-md。Card の内側の余白（密度 compact）。 / Card inner padding, compact density."
+      "$description": "= space-md。Card の内側の余白（密度 compact）。"
     },
     "container-card-padding-regular": {
       "$value": "{spacing.space-lg}",
-      "$description": "= space-lg。Card の内側の余白（密度 regular、既定）。今までの Card と同じ値。 / Card inner padding, regular density (default); same as before."
+      "$description": "= space-lg。Card の内側の余白（密度 regular、既定）。今までの Card と同じ値。"
     },
     "container-card-padding-spacious": {
       "$value": "{spacing.space-xxl}",
-      "$description": "= space-xxl。Card の内側の余白（密度 spacious）。 / Card inner padding, spacious density."
+      "$description": "= space-xxl。Card の内側の余白（密度 spacious）。"
     },
     "collection-item-gap-compact": {
       "$value": "{spacing.space-xs}",
-      "$description": "= space-xs。集合部品の項目の間（密度 compact）。Table の行と SortableList の項目は、この値の半分を上下に配る。 / Gap between collection items, compact. Table rows and SortableList items use half of it on each side."
+      "$description": "= space-xs。集合部品の項目の間（密度 compact）。Table の行と SortableList の項目は、この値の半分を上下に配る。"
     },
     "collection-item-gap-regular": {
       "$value": "{spacing.space-sm}",
-      "$description": "= space-sm。集合部品の項目の間（密度 regular、既定）。Table の行の上下の余白（space-xs）と SortableList の項目の間（space-xs）は、今までと同じになる。 / Gap between collection items, regular (default); keeps the existing Table and SortableList spacing."
+      "$description": "= space-sm。集合部品の項目の間（密度 regular、既定）。Table の行の上下の余白（space-xs）と SortableList の項目の間（space-xs）は、今までと同じになる。"
     },
     "collection-item-gap-spacious": {
       "$value": "{spacing.space-lg}",
-      "$description": "= space-lg。集合部品の項目の間（密度 spacious）。 / Gap between collection items, spacious."
+      "$description": "= space-lg。集合部品の項目の間（密度 spacious）。"
     }
   },
   "platformTarget": {
     "$type": "dimension",
     "control-target-web-mouse": {
       "$value": "{spacing.space-target-compact}",
-      "$description": "= space-target-compact。Web のマウス操作（pointer: fine）。CSS の --control-height が使う。 / Web with a mouse (pointer: fine); used by --control-height."
+      "$description": "= space-target-compact。Web のマウス操作（pointer: fine）。CSS の --control-height が使う。"
     },
     "control-target-web-touch": {
       "$value": "{spacing.space-target}",
-      "$description": "= space-target。Web のタッチ操作（pointer: coarse）。 / Web with touch (pointer: coarse)."
+      "$description": "= space-target。Web のタッチ操作（pointer: coarse）。"
     },
     "control-target-android": {
       "$value": "{size.control-lg-touch}",
-      "$description": "= control-lg-touch。Android（Material 3 の推奨 48dp）。Flutter の Km1Theme.targetFor と Compose が使う。 / Android (48dp); used by Flutter Km1Theme.targetFor and Compose."
+      "$description": "= control-lg-touch。Android（Material 3 の推奨 48dp）。Flutter の Km1Theme.targetFor と Compose が使う。"
     },
     "control-target-ios": {
       "$value": "{spacing.space-target}",
-      "$description": "= space-target。iOS・iPadOS（44pt）。Flutter と SwiftUI が使う。 / iOS / iPadOS (44pt); used by Flutter and SwiftUI."
+      "$description": "= space-target。iOS・iPadOS（44pt）。Flutter と SwiftUI が使う。 / iOS"
     },
     "control-target-windows": {
       "$value": "{spacing.space-target-compact}",
-      "$description": "= space-target-compact。Windows（マウス中心、32px）。Flutter と WinUI が使う。 / Windows (mouse-first, 32px); used by Flutter and WinUI."
+      "$description": "= space-target-compact。Windows（マウス中心、32px）。Flutter と WinUI が使う。"
     },
     "control-target-macos": {
       "$value": "{spacing.space-target-compact}",
-      "$description": "= space-target-compact。macOS（マウス中心、32px）。Flutter が使う。 / macOS (mouse-first, 32px); used by Flutter."
+      "$description": "= space-target-compact。macOS（マウス中心、32px）。Flutter が使う。"
     }
   },
   "shadow": {
@@ -796,7 +796,7 @@
           }
         }
       ],
-      "$description": "小さく浮くもの（スライダーのつまみ、写真の上のチェック）。カードには使わない。 / Small raised marks (slider thumb, check on a photo); not for cards."
+      "$description": "小さく浮くもの（スライダーのつまみ、写真の上のチェック）。カードには使わない。"
     },
     "shadow-4": {
       "$value": [
@@ -839,7 +839,7 @@
           }
         }
       ],
-      "$description": "ホバー中のカード・ツールバー。 / Hovered card, toolbar."
+      "$description": "ホバー中のカード・ツールバー。"
     },
     "shadow-8": {
       "$value": [
@@ -882,7 +882,7 @@
           }
         }
       ],
-      "$description": "ドロップダウン・メニュー。 / Dropdowns, menus."
+      "$description": "ドロップダウン・メニュー。"
     },
     "shadow-16": {
       "$value": [
@@ -925,7 +925,7 @@
           }
         }
       ],
-      "$description": "ポップオーバー・ティーチングバルーン。 / Popovers, teaching balloons."
+      "$description": "ポップオーバー・ティーチングバルーン。"
     },
     "shadow-28": {
       "$value": [
@@ -968,41 +968,41 @@
           }
         }
       ],
-      "$description": "ダイアログ。 / Dialogs."
+      "$description": "ダイアログ。"
     }
   },
   "layer": {
     "$type": "number",
     "layer-content": {
       "$value": 1,
-      "$description": "面の上の内容（固定の見出し行など）。 / Content above the base (sticky headers)."
+      "$description": "面の上の内容（固定の見出し行など）。"
     },
     "layer-overlay": {
       "$value": 1000,
-      "$description": "暗幕とダイアログ。 / Scrim and dialogs."
+      "$description": "暗幕とダイアログ。"
     },
     "layer-popup": {
       "$value": 2000,
-      "$description": "メニュー・ポップオーバー・ツールチップ。 / Menus, popovers, tooltips."
+      "$description": "メニュー・ポップオーバー・ツールチップ。"
     },
     "layer-message": {
       "$value": 3000,
-      "$description": "トースト・通知。 / Toasts, notifications."
+      "$description": "トースト・通知。"
     }
   },
   "opacity": {
     "$type": "number",
     "opacity-scrim": {
       "$value": 0.4,
-      "$description": "ダイアログの暗幕（黒）。 / Dialog scrim (black)."
+      "$description": "ダイアログの暗幕（黒）。"
     },
     "opacity-cat-tint-light": {
       "$value": 0.14,
-      "$description": "ライトでの分類色の淡い塗り。 / Category tint fill in light."
+      "$description": "ライトでの分類色の淡い塗り。"
     },
     "opacity-cat-tint-dark": {
       "$value": 0.32,
-      "$description": "ダークでの分類色の淡い塗り。 / Category tint fill in dark."
+      "$description": "ダークでの分類色の淡い塗り。"
     }
   },
   "fontFamily": {
@@ -1052,7 +1052,7 @@
           "unit": "px"
         }
       },
-      "$description": "ヒーロー数値・LP の大見出し。1 画面に 1 つまで。 / Hero numbers, landing-page headline; at most one per screen."
+      "$description": "ヒーロー数値・LP の大見出し。1 画面に 1 つまで。"
     },
     "large-title": {
       "$value": {
@@ -1068,7 +1068,7 @@
           "unit": "px"
         }
       },
-      "$description": "ページ冒頭の最大見出し。 / Largest page heading."
+      "$description": "ページ冒頭の最大見出し。"
     },
     "title": {
       "$value": {
@@ -1084,7 +1084,7 @@
           "unit": "px"
         }
       },
-      "$description": "ページタイトル・セクションの大見出し。見出しの段はこれと subtitle-1・subtitle-2 の 3 段だけにする（段の差を 1.25 倍以上に保ち、大きさだけで上下が分かるようにするため）。 / Page title and major section heading. Headings use only three steps (title, subtitle-1, subtitle-2) so each step is at least 1.25x the next and the order reads from size alone."
+      "$description": "ページタイトル・セクションの大見出し。見出しの段はこれと subtitle-1・subtitle-2 の 3 段だけにする（段の差を 1.25 倍以上に保ち、大きさだけで上下が分かるようにするため）。"
     },
     "subtitle-1": {
       "$value": {
@@ -1100,7 +1100,7 @@
           "unit": "px"
         }
       },
-      "$description": "カード・ダイアログのタイトル、画面内の見出し。 / Card and dialog titles, in-screen headings."
+      "$description": "カード・ダイアログのタイトル、画面内の見出し。"
     },
     "subtitle-2": {
       "$value": {
@@ -1116,7 +1116,7 @@
           "unit": "px"
         }
       },
-      "$description": "小見出し・リスト見出し。 / Subheading, list heading."
+      "$description": "小見出し・リスト見出し。"
     },
     "body-2": {
       "$value": {
@@ -1132,7 +1132,7 @@
           "unit": "px"
         }
       },
-      "$description": "長文・読み物の本文（行の高さ 1.63 倍）。 / Long-form body text (line height 1.63x)."
+      "$description": "長文・読み物の本文（行の高さ 1.63 倍）。"
     },
     "body-1": {
       "$value": {
@@ -1148,7 +1148,7 @@
           "unit": "px"
         }
       },
-      "$description": "1 行で終わる UI の文字（項目名・リストの行・入力値）。2 行以上になりうる文章には body-1-para を使う。 / One-line UI text (labels, list rows, field values). Use body-1-para for text that can wrap."
+      "$description": "1 行で終わる UI の文字（項目名・リストの行・入力値）。2 行以上になりうる文章には body-1-para を使う。"
     },
     "body-1-para": {
       "$value": {
@@ -1164,7 +1164,7 @@
           "unit": "px"
         }
       },
-      "$description": "2 行以上になりうる説明文（お知らせ・ダイアログの本文・空の状態・カードの説明）。行の高さ 1.71 倍。行が詰まると次の行を追いにくくなるため、1.5 倍以上にする（WCAG 1.4.12）。 / Text that can wrap (alerts, dialog body, empty states, card descriptions); line height 1.71x. Tight lines make it hard to find the next line, so keep 1.5x or more (WCAG 1.4.12)."
+      "$description": "2 行以上になりうる説明文（お知らせ・ダイアログの本文・空の状態・カードの説明）。行の高さ 1.71 倍。行が詰まると次の行を追いにくくなるため、1.5 倍以上にする（WCAG 1.4.12）。"
     },
     "body-1-strong": {
       "$value": {
@@ -1180,7 +1180,7 @@
           "unit": "px"
         }
       },
-      "$description": "ボタンラベル・強調ラベル。 / Button labels, emphasized labels."
+      "$description": "ボタンラベル・強調ラベル。"
     },
     "caption-1": {
       "$value": {
@@ -1196,7 +1196,7 @@
           "unit": "px"
         }
       },
-      "$description": "補足・メタ情報・入力欄の説明。いちばん小さい文字。これより小さい文字は作らない（漢字は 12 px 未満で字形がつぶれるため）。 / Notes, metadata and field help; the smallest text. Nothing smaller (kanji lose their shape below 12 px)."
+      "$description": "補足・メタ情報・入力欄の説明。いちばん小さい文字。これより小さい文字は作らない（漢字は 12 px 未満で字形がつぶれるため）。"
     }
   }
 }

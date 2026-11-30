@@ -25,7 +25,7 @@
 var KM1IMG=(function(){function s(bg,fg,sun){return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="'+bg+'"/><circle cx="'+sun+'" cy="34" r="12" fill="#fff" opacity=".8"/><path d="M0 120 L50 60 L80 90 L110 50 L160 110 L160 120Z" fill="'+fg+'"/></svg>');}
 return [s('#9fb7d9','#3d5a80',120),s('#f2c7a5','#8a5a44',40),s('#b8d8be','#3f6b4a',90),s('#cfc6e6','#5b4e8c',130),s('#e6d3a3','#7a6230',60),s('#a9d6e5','#2a6f97',100)];})();
 
-var h=React.createElement,F=window.Fluent2;
+var h=React.createElement,F=window.KM1;
 var D=[{id:'a',t:'実験レポート.docx'},{id:'b',t:'観測データ_10月.csv'},{id:'c',t:'発表スライド.pptx'}];
 function Demo(){var s=F.useSelection(['a','b']);return h('div',{style:{display:'grid',gap:8}},h(F.ContextualActionBar,{count:s.count,total:3,onSelectAll:function(){s.selectAll(['a','b','c']);},onClear:s.clear,actions:[{label:'移動',onClick:function(){}},{label:'削除',danger:true,onClick:function(){}}]}),
  h(F.List,{label:'ファイル',selectable:true,selected:s.selected,onSelectionChange:s.set},D.map(function(x){return h(F.ListItem,{key:x.id,id:x.id,title:x.t,onClick:function(){}});})));}

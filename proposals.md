@@ -1,7 +1,6 @@
 # 仕様案 / Proposals
 
 KM1-PRP-001。KM1 にまだない部品・トークンの仕様案。どれも状態は**提案**で、実装も検証もしていない。決める手順と期限は「運用の決まり」（`governance.md`）。使う条件は、`adoption.md` の台帳に、不足として書いてから進める。
-*KM1-PRP-001. Specs for parts and tokens KM1 does not have yet. All are **proposals**: nothing is implemented or verified. Decision steps and deadlines are in `governance.md`; start from a gap logged in `adoption.md`.*
 
 | # | 対象 | 状態 | 判断の番号 |
 |---|---|---|---|
@@ -17,7 +16,7 @@ KM1-PRP-001。KM1 にまだない部品・トークンの仕様案。どれも�
 **使い分け:** 日付 1 つは `Input`（`type="date"`）か `Calendar`。期間は `DateRange`。離れた複数の日は対象外。
 **既存との重複:** `Input` の日付と `Calendar` で、日付の 1 つずつは選べる。足りないのは、2 つを 1 組として検証し、読み上げ、カレンダー上で範囲を見せる部分。
 
-**仕様案 / Spec**
+**仕様案**
 - 既定は `FormGrid columns={2}` に「開始日」「終了日」の `Input`（日付）を並べる形。ここまでは既存の部品だけで作れる。
 - 任意で、`Calendar` による範囲の選択を足す。広い画面は `Popover`、640px 未満は `BottomSheet`。1 回目の選択が開始、2 回目が終了。
 - 検証: 終了が開始より前なら、エラーは「終了日は開始日（11/12）以降にしてください。」。入力した値は自動で直さず、消さない（フォームの規則）。
@@ -37,7 +36,7 @@ KM1-PRP-001。KM1 にまだない部品・トークンの仕様案。どれも�
 **目的:** 3 段以上の階層（分類、フォルダ、組織）を、開閉しながら選ぶ。
 **使い分け:** 2 段までなら `Accordion` か `ListSection` で足りるので、ツリーは 3 段以上に限る。画面の移動には `Nav` を使い、ツリーにしない。
 
-**仕様案 / Spec** — 振る舞いは W3C ARIA Authoring Practices Guide の Tree View に合わせる。
+**仕様案** — 振る舞いは W3C ARIA Authoring Practices Guide の Tree View に合わせる。
 - 役割: 入れ物は `role="tree"`、項目は `role="treeitem"`、開閉は `aria-expanded`、深さは `aria-level`、選択は `aria-selected`。子の入れ物は `role="group"`。
 - キー: 上下で移動、右で開く（開いていれば最初の子へ）、左で閉じる（閉じていれば親へ）、Home・End で先頭・末尾、Enter で選ぶ、文字入力で頭文字へ移動。
 - 大きさ: 1 行の高さは PC 32px・タッチ 44px（`--control-height`）。段ごとの字下げは `space-xl`（20px）。開閉の印は KM1 のアイコン（向きの違う 2 つ）で、色だけに頼らない。
@@ -52,9 +51,9 @@ KM1-PRP-001。KM1 にまだない部品・トークンの仕様案。どれも�
 ## P3. グラフ / Chart
 
 **目的:** `dataviz.md` の規則を守った棒・折れ線を、1 つの部品で出す。
-**既存との重複:** 模様の塗り（`CategoryMark`・`f2-pat--lg`・`Km1PatternPainter`）と凡例（`CategoryLegend`）はある。足りないのは、軸・目盛・点・直接ラベル・表の切り替えを一式で持つ部分。
+**既存との重複:** 模様の塗り（`CategoryMark`・`km1-pat--lg`・`Km1PatternPainter`）と凡例（`CategoryLegend`）はある。足りないのは、軸・目盛・点・直接ラベル・表の切り替えを一式で持つ部分。
 
-**仕様案 / Spec**
+**仕様案**
 - 引数: `type`（`bar`・`line`）、`series`（名前・値の配列・`categoryStyle` の番号）、`x`（項目名）、`unit`（単位）、`summary`（要約。**必須**。`aria-label` になる）、`table`（既定は表を付ける）。
 - 出力: Web は SVG（`role="img"`）と、同じ値の `Table`。Flutter は `CustomPainter` と `Semantics`。
 - 規則の適用: `dataviz.md` の M1〜M8 を部品が自動で満たす。`summary` がなければ描かずに、開発時にエラーを出す。
@@ -66,9 +65,8 @@ KM1-PRP-001。KM1 にまだない部品・トークンの仕様案。どれも�
 ## P4. 動きのトークン / Motion tokens (D6 の代案)
 
 **背景:** D6 は「動きのトークンを `tokens.json` に入れる」で、保存の形式が動きの族を読まないため保留だった（2026-11-24 に D12 へ統合して閉じた）。保存の形式は、名前が `motion` の族を特別に扱わないが、ほかの名前の `{tokens:[…]}` は族として読み、単一の値（`150ms` や `cubic-bezier(…)` など）を保てる。族の名前を `duration` と `easing` にすれば、障害は解ける可能性がある。
-*Background: D6 was held because the storage format has no motion family. It does read other `{tokens:[…]}` families with single CSS values, so naming them `duration` and `easing` may work. To be confirmed by trying it.*
 
-**仕様案 / Spec**
+**仕様案**
 1. `tokens.json` に族 `duration`（`duration-faster`・`duration-fast`・`duration-normal`）と族 `easing`（`curve-easy-ease`・`curve-decelerate`・`curve-accelerate`）を足す。名前は今の CSS 変数と同じにする。値は `components/bundle.css` の今の変数からそのまま写す（新しい値は作らない）。
 2. 族の数の上限は 12。`tokens.json` の今の族の数を先に数える（未確認）。
 3. ページが `tokens.css` を作ったら、`bundle.css` の同じ変数の宣言を外して、出どころを `tokens.json` の 1 つにする。

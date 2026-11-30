@@ -19,13 +19,13 @@ IC={f"{v}x{v}" for v in (12,16,20,24,32,48)}
 HPC={'24','32','40'}; MIN_TOUCH=44
 # 決まった例外（理由つき）/ Documented exceptions
 EXC={
- ('ImageGrid','button.f2-igrid__open'):'写真のタイルは列幅で決まる / tile size follows the column width',
- ('TimeGrid','button.f2-tg__ev'):'予定の枠の高さは時間の長さ（TimeGrid README）/ block height is the duration',
- ('Nav','button.f2-nav__item'):'下のナビの項目は 56px（tokens.md 部品の寸法）/ bottom-nav item is 56px',
- ('FileUpload','input.f2-sr'):'見えない input（label が押す範囲）/ visually hidden input',
- ('TagPicker','input.f2-tags__input'):'入力欄の内側の入力。欄の高さが定義どおり / inner input; the field itself has the defined height',
- ('Timetable','button.f2-tt__item'):'時間割のマスは 2 行（科目と教室）で 48px（tokens.md 部品の寸法）/ two-line cell, 48px',
- ('Chip','button.f2-chip'):'タッチでは ::after で上下 6px 広げ 44px（tokens.md）/ ::after extends the target to 44px on touch',
+ ('ImageGrid','button.km1-igrid__open'):'写真のタイルは列幅で決まる / tile size follows the column width',
+ ('TimeGrid','button.km1-tg__ev'):'予定の枠の高さは時間の長さ（TimeGrid README）/ block height is the duration',
+ ('Nav','button.km1-nav__item'):'下のナビの項目は 56px（tokens.md 部品の寸法）/ bottom-nav item is 56px',
+ ('FileUpload','input.km1-sr'):'見えない input（label が押す範囲）/ visually hidden input',
+ ('TagPicker','input.km1-tags__input'):'入力欄の内側の入力。欄の高さが定義どおり / inner input; the field itself has the defined height',
+ ('Timetable','button.km1-tt__item'):'時間割のマスは 2 行（科目と教室）で 48px（tokens.md 部品の寸法）/ two-line cell, 48px',
+ ('Chip','button.km1-chip'):'タッチでは ::after で上下 6px 広げ 44px（tokens.md）/ ::after extends the target to 44px on touch',
 }
 LIST2={'52'}  # 2 行の一覧の行 / two-line list row
 def run(mode):
@@ -39,7 +39,7 @@ pc=run('pc')
 for c,r in sorted(pc.items()):
   for k,v in r['h'].items():
     if k in HPC: continue
-    if k in LIST2 and 'f2-li__primary' in v: continue
+    if k in LIST2 and 'km1-li__primary' in v: continue
     if exc(c,v): continue
     fails.append(f'{c}: 高さ {k}px / height ({v})')
   for k,v in r['fs'].items():

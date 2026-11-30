@@ -4,7 +4,7 @@
 - FAIL: 見本（preview.html）の文言が、本物の内容ではなく部品自身や見本であることを説明している
 - FAIL: 見本で削除のボタンを primary にしている（D26）。枠なしのボタンにアイコンがない（D32）
 - FAIL: 見本の文言で、入力例をプレースホルダに入れている（D27）。数字と単位・助数詞の間があいていない（D27。ファイル名は除く）
-- FAIL: 部品の README に「**理由 / Why:**」の行がない（全部品に書いた。-v で一覧）
+- FAIL: 部品の README に「**理由:**」の行がない（全部品に書いた。-v で一覧）
 使い方 / Usage: python3 gen/reasoncheck.py [-v]
 """
 import glob, os, re, sys
@@ -15,11 +15,11 @@ def out(lv, code, msg): res.append((lv, code, msg))
 
 # 浮いている（ほかの内容の上に重なる、または指で持ち上げている）ので影で高さを示してよいもの / parts that float
 ALLOW = {
-    '.f2-dialog': 'ダイアログは画面の上に重なる', '.f2-drawer': 'ドロワーは画面の上に重なる', '.f2-sheet': 'シートは画面の上に重なる',
-    '.f2-psheet': '手元の操作シートは画面の上に重なる', '.f2-toast': 'トーストは内容の上に出る', '.f2-menu__list': 'メニューは内容の上に開く',
-    '.f2-combo__list': '候補の一覧は内容の上に開く', '.f2-pop__panel': 'ポップオーバーは内容の上に開く', '.f2-tip__bubble': 'ツールチップは内容の上に出る',
-    '.f2-sort__item--grabbed': '並べ替え中の行は指で持ち上げている', '.f2-slider__input::-webkit-slider-thumb': 'つまみは溝の上に乗っている',
-    '.f2-igrid__check': '写真の上に重なるチェックを読めるようにする',
+    '.km1-dialog': 'ダイアログは画面の上に重なる', '.km1-drawer': 'ドロワーは画面の上に重なる', '.km1-sheet': 'シートは画面の上に重なる',
+    '.km1-psheet': '手元の操作シートは画面の上に重なる', '.km1-toast': 'トーストは内容の上に出る', '.km1-menu__list': 'メニューは内容の上に開く',
+    '.km1-combo__list': '候補の一覧は内容の上に開く', '.km1-pop__panel': 'ポップオーバーは内容の上に開く', '.km1-tip__bubble': 'ツールチップは内容の上に出る',
+    '.km1-sort__item--grabbed': '並べ替え中の行は指で持ち上げている', '.km1-slider__input::-webkit-slider-thumb': 'つまみは溝の上に乗っている',
+    '.km1-igrid__check': '写真の上に重なるチェックを読めるようにする',
 }
 css = open(os.path.join(ROOT, 'components', 'bundle.css'), encoding='utf-8').read()
 css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
@@ -59,9 +59,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'components', '*', 'preview.html'))
 # 理由の行 / the Why line
 miss = []
 for f in sorted(glob.glob(os.path.join(ROOT, 'components', '*', 'README.md'))):
-    if '**理由 / Why:**' not in open(f, encoding='utf-8').read(): miss.append(f.split(os.sep)[-2])
+    if '**理由:**' not in open(f, encoding='utf-8').read(): miss.append(f.split(os.sep)[-2])
 total = len(glob.glob(os.path.join(ROOT, 'components', '*', 'README.md')))
-if miss: out('FAIL', 'WHY', f'「理由 / Why」の行がない部品 {len(miss)} / {total}' + (': ' + '、'.join(miss) if V else '（-v で一覧）'))
+if miss: out('FAIL', 'WHY', f'「理由」の行がない部品 {len(miss)} / {total}' + (': ' + '、'.join(miss) if V else '（-v で一覧）'))
 else: out('PASS', 'WHY', f'全 {total} 部品に理由の行がある')
 
 for lv, code, msg in res:

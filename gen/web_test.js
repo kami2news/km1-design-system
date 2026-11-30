@@ -72,7 +72,7 @@ function testPage(name, script, theme) {
   const f = `_test-${name}.html`;
   fs.writeFileSync(path.join(DIR, f), `<!doctype html><html lang="ja" data-theme="${theme || 'light'}"><head><meta charset="utf-8"><title>${name}</title>
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="react.js"></script><script src="react-dom.js"></script><script src="bundle.js"></script>
-</head><body><div id="r"></div><script>var h=React.createElement,F=window.Fluent2;window.hits=0;${script}</script></body></html>`);
+</head><body><div id="r"></div><script>var h=React.createElement,F=window.KM1;window.hits=0;${script}</script></body></html>`);
   return f;
 }
 
@@ -81,7 +81,7 @@ async function regress(p) {
   await load(p, testPage('disabled', `ReactDOM.createRoot(document.getElementById('r')).render(h('div',null,
     h(F.List,{label:'t'},h(F.ListItem,{title:'無効の行',disabled:true,onClick:function(){window.hits++;}}),h(F.ListItem,{title:'無効のリンク',href:'#x',disabled:true,onClick:function(){window.hits++;}})),
     h(F.Button,{disabled:true,onClick:function(){window.hits++;}},'無効のボタン')));`));
-  for (const sel of ['button.f2-li__primary', 'a.f2-li__primary', 'button.f2-btn']) {
+  for (const sel of ['button.km1-li__primary', 'a.km1-li__primary', 'button.km1-btn']) {
     await p.click(sel); await p.focus(sel); await p.keyboard.press('Enter');
   }
   const r = await p.evaluate(() => ({ hits: window.hits, hash: location.hash, focusable: [...document.querySelectorAll('[aria-disabled="true"]')].every(e => e.tabIndex >= 0) }));
@@ -121,10 +121,10 @@ async function regress(p) {
   await load(p, testPage('sort-esc', `function App(){var s=React.useState([{id:'a',label:'一'},{id:'b',label:'二'},{id:'c',label:'三'}]);
       return h(F.SortableList,{label:'順番',items:s[0],onChange:s[1]});}
     ReactDOM.createRoot(document.getElementById('r')).render(h(App));`));
-  await p.focus('.f2-sort__grip'); await p.keyboard.press('Space'); await p.keyboard.press('ArrowDown'); await sleep(50); await p.keyboard.press('ArrowDown'); await sleep(50);
-  const moved = await p.evaluate(() => [...document.querySelectorAll('.f2-sort__label')].map(e => e.firstChild.textContent).join(''));
+  await p.focus('.km1-sort__grip'); await p.keyboard.press('Space'); await p.keyboard.press('ArrowDown'); await sleep(50); await p.keyboard.press('ArrowDown'); await sleep(50);
+  const moved = await p.evaluate(() => [...document.querySelectorAll('.km1-sort__label')].map(e => e.firstChild.textContent).join(''));
   await p.keyboard.press('Escape'); await sleep(100);
-  const back = await p.evaluate(() => ({ order: [...document.querySelectorAll('.f2-sort__label')].map(e => e.firstChild.textContent).join(''),
+  const back = await p.evaluate(() => ({ order: [...document.querySelectorAll('.km1-sort__label')].map(e => e.firstChild.textContent).join(''),
     said: [...document.querySelectorAll('[aria-live]')].map(e => e.textContent).join(' '), focus: document.activeElement.getAttribute('aria-label') || '' }));
   ok(moved === '二三一' && back.order === '一二三', 'SortableList: Esc で元の並びに戻る / Esc restores order', JSON.stringify({ moved, back }));
   ok(/取り消/.test(back.said) && /^一/.test(back.focus), 'SortableList: 取り消しが読まれ、フォーカスが動かした項目に戻る / cancel announced, focus kept', JSON.stringify(back));
@@ -144,18 +144,18 @@ async function type(p, handle, text) {
 
 async function s1(p, tag) {
   const open = await btnByText(p, '予定を追加'); await open.click(); await sleep(300);
-  ok(await p.evaluate(() => !!document.activeElement.closest('.f2-drawer')), `S1 ${tag} ドロワーが開くとフォーカスが中へ / focus moves into drawer`);
+  ok(await p.evaluate(() => !!document.activeElement.closest('.km1-drawer')), `S1 ${tag} ドロワーが開くとフォーカスが中へ / focus moves into drawer`);
   await (await btnByText(p, '追加する')).click(); await sleep(300);
   const a = await active(p);
-  ok(/f2-errsum/.test(a.cls) && /2 件/.test(a.text), `S1 ${tag} エラーの一覧へフォーカスが移り件数が出る / error summary focused with count`, JSON.stringify(a));
-  await p.click('.f2-errsum a'); await sleep(150);
-  const target = await p.evaluate(() => document.querySelector('.f2-errsum a').getAttribute('href').slice(1));
+  ok(/km1-errsum/.test(a.cls) && /2 件/.test(a.text), `S1 ${tag} エラーの一覧へフォーカスが移り件数が出る / error summary focused with count`, JSON.stringify(a));
+  await p.click('.km1-errsum a'); await sleep(150);
+  const target = await p.evaluate(() => document.querySelector('.km1-errsum a').getAttribute('href').slice(1));
   ok((await active(p)).id === target, `S1 ${tag} エラーのリンクで欄へ / link moves focus to the field`);
   await type(p, await byLabel(p, 'タイトル'), '読書会');
   await type(p, await byLabel(p, '開始'), '10:30'); await sleep(100);
   await (await btnByText(p, '追加する')).click(); await sleep(900);
   const after = await active(p);
-  ok(!(await p.evaluate(() => { const d = document.querySelector('dialog.f2-drawer'); return d && d.open; })), `S1 ${tag} 追加後にドロワーが閉じる / drawer closes`);
+  ok(!(await p.evaluate(() => { const d = document.querySelector('dialog.km1-drawer'); return d && d.open; })), `S1 ${tag} 追加後にドロワーが閉じる / drawer closes`);
   ok(after.text === '予定を追加', `S1 ${tag} 「予定を追加」へフォーカスが戻る / focus returns to opener`, JSON.stringify(after));
   ok(await live(p, '「読書会」を追加しました'), `S1 ${tag} 追加が読み上げの領域に出る / addition announced`);
 }
@@ -164,34 +164,34 @@ async function s2(p, tag) {
   const narrow = p.viewport().width < 640;
   if (narrow) {
     // 狭い画面: 一覧と詳細は別の画面。行を押すと詳細、「戻る」で一覧の同じ行へ / narrow: separate list and detail screens
-    ok(await p.evaluate(() => !!document.querySelector('.f2-list') && !document.querySelector('.f2-xe')), `S2 ${tag} 狭い画面は一覧から始まる / narrow starts with the list`);
-    await p.click('.le-row-a .f2-li__primary'); await sleep(200);
-    ok(await p.evaluate(() => !document.querySelector('.f2-list') && /地球化学/.test(document.querySelector('#le-d').textContent)), `S2 ${tag} 行を押すと詳細だけになる / tapping a row shows only the detail`);
+    ok(await p.evaluate(() => !!document.querySelector('.km1-list') && !document.querySelector('.km1-xe')), `S2 ${tag} 狭い画面は一覧から始まる / narrow starts with the list`);
+    await p.click('.le-row-a .km1-li__primary'); await sleep(200);
+    ok(await p.evaluate(() => !document.querySelector('.km1-list') && /地球化学/.test(document.querySelector('#le-d').textContent)), `S2 ${tag} 行を押すと詳細だけになる / tapping a row shows only the detail`);
   } else {
     ok(await p.evaluate(() => { const c = document.querySelector('[aria-current="true"]'); return !!c && /地球化学/.test(c.textContent); }), `S2 ${tag} 今開いている行が分かる / current row marked`);
   }
-  await p.click('.f2-xe__btn'); await sleep(200);
+  await p.click('.km1-xe__btn'); await sleep(200);
   await type(p, await byLabel(p, '教室'), '');
-  await (await btnByText(p, '保存', '.f2-xe')).click(); await sleep(300);
-  const err = await p.evaluate(() => { const e = document.querySelector('.f2-xe__err[role=alert]'); return { msg: !!e && /教室を入力/.test(e.textContent), keep: !!document.querySelector('.f2-xe__panel:not([hidden])') }; });
+  await (await btnByText(p, '保存', '.km1-xe')).click(); await sleep(300);
+  const err = await p.evaluate(() => { const e = document.querySelector('.km1-xe__err[role=alert]'); return { msg: !!e && /教室を入力/.test(e.textContent), keep: !!document.querySelector('.km1-xe__panel:not([hidden])') }; });
   ok(err.msg && err.keep, `S2 ${tag} 失敗が読まれ入力が残る / failure announced, editor stays open`, JSON.stringify(err));
   await type(p, await byLabel(p, '教室'), 'W9-100');
-  await (await btnByText(p, '保存', '.f2-xe')).click(); await sleep(400);
-  const back = await p.evaluate(() => ({ focus: document.activeElement.classList.contains('f2-xe__btn'), sum: document.querySelector('.f2-xe__summary').textContent }));
+  await (await btnByText(p, '保存', '.km1-xe')).click(); await sleep(400);
+  const back = await p.evaluate(() => ({ focus: document.activeElement.classList.contains('km1-xe__btn'), sum: document.querySelector('.km1-xe__summary').textContent }));
   ok(back.focus && back.sum === 'W9-100', `S2 ${tag} 保存後に見出しへ戻る / focus back on header, value saved`, JSON.stringify(back));
   if (narrow) {
     await (await btnByText(p, '授業の一覧に戻る')).click(); await sleep(200);
     ok(await p.evaluate(() => !!document.activeElement.closest('.le-row-a')), `S2 ${tag} 戻ると開いていた行にフォーカスが戻る / back returns focus to the row`);
   }
-  ok(await p.evaluate(() => !document.querySelector('.f2-li__check')), `S2 ${tag} 開く操作と選ぶ操作を同時に出さない / no checkboxes until selection mode (D31)`);
+  ok(await p.evaluate(() => !document.querySelector('.km1-li__check')), `S2 ${tag} 開く操作と選ぶ操作を同時に出さない / no checkboxes until selection mode (D31)`);
   await (await btnByText(p, 'まとめて選ぶ')).click(); await sleep(150);
-  const boxes = await p.$$('.f2-li__check input'); await boxes[1].click(); await boxes[2].click(); await sleep(150);
-  await (await btnByText(p, '削除', '.f2-bulk')).click(); await sleep(300);
+  const boxes = await p.$$('.km1-li__check input'); await boxes[1].click(); await boxes[2].click(); await sleep(150);
+  await (await btnByText(p, '削除', '.km1-bulk')).click(); await sleep(300);
   ok(await p.evaluate(() => { const d = document.querySelector('dialog[open]'); return !!d && /2 件の授業を削除しますか/.test(d.textContent); }), `S2 ${tag} 件数つきで確認される / confirm shows count`);
   await (await btnByText(p, '削除する')).click(); await sleep(300);
-  const n1 = await p.$$eval('.f2-li', x => x.length);
+  const n1 = await p.$$eval('.km1-li', x => x.length);
   const undo = await btnByText(p, '元に戻す'); await undo.click(); await sleep(300);
-  const n2 = await p.$$eval('.f2-li', x => x.length);
+  const n2 = await p.$$eval('.km1-li', x => x.length);
   ok(n1 === 2 && n2 === 4, `S2 ${tag} 削除して元に戻せる / delete then undo`, `${n1}→${n2}`);
 }
 

@@ -15,7 +15,7 @@ const fs=require('fs');
    document.querySelectorAll('#r *').forEach(el=>{
      const cs=getComputedStyle(el); if(cs.display==='none'||el.closest('img'))return;
      const bb=el.getBoundingClientRect(); if(!bb.width)return;
-     if(el.matches('button,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,[role=tab],[role=combobox],.f2-btn')) add(r.h,Math.round(bb.height),el);
+     if(el.matches('button,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,[role=tab],[role=combobox],.km1-btn')) add(r.h,Math.round(bb.height),el);
      if(el.childNodes&&[...el.childNodes].some(n=>n.nodeType==3&&n.textContent.trim())) add(r.fs,cs.fontSize+'/'+cs.lineHeight,el);
      if(cs.borderTopLeftRadius!=='0px') add(r.rad,cs.borderTopLeftRadius,el);
      if(el.tagName==='svg') add(r.ic,Math.round(bb.width)+'x'+Math.round(bb.height),el);
