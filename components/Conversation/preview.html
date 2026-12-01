@@ -1,0 +1,10 @@
+<!-- @dsCard group="Data" height=330 -->
+<div id="r" style="padding:16px;max-width:420px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+ReactDOM.createRoot(document.getElementById('r')).render(h(F.Conversation,{label:'佐藤さんとの会話'},
+  h(F.DayDivider,null,'11/24（火）'),
+  h(F.Message,{from:'other',sender:'佐藤',time:'10:02'},'会計を 2 か所にする案、図を送ります。'),
+  h(F.Message,{from:'me',time:'10:05',status:'既読'},'ありがとうございます。明日までに見ておきます。'),
+  h(F.Message,{from:'other',sender:'佐藤',time:'10:06'},'お願いします。机は 2 台増やせそうです。')));
+</script>

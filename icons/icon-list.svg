@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="992" height="1728" viewBox="0 0 992 1728" role="img">
-<title>KM1 アイコン一覧（144 個、B 案・24px）/ KM1 icon list</title>
-<rect width="992" height="1728" fill="#FFFFFF"/>
-<text x="16" y="34" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#10218B">KM1 アイコン一覧 / Icon list — 144</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="992" height="1820" viewBox="0 0 992 1820" role="img">
+<title>KM1 アイコン一覧（150 個、B 案・24px）/ KM1 icon list</title>
+<rect width="992" height="1820" fill="#FFFFFF"/>
+<text x="16" y="34" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="16" font-weight="700" fill="#10218B">KM1 アイコン一覧 / Icon list — 150</text>
 <defs>
 <linearGradient id="g-timetable" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
 <linearGradient id="g-copy" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
@@ -66,6 +66,11 @@
 <linearGradient id="g-notification-off" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
 <linearGradient id="g-lock-open" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
 <linearGradient id="g-view-month" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
+<linearGradient id="g-weather-sunny" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
+<linearGradient id="g-weather-cloudy" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
+<linearGradient id="g-weather-rain" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
+<linearGradient id="g-weather-snow" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
+<linearGradient id="g-train" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop stop-color="#F6F8FB"/><stop offset="1" stop-color="#D3DCE7"/></linearGradient>
 </defs>
 <rect x="16.5" y="56.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
 <g transform="translate(60.0 66) scale(1.6)">
@@ -842,12 +847,47 @@
 <text x="676.0" y="1696" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">月の表示</text>
 <rect x="736.5" y="1620.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
 <g transform="translate(780.0 1630) scale(1.6)">
-<path fill="#242424" d="M7.48 3.39Q7.75 3.5 7.86 3.77L11.87 14.48L13.99 8.77Q14.22 8.16 14.83 8.39Q15.11 8.49 15.21 8.77L17.81 15.77Q17.92 16.08 17.83 16.29Q17.73 16.5 17.43 16.61Q16.82 16.84 16.59 16.23L15.86 14.25H13.34L12.61 16.23Q12.5 16.53 12.29 16.63Q12.11 16.71 11.88 16.64Q11.35 16.78 11.14 16.23L9.71 12.4H4.79L3.36 16.23Q3.13 16.84 2.52 16.61Q2.22 16.49 2.12 16.29Q2.03 16.08 2.14 15.77L6.64 3.77Q6.87 3.16 7.48 3.39ZM7.25 5.85 5.28 11.1H9.22L7.25 5.85ZM15.37 12.95 14.6 10.87 13.83 12.95H15.37Z"/></g>
-<text x="796.0" y="1680" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">text-size</text>
-<text x="796.0" y="1696" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">文字の大きさ</text>
+<path fill="url(#g-weather-sunny)" d="M6.75 10C6.75 8.21 8.21 6.75 10 6.75C11.79 6.75 13.25 8.21 13.25 10C13.25 11.79 11.79 13.25 10 13.25C8.21 13.25 6.75 11.79 6.75 10Z"/>
+<path fill="#242424" d="M12.76 7.24Q13.9 8.38 13.9 10Q13.9 13.9 10 13.9Q6.1 13.9 6.1 10Q6.1 8.38 7.24 7.24Q8.38 6.1 10 6.1Q11.62 6.1 12.76 7.24ZM10 12.6Q12.6 12.6 12.6 10Q12.6 7.4 10 7.4Q7.4 7.4 7.4 10Q7.4 12.6 10 12.6ZM10.65 15V16.75Q10.65 17.4 10 17.4Q9.35 17.4 9.35 16.75V15Q9.35 14.35 10 14.35Q10.65 14.35 10.65 15ZM10 2.6Q10.65 2.6 10.65 3.25V5Q10.65 5.65 10 5.65Q9.35 5.65 9.35 5V3.25Q9.35 2.6 10 2.6ZM5 9.35Q5.65 9.35 5.65 10Q5.65 10.65 5 10.65H3.25Q2.6 10.65 2.6 10Q2.6 9.35 3.25 9.35H5ZM17.4 10Q17.4 10.65 16.75 10.65H15Q14.35 10.65 14.35 10Q14.35 9.35 15 9.35H16.75Q17.4 9.35 17.4 10ZM5.69 4.77 6.92 6Q7.38 6.46 6.92 6.92Q6.46 7.38 6 6.92L4.77 5.69Q4.31 5.23 4.77 4.77Q5.23 4.31 5.69 4.77ZM14.31 4.77Q14.77 4.31 15.23 4.77Q15.69 5.23 15.23 5.69L14 6.92Q13.54 7.38 13.08 6.92Q12.62 6.46 13.08 6L14.31 4.77ZM6.92 13.08Q7.38 13.54 6.92 14L5.69 15.23Q5.23 15.69 4.77 15.23Q4.31 14.77 4.77 14.31L6 13.08Q6.46 12.62 6.92 13.08ZM15.23 14.31Q15.69 14.77 15.23 15.23Q14.77 15.69 14.31 15.23L13.08 14Q12.62 13.54 13.08 13.08Q13.54 12.62 14 13.08L15.23 14.31Z"/></g>
+<text x="796.0" y="1680" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">weather-sunny</text>
+<text x="796.0" y="1696" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">晴れ</text>
 <rect x="856.5" y="1620.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
 <g transform="translate(900.0 1630) scale(1.6)">
+<path fill="url(#g-weather-cloudy)" d="M14.25 15.25H6C4.16 15.16 2.68 13.7 2.58 11.86C2.48 10.01 3.78 8.39 5.6 8.1C6.38 6.2 8.3 5.03 10.34 5.18C12.39 5.33 14.11 6.78 14.6 8.77C16.31 8.96 17.58 10.45 17.49 12.18C17.39 13.9 15.97 15.24 14.25 15.25Z"/>
+<path fill="#242424" d="M5.97 15.9Q2.14 15.72 1.93 11.89Q1.73 8.25 5.14 7.52Q6.67 4.25 10.39 4.53Q14.06 4.8 15.11 8.19Q18.32 8.76 18.13 12.21Q17.94 15.89 14.25 15.9H6Q5.98 15.9 5.97 15.9ZM6.02 14.6H14.25Q16.7 14.59 16.84 12.14Q16.97 9.69 14.53 9.42Q14.08 9.37 13.97 8.93Q13.25 6.05 10.29 5.83Q7.33 5.61 6.2 8.35Q6.06 8.68 5.7 8.74Q3.08 9.16 3.23 11.82Q3.38 14.47 6.02 14.6Z"/></g>
+<text x="916.0" y="1680" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">weather-cloudy</text>
+<text x="916.0" y="1696" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">曇り</text>
+<rect x="16.5" y="1712.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
+<g transform="translate(60.0 1722) scale(1.6)">
+<path fill="url(#g-weather-rain)" d="M14.25 12.5H6C4.16 12.41 2.68 10.95 2.58 9.11C2.48 7.26 3.78 5.64 5.6 5.35C6.38 3.45 8.3 2.28 10.34 2.43C12.39 2.58 14.11 4.03 14.6 6.02C16.31 6.21 17.58 7.7 17.49 9.43C17.39 11.15 15.97 12.49 14.25 12.5Z"/>
+<path fill="#242424" d="M1.93 9.14Q1.73 5.5 5.14 4.77Q6.67 1.5 10.39 1.78Q14.06 2.05 15.11 5.44Q18.32 6.01 18.13 9.46Q17.94 13.14 14.25 13.15H6Q5.98 13.15 5.97 13.15Q2.14 12.97 1.93 9.14ZM14.25 11.85Q16.7 11.84 16.84 9.39Q16.97 6.94 14.53 6.67Q14.08 6.62 13.97 6.18Q13.25 3.3 10.29 3.08Q7.33 2.86 6.2 5.6Q6.06 5.93 5.7 5.99Q3.08 6.41 3.23 9.07Q3.38 11.72 6.02 11.85H14.25ZM6.7 17.24Q6.46 17.84 5.86 17.6Q5.56 17.48 5.47 17.27Q5.38 17.06 5.5 16.76L6.4 14.51Q6.64 13.91 7.24 14.15Q7.54 14.27 7.63 14.48Q7.72 14.69 7.6 14.99L6.7 17.24ZM10.2 17.24Q9.96 17.84 9.36 17.6Q8.76 17.36 9 16.76L9.9 14.51Q10.14 13.91 10.74 14.15Q11.34 14.39 11.1 14.99L10.2 17.24ZM13.7 17.24Q13.46 17.84 12.86 17.6Q12.26 17.36 12.5 16.76L13.4 14.51Q13.64 13.91 14.24 14.15Q14.84 14.39 14.6 14.99L13.7 17.24Z"/></g>
+<text x="76.0" y="1772" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">weather-rain</text>
+<text x="76.0" y="1788" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">雨</text>
+<rect x="136.5" y="1712.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
+<g transform="translate(180.0 1722) scale(1.6)">
+<path fill="url(#g-weather-snow)" d="M14.25 12.5H6C4.16 12.41 2.68 10.95 2.58 9.11C2.48 7.26 3.78 5.64 5.6 5.35C6.38 3.45 8.3 2.28 10.34 2.43C12.39 2.58 14.11 4.03 14.6 6.02C16.31 6.21 17.58 7.7 17.49 9.43C17.39 11.15 15.97 12.49 14.25 12.5Z"/>
+<path fill="#242424" d="M18.13 9.46Q17.94 13.14 14.25 13.15H6Q5.98 13.15 5.97 13.15Q2.14 12.97 1.93 9.14Q1.73 5.5 5.14 4.77Q6.67 1.5 10.39 1.78Q14.06 2.05 15.11 5.44Q18.32 6.01 18.13 9.46ZM10.29 3.08Q7.33 2.86 6.2 5.6Q6.06 5.93 5.7 5.99Q3.08 6.41 3.23 9.07Q3.38 11.72 6.02 11.85H14.25Q16.7 11.84 16.84 9.39Q16.97 6.94 14.53 6.67Q14.08 6.62 13.97 6.18Q13.25 3.3 10.29 3.08ZM7.55 17.4C7.55 16.93 7.93 16.55 8.4 16.55C8.87 16.55 9.25 16.93 9.25 17.4C9.25 17.87 8.87 18.25 8.4 18.25C7.93 18.25 7.55 17.87 7.55 17.4ZM11.6 18.25C11.13 18.25 10.75 17.87 10.75 17.4C10.75 16.93 11.13 16.55 11.6 16.55C12.07 16.55 12.45 16.93 12.45 17.4C12.45 17.87 12.07 18.25 11.6 18.25ZM6.75 15.85C6.28 15.85 5.9 15.47 5.9 15C5.9 14.53 6.28 14.15 6.75 14.15C7.22 14.15 7.6 14.53 7.6 15C7.6 15.47 7.22 15.85 6.75 15.85ZM10.85 15C10.85 15.47 10.47 15.85 10 15.85C9.53 15.85 9.15 15.47 9.15 15C9.15 14.53 9.53 14.15 10 14.15C10.47 14.15 10.85 14.53 10.85 15ZM13.25 14.15C13.72 14.15 14.1 14.53 14.1 15C14.1 15.47 13.72 15.85 13.25 15.85C12.78 15.85 12.4 15.47 12.4 15C12.4 14.53 12.78 14.15 13.25 14.15Z"/></g>
+<text x="196.0" y="1772" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">weather-snow</text>
+<text x="196.0" y="1788" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">雪</text>
+<rect x="256.5" y="1712.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
+<g transform="translate(300.0 1722) scale(1.6)">
+<path fill="url(#g-train)" d="M6.25 2.75H13.75C14.99 2.75 16 3.76 16 5V12.5C16 13.74 14.99 14.75 13.75 14.75H6.25C5.01 14.75 4 13.74 4 12.5V5C4 3.76 5.01 2.75 6.25 2.75Z"/>
+<path fill="#242424" d="M12.69 15.4H7.31L5.51 17.66Q5.1 18.16 4.59 17.76Q4.09 17.35 4.49 16.84L5.67 15.37Q3.35 15.1 3.35 12.5V5Q3.35 2.1 6.25 2.1H13.75Q16.65 2.1 16.65 5V12.5Q16.65 15.1 14.33 15.37L15.51 16.84Q15.91 17.35 15.41 17.76Q14.9 18.16 14.49 17.66L12.69 15.4ZM13.21 14.1H13.75Q15.35 14.1 15.35 12.5V9.15H4.65V12.5Q4.65 14.1 6.25 14.1H6.79Q6.97 14.02 7.17 14.1H12.83Q13.03 14.02 13.21 14.1ZM13.75 3.4 6.25 3.4Q4.65 3.4 4.65 5V7.85H15.35V5Q15.35 3.4 13.75 3.4ZM12.15 11.75C12.15 11.28 12.53 10.9 13 10.9C13.47 10.9 13.85 11.28 13.85 11.75C13.85 12.22 13.47 12.6 13 12.6C12.53 12.6 12.15 12.22 12.15 11.75ZM7 10.9C7.47 10.9 7.85 11.28 7.85 11.75C7.85 12.22 7.47 12.6 7 12.6C6.53 12.6 6.15 12.22 6.15 11.75C6.15 11.28 6.53 10.9 7 10.9Z"/></g>
+<text x="316.0" y="1772" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">train</text>
+<text x="316.0" y="1788" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">電車</text>
+<rect x="376.5" y="1712.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
+<g transform="translate(420.0 1722) scale(1.6)">
+<path fill="#242424" d="M10.95 6Q11.25 6.21 11.13 6.67L10.95 7.36L12.41 9.45L14.46 10.13Q15.07 10.34 14.87 10.96Q14.66 11.57 14.04 11.37L11.79 10.62Q11.59 10.55 11.47 10.37L10.51 9.01L9.97 11.05L11.96 13.04Q12.1 13.18 12.14 13.37L12.89 17.12Q12.95 17.44 12.82 17.63Q12.7 17.82 12.38 17.89Q11.74 18.01 11.61 17.38L10.9 13.82L9.33 12.25L7.85 14.28L7.13 17.4Q6.99 18.03 6.35 17.88Q6.04 17.81 5.92 17.62Q5.79 17.42 5.87 17.1L6.62 13.85Q6.65 13.72 6.72 13.62L8.63 11Q8.64 10.98 8.66 10.95L9.26 8.65L8.03 9.43L7.36 11.23Q7.13 11.84 6.52 11.61Q5.91 11.38 6.14 10.77L6.89 8.77Q6.97 8.57 7.15 8.45L9.75 6.8L9.87 6.33Q9.96 6.02 10.16 5.9Q8.75 5.53 8.75 3.75Q8.75 1.5 11 1.5Q11.93 1.5 12.59 2.16Q13.25 2.82 13.25 3.75Q13.25 6 11 6Q10.98 6 10.95 6ZM11 4.7Q11.95 4.7 11.95 3.75Q11.95 2.8 11 2.8Q10.05 2.8 10.05 3.75Q10.05 4.7 11 4.7Z"/></g>
+<text x="436.0" y="1772" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">walk</text>
+<text x="436.0" y="1788" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">徒歩</text>
+<rect x="496.5" y="1712.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
+<g transform="translate(540.0 1722) scale(1.6)">
+<path fill="#242424" d="M7.48 3.39Q7.75 3.5 7.86 3.77L11.87 14.48L13.99 8.77Q14.22 8.16 14.83 8.39Q15.11 8.49 15.21 8.77L17.81 15.77Q17.92 16.08 17.83 16.29Q17.73 16.5 17.43 16.61Q16.82 16.84 16.59 16.23L15.86 14.25H13.34L12.61 16.23Q12.5 16.53 12.29 16.63Q12.11 16.71 11.88 16.64Q11.35 16.78 11.14 16.23L9.71 12.4H4.79L3.36 16.23Q3.13 16.84 2.52 16.61Q2.22 16.49 2.12 16.29Q2.03 16.08 2.14 15.77L6.64 3.77Q6.87 3.16 7.48 3.39ZM7.25 5.85 5.28 11.1H9.22L7.25 5.85ZM15.37 12.95 14.6 10.87 13.83 12.95H15.37Z"/></g>
+<text x="556.0" y="1772" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">text-size</text>
+<text x="556.0" y="1788" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">文字の大きさ</text>
+<rect x="616.5" y="1712.5" width="119" height="91" fill="none" stroke="#E0E0E0"/>
+<g transform="translate(660.0 1722) scale(1.6)">
 <path fill="#242424" d="M17.15 5.5Q17.15 6.15 16.5 6.15H3.5Q2.85 6.15 2.85 5.5Q2.85 4.85 3.5 4.85H16.5Q17.15 4.85 17.15 5.5ZM14.75 11.83 16.29 10.29Q16.75 9.83 17.21 10.29Q17.67 10.75 17.21 11.21L15.67 12.75L17.21 14.29Q17.67 14.75 17.21 15.21Q16.75 15.67 16.29 15.21L14.75 13.67L13.21 15.21Q12.75 15.67 12.29 15.21Q11.83 14.75 12.29 14.29L13.83 12.75L12.29 11.21Q11.83 10.75 12.29 10.29Q12.75 9.83 13.21 10.29L14.75 11.83ZM11.15 10Q11.15 10.65 10.5 10.65H6Q5.35 10.65 5.35 10Q5.35 9.35 6 9.35H10.5Q11.15 9.35 11.15 10ZM10.65 14.5Q10.65 15.15 10 15.15H8.5Q7.85 15.15 7.85 14.5Q7.85 13.85 8.5 13.85H10Q10.65 13.85 10.65 14.5Z"/></g>
-<text x="916.0" y="1680" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">filter-dismiss</text>
-<text x="916.0" y="1696" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">絞り込みを解除</text>
+<text x="676.0" y="1772" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="11" fill="#242424" text-anchor="middle">filter-dismiss</text>
+<text x="676.0" y="1788" font-family="Noto Sans JP,Noto Sans CJK JP,Segoe UI,sans-serif" font-size="10" fill="#616161" text-anchor="middle">絞り込みを解除</text>
 </svg>

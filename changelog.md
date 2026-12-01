@@ -1,10 +1,30 @@
 # 変更履歴 / Changelog
 
+## 2026-12-01 — 実在の画面と PDF で確かめる / Re-making real screens and PDFs
+
+- **作り直して確かめた:** よくあるアプリの画面（乗換・天気・家計簿・会話）と PDF（請求書・取扱説明書・申込書）を KM1 で作り直し、足りないものを 3 回に分けて足した。
+- **不具合と主役の帯（D49）:** `Button` の `icon` にアイコンの名前を渡せるようにした。中立の塗り `fill-neutral` を足した。主役の帯は「その数で次にすることが決まる」ときだけ使う。図と説明の組 `.km1-fig` を足した。短い文書の題名を `h1` にし、章は `h2` から。
+- **部品とアイコン（D50）:** `Segmented`（切り替え）・`PeriodPager`（月や週を送る）・`Meter`（予算や気温の幅）・`Timeline`（乗換・経過）・`ScrollStrip`（1 時間ごとの天気）・`Conversation`（会話）と `formatYen` を足した。Flutter にも同じものを足した（`Km1Segmented` ほか）。アイコンに天気 4 つ・電車・歩くを足して 150 個になった。金額の書き方を `content.md` §5 に書いた。CSS の部品の名前の重なりを `csscheck.py` で落とす。
+- **PDF の型（D51）:** 請求書・見積書、危険・警告・注意、図つきの手順、紙に書いてもらう用紙、最後のページのはみ出しの決まりを `documents.md` に足し、`km1-print.css` にクラスを足した。作った例 `pdf/sample-invoice.html`・`sample-manual.html`・`sample-form.html` を足し、`check_all.sh` は `pdf/sample-*.html` をすべて PDF にして検査する。
+- D48 の変更（PR #27 の後に入れたもの）もこの版に入っている。
+
+## 2026-12-01 — 作った例の穴を塞ぐ / Closing gaps found in a real sample
+
+- **再発しないように（D48）:** 架空の売上報告を作って見つかった問題を、決まりと検査に入れた。
+  - 数と単位・言葉と数の間は改行しない空白。`gen/nbsp.py` で入れ、見本・`bundle.js`（実行時につなぐ「' 件'」など）を直した。KM1 自身の PDF は作るときに自動で入る。`gen/textcheck.py` と `pdfcheck.py` の `KM-UNITBRK` で落とす。
+  - 短い文書（本文 4 ページ以下）は表紙なし・章で改ページしない（`body.short`・`.titleblock`・`.colophon`）。`KM-SPARSE` で空きページを落とす。
+  - 表紙は塗らない。紺の大きな面は主役の帯 1 つだけ（`textcheck.py` の `LEAD`・`COVER`）。
+  - グラフは言いたい 1 本だけ `brand`、ほかは新しいトークン `chart-context`（灰 #8a8a8a、背景と 3:1 以上）。
+  - 表の行の見出しは本文の太さ、合計の行の上は太い罫。注記は囲まず罫で区切る。
+  - 「%」の前の空白をやめた（「40%」）。
+  - 作った例 `pdf/sample-report.html` を毎回 PDF にして検査する（`check_all.sh` の 16 項目）。
+
 ## 2026-11-30 — 案内表示 / Signage direction
 
 - **見た目の方向を「案内表示」にした（D47）:** 3 案を比べて A 案を採った。地は白にし、まとまりはカードでなく見出しの太い罫と行の細い罫で区切る。主役の帯（`Card appearance="accent"`）は紺の塗りに白い大きな数字。塗る札は `danger` と `brand` だけにし、角を 2px にした。ほかの状態は文字の色。`ListItem` に時刻の列（`time`）を足し、分類は題名の前の短い帯にした。見出しは 16px に太い罫、件数は欧文の書体。カードは影をやめて縁と角 4px に戻した。
 - トークン `brand-band`・`on-brand-subtle` を足した。`canvas` はアプリの外枠だけに使う。
 - Flutter も同じ決まりにした: `Km1Card`（主役の帯・縁 1px・角 4px・影なし）、`Km1Badge`（塗りは brand と danger だけ・角 2px）、`Km1ListItem` の `time` の列と分類のしるし、`Km1ListSectionHeader` の太い罫、`cardTheme` の影をやめた。
+- PDF も同じ決まりにした（`pdf/km1-print.css`）: 見出しは `ink` に罫、表は縦の罫なし・見出し行の下に太い罫・合計の行の上に罫・数字は右そろえ（`.num`）、表紙は紺の帯に白い題名、主役の帯（`.lead`）、状態（`.tag-now`・`.tag-soon`）、分類の印（`.cat`）。作った例として架空の売上報告 `pdf/sample-report.html` を足した。表紙の帯の余白が 2 ページ目にはみ出す不具合も直した。
 
 ## 2026-11-30 — Flutter も色と面に / Flutter color and surfaces
 

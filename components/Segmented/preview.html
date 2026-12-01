@@ -1,0 +1,11 @@
+<!-- @dsCard group="Navigation" height=150 -->
+<div id="r" style="padding:16px;display:flex;flex-direction:column;gap:16px;align-items:flex-start"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+function App(){var v=React.useState('fast');
+  return h(React.Fragment,null,
+    h(F.Segmented,{label:'経路の並べ方',value:v[0],onChange:v[1],options:[{value:'fast',label:'早い'},{value:'cheap',label:'安い'},{value:'easy',label:'乗換が少ない'}]}),
+    h('p',{style:{margin:0,font:'400 14px/20px var(--font-sans)',color:'var(--ink-secondary)'}},'いまの並べ方: ',v[0]==='fast'?'早い順':v[0]==='cheap'?'安い順':'乗換が少ない順'),
+    h(F.Segmented,{label:'表示',defaultValue:'h',options:[{value:'h',label:'1 時間ごと',icon:'clock'},{value:'w',label:'週間',icon:'view-week'}]}));}
+ReactDOM.createRoot(document.getElementById('r')).render(h(App));
+</script>

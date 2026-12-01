@@ -63,6 +63,8 @@ class _Km1GalleryState extends State<Km1Gallery> {
         const SizedBox(height: Km1Space.lg),
         const Km1EmptyState(title: '今日の予定はありません', body: '明日は 9:00 から気象学（W5-201）です。'),
         const SizedBox(height: Km1Space.lg),
+        const Km1D50Sheet(),
+        const SizedBox(height: Km1Space.lg),
         const Km1IconSheet(),
       ]),
     );
@@ -86,6 +88,58 @@ class Km1IconSheet extends StatelessWidget {
           ]),
         ),
       const Icon(Km1Icons.calendar, size: 20),
+    ]);
+  }
+}
+
+/// D50 の部品（実在の画面を置き換えて足りなかったもの）/ D50 components
+class Km1D50Sheet extends StatefulWidget {
+  const Km1D50Sheet({super.key});
+  @override
+  State<Km1D50Sheet> createState() => _Km1D50SheetState();
+}
+
+class _Km1D50SheetState extends State<Km1D50Sheet> {
+  String sort = 'fast';
+  @override
+  Widget build(BuildContext context) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Km1Segmented<String>(label: '並べ方', value: sort, onChanged: (v) => setState(() => sort = v), options: const [
+          Km1SegmentOption('fast', '早い'),
+          Km1SegmentOption('cheap', '安い'),
+          Km1SegmentOption('few', '乗換が少ない'),
+        ]),
+      ),
+      const SizedBox(height: Km1Space.md),
+      Km1PeriodPager(label: '2026 年 11 月', onPrev: () {}, onNext: () {}),
+      const SizedBox(height: Km1Space.md),
+      Km1Meter(label: '食費', value: 38400, max: 45000, valueText: '${km1FormatYen(38400, unit: false)} / ${km1FormatYen(45000)}'),
+      const SizedBox(height: Km1Space.md),
+      Km1Meter(label: '趣味', value: 16800, max: 12000, valueText: '${km1FormatYen(16800, unit: false)} / ${km1FormatYen(12000)}（予算超え）'),
+      const SizedBox(height: Km1Space.md),
+      const Km1Meter(label: '気温', min: 0, max: 20, range: (6, 14), compact: true),
+      const SizedBox(height: Km1Space.lg),
+      const Km1Timeline(label: '経路', items: [
+        Km1TimelineItem.stop('みなと駅', time: '10:12', description: '2 番線', current: true),
+        Km1TimelineItem.leg('みなと線 快速', description: '6 駅・22 分', color: Km1Category.blue, icon: Km1Icons.train16),
+        Km1TimelineItem.stop('中央公園駅', time: '10:34'),
+        Km1TimelineItem.leg('歩く', description: '5 分・350 m', icon: Km1Icons.walk16),
+        Km1TimelineItem.stop('さくら台', time: '10:51'),
+      ]),
+      const SizedBox(height: Km1Space.lg),
+      const Km1ScrollStrip(label: '1 時間ごとの天気', cells: [
+        Km1StripCell(top: '今', main: '14°', sub: '10%', icon: Km1Icons.weatherSunny, current: true),
+        Km1StripCell(top: '12 時', main: '15°', sub: '10%', icon: Km1Icons.weatherSunny),
+        Km1StripCell(top: '13 時', main: '16°', sub: '60%', icon: Km1Icons.weatherRain),
+      ]),
+      const SizedBox(height: Km1Space.lg),
+      const Km1Conversation(children: [
+        Km1DayDivider('11/24（火）'),
+        Km1Message(text: '図を送ります。', sender: '佐藤', time: '10:02'),
+        Km1Message(text: 'ありがとうございます。', me: true, time: '10:05', status: '既読'),
+      ]),
     ]);
   }
 }

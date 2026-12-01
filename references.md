@@ -58,6 +58,7 @@ KM1 の決まりの根拠と、参考にした資料の一覧。各章の出典�
 | [PDF Association: ISO 14289-2（PDF/UA-2）](https://pdfa.org/iso-14289-2-pdf-ua-2-the-gold-standard-for-accessibility-in-pdf-2-0-has-arrived/) | タグつき PDF の決まり | PDF |
 | [Matterhorn Protocol 1.02](https://pdfa.org/download-area/accessibility/MatterhornProtocol_1-02.pdf) | PDF のアクセシビリティの検査項目 | PDF 9 |
 | [axes4: Matterhorn Protocol と PAC](https://support.axes4.com/hc/en-us/articles/7371943734930) | 手元での検査（PAC） | PDF 9 |
+| [国税庁: インボイスの記載事項](https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/invoice_kojin_04_1.pdf) | 請求書の 6 つの記載事項（2026-12-01 に確認） | PDF 11 |
 
 ## 7. スライドと Word / Slides and Word
 

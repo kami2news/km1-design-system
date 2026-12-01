@@ -1,0 +1,8 @@
+<!-- @dsCard group="Date and time" height=120 -->
+<div id="r" style="padding:16px;max-width:420px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+function App(){var m=React.useState(11);
+  return h(F.PeriodPager,{label:'2026 年 '+m[0]+' 月',unit:'月',hasNext:m[0]<12,onPrev:function(){m[1](Math.max(1,m[0]-1));},onNext:function(){m[1](Math.min(12,m[0]+1));}});}
+ReactDOM.createRoot(document.getElementById('r')).render(h(App));
+</script>

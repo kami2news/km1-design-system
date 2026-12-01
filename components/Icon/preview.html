@@ -14,7 +14,7 @@ function App(){
  return h('div',{style:{display:'flex',flexDirection:'column',gap:'20px'}},
   h('section',null,h('h3',{style:cap},'予定・時間割・締め切り（左が通常表示の B 案、右が選択・強調の Filled）/ Schedule family'),h('ul',{style:grid},SCHED.map(function(n){return Cell(n,true);}))),
   h('section',null,h('h3',{style:cap},'状態（Alert の記号）と密度（左が通常、右が塗り）/ Status and density'),h('ul',{style:grid},STATUS.map(function(n){return Cell(n,true);}))),
-  h('section',null,h('h3',{style:cap},'大きさ 16・20・24・32px / Sizes'),
+  h('section',null,h('h3',{style:cap},'大きさ 16・20・24・32px / Sizes'),
    h('div',{style:{display:'flex',gap:'24px',alignItems:'flex-end'}},['deadline','status-warning','calendar'].map(function(n){return h('div',{key:n,style:{display:'flex',gap:'12px',alignItems:'flex-end'}},[16,20,24,32].map(function(s){return h(F.Icon,{key:s,name:n,size:s});}));}))),
   h('section',null,h('h3',{style:cap},'状態の色 / Status colors'),
    h('div',{style:{display:'flex',flexWrap:'wrap',gap:'16px 24px'}},[['status-info','var(--info-ink)'],['status-success','var(--success-ink)'],['status-warning','var(--warning-ink)'],['status-error','var(--danger-ink)']].map(function(x){

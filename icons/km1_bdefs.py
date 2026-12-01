@@ -367,6 +367,17 @@ d('bus', [L(rr(4, 2.75, 12, 12.5, 2)), L('M4.25 9h11.5'), L('M6.5 15.25v2M13.5 1
 WCLOUD = 'M7.75 16.25h6.5a2.75 2.75 0 0 0 .3-5.48A3.75 3.75 0 0 0 7.5 11.25a2.5 2.5 0 0 0 .25 5Z'
 d('weather', [L(circ(7, 6.75, 2.5)), L(WCLOUD)] + [L(pl((7 + 3.75 * math.cos(math.radians(a)), 6.75 + 3.75 * math.sin(math.radians(a))), (7 + 4.75 * math.cos(math.radians(a)), 6.75 + 4.75 * math.sin(math.radians(a))))) for a in (180, 225, 270, 315)],
   tint=P(WCLOUD))
+# 天気・移動（2026-12-01、D50）。雲は CLOUD を上にずらして下に雨・雪を置く / weather and travel
+SUN_R = [(10 + 5.0 * math.cos(math.radians(a_)), 10 + 5.0 * math.sin(math.radians(a_)), 10 + 6.75 * math.cos(math.radians(a_)), 10 + 6.75 * math.sin(math.radians(a_))) for a_ in range(0, 360, 45)]
+d('weather-sunny', [L(circ(10, 10, 3.25))] + [L(pl((x0, y0), (x1, y1))) for x0, y0, x1, y1 in SUN_R], tint=circ(10, 10, 3.25))
+d('weather-cloudy', [L(CLOUD)], tint=P(CLOUD))
+RCLOUD = 'M6 12.5h8.25a3.25 3.25 0 0 0 .35-6.48A4.75 4.75 0 0 0 5.6 5.35 3.6 3.6 0 0 0 6 12.5Z'
+d('weather-rain', [L(RCLOUD), L('M7 14.75l-.9 2.25M10.5 14.75l-.9 2.25M14 14.75l-.9 2.25')], tint=P(RCLOUD))
+d('weather-snow', [L(RCLOUD), DOT(6.75, 15), DOT(10, 15), DOT(13.25, 15), DOT(8.4, 17.4), DOT(11.6, 17.4)], tint=P(RCLOUD))
+TRAIN = 'M6.25 2.75h7.5a2.25 2.25 0 0 1 2.25 2.25v7.5a2.25 2.25 0 0 1-2.25 2.25h-7.5A2.25 2.25 0 0 1 4 12.5V5a2.25 2.25 0 0 1 2.25-2.25Z'
+d('train', [L(TRAIN), L('M4.25 8.5h11.5'), DOT(7, 11.75, 0.85), DOT(13, 11.75, 0.85), L('M7 14.75l-2 2.5M13 14.75l2 2.5')], tint=P(TRAIN))
+d('walk', [L(circ(11, 3.75, 1.6)), L('M10.5 6.5L9.25 11.25L7.25 14L6.5 17.25'), L('M9.25 11.25L11.5 13.5L12.25 17.25'), L('M10.25 7.25L7.5 9L6.75 11'), L('M10.25 7.5L12 10L14.25 10.75')],
+  solid=[circ(11, 3.75, 1.6)])
 
 # ------------------------------------------------------------------ Alert の状態の記号（2026-11-14）/ Alert status symbols
 # 円の記号なので淡い面は付けない。形で区別する（お知らせ i・完了 ✓・注意 三角・エラー !）。色は使う側（info-ink など）。

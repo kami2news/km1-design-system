@@ -38,6 +38,10 @@
       "$value": "#adadad",
       "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
     },
+    "gray-54": {
+      "$value": "#8a8a8a",
+      "$description": "灰色の中間。白地で 3.4:1、#292929 の上で 4.2:1。グラフの脇役の棒に使う（chart-context）。"
+    },
     "gray-40": {
       "$value": "#666666",
       "$description": "原色（プリミティブ）。UI には直接使わず、意味づけトークンから参照する。"
@@ -246,6 +250,10 @@
       "$value": "{color.gray-12}",
       "$description": "surface 上のコントロールの押下背景。"
     },
+    "fill-neutral": {
+      "$value": "{color.gray-22}",
+      "$description": "面の上に置く中立の塗り（相手の吹き出しなど）。ダークでは面より明るくする。surface-muted はダークで面より暗く、へこんだ穴に見えるため、塗りには使わない（D49）。"
+    },
     "ink": {
       "$value": "{color.gray-100}",
       "$description": "本文・見出しの標準文字色。surface と surface-subtle の上。"
@@ -273,6 +281,10 @@
     "stroke-strong": {
       "$value": "{color.gray-84}",
       "$description": "入力欄の下罫線・チェックボックス枠など操作要素の境界。surface 上で 3:1 以上。"
+    },
+    "chart-context": {
+      "$value": "{color.gray-54}",
+      "$description": "グラフの脇役の棒・点。本文で言いたい 1 本だけを brand にし、ほかはこの色にする（D48）。背景と 3:1 以上。"
     },
     "icon-ink": {
       "$value": "#9aa7b8",

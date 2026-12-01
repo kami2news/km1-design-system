@@ -147,7 +147,7 @@ async function s1(p, tag) {
   ok(await p.evaluate(() => !!document.activeElement.closest('.km1-drawer')), `S1 ${tag} ドロワーが開くとフォーカスが中へ / focus moves into drawer`);
   await (await btnByText(p, '追加する')).click(); await sleep(300);
   const a = await active(p);
-  ok(/km1-errsum/.test(a.cls) && /2 件/.test(a.text), `S1 ${tag} エラーの一覧へフォーカスが移り件数が出る / error summary focused with count`, JSON.stringify(a));
+  ok(/km1-errsum/.test(a.cls) && /2\s件/.test(a.text), `S1 ${tag} エラーの一覧へフォーカスが移り件数が出る / error summary focused with count`, JSON.stringify(a));
   await p.click('.km1-errsum a'); await sleep(150);
   const target = await p.evaluate(() => document.querySelector('.km1-errsum a').getAttribute('href').slice(1));
   ok((await active(p)).id === target, `S1 ${tag} エラーのリンクで欄へ / link moves focus to the field`);
@@ -187,7 +187,7 @@ async function s2(p, tag) {
   await (await btnByText(p, 'まとめて選ぶ')).click(); await sleep(150);
   const boxes = await p.$$('.km1-li__check input'); await boxes[1].click(); await boxes[2].click(); await sleep(150);
   await (await btnByText(p, '削除', '.km1-bulk')).click(); await sleep(300);
-  ok(await p.evaluate(() => { const d = document.querySelector('dialog[open]'); return !!d && /2 件の授業を削除しますか/.test(d.textContent); }), `S2 ${tag} 件数つきで確認される / confirm shows count`);
+  ok(await p.evaluate(() => { const d = document.querySelector('dialog[open]'); return !!d && /2\s件の授業を削除しますか/.test(d.textContent); }), `S2 ${tag} 件数つきで確認される / confirm shows count`);
   await (await btnByText(p, '削除する')).click(); await sleep(300);
   const n1 = await p.$$eval('.km1-li', x => x.length);
   const undo = await btnByText(p, '元に戻す'); await undo.click(); await sleep(300);
@@ -199,9 +199,9 @@ async function s3(p, tag) {
   await p.setOfflineMode(true); await sleep(300);
   ok(await p.evaluate(() => /インターネットに接続されていません/.test(document.body.textContent) && /時点の内容/.test(document.body.textContent)), `S3 ${tag} 警告と「〜時点の内容」が出る / warning and timestamp`);
   await type(p, await byLabel(p, '予定を追加'), 'ゼミ'); await p.keyboard.press('Enter'); await sleep(200);
-  ok(await p.evaluate(() => /未送信 2 件/.test(document.body.textContent)), `S3 ${tag} 「未送信 2 件」になる（見本は 1 件から始まる）/ pending count shown`);
+  ok(await p.evaluate(() => /未送信\s2\s件/.test(document.body.textContent)), `S3 ${tag} 「未送信 2 件」になる（見本は 1 件から始まる）/ pending count shown`);
   await p.setOfflineMode(false); await sleep(800);
-  ok(await live(p, '2 件を送信しました'), `S3 ${tag} つながると送られ、お知らせが読まれる / sent and announced`);
+  ok(await live(p, '2\\s件を送信しました'), `S3 ${tag} つながると送られ、お知らせが読まれる / sent and announced`);
 }
 
 async function scenarios(p) {

@@ -16,8 +16,8 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
-| Web | `components/bundle.js`・`bundle.css` | 見本のある部品 50（公開 60） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 33 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Web | `components/bundle.js`・`bundle.css` | 見本のある部品 58（公開 68） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 41 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -74,6 +74,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Tabs` | ◎ | ◯ `TabBar` | |
 | `Breadcrumb` | ◎ | ◎ `Km1Breadcrumb` | |
 | `Pagination` | ◎ | ◎ `Km1Pagination` | |
+| `Segmented` | ◎ | ◎ `Km1Segmented` | 同じ内容の見え方を変える。中身ごと替えるなら `Tabs`（D50） |
 
 ### お知らせ / Feedback
 
@@ -82,6 +83,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Alert` | ◎ | 要確認 | G1。「通信できないとき」「失敗」の型が使う |
 | `Toast` | ◎ | ◯ `SnackBar` | |
 | `Progress` | ◎ | ◎ `Km1Progress` | 工程と時間の見込みを出せる |
+| `Meter` | ◎ | ◎ `Km1Meter` | 範囲の中の量（予算・気温の幅）。超えたら赤（D50） |
 | `Spinner` | ◎ | △ `CircularProgressIndicator` | 文言は自分で付ける |
 | `Skeleton` | ◎ | ◎ `Km1Skeleton` | |
 | `EmptyState` | ◎ | ◎ `Km1EmptyState` | |
@@ -104,6 +106,9 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
 | `Table` | ◎ | ◎ `Km1Table` | |
+| `Timeline` | ◎ | ◎ `Km1Timeline` | 乗換・配送・履歴（D50） |
+| `ScrollStrip` | ◎ | ◎ `Km1ScrollStrip` | 1 時間ごとの天気など（D50） |
+| `Conversation`・`Message`・`DayDivider` | ◎ | ◎ `Km1Conversation`・`Km1Message`・`Km1DayDivider` | 自分は紺、相手は中立の塗り（D50） |
 | `SortableList` | ◎ | ◎ `Km1SortableList` | |
 | `Avatar` | ◎ | ◎ `Km1Avatar` | |
 | `List` | ◎ | ◎ `Km1ListItem` | `ListView` と組み合わせる |
@@ -120,6 +125,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
 | `Calendar` | ◎ | ◎ `Km1Calendar` | 期間の選択は未収録（P1） |
+| `PeriodPager` | ◎ | ◎ `Km1PeriodPager` | 月・週・日を送る（D50） |
 | `Timetable` | ◎ | ◎ `Km1Timetable` | |
 | `TimeGrid` | ◎ | ◎ `Km1TimeGrid` | |
 

@@ -31,6 +31,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     required this.surfaceSunken,
     required this.surfaceHover,
     required this.surfacePressed,
+    required this.fillNeutral,
     required this.ink,
     required this.inkSecondary,
     required this.inkTertiary,
@@ -38,6 +39,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     required this.stroke,
     required this.strokeSubtle,
     required this.strokeStrong,
+    required this.chartContext,
     required this.iconInk,
     required this.iconTintStart,
     required this.iconTintEnd,
@@ -74,6 +76,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
   final Color surfaceSunken;
   final Color surfaceHover;
   final Color surfacePressed;
+  final Color fillNeutral;
   final Color ink;
   final Color inkSecondary;
   final Color inkTertiary;
@@ -81,6 +84,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
   final Color stroke;
   final Color strokeSubtle;
   final Color strokeStrong;
+  final Color chartContext;
   final Color iconInk;
   final Color iconTintStart;
   final Color iconTintEnd;
@@ -117,6 +121,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     surfaceSunken: Color(0xFFF0F0F0),
     surfaceHover: Color(0xFFF5F5F5),
     surfacePressed: Color(0xFFE0E0E0),
+    fillNeutral: Color(0xFFF0F0F0),
     ink: Color(0xFF242424),
     inkSecondary: Color(0xFF616161),
     inkTertiary: Color(0xFF616161),
@@ -124,6 +129,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     stroke: Color(0xFFD1D1D1),
     strokeSubtle: Color(0xFFE0E0E0),
     strokeStrong: Color(0xFF616161),
+    chartContext: Color(0xFF8A8A8A),
     iconInk: Color(0xFF657283),
     iconTintStart: Color(0xFFF6F8FB),
     iconTintEnd: Color(0xFFD3DCE7),
@@ -161,6 +167,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     surfaceSunken: Color(0xFF0A0A0A),
     surfaceHover: Color(0xFF383838),
     surfacePressed: Color(0xFF1F1F1F),
+    fillNeutral: Color(0xFF383838),
     ink: Color(0xFFFFFFFF),
     inkSecondary: Color(0xFFADADAD),
     inkTertiary: Color(0xFFADADAD),
@@ -168,6 +175,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     stroke: Color(0xFF666666),
     strokeSubtle: Color(0xFF525252),
     strokeStrong: Color(0xFFD6D6D6),
+    chartContext: Color(0xFF8A8A8A),
     iconInk: Color(0xFF9AA7B8),
     iconTintStart: Color(0xFF3B4452),
     iconTintEnd: Color(0xFF2A313B),
@@ -206,6 +214,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     Color? surfaceSunken,
     Color? surfaceHover,
     Color? surfacePressed,
+    Color? fillNeutral,
     Color? ink,
     Color? inkSecondary,
     Color? inkTertiary,
@@ -213,6 +222,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     Color? stroke,
     Color? strokeSubtle,
     Color? strokeStrong,
+    Color? chartContext,
     Color? iconInk,
     Color? iconTintStart,
     Color? iconTintEnd,
@@ -249,6 +259,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
         surfaceSunken: surfaceSunken ?? this.surfaceSunken,
         surfaceHover: surfaceHover ?? this.surfaceHover,
         surfacePressed: surfacePressed ?? this.surfacePressed,
+        fillNeutral: fillNeutral ?? this.fillNeutral,
         ink: ink ?? this.ink,
         inkSecondary: inkSecondary ?? this.inkSecondary,
         inkTertiary: inkTertiary ?? this.inkTertiary,
@@ -256,6 +267,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
         stroke: stroke ?? this.stroke,
         strokeSubtle: strokeSubtle ?? this.strokeSubtle,
         strokeStrong: strokeStrong ?? this.strokeStrong,
+        chartContext: chartContext ?? this.chartContext,
         iconInk: iconInk ?? this.iconInk,
         iconTintStart: iconTintStart ?? this.iconTintStart,
         iconTintEnd: iconTintEnd ?? this.iconTintEnd,
@@ -296,6 +308,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
       surfaceSunken: Color.lerp(surfaceSunken, other.surfaceSunken, t)!,
       surfaceHover: Color.lerp(surfaceHover, other.surfaceHover, t)!,
       surfacePressed: Color.lerp(surfacePressed, other.surfacePressed, t)!,
+      fillNeutral: Color.lerp(fillNeutral, other.fillNeutral, t)!,
       ink: Color.lerp(ink, other.ink, t)!,
       inkSecondary: Color.lerp(inkSecondary, other.inkSecondary, t)!,
       inkTertiary: Color.lerp(inkTertiary, other.inkTertiary, t)!,
@@ -303,6 +316,7 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
       stroke: Color.lerp(stroke, other.stroke, t)!,
       strokeSubtle: Color.lerp(strokeSubtle, other.strokeSubtle, t)!,
       strokeStrong: Color.lerp(strokeStrong, other.strokeStrong, t)!,
+      chartContext: Color.lerp(chartContext, other.chartContext, t)!,
       iconInk: Color.lerp(iconInk, other.iconInk, t)!,
       iconTintStart: Color.lerp(iconTintStart, other.iconTintStart, t)!,
       iconTintEnd: Color.lerp(iconTintEnd, other.iconTintEnd, t)!,

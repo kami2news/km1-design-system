@@ -1,0 +1,11 @@
+<!-- @dsCard group="Status" height=230 -->
+<div id="r" style="padding:16px;max-width:420px;display:flex;flex-direction:column;gap:16px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+ReactDOM.createRoot(document.getElementById('r')).render(h(React.Fragment,null,
+  h(F.Meter,{label:'食費',value:38400,max:45000,valueText:'38,400 / 45,000 円'}),
+  h(F.Meter,{label:'趣味',value:16800,max:12000,valueText:'16,800 / 12,000 円（予算超え）'}),
+  h(F.Meter,{label:'交通',value:8600,max:10000,tone:'brand',valueText:'8,600 / 10,000 円'}),
+  h('div',{style:{display:'grid',gridTemplateColumns:'40px 1fr 40px',alignItems:'center',gap:'8px',font:'600 14px/20px var(--font-sans-en)'}},
+    h('span',null,'6°'),h(F.Meter,{label:'木曜の気温',range:[6,14],min:0,max:20,compact:true,valueText:'最低 6°、最高 14°'}),h('span',null,'14°'))));
+</script>
