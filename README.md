@@ -39,7 +39,7 @@ KM1 は上から順に「何を作るか → 画面 → 部品 → 値」の 4 �
 
 ## すぐ使う / Quick start
 
-- **Web（React）:** `tokens.css` と `components/bundle.css`・`components/bundle.js` を読み込む。見本のある部品 58 個（公開している部品は全部で 68 個）と、フォームの状態をまとめる `useForm`、選択の状態をまとめる `useSelection` を `window.KM1` に収録。
+- **Web（React）:** `tokens.css` と `components/bundle.css`・`components/bundle.js` を読み込む。見本のある部品 64 個（公開している部品は全部で 74 個）と、フォームの状態をまとめる `useForm`、選択の状態をまとめる `useSelection` を `window.KM1` に収録。
 - **React を使わない単体の HTML:** `tokens.css` と `bundle.css` のクラスだけで組める。手順は「プラットフォーム」の「Web」。
 - **Flutter:** `km1_theme.dart`（テーマ）と `km1_widgets.dart`（KM1 専用の部品）を入れ、`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark())`。詳しくは「プラットフォーム」の「Flutter」。
 - **WinUI 3・Jetpack Compose・SwiftUI:** `KM1.xaml`・`Km1Theme.kt`・`KM1Theme.swift`（テーマだけ。実験的）。

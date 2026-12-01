@@ -31,6 +31,7 @@ step "精度の監査（3 つの幅で全要素の値を 16 項目）/ precision
 step "部品の寸法 / sizes" python3 gen/sizecheck.py
 step "CSS の名前の重なり / CSS name collisions" python3 gen/csscheck.py
 step "トークンの見本の図 / token sheets" python3 gen/sheetcheck.py
+step "見本の画像が空でない / preview images not blank" python3 gen/pngcheck.py
 # 3. Office と PDF / Office and PDF
 # PDF の作った例（pdf/sample-*.html すべて）を作って調べる（短い文書・数と単位の改行・空きページ・はみ出し）
 # build and check every sample PDF (pdf/sample-*.html)

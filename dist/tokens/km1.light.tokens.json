@@ -1051,6 +1051,20 @@
         "unit": "ms"
       },
       "$description": "ダイアログ・ポップオーバー・画面が現れるとき。"
+    },
+    "duration-slow": {
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "数が回って止まる・目盛りの棒が伸びるとき（D52）。変わった数にだけ使う。"
+    },
+    "duration-highlight": {
+      "$value": {
+        "value": 2400,
+        "unit": "ms"
+      },
+      "$description": "新しく来た行の淡い塗りが消えるまで（D52）。1 回だけ。"
     }
   },
   "easing": {
@@ -1081,6 +1095,15 @@
         1.0
       ],
       "$description": "消えるとき。"
+    },
+    "curve-settle": {
+      "$value": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "$description": "数が回って止まる・棒が伸びて止まる（D52）。速く動き出し、ゆっくり止まる。"
     }
   },
   "fontFamily": {
@@ -1147,6 +1170,22 @@
         }
       },
       "$description": "ページ冒頭の最大見出し。"
+    },
+    "readout": {
+      "$value": {
+        "fontFamily": "{fontFamily.sans}",
+        "fontSize": {
+          "value": 56,
+          "unit": "px"
+        },
+        "fontWeight": 300,
+        "lineHeight": 1.1429,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "計器の読み（Readout）の数字だけ（D52）。細い数字で目盛りと組む。欧文の書体・tabular-nums。1 画面に 1 つまで。"
     },
     "title": {
       "$value": {

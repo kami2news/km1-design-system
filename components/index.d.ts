@@ -127,7 +127,7 @@ export interface ContextualActionBarProps { count: number; actions?: ContextualA
 export declare function ContextualActionBar(props: ContextualActionBarProps): JSX.Element;
 export interface ListProps<Id = string | number> { label?: string; selectable?: boolean; selected?: Id[]; onSelectionChange?: (ids: Id[]) => void; dividers?: boolean; maxHeight?: number | string; className?: string; children?: React.ReactNode }
 export declare function List(props: ListProps): JSX.Element;
-export interface ListItemProps { id?: string | number; title: React.ReactNode; description?: React.ReactNode; meta?: React.ReactNode; leading?: React.ReactNode; trailing?: React.ReactNode; onClick?: (e: React.MouseEvent) => void; href?: string; current?: boolean; disabled?: boolean; selectLabel?: string; /** 時刻・日付。左の列に桁をそろえて出す（D47）/ time or date column */ time?: React.ReactNode; /** 分類色のトークン名（cat-teal など）。題名の前に短い縦の帯を出す。分類名は文字でも出す（D47）/ category mark */ category?: string; className?: string }
+export interface ListItemProps { id?: string | number; title: React.ReactNode; description?: React.ReactNode; meta?: React.ReactNode; leading?: React.ReactNode; trailing?: React.ReactNode; onClick?: (e: React.MouseEvent) => void; href?: string; current?: boolean; disabled?: boolean; selectLabel?: string; /** 時刻・日付。左の列に桁をそろえて出す（D47）/ time or date column */ time?: React.ReactNode; /** 分類色のトークン名（cat-teal など）。題名の前に短い縦の帯を出す。分類名は文字でも出す（D47）/ category mark */ category?: string; /** 新しく来た行。淡い紺が 1 回だけ残って消える（D52）/ newly arrived row */ isNew?: boolean; className?: string }
 export declare function ListItem(props: ListItemProps): JSX.Element;
 export interface ListSectionProps { title: React.ReactNode; count?: number; note?: React.ReactNode; sticky?: boolean; headingLevel?: 2 | 3 | 4 | 5; children?: React.ReactNode }
 export declare function ListSection(props: ListSectionProps): JSX.Element;
@@ -174,7 +174,8 @@ export declare function Segmented(props: SegmentedProps): JSX.Element;
 export interface PeriodPagerProps { label: string; unit?: string; onPrev?: () => void; onNext?: () => void; hasPrev?: boolean; hasNext?: boolean; prevLabel?: string; nextLabel?: string; className?: string }
 export declare function PeriodPager(props: PeriodPagerProps): JSX.Element;
 /** 範囲の中の量。value か range（[下, 上]）。max を超えると danger。tone は 'context'（既定）か 'brand' / an amount within a range */
-export interface MeterProps { label: string; value?: number; range?: [number, number]; min?: number; max?: number; valueText?: string; tone?: 'context' | 'brand'; compact?: boolean; className?: string }
+/** ticks: 目盛り（既定 true、compact では出ない）。scaleLabels: 目盛りの下の数（左・中・右）/ scale ticks and labels (D52) */
+export interface MeterProps { label: string; value?: number; range?: [number, number]; min?: number; max?: number; valueText?: string; tone?: 'context' | 'brand'; compact?: boolean; ticks?: boolean; scaleLabels?: string[]; className?: string }
 export declare function Meter(props: MeterProps): JSX.Element;
 /** kind: 'stop'（止まる所、既定）か 'leg'（区間）。color は区間の線の分類色トークン / stops and legs */
 export interface TimelineItem { kind?: 'stop' | 'leg'; time?: string; title: React.ReactNode; description?: React.ReactNode; color?: string; icon?: IconName; current?: boolean }
@@ -192,3 +193,27 @@ export declare function Message(props: MessageProps): JSX.Element;
 export declare function DayDivider(props: { children?: React.ReactNode }): JSX.Element;
 /** お金の書き方: 桁区切り、符号 + と −（U+2212）、「円」の前は改行しない空白（D50）/ yen formatting */
 export declare function formatYen(n: number, opt?: { sign?: boolean; unit?: boolean }): string;
+/** 変わった数だけ桁ごとに回って止まる。最初は回らない。動きを減らす設定でも回らない（D52）/ rolling digits on change */
+export declare function RollingNumber(props: { value?: React.ReactText; children?: React.ReactText; className?: string }): JSX.Element;
+export interface ReadoutItem { label: string; value: React.ReactNode; tone?: 'danger' }
+/** 計器の読み。量を上限・目標に対する目盛りで見せる。1 画面に 1 つ（主役の帯と同時に置かない）（D52）/ instrument reading */
+export interface ReadoutProps { label: string; value: number; unit?: string; max?: number; limitText?: string; valueText?: string; scaleLabels?: string[]; items?: ReadoutItem[]; format?: (n: number) => string; className?: string }
+export declare function Readout(props: ReadoutProps): JSX.Element;
+/** 条件のボタン。active なら紺の塗りで「label：valueText」/ a condition button (D53) */
+export interface FilterBarFilter { key: string; label: string; active?: boolean; valueText?: string; onClick?: () => void; haspopup?: 'dialog' | 'menu' | 'listbox' }
+export interface FilterBarApplied { key: string; label: string; onRemove: () => void }
+/** 一覧を絞り込む帯: 検索・条件・件数・かけている条件・並べ替え（D53）/ filter bar */
+export interface FilterBarProps { label?: string; search?: Partial<SearchBoxProps>; filters?: FilterBarFilter[]; onOpenAll?: () => void; count?: number; unit?: string; applied?: FilterBarApplied[]; onClearAll?: () => void; sort?: { label?: string; value: string; options: { value: string; label: string }[]; onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void }; className?: string }
+export declare function FilterBar(props: FilterBarProps): JSX.Element;
+export interface FilterOption { value: string; label: React.ReactNode; count?: number }
+export interface FilterGroup { key: string; title: string; type?: 'check' | 'radio' | 'range'; options?: FilterOption[]; unit?: string; hint?: string }
+/** すべての条件の欄。選択肢ごとに件数、0 件は押せない、下に「n 件を表示」（D53）/ filter panel */
+export interface FilterPanelProps { id?: string; groups: FilterGroup[]; value: Record<string, string[] | string | [number | null, number | null] | null>; onChange: (key: string, value: any) => void; resultCount?: number; onApply?: () => void; onReset?: () => void; className?: string }
+export declare function FilterPanel(props: FilterPanelProps): JSX.Element;
+/** 比べる物を集める帯。2〜4 個（D53）/ compare tray */
+export interface CompareTrayProps { items: { id: string | number; name: string }[]; max?: number; onRemove?: (id: string | number) => void; onCompare?: () => void; onClear?: () => void; className?: string }
+export declare function CompareTray(props: CompareTrayProps): JSX.Element;
+export interface CompareRow { label: string; values: (number | string | { value?: number; text?: string } | null)[]; unit?: string; best?: 'min' | 'max'; bestLabel?: string; bars?: boolean }
+/** 2〜4 個を横に並べて比べる表。良い値に印、同じ値は薄く、「違いだけ表示」（D53）/ comparison table */
+export interface CompareTableProps { caption?: string; items: { id: string | number; name: string; sub?: string }[]; sections: { title?: string; rows: CompareRow[] }[]; onRemove?: (id: string | number) => void; defaultDiffOnly?: boolean; className?: string }
+export declare function CompareTable(props: CompareTableProps): JSX.Element;

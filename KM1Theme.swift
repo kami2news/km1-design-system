@@ -151,9 +151,12 @@ public enum Km1Motion {
     public static let faster: TimeInterval = 0.1
     public static let fast: TimeInterval = 0.15
     public static let normal: TimeInterval = 0.2
+    public static let slow: TimeInterval = 0.4
+    public static let highlight: TimeInterval = 2.4
     public static func easyEase(_ d: TimeInterval) -> Animation { .timingCurve(0.33, 0, 0.67, 1, duration: d) }
     public static func decelerate(_ d: TimeInterval) -> Animation { .timingCurve(0, 0, 0, 1, duration: d) }
     public static func accelerate(_ d: TimeInterval) -> Animation { .timingCurve(1, 0, 1, 1, duration: d) }
+    public static func settle(_ d: TimeInterval) -> Animation { .timingCurve(0.2, 0.8, 0.2, 1, duration: d) }
 }
 
 /// 文字スタイル。Dynamic Type に合わせて拡大する / Text styles that scale with Dynamic Type
@@ -162,6 +165,7 @@ public enum Km1Text {
     public static var familyName = "Noto Sans JP"
     public static var display: Font { .custom(familyName, size: 68, relativeTo: .largeTitle).weight(.semibold) }
     public static var largeTitle: Font { .custom(familyName, size: 40, relativeTo: .largeTitle).weight(.semibold) }
+    public static var readout: Font { .custom(familyName, size: 56, relativeTo: .body).weight(.regular) }
     public static var title: Font { .custom(familyName, size: 28, relativeTo: .title).weight(.semibold) }
     public static var subtitle1: Font { .custom(familyName, size: 20, relativeTo: .headline).weight(.semibold) }
     public static var subtitle2: Font { .custom(familyName, size: 16, relativeTo: .subheadline).weight(.semibold) }

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Lists and selection" height=760 -->
+<div id="r" style="padding:16px;max-width:400px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+function Demo(){
+  var v=React.useState({maker:['A 社'],price:[null,150000],os:'win'}),val=v[0];
+  var n=val.maker.length?24:61;
+  return h('div',{style:{border:'1px solid var(--stroke)',borderRadius:'var(--radius-lg)',display:'flex',flexDirection:'column',overflow:'hidden'}},
+    h('p',{style:{margin:0,padding:'12px 16px',font:'600 16px/24px var(--font-sans)',borderBottom:'1px solid var(--stroke)'}},'条件'),
+    h(F.FilterPanel,{id:'pc',value:val,resultCount:n,onChange:function(k,x){var o=Object.assign({},val);o[k]=x;v[1](o);},onReset:function(){v[1]({maker:[],price:[null,null],os:null});},onApply:function(){},className:'',
+      groups:[
+        {key:'maker',title:'メーカー',options:[{value:'A 社',label:'A 社',count:24},{value:'B 社',label:'B 社',count:18},{value:'C 社',label:'C 社',count:9},{value:'D 社',label:'D 社',count:0}]},
+        {key:'price',title:'価格',type:'range',unit:'円'},
+        {key:'os',title:'OS',type:'radio',options:[{value:'win',label:'Windows',count:52},{value:'mac',label:'macOS',count:9}]}]}));
+}
+ReactDOM.createRoot(document.getElementById('r')).render(h(Demo));
+</script>

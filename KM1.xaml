@@ -24,9 +24,12 @@
   <Duration x:Key="Km1DurationFaster">0:0:0.1</Duration>
   <Duration x:Key="Km1DurationFast">0:0:0.15</Duration>
   <Duration x:Key="Km1DurationNormal">0:0:0.2</Duration>
+  <Duration x:Key="Km1DurationSlow">0:0:0.4</Duration>
+  <Duration x:Key="Km1DurationHighlight">0:0:2.4</Duration>
   <x:String x:Key="Km1CurveEasyEase">0.33,0 0.67,1</x:String>
   <x:String x:Key="Km1CurveDecelerate">0,0 0,1</x:String>
   <x:String x:Key="Km1CurveAccelerate">1,0 1,1</x:String>
+  <x:String x:Key="Km1CurveSettle">0.2,0.8 0.2,1</x:String>
 
   <!-- 書体: 日本語は Yu Gothic UI（Windows 標準）。Noto Sans JP を同梱するならここを差し替える。
        Typeface: Yu Gothic UI for Japanese; replace if Noto Sans JP is bundled. -->

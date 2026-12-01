@@ -160,9 +160,12 @@
   --duration-faster:100ms;
   --duration-fast:150ms;
   --duration-normal:200ms;
+  --duration-slow:400ms;
+  --duration-highlight:2400ms;
   --curve-easy-ease:cubic-bezier(.33,0,.67,1);
   --curve-decelerate:cubic-bezier(0,0,0,1);
   --curve-accelerate:cubic-bezier(1,0,1,1);
+  --curve-settle:cubic-bezier(.2,.8,.2,1);
   --shadow-2:0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
   --shadow-4:0 0 2px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.14);
   --shadow-8:0 0 2px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.14);
@@ -417,6 +420,7 @@
 }
 .km1-text-display{font:600 68px/84px var(--font-sans)}
 .km1-text-large-title{font:600 40px/52px var(--font-sans)}
+.km1-text-readout{font:300 56px/64px var(--font-sans)}
 .km1-text-title{font:600 28px/36px var(--font-sans)}
 .km1-text-subtitle-1{font:600 20px/28px var(--font-sans)}
 .km1-text-subtitle-2{font:600 16px/24px var(--font-sans)}
