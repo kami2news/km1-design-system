@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';
-import 'package:km1_verify/km1_widgets.dart';
 import 'package:km1_verify/gallery.dart';
 
 Widget _app(ThemeData theme, Widget child, {double width = 390}) => MaterialApp(

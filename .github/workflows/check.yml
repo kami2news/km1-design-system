@@ -20,7 +20,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22', cache: npm, cache-dependency-path: '**/package-lock.json' }
       - name: 外部のコマンドと日本語の書体 / system tools and CJK fonts
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils librsvg2-bin fonts-noto-cjk
+        # ランナーに最初から入っている Microsoft の apt の置き場は、署名が切れて update ごと止めることがある（2026-12-01）。
+        # 使わないので外してから update する / the preinstalled Microsoft apt source can break apt-get update; we don't use it
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update && sudo apt-get install -y poppler-utils librsvg2-bin fonts-noto-cjk
       - run: pip install -r requirements.txt
       - run: npm ci
         working-directory: gen
