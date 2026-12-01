@@ -3280,15 +3280,13 @@ class Km1RollingNumber extends StatelessWidget {
                       tween: Tween(end: double.parse(chars[i])),
                       duration: dur,
                       curve: Km1Motion.settle,
-                      builder: (context, v, child) => OverflowBox(
-                        fit: OverflowBoxFit.deferToChild,
-                        alignment: Alignment.topCenter,
-                        minHeight: lineH * 10,
-                        maxHeight: lineH * 10,
-                        child: Transform.translate(offset: Offset(0, -v * lineH), child: child),
-                      ),
+                      builder: (context, v, child) => Stack(clipBehavior: Clip.none, children: [
+                        // 幅は数字 1 字分（tabular-nums なのでどの数字も同じ幅）/ one digit wide
+                        Opacity(opacity: 0, child: Text('0', style: st)),
+                        Positioned(left: 0, right: 0, top: -v * lineH, child: child!),
+                      ]),
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        for (var d = 0; d < 10; d++) SizedBox(height: lineH, child: Text('$d', style: st)),
+                        for (var d = 0; d < 10; d++) SizedBox(height: lineH, child: Center(child: Text('$d', style: st))),
                       ]),
                     ),
                   ),
