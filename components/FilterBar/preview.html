@@ -1,0 +1,23 @@
+<!-- @dsCard group="Lists and selection" height=260 -->
+<div id="r" style="padding:16px;max-width:760px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+function Demo(){
+  var q=React.useState(''),price=React.useState(true),maker=React.useState(['A 社','C 社']),sort=React.useState('cheap');
+  var applied=[];
+  if(price[0])applied.push({key:'price',label:'〜15 万円',onRemove:function(){price[1](false);}});
+  maker[0].forEach(function(m){applied.push({key:m,label:m,onRemove:function(){maker[1](maker[0].filter(function(x){return x!==m;}));}});});
+  var count=price[0]?(maker[0].length?24:61):(maker[0].length?38:132);
+  return h(F.FilterBar,{
+    search:{label:'ノートパソコンを探す',placeholder:'型番・名前で探す',value:q[0],onChange:function(v){q[1](v);}},
+    onOpenAll:function(){},
+    filters:[
+      {key:'price',label:'価格',active:price[0],valueText:'〜15 万円',onClick:function(){price[1](!price[0]);}},
+      {key:'maker',label:'メーカー',active:maker[0].length>0,valueText:maker[0].length+' 社',onClick:function(){}},
+      {key:'weight',label:'重さ',onClick:function(){}},
+      {key:'screen',label:'画面',onClick:function(){}}],
+    count:count,unit:'件',applied:applied,onClearAll:function(){price[1](false);maker[1]([]);},
+    sort:{value:sort[0],onChange:function(e){sort[1](e.target.value);},options:[{value:'cheap',label:'安い順'},{value:'light',label:'軽い順'},{value:'new',label:'新しい順'}]}});
+}
+ReactDOM.createRoot(document.getElementById('r')).render(h(Demo));
+</script>

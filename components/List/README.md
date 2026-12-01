@@ -71,3 +71,5 @@ Flutter: `Km1ListItem`（`title`・`description`・`meta`・`leading`・`trailin
 ## 分類の帯 / Category band
 
 `ListItem` に `category`（`cat-teal` などの分類色のトークン名）を渡すと、行の左端に幅 `stroke-accent` の帯が出る。分類名は必ず `description` などの文字でも出す（色だけでは見分けられない人がいるため）。全部の行に同じアイコンを並べるより、分類の帯のほうが区別に役立つ（D44）。
+
+`isNew` を付けた行は、淡い紺（`brand-tint`）が少し残ってから消える（`duration-highlight` 2400ms、1 回だけ。D52）。いま追加された・届いた行にだけ付け、次に描き直すときは外す。動きを減らす設定では光らない。色だけに頼らないよう、「いま追加」などを文字でも書く。

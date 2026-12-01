@@ -11,7 +11,8 @@
 //   Km1Form, Km1FormGroup, Km1FormGrid, Km1FullSpan, Km1ConditionalField, Km1ErrorSummary, Km1FormActions,
 //   Km1ListItem, Km1ListSectionHeader, Km1ContextualActionBar, Km1ExpansionEditor, Km1ExpansionEditorGroup, Km1StepFlow,
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
-//   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider
+//   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
+//   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -406,16 +407,16 @@ class Km1FilterChip extends StatelessWidget {
                 height: 32,
                 padding: const EdgeInsets.symmetric(horizontal: Km1Space.md),
                 decoration: BoxDecoration(
-                  color: selected ? c.brandTint : c.surface,
-                  border: Border.all(color: selected ? c.brandStroke : c.strokeStrong),
+                  color: selected ? c.brand : c.surface,
+                  border: Border.all(color: selected ? c.brand : c.strokeStrong),
                   borderRadius: BorderRadius.circular(Km1Radius.md),
                 ),
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   if (selected) ...[
-                    Km1BIcon(Km1BIconName.check, size: Km1Size.iconSm, color: c.brandInk),
+                    Km1BIcon(Km1BIconName.check, size: Km1Size.iconSm, color: c.onBrand),
                     const SizedBox(width: Km1Space.xs),
                   ],
-                  Text(label, style: (selected ? Km1Text.body1Strong : Km1Text.body1).copyWith(color: selected ? c.brandInk : c.ink)),
+                  Text(label, style: (selected ? Km1Text.body1Strong : Km1Text.body1).copyWith(color: selected ? c.onBrand : c.ink)),
                 ]),
               ),
             ),
@@ -3154,11 +3155,13 @@ class Km1PeriodPager extends StatelessWidget {
 
 enum Km1MeterTone { context, brand }
 
-/// 範囲の中の量（予算に対する額、気温の幅）。上限を超えたら赤。工程の進み具合は Km1Progress。
-/// range を渡すと low〜high の帯になる。
-/// Meter: an amount within a range; turns danger when over max. Pass range for a low–high band.
+bool _km1Still(BuildContext context) => context.km1ReduceMotion;
+
+/// 範囲の中の量（予算に対する額、気温の幅）。上限を超えたら赤と上限の線。工程の進み具合は Km1Progress。
+/// 棒の下に目盛り（10% ごとに短い線、0・50・100% に長い線。D52）。compact では目盛りなしの丸い細い棒。
+/// Meter: an amount within a range with scale ticks (D52); danger and a limit line when over max.
 class Km1Meter extends StatelessWidget {
-  const Km1Meter({super.key, required this.label, this.value = 0, this.min = 0, this.max = 100, this.range, this.valueText, this.tone = Km1MeterTone.context, this.compact = false});
+  const Km1Meter({super.key, required this.label, this.value = 0, this.min = 0, this.max = 100, this.range, this.valueText, this.tone = Km1MeterTone.context, this.compact = false, this.ticks = true, this.scaleLabels, this.showRow = true});
   final String label;
   final double value;
   final double min;
@@ -3167,6 +3170,9 @@ class Km1Meter extends StatelessWidget {
   final String? valueText;
   final Km1MeterTone tone;
   final bool compact;
+  final bool ticks;
+  final List<String>? scaleLabels;
+  final bool showRow;
 
   @override
   Widget build(BuildContext context) {
@@ -3180,22 +3186,42 @@ class Km1Meter extends StatelessWidget {
     final width = (clamp(hi) - clamp(lo)) / span;
     final bar = over ? c.danger : (tone == Km1MeterTone.brand ? c.brandStroke : c.chartContext);
     final vt = valueText ?? (range != null ? '${_n(lo)}〜${_n(hi)}' : _n(value));
+    final r = compact ? BorderRadius.circular(Km1Radius.circular) : BorderRadius.zero;
+    final dur = _km1Still(context) ? Duration.zero : Km1Motion.slow;
     final track = SizedBox(
-      height: compact ? 4 : 8,
-      child: LayoutBuilder(builder: (context, k) => Stack(children: [
-            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: c.surfacePressed, borderRadius: BorderRadius.circular(Km1Radius.circular)))),
-            Positioned(
-              left: k.maxWidth * left, top: 0, bottom: 0, width: k.maxWidth * width,
-              child: DecoratedBox(decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(Km1Radius.circular))),
+      height: compact ? 4 : 6,
+      child: LayoutBuilder(builder: (context, k) => Stack(clipBehavior: Clip.none, children: [
+            Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: c.surfacePressed, borderRadius: r))),
+            TweenAnimationBuilder<double>(
+              tween: Tween(end: width),
+              duration: dur,
+              curve: Km1Motion.settle,
+              builder: (context, w, _) => Positioned(
+                left: k.maxWidth * left, top: 0, bottom: 0, width: k.maxWidth * w,
+                child: DecoratedBox(decoration: BoxDecoration(color: bar, borderRadius: r)),
+              ),
             ),
+            if (over) Positioned(right: 0, top: -3, bottom: -3, width: 2, child: ColoredBox(color: c.danger)),
           ])),
     );
+    final showTicks = !compact && ticks;
+    final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      track,
+      if (showTicks) ...[
+        const SizedBox(height: Km1Space.xs),
+        SizedBox(height: 6, child: CustomPaint(painter: _Km1TickPainter(major: c.inkSecondary, minor: c.strokeStrong))),
+      ],
+      if (showTicks && scaleLabels != null)
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          for (final t in scaleLabels!) Text(t, style: Km1Text.caption1.copyWith(color: c.inkSecondary, fontFeatures: _km1Tab)),
+        ]),
+    ]);
     return Semantics(
       label: label,
       value: vt,
-      excludeSemantics: compact,
-      child: compact
-          ? track
+      excludeSemantics: compact || !showRow,
+      child: compact || !showRow
+          ? ExcludeSemantics(child: body)
           : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                 Expanded(child: Text(label, style: Km1Text.body1.copyWith(color: c.ink))),
@@ -3203,12 +3229,193 @@ class Km1Meter extends StatelessWidget {
                 Text(vt, style: Km1Text.body1Strong.copyWith(color: c.ink, fontFeatures: _km1Tab)),
               ]),
               const SizedBox(height: Km1Space.xs),
-              ExcludeSemantics(child: track),
+              ExcludeSemantics(child: body),
             ]),
     );
   }
 
   static String _n(double v) => v == v.roundToDouble() ? v.round().toString() : v.toString();
+}
+
+class _Km1TickPainter extends CustomPainter {
+  _Km1TickPainter({required this.major, required this.minor});
+  final Color major, minor;
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (var i = 0; i <= 10; i++) {
+      final x = (size.width - 1) * i / 10;
+      final isMajor = i % 5 == 0;
+      canvas.drawRect(Rect.fromLTWH(x, 0, 1, isMajor ? size.height : size.height / 2), Paint()..color = isMajor ? major : minor);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Km1TickPainter o) => o.major != major || o.minor != minor;
+}
+
+/// 変わった数だけ、桁ごとに回って止まる（D52）。最初に出たときは回らない。動きを減らす設定でも回らない。
+/// 読み上げは変わったあとの値だけ。/ Rolling digits: only a changed number rolls; never on first build or with reduced motion.
+class Km1RollingNumber extends StatelessWidget {
+  const Km1RollingNumber(this.text, {super.key, this.style});
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = (style ?? DefaultTextStyle.of(context).style).copyWith(fontFeatures: _km1Tab);
+    final lineH = (st.fontSize ?? 14) * (st.height ?? 1.2);
+    final dur = _km1Still(context) ? Duration.zero : Km1Motion.slow;
+    final chars = text.split('');
+    return Semantics(
+      label: text,
+      excludeSemantics: true,
+      child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        for (var i = 0; i < chars.length; i++)
+          RegExp(r'[0-9]').hasMatch(chars[i])
+              ? SizedBox(
+                  key: ValueKey('d${chars.length - i}'),
+                  height: lineH,
+                  child: ClipRect(
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween(end: double.parse(chars[i])),
+                      duration: dur,
+                      curve: Km1Motion.settle,
+                      builder: (context, v, child) => OverflowBox(
+                        fit: OverflowBoxFit.deferToChild,
+                        alignment: Alignment.topCenter,
+                        minHeight: lineH * 10,
+                        maxHeight: lineH * 10,
+                        child: Transform.translate(offset: Offset(0, -v * lineH), child: child),
+                      ),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        for (var d = 0; d < 10; d++) SizedBox(height: lineH, child: Text('$d', style: st)),
+                      ]),
+                    ),
+                  ),
+                )
+              : SizedBox(key: ValueKey('c${chars.length - i}'), height: lineH, child: Text(chars[i], style: st)),
+      ]),
+    );
+  }
+}
+
+class Km1ReadoutItem {
+  const Km1ReadoutItem(this.label, this.value, {this.danger = false});
+  final String label;
+  final String value;
+  final bool danger;
+}
+
+/// 計器の読み。量を、上限・目標に対する目盛りの上の位置で見せる（D52）。主役の帯と同じく 1 画面に 1 つ。
+/// 見たら動く数（出発時刻・請求額）は主役の帯、量を上限と比べて読むものはこれ。
+/// Readout: an instrument reading — an amount on a scale against its limit; one per screen.
+class Km1Readout extends StatelessWidget {
+  const Km1Readout({super.key, required this.label, required this.value, this.unit, this.max, this.limitText, this.valueText, this.items = const [], this.scaleLabels = const ['0', '50%', '100%'], this.format});
+  final String label;
+  final double value;
+  final String? unit;
+  final double? max;
+  final String? limitText;
+  final String? valueText;
+  final List<Km1ReadoutItem> items;
+  final List<String> scaleLabels;
+  final String Function(double)? format;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final fmt = format ?? ((double v) => km1FormatYen(v, unit: false));
+    final over = max != null && value > max!;
+    final narrow = MediaQuery.sizeOf(context).width < 480;
+    final big = Km1Text.readout.copyWith(
+      color: over ? c.dangerInk : c.brandInk,
+      fontSize: narrow ? 40 : 56,
+      height: narrow ? 52 / 40 : 64 / 56,
+      letterSpacing: -0.5,
+    );
+    final cap = Km1Text.caption1.copyWith(color: c.inkSecondary, fontWeight: FontWeight.w600, letterSpacing: 1);
+    final u = unit == null ? '' : ' $unit';
+    return Semantics(
+      container: true,
+      label: label,
+      child: Container(
+        decoration: BoxDecoration(color: c.surface, border: Border.all(color: c.ink), borderRadius: BorderRadius.circular(Km1Radius.md)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.sm, Km1Space.lg, 0),
+            child: Row(children: [
+              Expanded(child: Text(label, style: cap)),
+              if (limitText != null) Text(limitText!, style: cap.copyWith(fontFeatures: _km1Tab)),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.xs, Km1Space.lg, 0),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Km1RollingNumber(fmt(value), style: big))),
+              if (unit != null) Padding(
+                padding: const EdgeInsets.only(left: Km1Space.xs, bottom: Km1Space.sm),
+                child: Text(unit!, style: Km1Text.subtitle1.copyWith(color: c.ink, fontWeight: FontWeight.w400)),
+              ),
+            ]),
+          ),
+          if (max != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.sm, Km1Space.lg, Km1Space.md),
+              child: Km1Meter(
+                label: label,
+                value: value,
+                max: max!,
+                tone: Km1MeterTone.brand,
+                showRow: false,
+                scaleLabels: scaleLabels,
+                valueText: valueText ?? '${fmt(value)}$u / ${fmt(max!)}$u',
+              ),
+            ),
+          if (items.isNotEmpty)
+            DecoratedBox(
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: c.ink))),
+              child: IntrinsicHeight(
+                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  for (var i = 0; i < items.length; i++) ...[
+                    if (i > 0) VerticalDivider(width: 1, thickness: 1, color: c.ink),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.sm),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(items[i].label, style: cap.copyWith(letterSpacing: 0.7)),
+                          Text(items[i].value, style: Km1Text.subtitle1.copyWith(fontWeight: FontWeight.w400, color: items[i].danger ? c.dangerInk : c.ink, fontFeatures: _km1Tab)),
+                        ]),
+                      ),
+                    ),
+                  ],
+                ]),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+/// 新しく来た行。淡い紺（brandTint）が少し残ってから消える（D52、1 回だけ、2400ms）。動きを減らす設定では光らない。
+/// Newly arrived row: a brief brandTint that fades once; nothing with reduced motion.
+class Km1NewHighlight extends StatelessWidget {
+  const Km1NewHighlight({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    if (_km1Still(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Km1Motion.highlight,
+      builder: (context, t, child) {
+        final a = t < 0.3 ? 1.0 : 1 - Curves.easeInOut.transform((t - 0.3) / 0.7);
+        return DecoratedBox(decoration: BoxDecoration(color: Color.lerp(Colors.transparent, c.brandTint, a)), child: child);
+      },
+      child: child,
+    );
+  }
 }
 
 /// 経路・経過の 1 行。stop は止まる所（点）、leg は進む区間（線）。leg で color を省くと点線（歩く）。
@@ -3440,4 +3647,522 @@ class Km1Conversation extends StatelessWidget {
           for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: Km1Space.md), children[i]],
         ]),
       );
+}
+
+// ---------------------------------------------------------------------------
+// D53: 絞り込みと比較 / filtering and comparison
+// ---------------------------------------------------------------------------
+
+String _km1Count(num n) => km1FormatYen(n, unit: false);
+
+/// 条件のボタン。効いていると紺の塗りで「label：valueText」/ a condition button
+class Km1FilterButtonData {
+  const Km1FilterButtonData({required this.label, this.valueText, this.active = false, this.onPressed});
+  final String label;
+  final String? valueText;
+  final bool active;
+  final VoidCallback? onPressed;
+}
+
+/// かけている条件 / an applied condition
+class Km1AppliedFilter {
+  const Km1AppliedFilter(this.label, this.onRemove);
+  final String label;
+  final VoidCallback onRemove;
+}
+
+class _Km1FilterButton extends StatelessWidget {
+  const _Km1FilterButton({required this.label, this.active = false, this.onPressed, this.leading, this.trailing, this.semanticsLabel});
+  final String label;
+  final bool active;
+  final VoidCallback? onPressed;
+  final Widget? leading;
+  final Widget? trailing;
+  final String? semanticsLabel;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final hit = context.km1Target < 32 ? 32.0 : context.km1Target;
+    final fg = active ? c.onBrand : c.ink;
+    return Semantics(
+      button: true,
+      label: semanticsLabel ?? label,
+      excludeSemantics: true,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: hit),
+        child: Center(
+          widthFactor: 1,
+          child: Material(
+            color: active ? c.brand : c.surface,
+            shape: RoundedRectangleBorder(side: BorderSide(color: active ? c.brand : c.strokeStrong), borderRadius: BorderRadius.circular(Km1Radius.md)),
+            child: InkWell(
+              onTap: onPressed,
+              borderRadius: BorderRadius.circular(Km1Radius.md),
+              child: Container(
+                height: 32,
+                padding: EdgeInsets.only(left: Km1Space.md, right: trailing == null ? Km1Space.md : Km1Space.sm),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: Km1Space.xs)],
+                  Text(label, style: (active ? Km1Text.body1Strong : Km1Text.body1).copyWith(color: fg)),
+                  if (trailing != null) ...[const SizedBox(width: Km1Space.xs), trailing!],
+                ]),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 一覧を絞り込む帯。検索・条件のボタン・件数・かけている条件・並べ替えを 1 か所にまとめる（D53）。
+/// Filter bar: search, condition buttons, result count, applied conditions and sort in one place.
+class Km1FilterBar extends StatelessWidget {
+  const Km1FilterBar({super.key, this.search, this.filters = const [], this.onOpenAll, required this.count, this.unit = '件', this.applied = const [], this.onClearAll, this.sort});
+  /// 検索の欄（TextField など）。/ a search field widget
+  final Widget? search;
+  final List<Km1FilterButtonData> filters;
+  final VoidCallback? onOpenAll;
+  final int count;
+  final String unit;
+  final List<Km1AppliedFilter> applied;
+  final VoidCallback? onClearAll;
+  /// 並べ替え（DropdownButton など）。右端に置く。/ sort control, placed at the right end
+  final Widget? sort;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final n = filters.where((f) => f.active).length;
+    final wide = MediaQuery.sizeOf(context).width >= 640;
+    final buttons = <Widget>[
+      if (onOpenAll != null)
+        _Km1FilterButton(
+          label: '条件',
+          active: n > 0,
+          onPressed: onOpenAll,
+          semanticsLabel: n > 0 ? '条件、$n 件かけています' : '条件',
+          leading: Km1BIcon(Km1BIconName.filter, size: Km1Size.iconSm, color: n > 0 ? c.onBrand : c.ink),
+          trailing: n > 0
+              ? Container(
+                  constraints: const BoxConstraints(minWidth: 20),
+                  height: 20,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: Km1Space.xs),
+                  decoration: BoxDecoration(color: c.onBrand, borderRadius: BorderRadius.circular(Km1Radius.sm)),
+                  child: Text('$n', style: Km1Text.caption1.copyWith(color: c.brand, fontWeight: FontWeight.w600, fontFeatures: _km1Tab)),
+                )
+              : null,
+        ),
+      for (final f in filters)
+        _Km1FilterButton(
+          label: f.active && f.valueText != null ? '${f.label}：${f.valueText}' : f.label,
+          active: f.active,
+          onPressed: f.onPressed,
+          trailing: Km1BIcon(Km1BIconName.chevronDown, size: Km1Size.iconSm, color: f.active ? c.onBrand : c.ink),
+        ),
+    ];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      if (search != null) ...[search!, const SizedBox(height: Km1Space.md)],
+      wide
+          ? Wrap(spacing: Km1Space.sm, runSpacing: Km1Space.sm, children: buttons)
+          : SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(children: [for (var i = 0; i < buttons.length; i++) ...[if (i > 0) const SizedBox(width: Km1Space.sm), buttons[i]]]),
+            ),
+      const SizedBox(height: Km1Space.md),
+      DecoratedBox(
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink, width: 2))),
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: Km1Space.sm),
+          child: Wrap(
+            spacing: Km1Space.lg,
+            runSpacing: Km1Space.sm,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Semantics(
+                liveRegion: true,
+                label: '${_km1Count(count)} $unit',
+                excludeSemantics: true,
+                child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+                  Text(_km1Count(count), style: Km1Text.subtitle1.copyWith(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w600, color: c.ink, fontFeatures: _km1Tab)),
+                  const SizedBox(width: Km1Space.xs),
+                  Text(unit, style: Km1Text.body1Strong.copyWith(color: c.inkSecondary)),
+                ]),
+              ),
+              for (final a in applied)
+                Semantics(
+                  button: true,
+                  label: '${a.label} を外す',
+                  excludeSemantics: true,
+                  child: Material(
+                    color: c.fillNeutral,
+                    borderRadius: BorderRadius.circular(Km1Radius.md),
+                    child: InkWell(
+                      onTap: a.onRemove,
+                      borderRadius: BorderRadius.circular(Km1Radius.md),
+                      child: Container(
+                        height: 32,
+                        padding: const EdgeInsets.only(left: Km1Space.md, right: Km1Space.sm),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          Text(a.label, style: Km1Text.body1.copyWith(color: c.ink)),
+                          const SizedBox(width: Km1Space.xs),
+                          Km1BIcon(Km1BIconName.dismiss, size: Km1Size.iconSm, color: c.ink),
+                        ]),
+                      ),
+                    ),
+                  ),
+                ),
+              if (applied.length > 1 && onClearAll != null)
+                TextButton(onPressed: onClearAll, child: const Text('すべて外す')),
+              if (sort != null) sort!,
+            ],
+          ),
+        ),
+      ),
+    ]);
+  }
+}
+
+/// 条件のまとまり / a group of conditions
+class Km1FilterGroup {
+  const Km1FilterGroup({required this.title, required this.options, this.multiple = true});
+  final String title;
+  final List<Km1FilterOption> options;
+  final bool multiple;
+}
+
+class Km1FilterOption {
+  const Km1FilterOption({required this.label, required this.selected, required this.onChanged, this.count});
+  final String label;
+  final bool selected;
+  final ValueChanged<bool> onChanged;
+  final int? count;
+}
+
+/// すべての条件の欄。選択肢ごとに件数、0 件は押せない、下に「n 件を表示」（D53）。
+/// Filter panel: counts per option, zero-count options disabled, a footer button with the resulting count.
+class Km1FilterPanel extends StatelessWidget {
+  const Km1FilterPanel({super.key, required this.groups, required this.resultCount, this.onApply, this.onReset, this.extra = const []});
+  final List<Km1FilterGroup> groups;
+  final int resultCount;
+  final VoidCallback? onApply;
+  final VoidCallback? onReset;
+  /// 範囲の欄など、選択肢以外の条件 / extra condition widgets such as a range
+  final List<Widget> extra;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Expanded(
+        child: ListView(padding: const EdgeInsets.all(Km1Space.lg), children: [
+          for (final g in groups) ...[
+            Semantics(
+              header: true,
+              child: Container(
+                padding: const EdgeInsets.only(bottom: Km1Space.smNudge),
+                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink, width: 2))),
+                child: Text(g.title, style: Km1Text.subtitle2.copyWith(color: c.ink)),
+              ),
+            ),
+            for (final o in g.options) _option(c, g, o),
+            const SizedBox(height: Km1Space.xxl),
+          ],
+          ...extra,
+        ]),
+      ),
+      DecoratedBox(
+        decoration: BoxDecoration(color: c.surface, border: Border(top: BorderSide(color: c.stroke))),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.md),
+          child: Row(children: [
+            if (onReset != null) TextButton(onPressed: onReset, child: const Text('すべて外す')),
+            const Spacer(),
+            FilledButton(
+              onPressed: resultCount == 0 ? null : onApply,
+              child: Text(resultCount == 0 ? '当てはまるものがない' : '${_km1Count(resultCount)} 件を表示'),
+            ),
+          ]),
+        ),
+      ),
+    ]);
+  }
+
+  Widget _option(Km1Colors c, Km1FilterGroup g, Km1FilterOption o) {
+    final none = o.count == 0 && !o.selected;
+    final fg = none ? c.inkDisabled : c.ink;
+    return MergeSemantics(
+      child: InkWell(
+        onTap: none ? null : () => o.onChanged(!o.selected),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.strokeSubtle))),
+          child: Row(children: [
+            g.multiple
+                ? Checkbox(value: o.selected, onChanged: none ? null : (v) => o.onChanged(v ?? false))
+                : Radio<bool>(value: true, groupValue: o.selected ? true : null, onChanged: none ? null : (_) => o.onChanged(true)),
+            const SizedBox(width: Km1Space.xs),
+            Expanded(child: Text(o.label, style: Km1Text.body1.copyWith(color: fg))),
+            if (o.count != null) Text('${o.count} 件', style: Km1Text.body1.copyWith(color: none ? c.inkDisabled : c.inkSecondary, fontFeatures: _km1Tab)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// 比べる物を集める帯。2〜4 個（D53）/ compare tray: collects 2–4 items
+class Km1CompareTray extends StatelessWidget {
+  const Km1CompareTray({super.key, required this.items, this.max = 4, required this.onRemove, this.onCompare, this.onClear});
+  final List<String> items;
+  final int max;
+  final ValueChanged<int> onRemove;
+  final VoidCallback? onCompare;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final need = items.length < 2 ? 2 - items.length : 0;
+    return Semantics(
+      container: true,
+      label: '比べる物',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.md),
+        decoration: BoxDecoration(color: c.surface, border: Border(top: BorderSide(color: c.ink, width: 2))),
+        child: Wrap(
+          spacing: Km1Space.lg,
+          runSpacing: Km1Space.md,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text.rich(TextSpan(children: [
+              const TextSpan(text: '比べる '),
+              TextSpan(text: '${items.length} / $max', style: TextStyle(color: c.inkSecondary, fontFeatures: _km1Tab)),
+            ]), style: Km1Text.body1Strong.copyWith(color: c.ink)),
+            Wrap(spacing: Km1Space.sm, runSpacing: Km1Space.sm, children: [
+              for (var i = 0; i < items.length; i++)
+                Container(
+                  height: 32,
+                  padding: const EdgeInsets.only(left: Km1Space.md),
+                  decoration: BoxDecoration(border: Border.all(color: c.strokeStrong), borderRadius: BorderRadius.circular(Km1Radius.md)),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(items[i], style: Km1Text.body1.copyWith(color: c.ink)),
+                    IconButton(
+                      tooltip: '${items[i]} を外す',
+                      constraints: const BoxConstraints.tightFor(width: 32, height: 30),
+                      padding: EdgeInsets.zero,
+                      onPressed: () => onRemove(i),
+                      icon: Km1BIcon(Km1BIconName.dismiss, size: Km1Size.iconSm, color: c.inkSecondary),
+                    ),
+                  ]),
+                ),
+            ]),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              if (need > 0) Text('あと $need 個選ぶ', style: Km1Text.body1.copyWith(color: c.inkSecondary)),
+              if (onClear != null) TextButton(onPressed: onClear, child: const Text('空にする')),
+              const SizedBox(width: Km1Space.sm),
+              FilledButton(onPressed: items.length < 2 ? null : onCompare, child: const Text('比べる')),
+            ]),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 比べる表の 1 行。values は数（num）か文字。best に良い向き（min・max）/ one comparison row
+class Km1CompareRow {
+  const Km1CompareRow({required this.label, required this.values, this.unit, this.best, this.bestLabel, this.bars = false});
+  final String label;
+  final List<Object?> values;
+  final String? unit;
+  final Km1Best? best;
+  final String? bestLabel;
+  final bool bars;
+}
+
+enum Km1Best { min, max }
+
+class Km1CompareSection {
+  const Km1CompareSection({this.title, required this.rows});
+  final String? title;
+  final List<Km1CompareRow> rows;
+}
+
+class Km1CompareItem {
+  const Km1CompareItem({required this.name, this.sub});
+  final String name;
+  final String? sub;
+}
+
+/// 2〜4 個を横に並べて比べる表（D53）。良い値は太字の紺と文字の印、同じ値の行は薄く、「違いだけ表示」で隠せる。
+/// 幅が足りないときは表全体が横に動く。/ Comparison table: best value marked in text, identical rows faded, diff-only toggle.
+class Km1CompareTable extends StatefulWidget {
+  const Km1CompareTable({super.key, required this.items, required this.sections, this.onRemove, this.diffOnly = false});
+  final List<Km1CompareItem> items;
+  final List<Km1CompareSection> sections;
+  final ValueChanged<int>? onRemove;
+  final bool diffOnly;
+  @override
+  State<Km1CompareTable> createState() => _Km1CompareTableState();
+}
+
+class _Km1CompareTableState extends State<Km1CompareTable> {
+  late bool diff = widget.diffOnly;
+  static const double _labelW = 112, _colW = 148;
+
+  String _text(Object? v, String? unit) {
+    if (v == null) return '—';
+    if (v is num) return '${km1FormatYen(v, unit: false)}${unit == null ? '' : ' $unit'}';
+    return v.toString();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final n = widget.items.length;
+    Widget cell(Widget child, {double? w, Color? line, double lineW = 1, EdgeInsets? pad}) => Container(
+          width: w ?? _colW,
+          padding: pad ?? const EdgeInsets.symmetric(horizontal: Km1Space.md, vertical: Km1Space.sm),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: line ?? c.strokeSubtle, width: lineW))),
+          child: child,
+        );
+    final labelRows = <Widget>[];
+    final valueRows = <Widget>[];
+    // 見出しの行 / header row
+    labelRows.add(_Km1CmpRowLabel(label: '', color: c.inkSecondary, line: c.ink, lineW: 2, width: _labelW, cells: [
+      for (var i = 0; i < n; i++)
+        cell(
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(widget.items[i].name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Km1Text.subtitle2.copyWith(color: c.ink)),
+                if (widget.items[i].sub != null) Text(widget.items[i].sub!, style: Km1Text.body1.copyWith(color: c.inkSecondary, fontFeatures: _km1Tab)),
+              ]),
+            ),
+            if (widget.onRemove != null)
+              IconButton(
+                tooltip: '${widget.items[i].name} を比較から外す',
+                constraints: const BoxConstraints.tightFor(width: 32, height: 32),
+                padding: EdgeInsets.zero,
+                onPressed: () => widget.onRemove!(i),
+                icon: Km1BIcon(Km1BIconName.dismiss, size: Km1Size.iconSm, color: c.inkSecondary),
+              ),
+          ]),
+          line: c.ink,
+          lineW: 2,
+        ),
+    ]));
+    valueRows.add(const SizedBox.shrink());
+    for (final sec in widget.sections) {
+      final rows = sec.rows.where((r) {
+        final t = r.values.map((v) => _text(v, r.unit)).toSet();
+        return !(diff && t.length <= 1);
+      }).toList();
+      if (rows.isEmpty) continue;
+      if (sec.title != null) {
+        final head = Padding(
+          padding: const EdgeInsets.only(top: Km1Space.lg, bottom: Km1Space.smNudge),
+          child: Text(sec.title!, style: Km1Text.body1Strong.copyWith(color: c.ink)),
+        );
+        labelRows.add(Semantics(header: true, child: Container(width: _labelW, decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink))), child: head)));
+        valueRows.add(Container(width: _colW * n, decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink))), child: Opacity(opacity: 0, child: head)));
+      }
+      for (final r in rows) {
+        final texts = r.values.map((v) => _text(v, r.unit)).toList();
+        final same = texts.toSet().length <= 1;
+        final nums = r.values.map((v) => v is num ? v.toDouble() : null).toList();
+        final known = nums.whereType<double>().toList();
+        double? bestV;
+        if (r.best != null && !same && known.length > 1) {
+          bestV = r.best == Km1Best.min ? known.reduce((a, b) => a < b ? a : b) : known.reduce((a, b) => a > b ? a : b);
+        }
+        final top = known.isEmpty ? 0.0 : known.reduce((a, b) => a > b ? a : b);
+        final cells = <Widget>[];
+        for (var i = 0; i < n; i++) {
+          final isBest = bestV != null && nums[i] == bestV;
+          cells.add(Semantics(
+            label: '${widget.items[i].name}、${r.label}、${texts[i]}${isBest ? '、${r.bestLabel ?? (r.best == Km1Best.min ? '最小' : '最大')}' : ''}',
+            excludeSemantics: true,
+            child: cell(Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+              Text(texts[i], style: (isBest ? Km1Text.body1Strong : Km1Text.body1).copyWith(color: isBest ? c.brandInk : (same ? c.inkSecondary : c.ink), fontFeatures: _km1Tab)),
+              if (r.bars && nums[i] != null && top > 0) ...[
+                const SizedBox(height: Km1Space.xs),
+                Container(
+                  height: 4,
+                  color: c.surfacePressed,
+                  alignment: Alignment.centerLeft,
+                  child: FractionallySizedBox(widthFactor: nums[i]! / top, child: Container(color: isBest ? c.brandStroke : c.chartContext)),
+                ),
+              ],
+              if (isBest) Text(r.bestLabel ?? (r.best == Km1Best.min ? '最小' : '最大'), style: Km1Text.caption1.copyWith(color: c.brandInk, fontWeight: FontWeight.w600)),
+            ])),
+          ));
+        }
+        // 行の高さを左右でそろえるため、値の行と項目名を同じ IntrinsicHeight の中に入れる
+        // label and values share one IntrinsicHeight so both columns keep the same row height
+        labelRows.add(_Km1CmpRowLabel(label: r.label, color: c.inkSecondary, line: c.strokeSubtle, width: _labelW, cells: cells));
+        valueRows.add(const SizedBox.shrink());
+      }
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      Align(
+        alignment: Alignment.centerRight,
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Text('違いだけ表示', style: Km1Text.body1.copyWith(color: c.ink)),
+          const SizedBox(width: Km1Space.sm),
+          Switch(value: diff, onChanged: (v) => setState(() => diff = v)),
+        ]),
+      ),
+      const SizedBox(height: Km1Space.sm),
+      _Km1CmpBody(labels: labelRows, values: valueRows, labelWidth: _labelW, colWidth: _colW, n: n),
+    ]);
+  }
+}
+
+class _Km1CmpRowLabel extends StatelessWidget {
+  const _Km1CmpRowLabel({required this.label, required this.color, required this.line, this.lineW = 1, required this.width, required this.cells});
+  final String label;
+  final Color color, line;
+  final double lineW;
+  final double width;
+  final List<Widget> cells;
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// 表の本体。幅が足りないと表全体が横に動く（Flutter では項目名の列は固定しない）/ table body; scrolls horizontally as a whole
+class _Km1CmpBody extends StatelessWidget {
+  const _Km1CmpBody({required this.labels, required this.values, required this.labelWidth, required this.colWidth, required this.n});
+  final List<Widget> labels, values;
+  final double labelWidth, colWidth;
+  final int n;
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final rows = <Widget>[];
+    for (var i = 0; i < labels.length; i++) {
+      final l = labels[i];
+      if (l is _Km1CmpRowLabel) {
+        rows.add(IntrinsicHeight(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Container(
+              width: labelWidth,
+              padding: const EdgeInsets.only(top: Km1Space.sm, bottom: Km1Space.sm, right: Km1Space.md),
+              decoration: BoxDecoration(color: c.surface, border: Border(bottom: BorderSide(color: l.line, width: l.lineW))),
+              child: Text(l.label, style: Km1Text.body1.copyWith(color: l.color)),
+            ),
+            ...l.cells,
+          ]),
+        ));
+      } else {
+        rows.add(Row(crossAxisAlignment: CrossAxisAlignment.start, children: [l, values[i]]));
+      }
+    }
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: SizedBox(width: labelWidth + colWidth * n, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows)),
+    );
+  }
 }

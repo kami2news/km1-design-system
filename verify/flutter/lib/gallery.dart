@@ -65,6 +65,10 @@ class _Km1GalleryState extends State<Km1Gallery> {
         const SizedBox(height: Km1Space.lg),
         const Km1D50Sheet(),
         const SizedBox(height: Km1Space.lg),
+        const Km1D52Sheet(),
+        const SizedBox(height: Km1Space.lg),
+        const Km1D53Sheet(),
+        const SizedBox(height: Km1Space.lg),
         const Km1IconSheet(),
       ]),
     );
@@ -139,6 +143,108 @@ class _Km1D50SheetState extends State<Km1D50Sheet> {
         Km1DayDivider('11/24（火）'),
         Km1Message(text: '図を送ります。', sender: '佐藤', time: '10:02'),
         Km1Message(text: 'ありがとうございます。', me: true, time: '10:05', status: '既読'),
+      ]),
+    ]);
+  }
+}
+
+/// D52 の部品（計器と動く数）/ D52: instrument reading and rolling numbers
+class Km1D52Sheet extends StatefulWidget {
+  const Km1D52Sheet({super.key, this.initial = 115800});
+  final double initial;
+  @override
+  State<Km1D52Sheet> createState() => Km1D52SheetState();
+}
+
+class Km1D52SheetState extends State<Km1D52Sheet> {
+  late double spent = widget.initial;
+  void add(double v) => setState(() => spent += v);
+  @override
+  Widget build(BuildContext context) {
+    final left = 119000 - spent;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      Km1Readout(
+        label: '今月の支出',
+        value: spent,
+        unit: '円',
+        max: 119000,
+        limitText: '予算 119,000',
+        items: [
+          Km1ReadoutItem('使った割合', '${(spent / 119000 * 100).round()}%'),
+          Km1ReadoutItem(left < 0 ? '超過' : '残り', km1FormatYen(left.abs()), danger: left < 0),
+        ],
+      ),
+      const SizedBox(height: Km1Space.lg),
+      const Km1Meter(label: '食費', value: 38400, max: 45000, valueText: '38,400 / 45,000\u00A0円'),
+      const SizedBox(height: Km1Space.md),
+      const Km1Meter(label: '趣味', value: 16800, max: 12000, valueText: '16,800 / 12,000\u00A0円（予算超え）'),
+      const SizedBox(height: Km1Space.md),
+      const Km1NewHighlight(child: Padding(padding: EdgeInsets.symmetric(vertical: Km1Space.sm), child: Text('11/24 スーパー −2,380\u00A0円（いま追加）'))),
+    ]);
+  }
+}
+
+/// D53 の部品（絞り込みと比較）/ D53: filtering and comparison
+class Km1D53Sheet extends StatefulWidget {
+  const Km1D53Sheet({super.key});
+  @override
+  State<Km1D53Sheet> createState() => Km1D53SheetState();
+}
+
+class Km1D53SheetState extends State<Km1D53Sheet> {
+  bool price = true;
+  final makers = <String>{'A 社'};
+  final tray = <String>['Aero 14', 'Light 13', 'Pro 15'];
+  int get count => price ? (makers.isEmpty ? 61 : 24) : (makers.isEmpty ? 132 : 38);
+
+  @override
+  Widget build(BuildContext context) {
+    final items = const [Km1CompareItem(name: 'Aero 14', sub: '148,000\u00A0円'), Km1CompareItem(name: 'Light 13', sub: '129,800\u00A0円'), Km1CompareItem(name: 'Pro 15', sub: '198,000\u00A0円')];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      Km1FilterBar(
+        count: count,
+        onOpenAll: () {},
+        filters: [
+          Km1FilterButtonData(label: '価格', valueText: '〜15\u00A0万円', active: price, onPressed: () => setState(() => price = !price)),
+          Km1FilterButtonData(label: 'メーカー', valueText: '${makers.length}\u00A0社', active: makers.isNotEmpty, onPressed: () {}),
+          const Km1FilterButtonData(label: '重さ'),
+        ],
+        applied: [
+          if (price) Km1AppliedFilter('〜15\u00A0万円', () => setState(() => price = false)),
+          for (final m in makers) Km1AppliedFilter(m, () => setState(() => makers.remove(m))),
+        ],
+        onClearAll: () => setState(() {
+          price = false;
+          makers.clear();
+        }),
+      ),
+      const SizedBox(height: Km1Space.lg),
+      SizedBox(
+        height: 360,
+        child: Km1FilterPanel(
+          resultCount: count,
+          onApply: () {},
+          onReset: () => setState(makers.clear),
+          groups: [
+            Km1FilterGroup(title: 'メーカー', options: [
+              for (final (m, n) in [('A 社', 24), ('B 社', 18), ('D 社', 0)])
+                Km1FilterOption(label: m, count: n, selected: makers.contains(m), onChanged: (v) => setState(() => v ? makers.add(m) : makers.remove(m))),
+            ]),
+          ],
+        ),
+      ),
+      const SizedBox(height: Km1Space.lg),
+      Km1CompareTray(items: tray, onRemove: (i) => setState(() => tray.removeAt(i)), onCompare: () {}, onClear: () => setState(tray.clear)),
+      const SizedBox(height: Km1Space.lg),
+      Km1CompareTable(items: items, onRemove: (_) {}, sections: const [
+        Km1CompareSection(title: '持ち運び', rows: [
+          Km1CompareRow(label: '重さ', unit: 'g', values: [1150, 980, 1690], best: Km1Best.min, bestLabel: '最も軽い', bars: true),
+          Km1CompareRow(label: '画面', values: ['14 型', '13.3 型', '15.6 型']),
+        ]),
+        Km1CompareSection(title: '性能', rows: [
+          Km1CompareRow(label: 'メモリ', unit: 'GB', values: [16, 16, 32], best: Km1Best.max),
+          Km1CompareRow(label: 'OS', values: ['Windows 11', 'Windows 11', 'Windows 11']),
+        ]),
       ]),
     ]);
   }

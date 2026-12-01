@@ -451,6 +451,13 @@ abstract final class Km1Text {
     height: 52.0/40.0,
     fontWeight: FontWeight.w600,
   );
+  static const TextStyle readout = TextStyle(
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFamilyFallback,
+    fontSize: 56.0,
+    height: 64.0/56.0,
+    fontWeight: FontWeight.w300,
+  );
   static const TextStyle title = TextStyle(
     fontFamily: fontFamily,
     fontFamilyFallback: fontFamilyFallback,
@@ -551,6 +558,12 @@ abstract final class Km1Motion {
   /// ダイアログ・ポップオーバー・画面が現れるとき。
   static const Duration normal = Duration(milliseconds: 200);
 
+  /// 数が回って止まる・目盛りの棒が伸びるとき（D52）。変わった数にだけ使う。
+  static const Duration slow = Duration(milliseconds: 400);
+
+  /// 新しく来た行の淡い塗りが消えるまで（D52）。1 回だけ。
+  static const Duration highlight = Duration(milliseconds: 2400);
+
   /// その場での変化（色・切り替え）。
   static const Curve easyEase = Cubic(0.33, 0, 0.67, 1);
 
@@ -559,6 +572,9 @@ abstract final class Km1Motion {
 
   /// 消えるとき。
   static const Curve accelerate = Cubic(1, 0, 1, 1);
+
+  /// 数が回って止まる・棒が伸びて止まる（D52）。速く動き出し、ゆっくり止まる。
+  static const Curve settle = Cubic(0.2, 0.8, 0.2, 1);
 
   /// 出入りで動かしてよい距離の上限 / Max travel for enter and exit
   static const double maxShift = 8;

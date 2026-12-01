@@ -1,0 +1,22 @@
+<!-- @dsCard group="Data" height=640 -->
+<div id="r" style="padding:16px;max-width:760px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+function Demo(){
+  var all=[{id:1,name:'Aero 14',sub:'148,000 円'},{id:2,name:'Light 13',sub:'129,800 円'},{id:3,name:'Pro 15',sub:'198,000 円'}];
+  var s=React.useState(all),items=s[0],idx=items.map(function(it){return all.indexOf(it);});
+  function pick(a){return idx.map(function(i){return a[i];});}
+  return h(F.CompareTable,{caption:'ノートパソコンの比較',items:items,onRemove:function(id){s[1](items.filter(function(x){return x.id!==id;}));},
+    sections:[
+      {title:'持ち運び',rows:[
+        {label:'重さ',unit:'g',values:pick([1150,980,1690]),best:'min',bestLabel:'最も軽い',bars:true},
+        {label:'電池',unit:'時間',values:pick([14,18,11]),best:'max',bestLabel:'最も長い',bars:true},
+        {label:'画面',values:pick(['14 型','13.3 型','15.6 型'])}]},
+      {title:'性能',rows:[
+        {label:'メモリ',unit:'GB',values:pick([16,16,32]),best:'max'},
+        {label:'保存',unit:'GB',values:pick([512,512,1024]),best:'max'},
+        {label:'OS',values:pick(['Windows 11','Windows 11','Windows 11'])}]},
+      {title:'値段',rows:[{label:'価格',unit:'円',values:pick([148000,129800,198000]),best:'min',bestLabel:'最も安い'}]}]});
+}
+ReactDOM.createRoot(document.getElementById('r')).render(h(Demo));
+</script>

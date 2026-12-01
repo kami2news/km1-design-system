@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"KM1","components":[{"name":"Button"},{"name":"Input"},{"name":"Checkbox"},{"name":"Link"},{"name":"Alert"},{"name":"Card"},{"name":"Badge"},{"name":"Select"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"Tabs"},{"name":"Dialog"},{"name":"Textarea"},{"name":"Chip"},{"name":"Progress"},{"name":"Spinner"},{"name":"Toast"},{"name":"Menu"},{"name":"Table"},{"name":"Nav"},{"name":"Calendar"},{"name":"Timetable"},{"name":"Tooltip"},{"name":"Pagination"},{"name":"EmptyState"},{"name":"SearchBox"},{"name":"Combobox"},{"name":"Slider"},{"name":"SpinButton"},{"name":"Accordion"},{"name":"Drawer"},{"name":"Breadcrumb"},{"name":"Skeleton"},{"name":"FileUpload"},{"name":"Avatar"},{"name":"TimeGrid"},{"name":"Toolbar"},{"name":"Popover"},{"name":"TagPicker"},{"name":"SortableList"},{"name":"FormGroup"},{"name":"FormGrid"},{"name":"ConditionalField"},{"name":"ErrorSummary"},{"name":"ContextualActionBar"},{"name":"List"},{"name":"ExpansionEditor"},{"name":"StepFlow"},{"name":"BottomSheet"},{"name":"ImageGrid"},{"name":"Segmented"},{"name":"PeriodPager"},{"name":"Meter"},{"name":"Timeline"},{"name":"ScrollStrip"},{"name":"Conversation"},{"name":"Message"},{"name":"DayDivider"}]} */
+/* @ds-bundle: {"format":4,"namespace":"KM1","components":[{"name":"Button"},{"name":"Input"},{"name":"Checkbox"},{"name":"Link"},{"name":"Alert"},{"name":"Card"},{"name":"Badge"},{"name":"Select"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"Tabs"},{"name":"Dialog"},{"name":"Textarea"},{"name":"Chip"},{"name":"Progress"},{"name":"Spinner"},{"name":"Toast"},{"name":"Menu"},{"name":"Table"},{"name":"Nav"},{"name":"Calendar"},{"name":"Timetable"},{"name":"Tooltip"},{"name":"Pagination"},{"name":"EmptyState"},{"name":"SearchBox"},{"name":"Combobox"},{"name":"Slider"},{"name":"SpinButton"},{"name":"Accordion"},{"name":"Drawer"},{"name":"Breadcrumb"},{"name":"Skeleton"},{"name":"FileUpload"},{"name":"Avatar"},{"name":"TimeGrid"},{"name":"Toolbar"},{"name":"Popover"},{"name":"TagPicker"},{"name":"SortableList"},{"name":"FormGroup"},{"name":"FormGrid"},{"name":"ConditionalField"},{"name":"ErrorSummary"},{"name":"ContextualActionBar"},{"name":"List"},{"name":"ExpansionEditor"},{"name":"StepFlow"},{"name":"BottomSheet"},{"name":"ImageGrid"},{"name":"Segmented"},{"name":"PeriodPager"},{"name":"Meter"},{"name":"Timeline"},{"name":"ScrollStrip"},{"name":"Conversation"},{"name":"Message"},{"name":"DayDivider"},{"name":"Readout"},{"name":"RollingNumber"},{"name":"FilterBar"},{"name":"FilterPanel"},{"name":"CompareTray"},{"name":"CompareTable"}]} */
 (function(){
 var h=window.React.createElement;
 var uid=0;
@@ -848,13 +848,13 @@ function ListItem(p){
   // 選ぶモード（selectable）では行全体が 1 つのチェックボックスのラベルになり、押すと選ぶ。開く操作は出さない。
   // 「開く」と「まとめて選ぶ」を同じ行に同時に出すと、押して何が起きるか分からないため（D31）
   // In selection mode the whole row labels one checkbox; tapping selects, never opens (D31)
-  if(selOn) return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',catCls,p.className),style:catSt},
+  if(selOn) return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',p.isNew&&'km1-new',catCls,p.className),style:catSt},
     h('label',{className:'km1-li__primary km1-li__primary--select'},
       h('span',{className:'km1-li__check'},h('input',{type:'checkbox',className:'km1-check__box',checked:isSel,onChange:toggle})),body));
   var prim=p.href?h('a',{className:'km1-li__primary',href:p.href,onClick:act,'aria-current':p.current?'page':undefined,'aria-disabled':p.disabled?'true':undefined},body)
     :p.onClick?h('button',{type:'button',className:'km1-li__primary',onClick:act,'aria-current':p.current?'true':undefined,'aria-disabled':p.disabled?'true':undefined},body)
     :h('div',{className:'km1-li__primary km1-li__primary--static'},body);
-  return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',catCls,p.className),style:catSt},
+  return h('li',{className:cx('km1-li',isSel&&'km1-li--selected',p.isNew&&'km1-new',catCls,p.className),style:catSt},
     prim,
     p.trailing?h('div',{className:'km1-li__trail'},p.trailing):null);
 }
@@ -1010,10 +1010,48 @@ function Meter(p){
   var left=(clamp(lo)-min)/span*100,width=(clamp(hi)-clamp(lo))/span*100;
   var tone=over?'danger':(p.tone||'context');
   var vt=p.valueText||(range?(lo+'〜'+hi):String(p.value));
-  return h('div',{className:cx('km1-meter',p.compact&&'km1-meter--compact',p.className)},
+  /* 目盛り（D52）: 10% ごとに短い線、0・50・100% に長い線。compact では付けない
+     Scale ticks (D52): minor every 10%, major at 0, 50 and 100%; none when compact */
+  var ticks=p.compact||p.ticks===false?null:h('span',{className:'km1-meter__ticks','aria-hidden':'true'});
+  var scale=p.scaleLabels?h('span',{className:'km1-meter__scale','aria-hidden':'true'},p.scaleLabels.map(function(t,i){return h('span',{key:i},t);})):null;
+  return h('div',{className:cx('km1-meter',p.compact&&'km1-meter--compact',over&&'km1-meter--over',p.className)},
     p.compact?null:h('div',{className:'km1-meter__row'},h('span',{className:'km1-meter__label'},p.label),h('span',{className:'km1-meter__value'},vt)),
     h('div',{className:'km1-meter__track',role:'meter','aria-label':p.label,'aria-valuemin':min,'aria-valuemax':max,'aria-valuenow':range?hi:p.value,'aria-valuetext':vt},
-      h('span',{className:'km1-meter__bar km1-meter__bar--'+tone,style:{left:left+'%',width:width+'%'}})));
+      h('span',{className:'km1-meter__bar km1-meter__bar--'+tone,style:{left:left+'%',width:width+'%'}}),
+      over?h('span',{className:'km1-meter__limit','aria-hidden':'true'}):null),
+    ticks,scale);
+}
+/* RollingNumber: 変わった数だけ、桁ごとに回って止まる（D52）。最初に出たときは回らない。
+   動きを減らす設定では回らない。読み上げは変わったあとの値だけ。
+   RollingNumber: only a changed number rolls, digit by digit; never on first render or with reduced motion */
+function RollingNumber(p){
+  var text=String(p.children!=null?p.children:p.value);
+  var chars=text.split('');
+  return h('span',{className:cx('km1-roll',p.className)},
+    h('span',{className:'km1-sr'},text),
+    h('span',{className:'km1-roll__digits','aria-hidden':'true'},chars.map(function(c,i){
+      var key=chars.length-i;   /* 右からの位置で桁をそろえる / key by place value from the right */
+      if(!/[0-9]/.test(c))return h('span',{key:'c'+key,className:'km1-roll__char'},c);
+      return h('span',{key:'d'+key,className:'km1-roll__col'},
+        h('span',{className:'km1-roll__strip',style:{transform:'translateY('+(-Number(c)*10)+'%)'}},'0123456789'.split('').map(function(d){return h('span',{key:d},d);})));
+    })));
+}
+/* Readout: 計器の読み。量を、上限・目標に対する目盛りの上の位置で見せる（D52）。
+   主役の帯と同じく 1 画面に 1 つ。見たら動く数（出発時刻・請求額）は帯、量を読むものはこれ。
+   Readout: an instrument reading — an amount shown on a scale against its limit; one per screen */
+function Readout(p){
+  if(p.max==null&&typeof console!=='undefined')console.warn('KM1 Readout: 上限・目標（max）のない量には合わない。大きな数だけなら .km1-fig を使う / Readout needs a max; use .km1-fig for a plain figure');
+  var max=p.max,over=max!=null&&p.value>max,pct=max?Math.min(100,Math.max(0,p.value/max*100)):null;
+  var fmt=p.format||function(n){return Number(n).toLocaleString('ja-JP');};
+  return h('section',{className:cx('km1-readout',over&&'km1-readout--over',p.className),'aria-label':p.label},
+    h('div',{className:'km1-readout__head'},h('span',null,p.label),p.limitText?h('span',{className:'km1-num'},p.limitText):null),
+    h('p',{className:'km1-readout__value'},h(RollingNumber,{value:fmt(p.value)}),p.unit?h('span',{className:'km1-readout__unit'},p.unit):null),
+    pct==null?null:h('div',{className:'km1-readout__scale'},
+      h(Meter,{label:p.label,value:p.value,max:max,valueText:p.valueText||(fmt(p.value)+(p.unit?'\u00A0'+p.unit:'')+' / '+fmt(max)+(p.unit?'\u00A0'+p.unit:'')),
+        compact:false,tone:'brand',scaleLabels:p.scaleLabels||['0','50%','100%'],className:'km1-readout__meter'})),
+    p.items&&p.items.length?h('dl',{className:'km1-readout__foot'},p.items.map(function(it,i){
+      return h('div',{key:i,className:cx('km1-readout__cell',it.tone==='danger'&&'km1-readout__cell--danger')},h('dt',null,it.label),h('dd',{className:'km1-num'},it.value));
+    })):null);
 }
 /* Timeline: 縦に並ぶ経路・経過（乗換の駅と路線、配送の状況、履歴）。点は止まる所、線は進む区間
    Timeline: a vertical route or history; dots are stops, rails are legs */
@@ -1053,5 +1091,115 @@ function DayDivider(p){return h('p',{className:'km1-conv__day',role:'separator'}
    formatYen: grouped digits, signs + and − (U+2212), and a no-break space before 円 */
 function formatYen(n,opt){opt=opt||{};var s=Math.abs(Math.round(n)).toLocaleString('ja-JP');
   var sign=opt.sign?(n>0?'+':(n<0?'−':'')):(n<0?'−':'');return sign+s+(opt.unit===false?'':' 円');}
-window.KM1={Segmented:Segmented,PeriodPager:PeriodPager,Meter:Meter,Timeline:Timeline,ScrollStrip:ScrollStrip,Conversation:Conversation,Message:Message,DayDivider:DayDivider,formatYen:formatYen,Icon:Icon,setIconStyle:setIconStyle,ICONS:KI_JA,CategoryMark:CategoryMark,CategoryLegend:CategoryLegend,categoryStyle:categoryStyle,PATTERNS:PATTERNS,useSelection:useSelection,ContextualActionBar:ContextualActionBar,List:List,ListItem:ListItem,ListSection:ListSection,ListSectionHeader:ListSectionHeader,ExpansionEditor:ExpansionEditor,StepFlow:StepFlow,BottomSheet:BottomSheet,ImageGrid:ImageGrid,FormGroup:FormGroup,FormGrid:FormGrid,FormItem:FormItem,FormActions:FormActions,ConditionalField:ConditionalField,ErrorSummary:ErrorSummary,useForm:useForm,Toolbar:Toolbar,Popover:Popover,TagPicker:TagPicker,SortableList:SortableList,TimeGrid:TimeGrid,SearchBox:SearchBox,Combobox:Combobox,Slider:Slider,SpinButton:SpinButton,Accordion:Accordion,Drawer:Drawer,Breadcrumb:Breadcrumb,Skeleton:Skeleton,FileUpload:FileUpload,Avatar:Avatar,formatRemaining:fmtRemaining,formatElapsed:fmtElapsed,EmptyState:EmptyState,Calendar:Calendar,Timetable:Timetable,Tooltip:Tooltip,Pagination:Pagination,Textarea:Textarea,Chip:Chip,Progress:Progress,Spinner:Spinner,Toast:Toast,Menu:Menu,Table:Table,Nav:Nav,Select:Select,RadioGroup:RadioGroup,Switch:Switch,Tabs:Tabs,Dialog:Dialog,Button:Button,Input:Input,Checkbox:Checkbox,Link:Link,Alert:Alert,Card:Card,Badge:Badge};
+/* ===== D53: 絞り込みと比較 / filtering and comparison ===== */
+/* FilterBar: 検索・条件ボタン・件数・かけている条件・並べ替えを 1 か所にまとめる。条件が効いているボタンは紺の塗り。
+   FilterBar: search, condition buttons, result count, applied conditions and sort in one place */
+function FilterBar(p){
+  var applied=p.applied||[],filters=p.filters||[],nActive=filters.filter(function(f){return f.active;}).length;
+  return h('div',{className:cx('km1-fbar',p.className)},
+    p.search?h(SearchBox,Object.assign({label:p.search.label||'検索',hideLabel:true,className:'km1-fbar__search'},p.search)):null,
+    h('div',{className:'km1-fbar__row',role:'group','aria-label':p.label||'絞り込みの条件'},
+      p.onOpenAll?h('button',{type:'button',className:cx('km1-fbtn km1-fbtn--all',nActive&&'km1-fbtn--on'),onClick:p.onOpenAll,'aria-haspopup':'dialog'},
+        icon16('filter'),'条件',nActive?h('span',{className:'km1-fbtn__n km1-num'},nActive,h('span',{className:'km1-sr'},'\u00A0件かけています')):null):null,
+      filters.map(function(f){
+        return h('button',{key:f.key,type:'button',className:cx('km1-fbtn',f.active&&'km1-fbtn--on'),onClick:f.onClick,'aria-haspopup':f.haspopup||'dialog'},
+          h('span',{className:'km1-fbtn__label'},f.label,f.active&&f.valueText?h('span',{className:'km1-fbtn__value'},'：'+f.valueText):null),icon16('chevron-down','km1-fbtn__chev'));
+      })),
+    h('div',{className:'km1-fbar__result'},
+      h('p',{className:'km1-fbar__count','aria-live':'polite'},h('span',{className:'km1-num'},p.count==null?'—':Number(p.count).toLocaleString('ja-JP')),h('span',{className:'km1-fbar__unit'},p.unit||'件')),
+      applied.length?h('ul',{className:'km1-fbar__applied','aria-label':'かけている条件'},applied.map(function(a){
+        return h('li',{key:a.key},h('button',{type:'button',className:'km1-fbar__tag',onClick:a.onRemove,'aria-label':a.label+' を外す'},a.label,icon16('dismiss')));
+      }),p.onClearAll?h('li',null,h('button',{type:'button',className:'km1-fbar__clear',onClick:p.onClearAll},'すべて外す')):null):null,
+      p.sort?h('label',{className:'km1-fbar__sort'},h('span',null,p.sort.label||'並べ替え'),
+        h('select',{className:'km1-select km1-fbar__select',value:p.sort.value,onChange:p.sort.onChange},(p.sort.options||[]).map(function(o){return h('option',{key:o.value,value:o.value},o.label);}))):null));
+}
+/* FilterPanel: 条件の一覧。選択肢ごとに件数、0 件の選択肢は押せない。下に「n 件を表示」。スマホは BottomSheet、PC は横の欄に入れる。
+   FilterPanel: grouped conditions with counts per option; a footer button shows the resulting count */
+function FilterPanel(p){
+  var groups=p.groups||[],val=p.value||{},n=p.resultCount;
+  function set(k,v){if(p.onChange)p.onChange(k,v);}
+  return h('div',{className:cx('km1-fpanel',p.className)},
+    h('div',{className:'km1-fpanel__body'},groups.map(function(g){
+      var cur=val[g.key];
+      var body;
+      if(g.type==='range'){
+        var r=cur||[null,null];
+        body=h('div',{className:'km1-fpanel__range'},
+          h(Input,{label:'下限',value:r[0]==null?'':r[0],inputMode:'numeric',onChange:function(e){set(g.key,[e.target.value===''?null:Number(e.target.value),r[1]]);}}),
+          h('span',{className:'km1-fpanel__tilde','aria-hidden':'true'},'〜'),
+          h(Input,{label:'上限',value:r[1]==null?'':r[1],inputMode:'numeric',onChange:function(e){set(g.key,[r[0],e.target.value===''?null:Number(e.target.value)]);}}),
+          g.unit?h('span',{className:'km1-fpanel__unit'},g.unit):null);
+      }else{
+        var multi=g.type!=='radio',arr=multi?(cur||[]):cur;
+        body=h('ul',{className:'km1-fpanel__opts'},(g.options||[]).map(function(o){
+          var on=multi?arr.indexOf(o.value)>=0:arr===o.value,none=o.count===0&&!on,oid=(p.id||'fp')+'-'+g.key+'-'+o.value;
+          return h('li',{key:o.value,className:cx('km1-fpanel__opt',none&&'km1-fpanel__opt--none')},
+            h('input',{id:oid,type:multi?'checkbox':'radio',name:(p.id||'fp')+'-'+g.key,className:multi?'km1-check__box':'km1-radio__dot',checked:on,disabled:none,
+              onChange:function(){set(g.key,multi?(on?arr.filter(function(x){return x!==o.value;}):arr.concat([o.value])):o.value);}}),
+            h('label',{htmlFor:oid},o.label),
+            o.count!=null?h('span',{className:'km1-fpanel__n km1-num'},o.count,h('span',{className:'km1-sr'},'\u00A0件')):null);
+        }));
+      }
+      return h('fieldset',{key:g.key,className:'km1-fpanel__group'},h('legend',{className:'km1-fpanel__title'},g.title),g.hint?h('p',{className:'km1-hint'},g.hint):null,body);
+    })),
+    h('div',{className:'km1-fpanel__foot'},
+      p.onReset?h(Button,{appearance:'subtle',onClick:p.onReset},'すべて外す'):h('span'),
+      h(Button,{appearance:'primary',onClick:p.onApply,disabled:n===0},n===0?'当てはまるものがない':(n==null?'表示する':Number(n).toLocaleString('ja-JP')+' 件を表示'))));
+}
+/* CompareTray: 比べる物を集める帯。2〜4 個。画面の下に置く / CompareTray: collects 2–4 items to compare */
+function CompareTray(p){
+  var items=p.items||[],max=p.max||4,need=Math.max(0,2-items.length);
+  return h('section',{className:cx('km1-ctray',p.className),'aria-label':'比べる物'},
+    h('p',{className:'km1-ctray__head'},'比べる',h('span',{className:'km1-num'},' '+items.length+' / '+max)),
+    h('ul',{className:'km1-ctray__items'},items.map(function(it){
+      return h('li',{key:it.id,className:'km1-ctray__item'},h('span',{className:'km1-ctray__name'},it.name),
+        h('button',{type:'button',className:'km1-ctray__remove','aria-label':it.name+' を外す',onClick:function(){if(p.onRemove)p.onRemove(it.id);}},icon16('dismiss')));
+    })),
+    h('div',{className:'km1-ctray__act'},
+      need?h('span',{className:'km1-ctray__need'},'あと\u00A0'+need+'\u00A0個選ぶ'):null,
+      p.onClear?h(Button,{appearance:'subtle',onClick:p.onClear},'空にする'):null,
+      h(Button,{appearance:'primary',onClick:p.onCompare,disabled:items.length<2},'比べる')));
+}
+/* CompareTable: 2〜4 個を横に並べて比べる表。いちばん良い値に印、同じ値の行は薄く、「違いだけ」で隠せる。数の行は目盛りの棒も出せる（D52）。
+   CompareTable: side-by-side table for 2–4 items; marks the best value, fades identical rows, optional bars for numeric rows */
+function cmpNum(v){return typeof v==='number'?v:(v&&typeof v.value==='number'?v.value:null);}
+function cmpText(v,unit){if(v==null||v==='')return '—';if(typeof v==='object'&&v.text!=null)return v.text;var n=cmpNum(v);return n!=null?n.toLocaleString('ja-JP')+(unit?' '+unit:''):String(v);}
+function CompareTable(p){
+  var items=p.items||[],st=React.useState(!!p.defaultDiffOnly),diff=st[0];
+  var BEST={min:'最小',max:'最大'};
+  return h('div',{className:cx('km1-cmp',p.className)},
+    h('div',{className:'km1-cmp__tools'},h(Switch,{checked:diff,onChange:function(e){st[1](e.target.checked);}},'違いだけ表示')),
+    h('div',{className:'km1-cmp__scroll',tabIndex:0,role:'region','aria-label':(p.caption||'比較')+'（横に動かせる）'},
+      h('table',{className:'km1-cmp__table',style:{'--km1-cmp-n':items.length}},
+        h('caption',{className:'km1-sr'},p.caption||'比較'),
+        h('thead',null,h('tr',null,h('td',{className:'km1-cmp__corner'}),items.map(function(it){
+          return h('th',{key:it.id,scope:'col',className:'km1-cmp__item'},
+            h('span',{className:'km1-cmp__name'},it.name),it.sub?h('span',{className:'km1-cmp__sub'},it.sub):null,
+            p.onRemove?h('button',{type:'button',className:'km1-cmp__remove','aria-label':it.name+' を比較から外す',onClick:function(){p.onRemove(it.id);}},icon16('dismiss')):null);
+        }))),
+        (p.sections||[]).map(function(sec,si){
+          var rows=sec.rows.map(function(r){
+            var vals=r.values||[],texts=vals.map(function(v){return cmpText(v,r.unit);}),same=texts.every(function(t){return t===texts[0];});
+            return {r:r,vals:vals,texts:texts,same:same};
+          }).filter(function(x){return !(diff&&x.same);});
+          if(!rows.length)return null;
+          return h('tbody',{key:si},
+            sec.title?h('tr',{className:'km1-cmp__sec'},h('th',{scope:'colgroup',colSpan:items.length+1},sec.title)):null,
+            rows.map(function(x,ri){
+              var nums=x.vals.map(cmpNum),known=nums.filter(function(n){return n!=null;});
+              var bestV=x.r.best&&!x.same&&known.length>1?(x.r.best==='min'?Math.min.apply(null,known):Math.max.apply(null,known)):null;
+              var top=known.length?Math.max.apply(null,known):0;
+              return h('tr',{key:ri,className:cx('km1-cmp__row',x.same&&'km1-cmp__row--same')},
+                h('th',{scope:'row',className:'km1-cmp__label'},x.r.label),
+                x.vals.map(function(v,i){
+                  var n=nums[i],isBest=bestV!=null&&n===bestV;
+                  return h('td',{key:i,className:cx('km1-cmp__cell',isBest&&'km1-cmp__cell--best',n!=null&&'km1-num')},
+                    h('span',{className:'km1-cmp__val'},x.texts[i]),
+                    x.r.bars&&n!=null&&top>0?h('span',{className:'km1-cmp__bar','aria-hidden':'true'},h('span',{style:{width:(n/top*100)+'%'}})):null,
+                    isBest?h('span',{className:'km1-cmp__mark'},x.r.bestLabel||BEST[x.r.best]):null);
+                }));
+            }));
+        }))));
+}
+window.KM1={FilterBar:FilterBar,FilterPanel:FilterPanel,CompareTray:CompareTray,CompareTable:CompareTable,RollingNumber:RollingNumber,Readout:Readout,Segmented:Segmented,PeriodPager:PeriodPager,Meter:Meter,Timeline:Timeline,ScrollStrip:ScrollStrip,Conversation:Conversation,Message:Message,DayDivider:DayDivider,formatYen:formatYen,Icon:Icon,setIconStyle:setIconStyle,ICONS:KI_JA,CategoryMark:CategoryMark,CategoryLegend:CategoryLegend,categoryStyle:categoryStyle,PATTERNS:PATTERNS,useSelection:useSelection,ContextualActionBar:ContextualActionBar,List:List,ListItem:ListItem,ListSection:ListSection,ListSectionHeader:ListSectionHeader,ExpansionEditor:ExpansionEditor,StepFlow:StepFlow,BottomSheet:BottomSheet,ImageGrid:ImageGrid,FormGroup:FormGroup,FormGrid:FormGrid,FormItem:FormItem,FormActions:FormActions,ConditionalField:ConditionalField,ErrorSummary:ErrorSummary,useForm:useForm,Toolbar:Toolbar,Popover:Popover,TagPicker:TagPicker,SortableList:SortableList,TimeGrid:TimeGrid,SearchBox:SearchBox,Combobox:Combobox,Slider:Slider,SpinButton:SpinButton,Accordion:Accordion,Drawer:Drawer,Breadcrumb:Breadcrumb,Skeleton:Skeleton,FileUpload:FileUpload,Avatar:Avatar,formatRemaining:fmtRemaining,formatElapsed:fmtElapsed,EmptyState:EmptyState,Calendar:Calendar,Timetable:Timetable,Tooltip:Tooltip,Pagination:Pagination,Textarea:Textarea,Chip:Chip,Progress:Progress,Spinner:Spinner,Toast:Toast,Menu:Menu,Table:Table,Nav:Nav,Select:Select,RadioGroup:RadioGroup,Switch:Switch,Tabs:Tabs,Dialog:Dialog,Button:Button,Input:Input,Checkbox:Checkbox,Link:Link,Alert:Alert,Card:Card,Badge:Badge};
 })();

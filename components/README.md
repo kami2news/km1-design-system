@@ -1,20 +1,20 @@
 # KM1 部品カタログ / Component catalog
 
-見本 74 件を 15 のグループに分けて載せる。各部品の説明は部品フォルダの `README.md`、動く見本は `preview.html`。画像は `gen/shoot_previews.js` で撮ったもの（左がライト、右がダーク）。PDF 版は `dist/KM1_部品カタログ.pdf`。
+見本 79 件を 15 のグループに分けて載せる。各部品の説明は部品フォルダの `README.md`、動く見本は `preview.html`。画像は `gen/shoot_previews.js` で撮ったもの（左がライト、右がダーク）。PDF 版は `dist/KM1_部品カタログ.pdf`。
 ## 目次 / Contents
 
 - **表紙 / Cover**: [Cover](#cover)
 - **操作 / Actions**: [Button](#button)・[Chip](#chip)・[Menu](#menu)・[Toolbar](#toolbar)
 - **入力 / Forms**: [Checkbox](#checkbox)・[Combobox](#combobox)・[ConditionalField](#conditionalfield)・[ErrorSummary](#errorsummary)・[FileUpload](#fileupload)・[FormGrid](#formgrid)・[FormGroup](#formgroup)・[Input](#input)・[RadioGroup](#radiogroup)・[SearchBox](#searchbox)・[Select](#select)・[Slider](#slider)・[SpinButton](#spinbutton)・[Switch](#switch)・[TagPicker](#tagpicker)・[Textarea](#textarea)
-- **一覧と選択 / Lists and selection**: [BottomSheet](#bottomsheet)・[ContextualActionBar](#contextualactionbar)・[ExpansionEditor](#expansioneditor)・[ImageGrid](#imagegrid)・[List](#list)・[StepFlow](#stepflow)
-- **データ / Data**: [Avatar](#avatar)・[CategoryPattern](#categorypattern)・[Conversation](#conversation)・[ScrollStrip](#scrollstrip)・[SortableList](#sortablelist)・[Table](#table)・[Timeline](#timeline)
+- **一覧と選択 / Lists and selection**: [BottomSheet](#bottomsheet)・[CompareTray](#comparetray)・[ContextualActionBar](#contextualactionbar)・[ExpansionEditor](#expansioneditor)・[FilterBar](#filterbar)・[FilterPanel](#filterpanel)・[ImageGrid](#imagegrid)・[List](#list)・[StepFlow](#stepflow)
+- **データ / Data**: [Avatar](#avatar)・[CategoryPattern](#categorypattern)・[CompareTable](#comparetable)・[Conversation](#conversation)・[ScrollStrip](#scrollstrip)・[SortableList](#sortablelist)・[Table](#table)・[Timeline](#timeline)
 - **日付と時間 / Date and time**: [Calendar](#calendar)・[PeriodPager](#periodpager)・[TimeGrid](#timegrid)・[Timetable](#timetable)
 - **ナビゲーション / Navigation**: [Breadcrumb](#breadcrumb)・[Link](#link)・[Nav](#nav)・[Pagination](#pagination)・[Segmented](#segmented)・[Tabs](#tabs)
 - **入れ物 / Containers**: [Accordion](#accordion)
 - **面 / Surfaces**: [Card](#card)
 - **重ねて出すもの / Overlays**: [Dialog](#dialog)・[Drawer](#drawer)・[Popover](#popover)・[Tooltip](#tooltip)
 - **知らせ / Feedback**: [EmptyState](#emptystate)・[Progress](#progress)・[Skeleton](#skeleton)・[Spinner](#spinner)・[Toast](#toast)
-- **状態 / Status**: [Alert](#alert)・[Badge](#badge)・[Meter](#meter)
+- **状態 / Status**: [Alert](#alert)・[Badge](#badge)・[Meter](#meter)・[Readout](#readout)
 - **アイコン / Icons**: [AppIcon](#appicon)・[Icon](#icon)
 - **画面の例 / Screen patterns**: [ScreenAddEvent](#screenaddevent)・[ScreenListEdit](#screenlistedit)・[ScreenOffline](#screenoffline)・[ScreenToday](#screentoday)
 - **記録と早見図 / Records and guides**: [CompareBottomSheet](#comparebottomsheet)・[CompareExpansion](#compareexpansion)・[CompareFAB](#comparefab)・[CompareGrid](#comparegrid)・[CompareList](#comparelist)・[CompareSelection](#compareselection)・[CompareStepper](#comparestepper)・[Density](#density)・[IconTrial](#icontrial)・[SelectionGuide](#selectionguide)
@@ -162,6 +162,12 @@
 
 <table><tr><td valign="top"><img src="BottomSheet/preview.png" alt="BottomSheet の見本（ライト）/ BottomSheet preview, light" width="420"></td><td valign="top"><img src="BottomSheet/preview-dark.png" alt="BottomSheet の見本（ダーク）/ BottomSheet preview, dark" width="420"></td></tr></table>
 
+### CompareTray
+
+比べる物を集める帯。一覧で「比べる」を押した物が、画面の下のこの帯にたまる。 → [CompareTray/](CompareTray/)
+
+<table><tr><td valign="top"><img src="CompareTray/preview.png" alt="CompareTray の見本（ライト）/ CompareTray preview, light" width="420"></td><td valign="top"><img src="CompareTray/preview-dark.png" alt="CompareTray の見本（ダーク）/ CompareTray preview, dark" width="420"></td></tr></table>
+
 ### ContextualActionBar
 
 選んだ対象にだけ効く操作をまとめたバー。選んでいる間だけ件数と操作が出る。`List`・`ImageGrid`・`Table` で共通（`Table` の一括操作もこの部品で描く）。選択の状態は `useSelection` で持てる。 → [ContextualActionBar/](ContextualActionBar/)
@@ -173,6 +179,18 @@
 一覧の中の 1 項目を、その場で開いて直す。閉じているときは項目名と今の値、開くと入力欄と「キャンセル」「保存」。M1 の Expansion panels の「軽い編集」を取り込んだもの。閲覧だけの開閉は `Accordion`。 → [ExpansionEditor/](ExpansionEditor/)
 
 <table><tr><td valign="top"><img src="ExpansionEditor/preview.png" alt="ExpansionEditor の見本（ライト）/ ExpansionEditor preview, light" width="420"></td><td valign="top"><img src="ExpansionEditor/preview-dark.png" alt="ExpansionEditor の見本（ダーク）/ ExpansionEditor preview, dark" width="420"></td></tr></table>
+
+### FilterBar
+
+一覧を絞り込む帯。検索・条件のボタン・件数・かけている条件・並べ替えを 1 か所にまとめる。 → [FilterBar/](FilterBar/)
+
+<table><tr><td valign="top"><img src="FilterBar/preview.png" alt="FilterBar の見本（ライト）/ FilterBar preview, light" width="420"></td><td valign="top"><img src="FilterBar/preview-dark.png" alt="FilterBar の見本（ダーク）/ FilterBar preview, dark" width="420"></td></tr></table>
+
+### FilterPanel
+
+すべての条件を並べる欄。スマホでは `BottomSheet`、PC では一覧の左の欄に入れる。 → [FilterPanel/](FilterPanel/)
+
+<table><tr><td valign="top"><img src="FilterPanel/preview.png" alt="FilterPanel の見本（ライト）/ FilterPanel preview, light" width="420"></td><td valign="top"><img src="FilterPanel/preview-dark.png" alt="FilterPanel の見本（ダーク）/ FilterPanel preview, dark" width="420"></td></tr></table>
 
 ### ImageGrid
 
@@ -206,6 +224,12 @@
 分類を**色 × 模様**で区別するための部品。`cat-*` の 18 色に 8 つの模様（塗り・横線・縦線・斜線・格子・斜め格子・点・市松）を組み合わせ、144 通りにする。色が見分けにくい人や白黒の印刷でも、模様で区別できる（WCAG 1.4.1）。 → [CategoryPattern/](CategoryPattern/)
 
 <table><tr><td valign="top"><img src="CategoryPattern/preview.png" alt="CategoryPattern の見本（ライト）/ CategoryPattern preview, light" width="420"></td><td valign="top"><img src="CategoryPattern/preview-dark.png" alt="CategoryPattern の見本（ダーク）/ CategoryPattern preview, dark" width="420"></td></tr></table>
+
+### CompareTable
+
+2〜4 個を横に並べて比べる表。項目ごとに、いちばん良い値に印を付ける。 → [CompareTable/](CompareTable/)
+
+<table><tr><td valign="top"><img src="CompareTable/preview.png" alt="CompareTable の見本（ライト）/ CompareTable preview, light" width="420"></td><td valign="top"><img src="CompareTable/preview-dark.png" alt="CompareTable の見本（ダーク）/ CompareTable preview, dark" width="420"></td></tr></table>
 
 ### Conversation
 
@@ -401,6 +425,12 @@
 範囲の中の量を示す棒。予算に対する使った額、気温の最低から最高まで。 → [Meter/](Meter/)
 
 <table><tr><td valign="top"><img src="Meter/preview.png" alt="Meter の見本（ライト）/ Meter preview, light" width="420"></td><td valign="top"><img src="Meter/preview-dark.png" alt="Meter の見本（ダーク）/ Meter preview, dark" width="420"></td></tr></table>
+
+### Readout
+
+計器の読み。量を、上限や目標に対する目盛りの上の位置で見せる。今月の支出と予算、今日の歩数と目標、残りの容量など。 → [Readout/](Readout/)
+
+<table><tr><td valign="top"><img src="Readout/preview.png" alt="Readout の見本（ライト）/ Readout preview, light" width="420"></td><td valign="top"><img src="Readout/preview-dark.png" alt="Readout の見本（ダーク）/ Readout preview, dark" width="420"></td></tr></table>
 
 
 ## アイコン / Icons

@@ -16,8 +16,8 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
-| Web | `components/bundle.js`・`bundle.css` | 見本のある部品 58（公開 68） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 41 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 48 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -83,7 +83,10 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Alert` | ◎ | 要確認 | G1。「通信できないとき」「失敗」の型が使う |
 | `Toast` | ◎ | ◯ `SnackBar` | |
 | `Progress` | ◎ | ◎ `Km1Progress` | 工程と時間の見込みを出せる |
-| `Meter` | ◎ | ◎ `Km1Meter` | 範囲の中の量（予算・気温の幅）。超えたら赤（D50） |
+| `Meter` | ◎ | ◎ `Km1Meter` | 範囲の中の量（予算・気温の幅）。目盛りつき、超えたら赤と上限の線（D50・D52） |
+| `Readout`・`RollingNumber`・新しい行（`isNew`） | ◎ | ◎ `Km1Readout`・`Km1RollingNumber`・`Km1NewHighlight` | 計器の読み。量を目盛りの上の位置で見せる。変わった数だけ回る（D52） |
+| `FilterBar`・`FilterPanel` | ◎ | ◎ `Km1FilterBar`・`Km1FilterPanel` | 絞り込み。件数・効いている条件・並べ替えをまとめる。選択肢ごとに件数（D53） |
+| `CompareTray`・`CompareTable` | ◎ | ◎ `Km1CompareTray`・`Km1CompareTable` | 2〜4 個を比べる。良い値は文字で印、違いだけ表示（D53）。Flutter は表全体が横に動く |
 | `Spinner` | ◎ | △ `CircularProgressIndicator` | 文言は自分で付ける |
 | `Skeleton` | ◎ | ◎ `Km1Skeleton` | |
 | `EmptyState` | ◎ | ◎ `Km1EmptyState` | |

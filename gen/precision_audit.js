@@ -188,7 +188,8 @@ function inPage() {
         else if (!e.field && !SIZES.has(e.fs)) add('TYPE', e, `大きさ ${e.fs}px`);
         else if (!e.field && lhN && !PAIRS.has(pair)) add('TYPE', e, `組 ${pair}`);
         else if (e.field && lhN && !PAIRS.has(pair) && !INPUT_OK.has(pair)) add('TYPE', e, `入力欄 ${pair}`);
-        if (!['400', '600'].includes(e.fw)) add('WEIGHT', e, `太さ ${e.fw}`);
+        // 計器の読みの数字だけは 300（トークン readout、D52）/ only the Readout figure may be 300 (token readout, D52)
+        if (!['400', '600'].includes(e.fw) && !(e.fw === '300' && /km1-(readout__value|roll)/.test(e.path))) add('WEIGHT', e, `太さ ${e.fw}`);
         // 短い文字（12 字以下）が折り返すのは入れ物が狭すぎる / short text wrapping means the box is too narrow
         if (e.lines >= 2 && e.text.replace(/\s/g, '').length <= 12) add('SQUEEZE', e, `${e.text.replace(/\s/g, '').length} 字が ${e.lines} 行に折り返す（幅 ${Math.round(e.blockW)}px）`);
         // 見出しは見出しの行の高さ（1.25〜1.4 倍）でよい。読ませる文は 1.5 倍以上（WCAG 1.4.12 は文の段落が対象）/ headings keep heading line height; body text needs 1.5x

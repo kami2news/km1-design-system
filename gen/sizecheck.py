@@ -26,6 +26,10 @@ EXC={
  ('TagPicker','input.km1-tags__input'):'入力欄の内側の入力。欄の高さが定義どおり / inner input; the field itself has the defined height',
  ('Timetable','button.km1-tt__item'):'時間割のマスは 2 行（科目と教室）で 48px（tokens.md 部品の寸法）/ two-line cell, 48px',
  ('Chip','button.km1-chip'):'タッチでは ::after で上下 6px 広げ 44px（tokens.md）/ ::after extends the target to 44px on touch',
+ ('FilterBar','button.km1-fbtn'):'Chip と同じく ::after で 44px（D53）/ same ::after extension as Chip',
+ ('FilterBar','button.km1-fbar__tag'):'Chip と同じく ::after で 44px（D53）/ same ::after extension as Chip',
+ ('CompareTable','button.km1-cmp__remove'):'::after で四方に 6px 広げ 44px（D53）/ ::after extends to 44px',
+ ('CompareTray','button.km1-ctray__remove'):'::after で四方に 6px 広げ 44px（D53）/ ::after extends to 44px',
 }
 LIST2={'52'}  # 2 行の一覧の行 / two-line list row
 def run(mode):

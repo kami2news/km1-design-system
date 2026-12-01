@@ -244,15 +244,19 @@ object Km1Motion {
     const val fasterMs = 100
     const val fastMs = 150
     const val normalMs = 200
+    const val slowMs = 400
+    const val highlightMs = 2400
     val easyEase = CubicBezierEasing(0.33f, 0f, 0.67f, 1f)
     val decelerate = CubicBezierEasing(0f, 0f, 0f, 1f)
     val accelerate = CubicBezierEasing(1f, 0f, 1f, 1f)
+    val settle = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
 }
 
 /** 文字スタイル（端末の書体。日本語は Noto Sans CJK）/ Text styles on the system font */
 object Km1Text {
     val display = TextStyle(fontSize = 68.sp, lineHeight = 84.sp, fontWeight = FontWeight.W600)
     val largeTitle = TextStyle(fontSize = 40.sp, lineHeight = 52.sp, fontWeight = FontWeight.W600)
+    val readout = TextStyle(fontSize = 56.sp, lineHeight = 64.sp, fontWeight = FontWeight.W300)
     val title = TextStyle(fontSize = 28.sp, lineHeight = 36.sp, fontWeight = FontWeight.W600)
     val subtitle1 = TextStyle(fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.W600)
     val subtitle2 = TextStyle(fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.W600)

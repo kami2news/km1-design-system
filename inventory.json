@@ -1,7 +1,7 @@
 {
   "web": {
-    "cards": 58,
-    "components": 68,
+    "cards": 64,
+    "components": 74,
     "hooks": [
       "useForm",
       "useSelection"
@@ -64,7 +64,13 @@
       "ScrollStrip",
       "Conversation",
       "Message",
-      "DayDivider"
+      "DayDivider",
+      "Readout",
+      "RollingNumber",
+      "FilterBar",
+      "FilterPanel",
+      "CompareTray",
+      "CompareTable"
     ],
     "componentNames": [
       "Accordion",
@@ -81,6 +87,8 @@
       "Checkbox",
       "Chip",
       "Combobox",
+      "CompareTable",
+      "CompareTray",
       "ConditionalField",
       "ContextualActionBar",
       "Conversation",
@@ -91,6 +99,8 @@
       "ErrorSummary",
       "ExpansionEditor",
       "FileUpload",
+      "FilterBar",
+      "FilterPanel",
       "FormActions",
       "FormGrid",
       "FormGroup",
@@ -114,6 +124,8 @@
       "Popover",
       "Progress",
       "RadioGroup",
+      "Readout",
+      "RollingNumber",
       "ScrollStrip",
       "SearchBox",
       "Segmented",
@@ -138,7 +150,7 @@
     ]
   },
   "flutter": {
-    "widgets": 41,
+    "widgets": 48,
     "names": [
       "Km1EmptyState",
       "Km1Progress",
@@ -180,7 +192,14 @@
       "Km1ScrollStrip",
       "Km1Conversation",
       "Km1Message",
-      "Km1DayDivider"
+      "Km1DayDivider",
+      "Km1RollingNumber",
+      "Km1Readout",
+      "Km1NewHighlight",
+      "Km1FilterBar",
+      "Km1FilterPanel",
+      "Km1CompareTray",
+      "Km1CompareTable"
     ]
   }
 }

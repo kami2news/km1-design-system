@@ -1,0 +1,13 @@
+<!-- @dsCard group="Status" height=330 -->
+<div id="r" style="padding:16px;max-width:420px;display:flex;flex-direction:column;gap:12px"></div>
+<script>
+var h=React.createElement,F=window.KM1;
+function Demo(){
+  var s=React.useState(115800),v=s[0],set=s[1];
+  return h(React.Fragment,null,
+    h(F.Readout,{label:'今月の支出',value:v,unit:'円',max:119000,limitText:'予算 119,000',
+      items:[{label:'使った割合',value:Math.round(v/119000*100)+'%'},{label:v>119000?'超過':'残り',value:F.formatYen(Math.abs(119000-v)),tone:v>119000?'danger':undefined}]}),
+    h('div',null,h(F.Button,{onClick:function(){set(v===115800?117180:115800);}},'記録を 1 件足す（数が回る）')));
+}
+ReactDOM.createRoot(document.getElementById('r')).render(h(Demo));
+</script>
