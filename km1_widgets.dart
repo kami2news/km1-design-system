@@ -3267,6 +3267,7 @@ class Km1RollingNumber extends StatelessWidget {
     final dur = _km1Still(context) ? Duration.zero : Km1Motion.slow;
     final chars = text.split('');
     return Semantics(
+      container: true,
       label: text,
       excludeSemantics: true,
       child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
