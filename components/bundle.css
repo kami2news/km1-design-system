@@ -915,7 +915,8 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-cmp__row--same .km1-cmp__cell{color:var(--ink-secondary)}
 .km1-cmp__cell--best .km1-cmp__val{font-weight:600;color:var(--brand-ink)}
 .km1-cmp__mark{display:block;font:600 12px/18px var(--font-sans);color:var(--brand-ink)}
-.km1-cmp__bar{display:block;height:4px;margin-top:var(--space-xs);background:var(--surface-pressed)}
+.km1-cmp__val{display:block}
+.km1-cmp__bar{display:block;height:4px;margin:var(--space-xs) 0;background:var(--surface-pressed)}
 .km1-cmp__bar>span{display:block;height:100%;background:var(--chart-context)}
 .km1-cmp__cell--best .km1-cmp__bar>span{background:var(--brand-stroke)}
 @media (forced-colors:active){.km1-fbtn--on,.km1-chip--selected{border:2px solid Highlight}.km1-cmp__bar>span{background:CanvasText}}
