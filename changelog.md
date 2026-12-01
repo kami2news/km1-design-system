@@ -7,6 +7,7 @@
 - **比較:** `CompareTray`（2〜4 個を集める帯）と `CompareTable`（横に並べて比べる表）を足した。良い値は太字の紺と「最も軽い」などの文字、同じ値の行は薄く、「違いだけ表示」で隠せる。数の行には目盛りの棒（D52）。
 - **Chip:** 選んだ状態を淡い紺から紺の塗りに変えた（`Segmented` と同じ）。
 - **決まり:** `patterns.md` に「絞り込みと比較」を足した（絞る → 比べる → 決める、0 件にしない、条件は URL に残す）。
+- **検査:** 部品の見本の画像が空（1 色）のまま PDF の部品カタログに入るのを `gen/pngcheck.py` で止める（作業中に一度、比較の表の画像が空のまま PDF に入りかけた）。CI の apt で、使わない Microsoft の置き場を外した。
 - **Flutter:** `Km1FilterBar`・`Km1FilterPanel`・`Km1CompareTray`・`Km1CompareTable`、`Km1FilterChip` の選んだ状態、テスト `d53_test.dart`。
 
 ## 2026-12-01 — 計器と動く数（D52）/ Instrument readings and rolling numbers
