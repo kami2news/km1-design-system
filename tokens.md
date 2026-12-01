@@ -256,7 +256,7 @@ Noto Sans JP と Hind は Google Fonts から読み込む（自前配信にす�
 
 ## 10. 見本の図 / Visual reference
 
-`tokens.css` で実際に描いた図（`gen/token_sheets.js` で作る）。値は描いたあとの計算値。
+`tokens.css` で実際に描いた図（`gen/token_sheets.js` で作る）。値は描いたあとの計算値。 トークンを足したり変えたりしたら作り直し、`python3 gen/sheetcheck.py --write` で控えを更新する。忘れると check_all の `KM1-SHEETS` で落ちる。
 
 ![色（意味づけ）1 — 名前、ライトとダークの色見本と値、用途](assets/tokens/color-semantic-1.png)
 ![色（意味づけ）2 — 名前、ライトとダークの色見本と値、用途](assets/tokens/color-semantic-2.png)
