@@ -1,0 +1,94 @@
+<!-- KM1 の単体 HTML の見本「今日」。AI はこの組み方を写して始める（AGENTS.md 5 章）。
+     作り方: python3 gen/km1_single.py new starter/today.html --title "今日の予定" --body starter/src/today.html
+     決めたこと（AGENTS.md 2 章の設計メモ）:
+       主役 = 次の予定まであと何分か（見たら動く数なので主役の帯）
+       次の一歩 = 予定を追加（primary は 1 つ）
+       画面の型 = 一覧（このあと・締め切りの 2 つのまとまりを罫で区切る。カードを並べない） -->
+<div class="km1-page">
+  <header class="km1-page__head">
+    <div>
+      <h1 class="km1-page__title">今日</h1>
+      <p class="km1-page__sub"><span class="km1-num">12/2</span>（水）<span class="km1-num">12:05</span>&nbsp;現在</p>
+    </div>
+    <div class="km1-page__actions">
+      <button type="button" class="km1-btn km1-btn--subtle"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-timetable"/></svg>時間割</button>
+      <button type="button" class="km1-btn km1-btn--primary">予定を追加</button>
+    </div>
+  </header>
+
+  <section class="km1-card km1-card--accent" aria-labelledby="next-title">
+    <h2 id="next-title" class="km1-card__title">次の予定</h2>
+    <div class="next">
+      <time class="next__time" datetime="2026-12-02T13:00">13:00</time>
+      <div class="next__body">
+        <p class="next__what">統計演習</p>
+        <p class="next__sub">授業　W2-101</p>
+      </div>
+      <p class="next__in"><span class="next__n">55</span><span class="next__u">分後</span></p>
+    </div>
+  </section>
+
+  <ul role="list" class="km1-list km1-list--dividers" aria-label="このあとと締め切り">
+    <li class="km1-lsec">
+      <h2 id="sec-later" class="km1-lsec__head"><span class="km1-lsec__title">このあと</span><span class="km1-lsec__count">2&nbsp;件</span></h2>
+      <ul role="list" class="km1-lsec__list" aria-labelledby="sec-later">
+        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
+          <div class="km1-li__primary km1-li__primary--static">
+            <span class="km1-li__time">13:00</span><span class="km1-li__cat" aria-hidden="true"></span>
+            <span class="km1-li__text"><span class="km1-li__title">統計演習</span><span class="km1-li__desc">授業　W2-101</span></span>
+          </div>
+        </li>
+        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-dark-orange)">
+          <div class="km1-li__primary km1-li__primary--static">
+            <span class="km1-li__time">17:30</span><span class="km1-li__cat" aria-hidden="true"></span>
+            <span class="km1-li__text"><span class="km1-li__title">アルバイト</span><span class="km1-li__desc">バイト　〜21:30</span></span>
+          </div>
+        </li>
+      </ul>
+    </li>
+    <li class="km1-lsec">
+      <h2 id="sec-due" class="km1-lsec__head"><span class="km1-lsec__title">締め切り</span><span class="km1-lsec__count">3&nbsp;件</span></h2>
+      <ul role="list" class="km1-lsec__list" aria-labelledby="sec-due">
+        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
+          <div class="km1-li__primary km1-li__primary--static">
+            <span class="km1-li__time">12/3</span><span class="km1-li__cat" aria-hidden="true"></span>
+            <span class="km1-li__text"><span class="km1-li__title">統計演習 レポート&nbsp;3</span><span class="km1-li__desc">授業　17:00 まで</span></span>
+            <span class="km1-li__meta"><span class="km1-badge km1-badge--danger">明日</span></span>
+          </div>
+        </li>
+        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
+          <div class="km1-li__primary km1-li__primary--static">
+            <span class="km1-li__time">12/5</span><span class="km1-li__cat" aria-hidden="true"></span>
+            <span class="km1-li__text"><span class="km1-li__title">地球化学 小テスト</span><span class="km1-li__desc">授業　終日</span></span>
+            <span class="km1-li__meta"><span class="km1-badge km1-badge--warning">あと&nbsp;3&nbsp;日</span></span>
+          </div>
+        </li>
+        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-berry)">
+          <div class="km1-li__primary km1-li__primary--static">
+            <span class="km1-li__time">12/12</span><span class="km1-li__cat" aria-hidden="true"></span>
+            <span class="km1-li__text"><span class="km1-li__title">サークル 会計報告</span><span class="km1-li__desc">サークル　23:59 まで</span></span>
+            <span class="km1-li__meta"><span class="km1-badge km1-badge--neutral">あと&nbsp;10&nbsp;日</span></span>
+          </div>
+        </li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<style>
+/* 主役の帯の中だけ、この画面で組む。値はトークンと型の表（28/36・68/84 など）だけ */
+.next{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--space-xxl);align-items:center}
+.next p{margin:0}
+.next__time{font:600 68px/84px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.next__what{font:600 20px/28px var(--font-sans)}
+.next__sub{font:400 14px/20px var(--font-sans)}
+.next__in{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding-left:var(--space-xl);border-left:1px solid var(--on-brand-subtle)}
+.next__n{font:600 28px/36px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.next__u{font:400 12px/18px var(--font-sans)}
+@media (max-width:639px){
+  .next{grid-template-columns:1fr auto;row-gap:var(--space-xs)}
+  .next__time{font:600 40px/52px var(--font-sans-en)}
+  .next__body{grid-column:1/-1;grid-row:2}
+  .next__in{grid-row:1;grid-column:2}
+}
+</style>
