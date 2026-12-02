@@ -208,7 +208,7 @@ export declare function FilterBar(props: FilterBarProps): JSX.Element;
 export interface FilterOption { value: string; label: React.ReactNode; count?: number }
 export interface FilterGroup { key: string; title: string; type?: 'check' | 'radio' | 'range'; options?: FilterOption[]; unit?: string; hint?: string }
 /** すべての条件の欄。選択肢ごとに件数、0 件は押せない、下に「n 件を表示」（D53）/ filter panel */
-export interface FilterPanelProps { id?: string; groups: FilterGroup[]; value: Record<string, string[] | string | [number | null, number | null] | null>; onChange: (key: string, value: any) => void; resultCount?: number; onApply?: () => void; onReset?: () => void; className?: string }
+export interface FilterPanelProps { id?: string; groups: FilterGroup[]; value: Record<string, string[] | string | [number | null, number | null] | null>; onChange: (key: string, value: any) => void; resultCount?: number; /** 件数の単位（既定「件」）/ count unit */ unit?: string; /** ないときは確定のボタンを出さない（PC の横の欄）/ omit for live panels */ onApply?: () => void; onReset?: () => void; className?: string }
 export declare function FilterPanel(props: FilterPanelProps): JSX.Element;
 /** 比べる物を集める帯。2〜4 個（D53）/ compare tray */
 export interface CompareTrayProps { items: { id: string | number; name: string }[]; max?: number; onRemove?: (id: string | number) => void; onCompare?: () => void; onClear?: () => void; className?: string }

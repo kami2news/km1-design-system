@@ -3774,49 +3774,53 @@ class Km1FilterBar extends StatelessWidget {
         decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink, width: 2))),
         child: Padding(
           padding: const EdgeInsets.only(bottom: Km1Space.sm),
-          child: Wrap(
-            spacing: Km1Space.lg,
-            runSpacing: Km1Space.sm,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Semantics(
-                liveRegion: true,
-                label: '${_km1Count(count)} $unit',
-                excludeSemantics: true,
-                child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                  Text(_km1Count(count), style: Km1Text.subtitle1.copyWith(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w600, color: c.ink, fontFeatures: _km1Tab)),
-                  const SizedBox(width: Km1Space.xs),
-                  Text(unit, style: Km1Text.body1Strong.copyWith(color: c.inkSecondary)),
-                ]),
-              ),
-              for (final a in applied)
+          // 件数と並べ替えを 1 行に、かけている条件はその下に（Web のスマホと同じ）/ count and sort on one row, applied below
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+            Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 Semantics(
-                  button: true,
-                  label: '${a.label} を外す',
+                  liveRegion: true,
+                  label: '${_km1Count(count)} $unit',
                   excludeSemantics: true,
-                  child: Material(
-                    color: c.fillNeutral,
-                    borderRadius: BorderRadius.circular(Km1Radius.md),
-                    child: InkWell(
-                      onTap: a.onRemove,
-                      borderRadius: BorderRadius.circular(Km1Radius.md),
-                      child: Container(
-                        height: 32,
-                        padding: const EdgeInsets.only(left: Km1Space.md, right: Km1Space.sm),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Text(a.label, style: Km1Text.body1.copyWith(color: c.ink)),
-                          const SizedBox(width: Km1Space.xs),
-                          Km1BIcon(Km1BIconName.dismiss, size: Km1Size.iconSm, color: c.ink),
-                        ]),
+                  child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+                    Text(_km1Count(count), style: Km1Text.subtitle1.copyWith(fontSize: 28, height: 36 / 28, fontWeight: FontWeight.w600, color: c.ink, fontFeatures: _km1Tab)),
+                    const SizedBox(width: Km1Space.xs),
+                    Text(unit, style: Km1Text.body1Strong.copyWith(color: c.inkSecondary)),
+                  ]),
+                ),
+                const Spacer(),
+                if (sort != null) sort!,
+            ]),
+            if (applied.isNotEmpty) ...[
+              const SizedBox(height: Km1Space.sm),
+              Wrap(spacing: Km1Space.sm, runSpacing: Km1Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                for (final a in applied)
+                    Semantics(
+                      button: true,
+                      label: '${a.label} を外す',
+                      excludeSemantics: true,
+                      child: Material(
+                        color: c.fillNeutral,
+                        borderRadius: BorderRadius.circular(Km1Radius.md),
+                        child: InkWell(
+                          onTap: a.onRemove,
+                          borderRadius: BorderRadius.circular(Km1Radius.md),
+                          child: Container(
+                            height: 32,
+                            padding: const EdgeInsets.only(left: Km1Space.md, right: Km1Space.sm),
+                            child: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Text(a.label, style: Km1Text.body1.copyWith(color: c.ink)),
+                              const SizedBox(width: Km1Space.xs),
+                              Km1BIcon(Km1BIconName.dismiss, size: Km1Size.iconSm, color: c.ink),
+                            ]),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ),
-              if (applied.length > 1 && onClearAll != null)
-                TextButton(onPressed: onClearAll, child: const Text('すべて外す')),
-              if (sort != null) sort!,
+                if (applied.length > 1 && onClearAll != null)
+                  TextButton(onPressed: onClearAll, child: const Text('すべて外す')),
+              ]),
             ],
-          ),
+          ]),
         ),
       ),
     ]);
@@ -3842,9 +3846,11 @@ class Km1FilterOption {
 /// すべての条件の欄。選択肢ごとに件数、0 件は押せない、下に「n 件を表示」（D53）。
 /// Filter panel: counts per option, zero-count options disabled, a footer button with the resulting count.
 class Km1FilterPanel extends StatelessWidget {
-  const Km1FilterPanel({super.key, required this.groups, required this.resultCount, this.onApply, this.onReset, this.extra = const []});
+  const Km1FilterPanel({super.key, required this.groups, required this.resultCount, this.unit = '件', this.onApply, this.onReset, this.extra = const []});
   final List<Km1FilterGroup> groups;
   final int resultCount;
+  /// 件数の単位。FilterBar とそろえる / count unit, same as the filter bar
+  final String unit;
   final VoidCallback? onApply;
   final VoidCallback? onReset;
   /// 範囲の欄など、選択肢以外の条件 / extra condition widgets such as a range
@@ -3871,20 +3877,23 @@ class Km1FilterPanel extends StatelessWidget {
           ...extra,
         ]),
       ),
-      DecoratedBox(
-        decoration: BoxDecoration(color: c.surface, border: Border(top: BorderSide(color: c.stroke))),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.md),
-          child: Row(children: [
-            if (onReset != null) TextButton(onPressed: onReset, child: const Text('すべて外す')),
-            const Spacer(),
-            FilledButton(
-              onPressed: resultCount == 0 ? null : onApply,
-              child: Text(resultCount == 0 ? '当てはまるものがない' : '${_km1Count(resultCount)} 件を表示'),
-            ),
-          ]),
+      // onApply がないとき（PC の横の欄で、変えたらすぐ効く）は確定のボタンを出さない / no apply button for live panels
+      if (onApply != null || onReset != null)
+        DecoratedBox(
+          decoration: BoxDecoration(color: c.surface, border: Border(top: BorderSide(color: c.stroke))),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.md),
+            child: Row(children: [
+              if (onReset != null) TextButton(onPressed: onReset, child: const Text('すべて外す')),
+              const Spacer(),
+              if (onApply != null)
+                FilledButton(
+                  onPressed: resultCount == 0 ? null : onApply,
+                  child: Text(resultCount == 0 ? '当てはまるものがない' : '${_km1Count(resultCount)}\u00A0${unit}を表示'),
+                ),
+            ]),
+          ),
         ),
-      ),
     ]);
   }
 
@@ -3930,17 +3939,27 @@ class Km1CompareTray extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.md),
         decoration: BoxDecoration(color: c.surface, border: Border(top: BorderSide(color: c.ink, width: 2))),
-        child: Wrap(
-          spacing: Km1Space.lg,
-          runSpacing: Km1Space.md,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text.rich(TextSpan(children: [
-              const TextSpan(text: '比べる '),
-              TextSpan(text: '${items.length} / $max', style: TextStyle(color: c.inkSecondary, fontFeatures: _km1Tab)),
-            ]), style: Km1Text.body1Strong.copyWith(color: c.ink)),
-            Wrap(spacing: Km1Space.sm, runSpacing: Km1Space.sm, children: [
-              for (var i = 0; i < items.length; i++)
+        // 見出しと操作を 1 行に、選んだ物はその下で横に動かす / head and actions on one row, items scroll below
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Expanded(
+              child: Text.rich(TextSpan(children: [
+                const TextSpan(text: '比べる '),
+                TextSpan(text: '${items.length} / $max', style: TextStyle(color: c.inkSecondary, fontFeatures: _km1Tab)),
+              ]), maxLines: 1, overflow: TextOverflow.ellipsis, style: Km1Text.body1Strong.copyWith(color: c.ink)),
+            ),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              if (need > 0) Text('あと $need 個選ぶ', style: Km1Text.body1.copyWith(color: c.inkSecondary)),
+              if (onClear != null) TextButton(onPressed: onClear, child: const Text('空にする')),
+              const SizedBox(width: Km1Space.sm),
+              FilledButton(onPressed: items.length < 2 ? null : onCompare, child: const Text('比べる')),
+            ]),
+          ]),
+          if (items.isNotEmpty) ...[
+            const SizedBox(height: Km1Space.sm),
+            SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
+              for (var i = 0; i < items.length; i++) ...[
+                if (i > 0) const SizedBox(width: Km1Space.sm),
                 Container(
                   height: 32,
                   padding: const EdgeInsets.only(left: Km1Space.md),
@@ -3956,15 +3975,10 @@ class Km1CompareTray extends StatelessWidget {
                     ),
                   ]),
                 ),
-            ]),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              if (need > 0) Text('あと $need 個選ぶ', style: Km1Text.body1.copyWith(color: c.inkSecondary)),
-              if (onClear != null) TextButton(onPressed: onClear, child: const Text('空にする')),
-              const SizedBox(width: Km1Space.sm),
-              FilledButton(onPressed: items.length < 2 ? null : onCompare, child: const Text('比べる')),
-            ]),
+            ],
+            ])),
           ],
-        ),
+        ]),
       ),
     );
   }
