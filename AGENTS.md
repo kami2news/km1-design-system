@@ -98,6 +98,23 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 帯と計器は 1 画面にどちらか 1 つ。上限か目標を言えない数を計器にしない。
 
+### 3.4 選ぶ部品 / Choosing input controls
+
+各部品の README の決まりを 1 つの表にしたもの。
+
+| 選ぶもの | 部品 |
+|---|---|
+| その場で効くオン・オフ（設定） | `Switch` |
+| 送信してから効くオン・オフ、同意、複数を選ぶ | `Checkbox` |
+| 5 件以下から 1 つ（全部見せて比べる） | `RadioGroup` |
+| 同じ中身の見せ方・並べ方を 2〜4 個から切り替える（短い言葉） | `Segmented`。見出しは `km1-label` を置き、`aria-labelledby` で結ぶ |
+| 6 件以上から 1 つ | `Select` |
+| 数（決まった刻み） | `SpinButton`、範囲の中の量は `Slider` |
+
+- **同じ入力を何度も求めない:** 31 日分を 1 つずつ選ばせる、のような形にしない。よくある値を既定にして、違う所だけ直させる（「平日はすべて夜のみ」を先に選び、違う日だけ変える）。原則の「設定は求める結果から選ばせ、基本の値は初期値にする」（`principles.md` 2.2）。
+- **その場で保存される設定の画面:** 確定のボタンを置かない。変えたら効いたことを、スイッチの状態か短い文言で示す。
+- **欄の確かめ方:** 欄を離れたときは、その欄だけを確かめる（触っていない欄に先にエラーを出さない）。送信したときは全部を確かめ、`ErrorSummary` を出す（`patterns.md`「入力の確認とエラー」）。
+
 ## 4. AI がやりがちな形と、KM1 での形 / Defaults to replace
 
 作り終えたら、この表を上から見直す。左の形が 1 つでも残っていたら直す。
@@ -140,6 +157,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | ボタン「OK」「はい」「送信する」「やめる」「中止」 | 動詞で何が起きるか（「保存」「予定を削除」）。引き返すのは「キャンセル」、読むだけの画面を消すのは「閉じる」、前の画面へは「戻る」、済んだ操作は「元に戻す」 |
 | 「詳しくはこちら」 | 行き先が分かる言葉（「提出の決まりを見る」） |
 | 「3件」「10:00〜12:00まで」「¥38,400」「09:00」「-1,200円」 | 「3 件」（数と単位の間は改行しない空白 `&nbsp;`）・「38,400 円」・「9:00」・「−1,200 円」（U+2212）。日付は「12/2（水）」 |
+| 数と単位を別の要素に分けて、間が消える（`29,800<span>円</span>`） | 単位を小さくするときも間を空ける。数の後ろに `&nbsp;` を入れるか、`km1-fig__unit`・`km1-readout__unit` を使う |
 | 入力例をプレースホルダに書く | 欄の説明（`km1-hint`）に「例：」で書く |
 | エラー「エラーが発生しました」 | 何が起きたか＋どうすればよいかを 1 文で |
 
@@ -173,7 +191,8 @@ python3 gen/aicheck.py app.html
 
 - `--offline` を付けると Google Fonts を読まない（書体は端末のゴシックに落ちる）。
 - アイコンの名前は `python3 gen/km1_single.py icons`。KM1 にない意味が要るときは、近いもので代えずに「足りない」と報告する。
-- 正解の見本は `starter/today.html`（中身は `starter/src/today.html`）。まずこれを写して、中身を入れ替える。
+- `--icons` で指定したアイコンは覚えておくので、JS で後から出すアイコンも `update` で消えない。
+- 正解の見本は `starter/today.html`（中身は `starter/src/today.html`）。これは一覧の画面の見本なので、フォーム・設定・計器の画面では、形を写さずに 3.3・3.4 節で組む。
 
 よく使う組み方（クラスはこのまま使う。中の文言は本物にする）:
 
@@ -236,7 +255,14 @@ python3 gen/aicheck.py app.html
 <div class="km1-fig"><span class="km1-fig__label">今月の合計</span><span><span class="km1-fig__value">38,400</span><span class="km1-fig__unit">円</span></span></div>
 ```
 
-ほかの部品（`Dialog`・`Tabs`・`Table`・`Calendar` など）のクラスと構造は、`components/<名前>/README.md` と、動く見本 `preview.html` を描いた DOM に従う。クラスを自分で作り足さない。どうしても画面だけの CSS が要るときは、値をトークンだけで書く（`starter/src/today.html` の `.next` が例）。
+ほかの部品（`Dialog`・`Toast`・`Readout`・`ErrorSummary`・`Tabs`・`Table` など）は、React の部品が描く HTML をそのまま使う。`bundle.js` を読んで写さず、道具で出す:
+
+```bash
+node gen/km1_markup.js Readout     # 部品の見本が描く HTML（アイコンは <use href="#km1-i-…"> に置き換え済み）
+node gen/km1_markup.js --list      # 部品の名前
+```
+
+出た HTML の文言を本物に、id を画面の中で重ならない名前に直して使う。開閉・キーボード操作（`Dialog` の Esc とフォーカスの戻り、`Tabs` の矢印キーなど）は自分で書き、決まりは `components/<名前>/README.md` に従う。クラスを自分で作り足さない。どうしても画面だけの CSS が要るときは、値をトークンだけで書く（`starter/src/today.html` の `.next` が例）。
 
 ### 5.2 React
 
@@ -260,6 +286,7 @@ python3 gen/aicheck.py app.html
 ```bash
 python3 gen/aicheck.py <作ったファイル>...      # HTML・CSS・JS・Dart。FAIL を 0 にする
 python3 gen/km1_single.py check <単体の HTML>    # KM1 の部分が今の版か
+node gen/shoot_page.js <単体の HTML>             # 7 章の幅とダークで撮る（横のはみ出し・JS のエラーも調べる）
 ```
 
 - `aicheck.py` の出力は、1 件ごとに「何が外れたか」と「→ 直し方」を出す。コードの意味は 4 章の表と同じ（`COLOR`・`GRADIENT`・`SHADOW`・`RADIUS`・`FONTSIZE`・`WEIGHT`・`FONT`・`SPACE`・`EMOJI`・`HYPE`・`SELF`・`BUTTONWORD`・`DIGIT` など）。
@@ -268,7 +295,7 @@ python3 gen/km1_single.py check <単体の HTML>    # KM1 の部分が今の版�
 
 ## 7. 目の確認 / Look before you hand over
 
-画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る（撮れない環境なら、撮っていないと報告する）。
+画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る。`node gen/shoot_page.js <ファイル>` が、ページと同じ場所の `shots/` に 6 枚撮る（375px はタッチとして 44px の部品で開く）。撮った画像は全部開いて見る。撮るだけで見ないのは、確認したことにならない。撮れない環境なら、撮っていないと報告する。
 
 1. 主役が 1 つで、いちばん大きく濃いか。ほかのまとまりが同じ重さで並んでいないか。
 2. 時刻の列・分類の帯・題名・右端の札が、縦に一直線にそろっているか（1px のずれも目立つ組み方）。

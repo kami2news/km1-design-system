@@ -65,7 +65,7 @@ KM1 は上から順に「何を作るか → 画面 → 部品 → 値」の 4 �
 | `dist/` | 配布物: デザイン標準と部品カタログの PDF、`KM1_icons.zip`、Word・PowerPoint のひな形と見本、表示バッジの PowerPoint、グラフの模様 |
 | `office/` | Word・PowerPoint のひな形を作る道具と検査 |
 | `pdf/` | PDF のひな形・印刷用 CSS・仕上げと検査の道具 |
-| `gen/` | 生成と検査の道具（`check_all.sh` が入口）。作ったものの検査 `aicheck.py`、単体の HTML を作る `km1_single.py` |
+| `gen/` | 生成と検査の道具（`check_all.sh` が入口）。作ったものの検査 `aicheck.py`、単体の HTML を作る `km1_single.py`、部品の HTML を出す `km1_markup.js`、作った画面を撮る `shoot_page.js` |
 | `starter/` | 単体の HTML の見本（`today.html`）と、その中身（`src/today.html`） |
 | `AGENTS.md`・`CLAUDE.md` | AI が KM1 で作るときの入口 |
 | `verify/` | Windows 実機用の検証セット |
