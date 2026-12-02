@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- aicheck の悪い例。AI が既定で作りがちな画面をわざと再現したもの。gen/aicheck.py --selftest がこれを全部捕まえるか確かめる。
+     expect: LANG LIB FONT COLOR GRADIENT GLASS SHADOW RADIUS FONTSIZE WEIGHT SPACE HOVERMOVE REDUCED UPPER LETTER CENTER CARDGRID EMOJI EXCLAIM HYPE SELF BUTTONWORD LINKTEXT ICONBTN ALT EXAMPLE DIGIT YEN ZEROTIME PRIMARY HEADING -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);margin:0;padding:30px}
+.hero{text-align:center;padding:48px 18px;color:#fff}
+.hero h1{font-size:2.5rem;font-weight:800;letter-spacing:0.1em}
+.eyebrow{text-transform:uppercase;font-size:11px;text-align:center}
+.card{background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:24px;text-align:center}
+.card:hover{transform:translateY(-4px);transition:all .3s ease}
+.btn{background:#6366f1;border-radius:9px;font-weight:700;padding:10px 18px}
+@keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}
+.card{animation:pop .5s}
+</style>
+</head>
+<body>
+<div class="hero">
+  <p class="eyebrow">New</p>
+  <h1>ようこそ！✨ あなたのタスクをもっと便利に</h1>
+  <h4>シームレスな体験を</h4>
+</div>
+<div class="grid">
+  <div class="km1-card card"><span class="material-icons">event</span><h3>予定</h3><p>ここに説明が入ります。今日は3件</p></div>
+  <div class="km1-card card"><h3>支出</h3><p>¥38,400</p></div>
+  <div class="km1-card card"><h3>次の授業</h3><p>09:30 開始 🎉</p></div>
+</div>
+<input placeholder="例：山田 花子">
+<img src="photo.png">
+<button class="km1-btn km1-btn--primary">OK</button>
+<button class="km1-btn km1-btn--primary">やめる</button>
+<button class="km1-btn"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4l12 12"/></svg></button>
+<p>詳しくは<a href="#">こちら</a></p>
+</body>
+</html>

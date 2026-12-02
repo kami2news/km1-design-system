@@ -746,6 +746,18 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-fig__value{font:600 40px/52px var(--font-sans-en);font-variant-numeric:tabular-nums}
 .km1-fig__unit{font:600 20px/28px var(--font-sans);margin-left:var(--space-xs)}
 .km1-fig__sub{font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
+/* 画面の骨組み（D54）: 題名の行と、まとまりの間 32px。単体の HTML で題名やまとまりの間を手で書くと値がずれるので、このクラスを使う
+   Page frame: title row and 32px between groups, so single-file pages need no hand-written layout values */
+.km1-page{display:flex;flex-direction:column;gap:var(--space-xxxl);max-inline-size:var(--content-width);font-family:var(--font-sans);color:var(--ink)}
+.km1-page--wide{max-inline-size:none}
+.km1-page__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-md)}
+.km1-page__title{margin:0;font:600 28px/36px var(--font-sans);color:var(--ink)}
+:lang(ja) .km1-page__title{font-feature-settings:"palt" 1}
+.km1-page__sub{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
+.km1-page__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin-left:auto}
+.km1-page .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
+.km1-page .km1-lsec+.km1-lsec{margin-top:var(--space-xxxl)}
+.km1-page .km1-li__primary{padding-left:0;padding-right:0}
 /* ===== 2026-12-01 置き換えの検証で足した部品（D50）===== */
 /* Segmented: 枠で囲んだ横並び。選んだものは紺の塗りに白い文字 / boxed row, the chosen option in navy */
 .km1-seg{display:inline-flex;border:1px solid var(--stroke-strong);border-radius:var(--radius-md);overflow:hidden;font-family:var(--font-sans);background:var(--surface)}

@@ -14,8 +14,11 @@ KM1 は、自分が作る道具（アプリ・Web・スライド・PDF）の見�
 
 KM1 は上から順に「何を作るか → 画面 → 部品 → 値」の 4 層でできている。新しい製品は「プロダクトデザイン」の型を埋めてから下へ進む。
 
+**AI に作らせるとき:** AI は `AGENTS.md`（AI が作るときの入口。読むもの・使える値・やりがちな形と KM1 での形・検査）から読む。Claude は `CLAUDE.md` から同じものを読む。
+
 | 章 | ファイル | 中身 |
 |---|---|---|
+| AI が作るとき | `AGENTS.md` | 設計メモ・使える値の早見表・AI がやりがちな形と KM1 での形・組み方・検査（D54） |
 | 原則 | `principles.md` | 目的・前提・3 つの軸・優先の順番・土台と味付け・従う規格 |
 | プロダクトデザイン | `product.md` | 使う場面 → 要求 → 形 → 確かめる、の進め方と記入用の型 |
 | 画面の組み立て | `patterns.md` | わかりやすさ・画面幅・移動・画面の型・フォーム・状態・待ち時間・動き |
@@ -40,7 +43,8 @@ KM1 は上から順に「何を作るか → 画面 → 部品 → 値」の 4 �
 ## すぐ使う / Quick start
 
 - **Web（React）:** `tokens.css` と `components/bundle.css`・`components/bundle.js` を読み込む。見本のある部品 64 個（公開している部品は全部で 74 個）と、フォームの状態をまとめる `useForm`、選択の状態をまとめる `useSelection` を `window.KM1` に収録。
-- **React を使わない単体の HTML:** `tokens.css` と `bundle.css` のクラスだけで組める。手順は「プラットフォーム」の「Web」。
+- **React を使わない単体の HTML:** `python3 gen/km1_single.py new app.html --title "題名" --body 中身.html` で、`tokens.css`・`bundle.css`・使うアイコンを埋め込んだ 1 ファイルを作る。見本は `starter/today.html`。手順は「プラットフォーム」の「Web」と `AGENTS.md` 5 章。
+- **作ったものの検査:** `python3 gen/aicheck.py <ファイル>` が、KM1 の値から外れた所と AI がやりがちな形（グラデーション・大きな丸み・浮いたカード・絵文字・宣伝文句など）を、直し方つきで出す。
 - **Flutter:** `km1_theme.dart`（テーマ）と `km1_widgets.dart`（KM1 専用の部品）を入れ、`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark())`。詳しくは「プラットフォーム」の「Flutter」。
 - **WinUI 3・Jetpack Compose・SwiftUI:** `KM1.xaml`・`Km1Theme.kt`・`KM1Theme.swift`（テーマだけ。実験的）。
 - **Word・PowerPoint・PDF:** `dist/` のひな形（`KM1_文書.dotx`・`KM1_スライド.potx`）と、`office/`・`pdf/` の道具。
@@ -61,7 +65,9 @@ KM1 は上から順に「何を作るか → 画面 → 部品 → 値」の 4 �
 | `dist/` | 配布物: デザイン標準と部品カタログの PDF、`KM1_icons.zip`、Word・PowerPoint のひな形と見本、表示バッジの PowerPoint、グラフの模様 |
 | `office/` | Word・PowerPoint のひな形を作る道具と検査 |
 | `pdf/` | PDF のひな形・印刷用 CSS・仕上げと検査の道具 |
-| `gen/` | 生成と検査の道具（`check_all.sh` が入口） |
+| `gen/` | 生成と検査の道具（`check_all.sh` が入口）。作ったものの検査 `aicheck.py`、単体の HTML を作る `km1_single.py` |
+| `starter/` | 単体の HTML の見本（`today.html`）と、その中身（`src/today.html`） |
+| `AGENTS.md`・`CLAUDE.md` | AI が KM1 で作るときの入口 |
 | `verify/` | Windows 実機用の検証セット |
 | `*.md` | 本編の文書（上の「読む順」） |
 
