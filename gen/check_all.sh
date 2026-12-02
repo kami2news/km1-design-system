@@ -24,6 +24,8 @@ step "保留と提案の期限 / governance dates" python3 gen/govcheck.py
 step "理由の確認（機械の部分）/ reason review" python3 gen/reasoncheck.py
 step "文字の組み（数と単位・主役の帯）/ typesetting" python3 gen/textcheck.py
 step "アイコン / icons" python3 icons/iconcheck.py icons/km1-icons.json icons/KM1Icons.ttf
+step "AI の作ったものの検査（見本が通り、悪い例を捕まえる）/ aicheck self-test" python3 gen/aicheck.py --selftest
+step "単体の HTML の見本が今の版 / starter is current" python3 gen/km1_single.py check starter/today.html
 # 2. Web の見本 / web previews
 step "見本の描画 / render previews" python3 gen/render_previews.py "$WORK/rc"
 step "Web の自動検査（axe・キーボード・320px・再発防止・シナリオ）/ web tests" node gen/web_test.js "$WORK/rc"
