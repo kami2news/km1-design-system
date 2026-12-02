@@ -1142,9 +1142,10 @@ function FilterPanel(p){
       }
       return h('fieldset',{key:g.key,className:'km1-fpanel__group'},h('legend',{className:'km1-fpanel__title'},g.title),g.hint?h('p',{className:'km1-hint'},g.hint):null,body);
     })),
-    h('div',{className:'km1-fpanel__foot'},
+    /* onApply がないとき（PC の横の欄で、変えたらすぐ効く）は確定のボタンを出さない / no apply button when changes apply live */
+    (p.onApply||p.onReset)?h('div',{className:'km1-fpanel__foot'},
       p.onReset?h(Button,{appearance:'subtle',onClick:p.onReset},'すべて外す'):h('span'),
-      h(Button,{appearance:'primary',onClick:p.onApply,disabled:n===0},n===0?'当てはまるものがない':(n==null?'表示する':Number(n).toLocaleString('ja-JP')+' 件を表示'))));
+      p.onApply?h(Button,{appearance:'primary',onClick:p.onApply,disabled:n===0},n===0?'当てはまるものがない':(n==null?'表示する':Number(n).toLocaleString('ja-JP')+'\u00A0'+(p.unit||'件')+'を表示')):null):null);
 }
 /* CompareTray: 比べる物を集める帯。2〜4 個。画面の下に置く / CompareTray: collects 2–4 items to compare */
 function CompareTray(p){

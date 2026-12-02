@@ -862,13 +862,15 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-fbar__result{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm) var(--space-lg);padding-bottom:var(--space-sm-nudge);border-bottom:2px solid var(--ink)}
 .km1-fbar__count{margin:0;font:600 28px/36px var(--font-sans-en);font-variant-numeric:tabular-nums}
 .km1-fbar__unit{margin-left:var(--space-xs);font:600 14px/20px var(--font-sans);color:var(--ink-secondary)}
-.km1-fbar__applied{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);flex:1 1 240px;margin:0;padding:0;list-style:none}
+.km1-fbar__applied{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);flex:1 1 240px;margin:0;padding:0;list-style:none;order:1}
+/* スマホ: 件数と並べ替えを 1 行に、かけている条件はその下に / phone: count and sort on one line, applied below */
+@media (max-width:639.98px){.km1-fbar__applied{order:3;flex-basis:100%}}
 .km1-fbar__tag{position:relative;display:inline-flex;align-items:center;gap:var(--space-xs);min-height:var(--space-target-compact);box-sizing:border-box;padding:0 var(--space-sm) 0 var(--space-md);border:0;border-radius:var(--radius-md);background:var(--fill-neutral);color:var(--ink);font:400 14px/20px var(--font-sans);cursor:pointer}
 .km1-fbar__tag:hover{background:var(--surface-pressed)}
 .km1-fbar__tag:focus-visible,.km1-fbar__clear:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
 @media (pointer:coarse){.km1-fbar__tag::after{content:"";position:absolute;inset:-6px 0}}
 .km1-fbar__clear{min-height:var(--space-target-compact);padding:0 var(--space-xs);border:0;background:none;color:var(--brand-ink);font:600 14px/20px var(--font-sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.km1-fbar__sort{display:flex;align-items:center;gap:var(--space-sm);margin-left:auto;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
+.km1-fbar__sort{display:flex;align-items:center;gap:var(--space-sm);margin-left:auto;order:2;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
 .km1-fbar__select{color:var(--ink)}
 @media (pointer:fine){.km1-fbar__select{min-height:var(--space-target-compact)}}
 @media (pointer:coarse){.km1-fbar__clear{min-height:var(--space-target)}}
@@ -891,6 +893,8 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-ctray__head{margin:0;font:600 14px/20px var(--font-sans)}
 .km1-ctray__head .km1-num{color:var(--ink-secondary)}
 .km1-ctray__items{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin:0;padding:0;list-style:none}
+/* スマホ: 見出しと操作を 1 行に、選んだ物はその下で横に動かす / phone: head and actions on one line, items scroll below */
+@media (max-width:639.98px){.km1-ctray__items{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.km1-ctray__item{flex:none}.km1-ctray{row-gap:var(--space-sm)}}
 .km1-ctray__item{display:inline-flex;align-items:center;min-height:var(--space-target-compact);padding-left:var(--space-md);border:1px solid var(--stroke-strong);border-radius:var(--radius-md);font:400 14px/20px var(--font-sans)}
 .km1-ctray__remove,.km1-cmp__remove{position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--space-target-compact);height:var(--space-target-compact);padding:0;border:0;border-radius:var(--radius-md);background:none;color:var(--ink-secondary);cursor:pointer}
 .km1-ctray__remove:hover,.km1-cmp__remove:hover{background:var(--surface-hover);color:var(--ink)}
