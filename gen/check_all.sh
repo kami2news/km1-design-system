@@ -26,6 +26,7 @@ step "文字の組み（数と単位・主役の帯）/ typesetting" python3 gen
 step "アイコン / icons" python3 icons/iconcheck.py icons/km1-icons.json icons/KM1Icons.ttf
 step "AI の作ったものの検査（見本が通り、悪い例を捕まえる）/ aicheck self-test" python3 gen/aicheck.py --selftest
 step "単体の HTML の見本が今の版 / starter is current" python3 gen/km1_single.py check starter/today.html
+step "部品の HTML を出す道具 / component markup tool" bash -c 'node gen/km1_markup.js Toast | grep -q km1-toast'
 # 2. Web の見本 / web previews
 step "見本の描画 / render previews" python3 gen/render_previews.py "$WORK/rc"
 step "Web の自動検査（axe・キーボード・320px・再発防止・シナリオ）/ web tests" node gen/web_test.js "$WORK/rc"

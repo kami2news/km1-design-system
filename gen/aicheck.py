@@ -78,6 +78,7 @@ HOW = {
     'SELF': '部品や見本を説明する文を書かない。本物の内容を書く',
     'HYPE': '宣伝文句・あいさつは書かない。画面の中身を書く',
     'DIGIT': '数と単位・助数詞の間を半角あける（画面では &nbsp; / \\u00a0）',
+    'UNITGAP': '数と単位を別の要素に分けるときも間を空ける（数の後ろに &nbsp; を入れるか、km1-fig__unit・km1-readout__unit を使う）',
     'YEN': '金額は「38,400 円」。¥ は付けない',
     'ZEROTIME': '時刻の先頭に 0 を付けない（9:00）',
     'MINUS': '負の数は「−」（U+2212）',
@@ -203,6 +204,13 @@ def check_text(path, full, spans):
             hit('WARN', 'ZEROTIME', path, full, s + m.start(), m.group(0))
         for m in re.finditer(r'(?<![\w-])-\d[\d,]*(?:\s| |&nbsp;)?円', t): hit('WARN', 'MINUS', path, full, s + m.start(), m.group(0))
 
+UNITS = r'(?:円|件|分|秒|時間|日|週|か月|年|人|回|個|台|枚|冊|本|コマ|点|ページ|字|歩|km|kg|m|g|℃|%|ms|MB|GB)'
+UNIT_SPAN = re.compile(r"(?:\d|\)\s*\+\s*['\"])<span\b(?![^>]*class=[\"']km1-)[^>]*>\s*" + UNITS + r"\s*</span>")
+def check_unitgap(path, full):
+    """「29,800<span>円</span>」「yen(n)+'<span>円</span>'」のように、数のすぐ後ろに単位だけの要素が来る形 / unit-only element glued to a number"""
+    for m in UNIT_SPAN.finditer(full):
+        hit('FAIL', 'UNITGAP', path, full, m.start(), m.group(0)[:60])
+
 def literal_spans(code, base=0):
     sp = []
     for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\]|\\.)*)`", code):
@@ -255,6 +263,7 @@ def check_html(path, text):
     for m in re.finditer(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>', full, re.S):
         check_js(path, full, m.start(1), m.end(1))
     check_text(path, full, spans)
+    check_unitgap(path, full)
 
 def check_js(path, full, s, e):
     code = full[s:e]

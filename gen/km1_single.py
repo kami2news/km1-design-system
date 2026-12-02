@@ -14,7 +14,8 @@ B 案のアイコンを埋め込む。埋め込んだ所は <style data-km1="…
 
 - アイコンは <svg class="km1-icon km1-icon--b" width="20" height="20" aria-hidden="true"><use href="#km1-i-add"/></svg> で出す。
 - --offline: bundle.css の先頭の Google Fonts の @import を外す（書体は端末の標準のゴシックに落ちる）。
-- update は、ページの中で使っている #km1-i-* を数えて、足りないアイコンを自動で足す。
+- update は、ページの中で使っている #km1-i-* と、前に --icons で指定した名前（data-icons）を合わせて入れ直す。
+  JS で後から出すアイコンは、本文に #km1-i-名前 が無くても --icons で一度指定すれば残る。
 """
 import argparse, html, json, os, re, sys
 
@@ -67,7 +68,8 @@ def icon_block(names):
             out.append(f'<symbol id="km1-i-{n}-filled" viewBox="0 0 20 20"><path d="{ic["paths"]["20-filled"]}" fill="currentColor"/></symbol>')
     if miss: sys.exit('KM1 にないアイコン / unknown icons: ' + ', '.join(miss) + '（`km1_single.py icons` で一覧）')
     # display:none だと中の色の段（gradient）が効かないので、大きさ 0 で隠す
-    return ('<svg data-km1="icons" aria-hidden="true" focusable="false" width="0" height="0" '
+    # 指定した名前を data-icons に残す。本文でまだ使っていないアイコンも、update・check で消さない
+    return (f'<svg data-km1="icons" data-icons="{",".join(sorted(set(names)))}" aria-hidden="true" focusable="false" width="0" height="0" '
             'style="position:absolute;width:0;height:0;overflow:hidden">' + ''.join(out) + '</svg>')
 
 
@@ -149,7 +151,9 @@ def main():
 
     text = read(a.file)
     offline = a.offline or 'data-offline' in text
-    names = want | used_icons(BLOCK.sub('', text))
+    m = re.search(r'<svg data-km1="icons"[^>]*\bdata-icons="([^"]*)"', text)
+    kept = {x for x in (m.group(1).split(',') if m else []) if x}
+    names = want | kept | used_icons(BLOCK.sub('', text))
     new = refresh(text, names, offline)
     if a.cmd == 'check':
         if new != text:
