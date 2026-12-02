@@ -1,5 +1,13 @@
 # 変更履歴 / Changelog
 
+## 2026-12-02 — AI が KM1 で正しく作れるようにする（D54）/ Making KM1 usable by AI
+
+- **入口:** `AGENTS.md` を足した。AI が作るときに読むものを作るものごとに絞り、作る前の設計メモ（主役・主役の見せ方・次の一歩・画面の型・まとまり・使う部品）、使える値の早見表、AI がやりがちな形と KM1 での形の対照（組み方・見た目・言葉・Flutter）、組み方の見本、検査、目の確認、迷ったときの決め方をまとめた。Claude は `CLAUDE.md` から読む。
+- **検査 `gen/aicheck.py`:** KM1 で作ったもの（単体の HTML・CSS・JS・Dart）を調べる。KM1 にない色・グラデーション・ガラス効果・浮いていない面の影・角丸・文字の大きさと太さ・書体・4px 刻みでない余白・ホバーの持ち上げ・動きを減らす設定・Tailwind や Material のアイコン・カードの並び・primary の数・絵文字・感嘆符・宣伝文句・見本を説明する文・ボタンの言葉・「こちら」・数と単位の空き・¥・時刻の 0・負の記号、Flutter の `Icons.*`・FAB・`Colors.*`・`onPressed: null` など。1 件ごとに直し方を出す。理由のある例外は行に `km1-allow: コード 理由`。悪い例（`gen/fixtures/`）を全部捕まえることを `--selftest` で確かめ、`check_all.sh` に入れた。
+- **単体の HTML `gen/km1_single.py`:** `tokens.css`・`bundle.css`・使う B 案のアイコンを埋め込んだ 1 ファイルを作る（`new`）、KM1 の部分を今の版に入れ替える（`update`）、古いか調べる（`check`）。AI が CSS を手で書き起こして値がずれるのを防ぐ。
+- **見本 `starter/today.html`:** React を使わない単体の HTML で組んだ「今日」の画面。設計メモを先頭に書き、`aicheck.py` で FAIL 0・WARN 0。
+- **画面の骨組み:** `bundle.css` に `.km1-page`（まとまりの間 32px・幅 720px で左寄せ）、`.km1-page__head`・`__title`（28/36・600）・`__sub`・`__actions` を足した。題名の行は画面ごとに手で書くと値がずれていた。
+
 ## 2026-12-02 — 作成サンプルで見つけた手直し / Fixes found by building sample screens
 
 - 部品で実際の画面（ノートパソコン選び・家計簿）を組み、見つけた 3 つを直した。

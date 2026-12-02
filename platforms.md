@@ -22,6 +22,7 @@ React で使うときは `tokens.css`・`components/bundle.css`・`components/bu
 
 ### React を使わない単体の HTML / Single HTML file without React
 
+0. **道具で始める:** `python3 gen/km1_single.py new app.html --title "題名" --body 中身.html --icons add,calendar` が、下の 1〜3 を済ませた 1 ファイルを作る（KM1 の部分は `<style data-km1>` で囲み、`update` で今の版に入れ替えられる）。見本は `starter/today.html`。題名の行とまとまりの間は `.km1-page`・`.km1-page__head`・`.km1-page__title` を使う（D54）。
 1. `tokens.css`（`tokens.json` から自動生成した CSS 変数）と `components/bundle.css`（部品のクラス）を、`<style>` に貼る。`bundle.css` の最初の `@import` 行は、オフラインで使うなら外す（書体は端末の標準書体に落ちる）。
 2. `<html lang="ja">` を付ける。ダークは `<html data-theme="dark">` で固定でき、付けなければ OS の設定に従う。
 3. 部品は `bundle.css` のクラスをそのまま使う（例: `<button class="km1-btn km1-btn--primary">保存</button>`）。クラス名と構造は、各部品の `README.md` と `bundle.js` を見る。React は要らない。
