@@ -15,7 +15,7 @@
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
 //   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable,
-//   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link, Km1Shell
+//   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link, Km1Shell, Km1SettingGroup, Km1SettingRow
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -4687,5 +4687,95 @@ class Km1Shell extends StatelessWidget {
         ),
       );
     });
+  }
+}
+
+/// 設定のまとまり（D64）。HTML の `.km1-setgroup` と同じ: 見出しの下に太い罫、中に Km1SettingRow を並べる。
+/// Settings group matching `.km1-setgroup`: a heading over a thick rule, then Km1SettingRow rows.
+class Km1SettingGroup extends StatelessWidget {
+  const Km1SettingGroup({super.key, required this.title, required this.children});
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Semantics(
+        header: true,
+        child: Container(
+          padding: const EdgeInsets.only(bottom: Km1Space.smNudge),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink, width: Km1Size.strokeThick))),
+          child: Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink)),
+        ),
+      ),
+      ...children,
+    ]);
+  }
+}
+
+/// 設定の 1 行（D64）。HTML の `.km1-setrow` と同じ: 左に名前と説明、右に操作、下に細い罫。
+/// スイッチ（[switchValue] を渡す）は行全体を押しても切り替わり、状態の言葉（オン・オフ）を添える。
+/// 狭い列（480 未満）では、スイッチ以外の操作は説明の下に回る。
+/// One settings row: name and description on the left, the control on the right; switches toggle on row tap.
+class Km1SettingRow extends StatelessWidget {
+  const Km1SettingRow({super.key, required this.title, this.description, this.control, this.switchValue, this.onSwitch})
+      : assert((control == null) != (switchValue == null), 'control か switchValue のどちらか 1 つ / exactly one of control or switchValue');
+
+  final String title;
+  final String? description;
+
+  /// スイッチ以外の操作（Km1Segmented・OutlinedButton など）/ Any control other than a switch
+  final Widget? control;
+
+  /// スイッチの値。渡すとスイッチの行になる / Makes this a switch row
+  final bool? switchValue;
+  final ValueChanged<bool>? onSwitch;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final text = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+      Text(title, style: Km1Text.body1.copyWith(color: c.ink)),
+      if (description != null) ...[
+        const SizedBox(height: Km1Space.xxs),
+        Text(description!, style: Km1Text.caption1.copyWith(color: c.inkSecondary)),
+      ],
+    ]);
+    final isSwitch = switchValue != null;
+    Widget body = LayoutBuilder(builder: (context, box) {
+      if (isSwitch) {
+        return Row(children: [
+          Expanded(child: text),
+          const SizedBox(width: Km1Space.xxl),
+          ExcludeSemantics(child: Text(switchValue! ? 'オン' : 'オフ', style: Km1Text.body1.copyWith(color: c.inkSecondary))),
+          const SizedBox(width: Km1Space.sm),
+          Switch(value: switchValue!, onChanged: onSwitch),
+        ]);
+      }
+      if (box.maxWidth < Km1Breakpoint.md) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          text,
+          const SizedBox(height: Km1Space.sm),
+          Align(alignment: AlignmentDirectional.centerStart, child: IntrinsicWidth(child: control!)),
+        ]);
+      }
+      return Row(children: [
+        Expanded(child: text),
+        const SizedBox(width: Km1Space.xxl),
+        IntrinsicWidth(child: control!),
+      ]);
+    });
+    body = Container(
+      constraints: BoxConstraints(minHeight: Km1Theme.targetFor(Theme.of(context).platform) + 2 * Km1Space.md),
+      padding: const EdgeInsets.symmetric(vertical: Km1Space.md),
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.strokeSubtle))),
+      alignment: AlignmentDirectional.centerStart,
+      child: body,
+    );
+    if (isSwitch) {
+      body = MergeSemantics(child: InkWell(onTap: onSwitch == null ? null : () => onSwitch!(!switchValue!), child: body));
+    }
+    return body;
   }
 }
