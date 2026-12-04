@@ -1,0 +1,149 @@
+<!-- KM1 の単体 HTML の見本「設定」— その場で効く設定の型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
+     作り方: python3 gen/km1_single.py new starter/settings.html --title "設定" --body starter/src/settings.html --icons download,delete
+     設計メモ（AGENTS.md 2.3）:
+       主役 = なし（数のない画面。帯も計器も置かない）
+       主役の見せ方 = 一覧の先頭（よく変える通知を上に）
+       次の一歩 = なし。変えたらその場で効くので、確定のボタンを置かない（AGENTS.md 3.4）
+       画面の型 = 設定（見出しで分けたまとまり）
+       まとまり = 通知・表示・データ
+       使う部品 = km1-page・km1-fgroup・km1-switch・km1-seg・km1-btn・km1-dialog・km1-alert（HTML は gen/km1_markup.js で出して写す）
+     部品の選び方（AGENTS.md 3.4）: その場で効くオン・オフは km1-switch、見せ方を 2〜4 個から選ぶのは km1-seg（見える見出しを付ける）、
+     取り消せない削除は確認ダイアログ（見出しに対象の名前、実行は danger、フォーカスはキャンセルから）。 -->
+<div class="km1-page">
+  <header class="km1-page__head">
+    <h1 class="km1-page__title">設定</h1>
+  </header>
+
+  <div id="deleted" class="km1-alert km1-alert--success" role="status" hidden>
+    <div class="km1-alert__body"><p class="km1-alert__title"><span class="km1-alert__kind">成功：</span>予定と締め切りをすべて削除しました</p></div>
+  </div>
+
+  <section class="km1-fgroup" aria-labelledby="g-notice">
+    <h2 id="g-notice" class="km1-fgroup__title">通知</h2>
+    <div class="km1-fgroup__body">
+      <div class="km1-field">
+        <label class="km1-switch" for="due">
+          <input id="due" type="checkbox" role="switch" class="km1-switch__track" checked aria-describedby="due-hint">
+          <span>締め切りの通知</span>
+          <span class="km1-switch__state" aria-hidden="true">オン</span>
+        </label>
+        <span id="due-hint" class="km1-hint">締め切りの前日 20:00 と当日 9:00 に知らせます。</span>
+      </div>
+      <div class="km1-field">
+        <label class="km1-switch" for="class">
+          <input id="class" type="checkbox" role="switch" class="km1-switch__track" aria-describedby="class-hint">
+          <span>授業の開始前の通知</span>
+          <span class="km1-switch__state" aria-hidden="true">オフ</span>
+        </label>
+        <span id="class-hint" class="km1-hint">授業の&nbsp;10&nbsp;分前に知らせます。</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="km1-fgroup" aria-labelledby="g-view">
+    <h2 id="g-view" class="km1-fgroup__title">表示</h2>
+    <div class="km1-fgroup__body">
+      <div class="km1-field">
+        <span id="week-label" class="km1-label">週の始まり</span>
+        <div role="radiogroup" aria-labelledby="week-label" class="km1-seg" data-key="weekStart">
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="sunday"><span>日曜</span></button>
+          <button type="button" role="radio" aria-checked="true" tabindex="0" class="km1-seg__opt km1-seg__opt--on" data-value="monday"><span>月曜</span></button>
+        </div>
+      </div>
+      <div class="km1-field">
+        <span id="theme-label" class="km1-label">画面の明るさ</span>
+        <div role="radiogroup" aria-labelledby="theme-label" class="km1-seg" data-key="theme">
+          <button type="button" role="radio" aria-checked="true" tabindex="0" class="km1-seg__opt km1-seg__opt--on" data-value="system"><span>端末に合わせる</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="light"><span>ライト</span></button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="dark"><span>ダーク</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="km1-fgroup" aria-labelledby="g-data">
+    <h2 id="g-data" class="km1-fgroup__title">データ</h2>
+    <div class="km1-fgroup__body">
+      <div class="km1-field">
+        <span class="km1-label">データを書き出す</span>
+        <span class="km1-hint">予定と締め切りを&nbsp;1&nbsp;つのファイル（JSON）にします。</span>
+        <div><button type="button" id="export" class="km1-btn km1-btn--secondary"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-download"/></svg>書き出す</button></div>
+      </div>
+      <div class="km1-field">
+        <span class="km1-label">すべて削除</span>
+        <span class="km1-hint">この端末に保存した予定・締め切り・設定を消します。</span>
+        <div><button type="button" id="ask-delete" class="km1-btn km1-btn--secondary"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-delete"/></svg>すべて削除</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="confirm" class="km1-dialog" aria-labelledby="confirm-title">
+  <h2 id="confirm-title" class="km1-dialog__title">「予定と締め切り」をすべて削除しますか？</h2>
+  <div class="km1-dialog__body">この端末に保存した予定・締め切り・設定がすべて消えます。元に戻せません。</div>
+  <div class="km1-dialog__actions">
+    <button type="button" class="km1-btn km1-btn--secondary" id="cancel-delete" autofocus>キャンセル</button>
+    <button type="button" class="km1-btn km1-btn--danger" id="do-delete">すべて削除</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  // 設定はその場で保存する。localStorage は使えない環境があるので try で包む / save at once; storage may be unavailable
+  const KEY = 'km1-starter-settings';
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* 保存できなくても画面は動く */ } };
+
+  // スイッチ: 状態の言葉も変える / switches update their state word
+  for (const id of ['due', 'class']) {
+    const el = document.getElementById(id);
+    if (id in s) el.checked = s[id];
+    const word = () => { el.parentElement.querySelector('.km1-switch__state').textContent = el.checked ? 'オン' : 'オフ'; };
+    word();
+    el.addEventListener('change', () => { s[id] = el.checked; save(); word(); });
+  }
+
+  // 切り替え: 押すか、矢印キーで選ぶ（tabindex は選んだものだけ 0）/ segmented: click or arrow keys, roving tabindex
+  for (const seg of document.querySelectorAll('.km1-seg')) {
+    const opts = [...seg.querySelectorAll('.km1-seg__opt')];
+    const pick = (b, focus) => {
+      for (const o of opts) {
+        const on = o === b;
+        o.setAttribute('aria-checked', on); o.tabIndex = on ? 0 : -1; o.classList.toggle('km1-seg__opt--on', on);
+      }
+      if (focus) b.focus();
+      s[seg.dataset.key] = b.dataset.value; save();
+      if (seg.dataset.key === 'theme') {
+        if (b.dataset.value === 'system') document.documentElement.removeAttribute('data-theme');
+        else document.documentElement.setAttribute('data-theme', b.dataset.value);
+      }
+    };
+    const saved = opts.find(o => o.dataset.value === s[seg.dataset.key]);
+    if (saved) pick(saved, false);
+    seg.addEventListener('click', e => { const b = e.target.closest('.km1-seg__opt'); if (b) pick(b, false); });
+    seg.addEventListener('keydown', e => {
+      const i = opts.indexOf(document.activeElement); if (i < 0) return;
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); pick(opts[(i + d + opts.length) % opts.length], true); }
+    });
+  }
+
+  document.getElementById('export').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' }));
+    a.download = 'settings.json'; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  // 削除の確認: 閉じたら押したボタンにフォーカスを戻す / return focus to the opener on close
+  const dlg = document.getElementById('confirm'), opener = document.getElementById('ask-delete');
+  opener.addEventListener('click', () => dlg.showModal());
+  document.getElementById('cancel-delete').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => opener.focus());
+  document.getElementById('do-delete').addEventListener('click', () => {
+    s = {}; try { localStorage.removeItem(KEY); } catch (e) { /* なし */ }
+    dlg.close();
+    document.getElementById('deleted').hidden = false;
+  });
+})();
+</script>
