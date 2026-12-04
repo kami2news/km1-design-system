@@ -25,6 +25,8 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | ゲームの画面 | KM1 の対象外。ゲームは別の型で作る |
 | 授業・研究のレポート | KM1 の対象外。研究レポートの標準（RS1）で作る |
 
+アプリ・ツールは、指定がなければ **Flutter** で作る（スマホ・PC・Web を 1 つで出せるため）。スマホで使わないもの、スマホ版を別に作るものは、単体の HTML でもよい。
+
 ### 2.2 読むもの / What to read
 
 全部は読まなくてよい。作るものに合わせて、下の表の「必ず」を読んでから作る。
@@ -35,7 +37,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 画面（どの端末でも） | `patterns.md` の「わかりやすさ」「案内表示の組み方」「計器が合う所・合わない所」 | 同じ章のフォーム・待ち時間・ダイアログ、`tokens.md` |
 | 単体の HTML | 5.1 節、`platforms.md` の「React を使わない単体の HTML」 | 使う部品の `components/<名前>/README.md` |
 | React | 5.2 節、使う部品の `components/<名前>/README.md` | `components/index.d.ts` |
-| Flutter | 5.3 節、`platforms.md` の「Flutter で使う」 | `km1_widgets.dart` の冒頭の部品一覧 |
+| Flutter | 5.3 節、見本 `starter/flutter/today_screen.dart` | `platforms.md` の「Flutter で使う」、`km1_widgets.dart` の冒頭の部品一覧 |
 | PowerPoint・Word | `office.md` | `dist/` のひな形 |
 | PDF | `documents.md` | `pdf/` の見本 |
 | 新しい製品を一から | `product.md`（使う場面 → 要求 → 形） | `adoption.md` |
@@ -270,10 +272,68 @@ node gen/km1_markup.js --list      # 部品の名前
 
 ### 5.3 Flutter
 
-- `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)`。`km1_theme.dart`・`km1_widgets.dart`・`icons/km1_icons_b.dart`・`icons/km1_icons.dart`・`KM1Icons.ttf` をアプリに入れる。
-- 色は `Theme.of(context).extension<Km1Colors>()!`、余白は `Km1Space`、角丸は `Km1Radius`、文字は `Km1Text`、動きは `Km1Motion`、画面幅は `Km1Breakpoint`。
-- 部品は `Km1ListSectionHeader`・`Km1ListItem`・`Km1Card`・`Km1Badge`・`Km1EmptyState`・`Km1Readout`・`Km1Meter`・`Km1Progress`・`Km1Form` などを先に使い、ないものだけ Flutter 標準の部品（テーマが KM1 にする）を使う。一覧は `km1_widgets.dart` の冒頭。
-- 4.4 節の形を書かない。
+**準備:** `km1_theme.dart`・`km1_widgets.dart`・`icons/km1_icons_b.dart`・`icons/km1_icons.dart` を `lib/` に、`icons/KM1Icons.ttf` を pubspec の `fonts`（`family: KM1Icons`）に入れ、`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
+
+**正解の見本は `starter/flutter/today_screen.dart`**（HTML の `starter/today.html` と同じ画面）。設計メモを先頭に書き、`Km1Page` で骨組みを作り、主役の帯の中だけを画面で組む、という作り方を写す。一覧の画面の見本なので、ほかの型の画面では形を写さない。
+
+**画面の骨組みは `Km1Page`**（HTML の `.km1-page` と同じ）。`AppBar` の大きな題名や、手で書いた `Padding`・`SizedBox` で組まない。
+
+```dart
+Scaffold(
+  body: SafeArea(
+    child: Km1Page(
+      title: '今日',
+      subtitle: '12/2（水）12:05\u00a0現在',          // 今の状態。説明文は書かない
+      actions: [                                       // primary は 1 つ。狭い幅では題名の下の右に回る
+        TextButton.icon(onPressed: openTimetable, icon: const Km1BIcon(Km1BIconName.timetable, inherit: true), label: const Text('時間割')),
+        FilledButton(onPressed: addEvent, child: const Text('予定を追加')),
+      ],
+      children: [                                      // まとまり。間は 32。幅 720 で左寄せ
+        Km1Card(accent: true, title: '次の予定', child: next),
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Km1ListSectionHeader(title: '締め切り', count: 3),   // 見出しの下に太い罫
+          Km1ListItem(time: '12/3', title: '統計演習 レポート\u00a03', description: '授業　17:00 まで',
+              category: Km1Category.teal, metaWidget: const Km1Badge('明日', appearance: Km1BadgeAppearance.danger)),
+          Divider(height: 1, thickness: 1, color: context.km1.strokeSubtle),   // 行の間に細い罫
+          // …
+        ]),
+      ],
+    ),
+  ),
+)
+```
+
+`Km1Page` の中の `Km1ListItem`・`Km1ListSectionHeader` は、左右の余白が 0 になり、題名と縦にそろう。中で `ListView` などが自分で縦に流れるときは `scrollable: false`、表や時間割のように 720 より広く使うときは `wide: true`。
+
+**HTML のクラスと Flutter の部品**（どちらで作っても同じ見た目になる組み合わせ）:
+
+| HTML | Flutter |
+|---|---|
+| `km1-page`・`km1-page__head` | `Km1Page` |
+| `km1-btn--primary`・`--secondary`・`--subtle` | `FilledButton`・`OutlinedButton`・`TextButton.icon`（subtle はアイコンつき） |
+| `km1-card`・`km1-card--accent` | `Km1Card`・`Km1Card(accent: true)` |
+| `km1-lsec__head` | `Km1ListSectionHeader` |
+| `km1-li`（時刻・分類の帯・札） | `Km1ListItem(time:, category:, metaWidget:)` |
+| `km1-badge--danger` など | `Km1Badge(appearance: Km1BadgeAppearance.danger)` |
+| `km1-empty` | `Km1EmptyState` |
+| `km1-alert` | `Km1Alert(status: Km1AlertStatus.warning, title:, body:)` |
+| `km1-field`・`km1-input` | `TextField`（テーマが KM1 にする）を `Km1FormGroup` に入れる |
+| `km1-errsum` | `Km1ErrorSummary` |
+| `Readout`・`Meter`・`Progress` | `Km1Readout`・`Km1Meter`・`Km1Progress` |
+| KM1 アイコン（`<use href="#km1-i-…">`） | `Km1BIcon(Km1BIconName.…)`。部品の中では `inherit: true` |
+
+- 色は `context.km1`（`Km1Colors`）、余白は `Km1Space`、角丸は `Km1Radius`、文字は `Km1Text`、動きは `Km1Motion`、画面幅は `Km1Breakpoint`。数値を直に書かない。
+- 部品は KM1 のもの（一覧は `km1_widgets.dart` の冒頭）を先に使い、ないものだけ Flutter 標準の部品（テーマが KM1 にする）を使う。4.4 節の形を書かない。
+- 画面に出す文字の数と単位の間は `\u00a0`（`'3\u00a0件'`）。
+
+**撮る（7 章の目の確認）:** `verify/flutter/test/starter_test.dart` の撮る部分を、自分のアプリのテストに写して使う。本物の書体（Noto Sans JP）を読み込み、320・375・768・1280 の幅とダークで画像を書き出す。
+
+```bash
+KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf か、太さ違いのフォルダ> flutter test --update-goldens test/starter_test.dart
+# → test/shots/today_<幅>_<light|dark>.png
+```
+
+テストでは、例外・はみ出しがないこと、題名と一覧の左端がそろうこと、primary が 1 つで高さが足りることも確かめる（同じファイルが例）。
 
 ### 5.4 PowerPoint・Word・PDF
 
@@ -284,7 +344,7 @@ node gen/km1_markup.js --list      # 部品の名前
 ## 6. 渡す前の検査 / Checks before handing over
 
 ```bash
-python3 gen/aicheck.py <作ったファイル>...      # HTML・CSS・JS・Dart。FAIL を 0 にする
+python3 gen/aicheck.py <作ったファイル>...      # HTML・CSS・JS・Dart。FAIL を 0 にする（Flutter は lib/ の画面の .dart を全部）
 python3 gen/km1_single.py check <単体の HTML>    # KM1 の部分が今の版か
 node gen/shoot_page.js <単体の HTML>             # 7 章の幅とダークで撮る（横のはみ出し・JS のエラーも調べる）
 ```
@@ -295,7 +355,7 @@ node gen/shoot_page.js <単体の HTML>             # 7 章の幅とダークで
 
 ## 7. 目の確認 / Look before you hand over
 
-画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る。`node gen/shoot_page.js <ファイル>` が、ページと同じ場所の `shots/` に 6 枚撮る（375px はタッチとして 44px の部品で開く）。撮った画像は全部開いて見る。撮るだけで見ないのは、確認したことにならない。撮れない環境なら、撮っていないと報告する。
+画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る。Flutter は 5.3 節の「撮る」。単体の HTML は `node gen/shoot_page.js <ファイル>` が、ページと同じ場所の `shots/` に 6 枚撮る（375px はタッチとして 44px の部品で開く）。撮った画像は全部開いて見る。撮るだけで見ないのは、確認したことにならない。撮れない環境なら、撮っていないと報告する。
 
 1. 主役が 1 つで、いちばん大きく濃いか。ほかのまとまりが同じ重さで並んでいないか。
 2. 時刻の列・分類の帯・題名・右端の札が、縦に一直線にそろっているか（1px のずれも目立つ組み方）。

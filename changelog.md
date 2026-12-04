@@ -1,5 +1,15 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — Flutter を AI が作れる水準にする（D55）/ Flutter for AI agents
+
+- **実装先の既定:** アプリ・ツールは、指定がなければ Flutter で作る（スマホで使わないもの・スマホ版を別に作るものは単体の HTML でもよい）。`AGENTS.md` 2.1 節。
+- **`Km1Page`:** 画面の骨組み（題名の行・まとまりの間 32・幅 720 で左寄せ。狭い幅では操作が題名の下の右に回る）。HTML の `.km1-page` と同じ。中の `Km1ListItem`・`Km1ListSectionHeader` は左右の余白を 0 にして題名とそろえる。
+- **`Km1Alert`:** 状態の帯（種類の言葉・アイコン・tint の面、閉じるボタンは余白に食い込ませる、注意とエラーはすぐ読み上げる）。`coverage.md` G1 の `Alert` 分を解消。Flutter の KM1 専用の部品は 50。
+- **見本 `starter/flutter/today_screen.dart`:** HTML の見本と同じ「今日」の画面。CI が検証アプリに写し、`verify/flutter/test/starter_test.dart` が 320・375・768・1280 とダークで組み立て、題名と一覧の左端がそろうこと、720 を超えないこと、primary が 1 つで高さが足りることを見る。`KM1_SHOTS=1` と本物の書体を渡すと、目の確認の画像を書き出す。
+- **`AGENTS.md` 5.3 節:** Flutter の組み方を書き直した（準備・見本・`Km1Page` の使い方・HTML のクラスと Flutter の部品の対応表・撮り方）。
+- **`aicheck.py`:** Flutter の `DPART`（`Card`・`ListTile`・`ElevatedButton` より KM1 の部品）と `DPAGE`（`Scaffold` があるのに `Km1Page` がない）を足した。
+- **細かい直し:** `Km1ListSectionHeader` の件数を「3\u00a0件」（改行しない空白）にした。
+
 ## 2026-12-02 — 別の AI での試しで見つけた所を直す / Fixes from an AI trial
 
 - **試し:** 別の AI（Sonnet 2・Haiku 1）に、`AGENTS.md` のことは伝えずに KM1 のリポジトリだけを渡し、家計簿・設定・シフト希望のフォームを単体の HTML で作らせた。3 つとも `CLAUDE.md` から `AGENTS.md` を見つけ、設計メモ・`km1_single.py`・`aicheck.py` を使い、FAIL 0 だった。外れたのは下の所。

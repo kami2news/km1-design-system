@@ -12,7 +12,8 @@
 //   Km1ListItem, Km1ListSectionHeader, Km1ContextualActionBar, Km1ExpansionEditor, Km1ExpansionEditorGroup, Km1StepFlow,
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
-//   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable
+//   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable,
+//   Km1Page, Km1Alert
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -2198,7 +2199,8 @@ class Km1ListItem extends StatelessWidget {
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: context.km1Target),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.smNudge),
+            // Km1Page の中では左右の余白を 0 にして、題名と縦にそろえる（D54）/ flush with the page title inside Km1Page
+            padding: EdgeInsets.symmetric(horizontal: Km1Page.isFlush(context) ? 0 : Km1Space.lg, vertical: Km1Space.smNudge),
             child: Row(crossAxisAlignment: time != null ? CrossAxisAlignment.start : CrossAxisAlignment.center, children: [
               if (leading != null) ...[IconTheme(data: IconThemeData(color: c.inkSecondary, size: Km1Size.iconMd), child: leading!), const SizedBox(width: Km1Space.md)],
               if (time != null) ...[
@@ -2349,17 +2351,197 @@ class Km1ListSectionHeader extends StatelessWidget {
       // 見出しの下に太い罫（D47 案内表示）/ heading over a thick rule
       child: Container(
         decoration: BoxDecoration(color: c.surface, border: Border(bottom: BorderSide(color: c.ink, width: Km1Size.strokeThick))),
-        padding: const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.lg, Km1Space.lg, Km1Space.smNudge),
+        padding: Km1Page.isFlush(context)
+            ? const EdgeInsets.only(bottom: Km1Space.smNudge)
+            : const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.lg, Km1Space.lg, Km1Space.smNudge),
         child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
           Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink)),
           if (count != null) ...[
             const SizedBox(width: Km1Space.sm),
-            Text('$count 件', style: Km1Text.body1Strong.copyWith(color: c.inkSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
+            Text('$count\u00a0件', style: Km1Text.body1Strong.copyWith(color: c.inkSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
           ],
         ]),
       ),
     );
   }
+}
+
+// ---------------------------------------------------------------------------
+// Alert — 状態を知らせる帯 / Status banner
+// ---------------------------------------------------------------------------
+
+enum Km1AlertStatus { info, success, warning, danger }
+
+/// 状態を知らせる帯（HTML の km1-alert と同じ）。色に加えて、アイコンと種類の言葉（情報：成功：注意：エラー：）を必ず出す。
+/// 背景は各 tint、アイコンは各 ink、文字は ink。縁は付けない。danger と warning はすぐ読み上げる。
+/// Status banner: color plus icon plus the kind word; tint background, ink icon, ink text, no border.
+class Km1Alert extends StatelessWidget {
+  const Km1Alert({super.key, required this.status, required this.title, this.body, this.action, this.onClose});
+
+  final Km1AlertStatus status;
+
+  /// 何が起きたか / What happened
+  final String title;
+
+  /// どうすればよいか / What to do
+  final String? body;
+
+  /// 次の一歩のボタン（「もう一度送る」など）/ Optional next-step button
+  final Widget? action;
+
+  /// 閉じられるようにするとき。×のボタン（読み上げは「閉じる」）が付く / Adds an × button announced as 閉じる
+  final VoidCallback? onClose;
+
+  static const _kind = {
+    Km1AlertStatus.info: '情報：',
+    Km1AlertStatus.success: '成功：',
+    Km1AlertStatus.warning: '注意：',
+    Km1AlertStatus.danger: 'エラー：',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final (tint, ink, icon) = switch (status) {
+      Km1AlertStatus.info => (c.infoTint, c.infoInk, Km1BIconName.statusInfo),
+      Km1AlertStatus.success => (c.successTint, c.successInk, Km1BIconName.statusSuccess),
+      Km1AlertStatus.warning => (c.warningTint, c.warningInk, Km1BIconName.statusWarning),
+      Km1AlertStatus.danger => (c.dangerTint, c.dangerInk, Km1BIconName.statusError),
+    };
+    final urgent = status == Km1AlertStatus.warning || status == Km1AlertStatus.danger;
+    return Semantics(
+      container: true,
+      liveRegion: urgent,
+      child: Container(
+        // 閉じるボタンは余白に食い込ませて、文の幅を減らさない（HTML の負の margin と同じ）/ the × sits in the padding
+        padding: EdgeInsetsDirectional.fromSTEB(Km1Space.lg, Km1Space.md, onClose != null ? Km1Space.xs : Km1Space.lg, Km1Space.md),
+        decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(Km1Radius.lg)),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Km1BIcon(icon, filled: true, color: ink),
+          const SizedBox(width: Km1Space.md),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text.rich(TextSpan(text: _kind[status], children: [TextSpan(text: title)]), style: Km1Text.body1Strong.copyWith(color: c.ink)),
+              if (body != null) ...[
+                const SizedBox(height: Km1Space.xxs),
+                Text(body!, style: Km1Text.body1Para.copyWith(color: c.ink)),
+              ],
+              if (action != null) ...[const SizedBox(height: Km1Space.sm), action!],
+            ]),
+          ),
+          if (onClose != null)
+            Transform.translate(
+              offset: const Offset(0, -Km1Space.sm),
+              child: SizedBox.square(
+                dimension: context.km1Target,
+                child: IconButton(
+                  onPressed: onClose,
+                  tooltip: '閉じる',
+                  padding: EdgeInsets.zero,
+                  icon: Km1BIcon(Km1BIconName.dismiss, size: 16, color: c.ink),
+                ),
+              ),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Page — 画面の骨組み（D54）/ Page frame
+// ---------------------------------------------------------------------------
+
+/// 画面の骨組み。題名の行（題名 28/36・600、その下に今の状態、右に操作）と、まとまりの間 32、
+/// 幅 720 で左寄せ。HTML の .km1-page と同じ。中の Km1ListItem・Km1ListSectionHeader は左右の余白を 0 にして題名とそろえる。
+/// Page frame: title row, 32 between groups, 720 wide and start-aligned (same as HTML .km1-page).
+/// List rows and section headers inside are flush with the title.
+class Km1Page extends StatelessWidget {
+  const Km1Page({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.actions = const [],
+    required this.children,
+    this.wide = false,
+    this.scrollable = true,
+  });
+
+  /// 画面の名前。短く（「今日」「設定」）/ Short screen name
+  final String title;
+
+  /// 題名の下の今の状態（「12/2（水）12:05 現在」）。説明文は書かない / Current state under the title, not a description
+  final String? subtitle;
+
+  /// 右の操作。primary は 1 つ、ほかは secondary か、アイコンつきの subtle / At most one primary
+  final List<Widget> actions;
+
+  /// まとまり。間は 32 / Groups, 32 apart
+  final List<Widget> children;
+
+  /// 表・時間割など、720 より広く使う画面 / For tables or timetables that need more than 720
+  final bool wide;
+
+  /// 中で ListView などを使い、自分で縦に流すときは false / false when a child scrolls on its own
+  final bool scrollable;
+
+  static const double contentWidth = 720.0;
+
+  /// Km1Page の中か（一覧の左右の余白を 0 にする）/ Whether we are inside a Km1Page
+  static bool isFlush(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_Km1PageScope>() != null;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return LayoutBuilder(builder: (context, box) {
+      final narrow = box.maxWidth < Km1Breakpoint.lg;
+      final titleBlock = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+        Semantics(header: true, child: Text(title, style: Km1Text.title.copyWith(color: c.ink))),
+        if (subtitle != null)
+          Text(subtitle!, style: Km1Text.body1.copyWith(color: c.inkSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
+      ]);
+      final acts = Wrap(alignment: WrapAlignment.end, crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: Km1Space.sm, runSpacing: Km1Space.sm, children: actions);
+      // 狭い幅では操作を題名の下の右に送る（HTML の margin-left:auto と同じ）/ narrow: actions wrap below, end-aligned
+      final head = actions.isEmpty
+          ? titleBlock
+          : narrow
+              ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  titleBlock,
+                  const SizedBox(height: Km1Space.md),
+                  Align(alignment: AlignmentDirectional.centerEnd, child: acts),
+                ])
+              : Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  Expanded(child: titleBlock),
+                  const SizedBox(width: Km1Space.md),
+                  acts,
+                ]);
+      final pad = narrow
+          ? const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.xxl)
+          : const EdgeInsets.symmetric(horizontal: Km1Space.xxl, vertical: Km1Space.xxxl);
+      Widget body = Padding(
+        padding: pad,
+        child: Align(
+          alignment: AlignmentDirectional.topStart,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: wide ? double.infinity : contentWidth),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+              head,
+              for (final child in children) ...[const SizedBox(height: Km1Space.xxxl), child],
+            ]),
+          ),
+        ),
+      );
+      body = _Km1PageScope(child: body);
+      return scrollable ? SingleChildScrollView(child: body) : body;
+    });
+  }
+}
+
+class _Km1PageScope extends InheritedWidget {
+  const _Km1PageScope({required super.child});
+  @override
+  bool updateShouldNotify(_Km1PageScope oldWidget) => false;
 }
 
 /// 選んだ対象にだけ効く操作。0 件のときは何も出さない。件数は読み上げに伝える。
