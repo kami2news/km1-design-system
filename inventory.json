@@ -150,7 +150,7 @@
     ]
   },
   "flutter": {
-    "widgets": 49,
+    "widgets": 52,
     "names": [
       "Km1EmptyState",
       "Km1Progress",
@@ -200,7 +200,10 @@
       "Km1FilterPanel",
       "Km1CompareTray",
       "Km1CompareTable",
-      "Km1Page"
+      "Km1Page",
+      "Km1Alert",
+      "Km1Figure",
+      "Km1Field"
     ]
   }
 }

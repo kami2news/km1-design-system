@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 50 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 52 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -102,6 +102,8 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Popover` | ◎ | △ `MenuAnchor` か小さい `showDialog` | |
 | `Tooltip` | ◎ | △ `Tooltip` | |
 | `Page`（画面の骨組み） | ◎ `.km1-page` のクラス | ◎ `Km1Page` | 題名の行・まとまりの間 32・幅 720 で左寄せ（D54）。中の一覧は題名と縦にそろう |
+| `Figure`（塗らない大きな数） | ◎ `.km1-fig` のクラス | ◎ `Km1Figure` | 小見出し 12/18・数 40/52・単位 20/28（D56） |
+| `Field`（ラベル・補足・欄・エラー） | ◎ `.km1-field` のクラス | ◎ `Km1Field` | `TextField` などを包む。赤い縁は `InputDecoration(error: SizedBox.shrink())`（D56） |
 | `Card` | ◎ | ◎ `Km1Card` | `accent` つき。`Card`（テーマ）も薄い縁＋小さな影（D46） |
 | `Accordion` | ◎ | △ `ExpansionTile` | |
 

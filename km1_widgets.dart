@@ -13,7 +13,7 @@
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
 //   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable,
-//   Km1Page, Km1Alert
+//   Km1Page, Km1Alert, Km1Figure, Km1Field
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -2445,6 +2445,103 @@ class Km1Alert extends StatelessWidget {
         ]),
       ),
     );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Figure — 塗らない大きな数（HTML の km1-fig）/ Unfilled big figure
+// ---------------------------------------------------------------------------
+
+/// ただ大きく見せたい数。小見出し 12/18・数 40/52（等幅の数字）・単位 20/28、下に補足 14/20。HTML の km1-fig と同じ。
+/// 上限や目標と比べて読む量は Km1Readout、見たら動く数は Km1Card(accent: true) にする（AGENTS.md 3.3）。
+/// A plain big number with label, unit and optional caption; same as HTML km1-fig.
+class Km1Figure extends StatelessWidget {
+  const Km1Figure({super.key, required this.label, required this.value, this.unit, this.caption});
+
+  /// 何の数か（「12 月の立て替え」）/ What the number is
+  final String label;
+
+  /// 数（「9,567」）。桁区切りは呼ぶ側で入れる / The number, already formatted
+  final String value;
+
+  /// 単位（「円」）。数との間は 4 空ける / Unit, 4 apart from the number
+  final String? unit;
+
+  /// 補足（「時給 1,200 円で計算」）/ Optional caption
+  final String? caption;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Semantics(
+      label: '$label ${value}${unit == null ? '' : '\u00a0$unit'}${caption == null ? '' : '。$caption'}',
+      excludeSemantics: true,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+        Text(label, style: Km1Text.caption1.copyWith(color: c.inkSecondary, fontWeight: FontWeight.w600)),
+        const SizedBox(height: Km1Space.xxs),
+        Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
+          Text(value, style: Km1Text.largeTitle.copyWith(color: c.ink, fontFeatures: const [FontFeature.tabularFigures()])),
+          if (unit != null) ...[
+            const SizedBox(width: Km1Space.xs),
+            Text(unit!, style: Km1Text.subtitle1.copyWith(color: c.ink)),
+          ],
+        ]),
+        if (caption != null) Text(caption!, style: Km1Text.body1.copyWith(color: c.inkSecondary)),
+      ]),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Field — ラベル・補足・欄・エラーの組（HTML の km1-field）/ Label, hint, control, error
+// ---------------------------------------------------------------------------
+
+/// 1 つの欄の組。上から ラベル（600 14/20、必須は「※必須」）→ 補足（12/18。入力の例は「例：」でここに書く）→ 欄 → エラー。
+/// エラーは「何がだめか＋どうするか」を 1 文で。TextField の赤い縁は InputDecoration(error: const SizedBox.shrink()) で出す
+/// （errorText を使うと、その文のぶん欄とエラーの間が空く）。
+/// TextField・Km1Segmented・ラジオの組など、どの欄にも使う。HTML の km1-field と同じ。
+/// One field: label, hint, the control, then the error; same as HTML km1-field.
+class Km1Field extends StatelessWidget {
+  const Km1Field({super.key, required this.label, required this.child, this.required = false, this.hint, this.error});
+
+  final String label;
+  final Widget child;
+  final bool required;
+
+  /// 欄の説明。入力の例はプレースホルダではなくここに「例：」で書く / Hint; put examples here, not in the placeholder
+  final String? hint;
+
+  /// エラーの文。null なら出さない / Error sentence, or null
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      Text.rich(
+        TextSpan(text: label, children: [
+          if (required) TextSpan(text: '　※必須', style: TextStyle(color: c.dangerInk, fontWeight: FontWeight.w400)),
+        ]),
+        style: Km1Text.body1Strong.copyWith(color: c.ink),
+      ),
+      if (hint != null) ...[
+        const SizedBox(height: Km1Space.xxs),
+        Text(hint!, style: Km1Text.caption1.copyWith(color: c.inkSecondary)),
+      ],
+      const SizedBox(height: Km1Space.xs),
+      Semantics(label: required ? '$label、必須' : label, child: child),
+      if (error != null) ...[
+        const SizedBox(height: Km1Space.xs),
+        Semantics(
+          liveRegion: true,
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(padding: const EdgeInsets.only(top: 1), child: Km1BIcon(Km1BIconName.statusError, size: 16, filled: true, color: c.dangerInk)),
+            const SizedBox(width: Km1Space.xs),
+            Expanded(child: Text(error!, style: Km1Text.caption1.copyWith(color: c.dangerInk))),
+          ]),
+        ),
+      ],
+    ]);
   }
 }
 

@@ -3,6 +3,7 @@
 このファイルは、AI（Claude・Copilot・Codex など）が KM1 を読んで画面・文書を作るときの入口である。人が読む本編（`README.md` の「読む順」）は判断の理由まで書いてあり長いので、AI が作るときに外せないことだけを、手順と数値にしてここに集めた。
 
 - **値の正本は `tokens.json`、決まりの正本は各章。** このファイルと各章が食い違ったら各章が正しい。食い違いに気づいたら、作業の最後に報告する。
+- **`<KM1>`** は KM1 のリポジトリの場所（このファイルがあるフォルダ）。道具は `<KM1>/gen/`、見本は `<KM1>/starter/` にある。作るものは KM1 のリポジトリの外に置き、道具だけをここから呼ぶ。
 - **KM1 そのものを直す作業**（部品・トークン・文書を変える）は、このファイルではなく `CONTRIBUTING.md` と `governance.md` 7 章に従う。
 
 ## 1. なぜこのファイルがあるか / Why
@@ -184,15 +185,15 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 ```bash
 # 1. 中身（<div class="km1-page">…</div>）を書いてから、KM1 の部分を埋め込んだ 1 ファイルを作る
-python3 gen/km1_single.py new app.html --title "今日の予定" --body body.html --icons add,calendar
+python3 <KM1>/gen/km1_single.py new app.html --title "今日の予定" --body body.html --icons add,calendar
 # 2. 直したあと、使ったアイコンを足して KM1 の部分を新しくする（KM1 が更新されたときも同じ）
-python3 gen/km1_single.py update app.html
+python3 <KM1>/gen/km1_single.py update app.html
 # 3. 検査（6 章）
-python3 gen/aicheck.py app.html
+python3 <KM1>/gen/aicheck.py app.html
 ```
 
 - `--offline` を付けると Google Fonts を読まない（書体は端末のゴシックに落ちる）。
-- アイコンの名前は `python3 gen/km1_single.py icons`。KM1 にない意味が要るときは、近いもので代えずに「足りない」と報告する。
+- アイコンの名前は `python3 <KM1>/gen/km1_single.py icons`。KM1 にない意味が要るときは、近いもので代えずに「足りない」と報告する。
 - `--icons` で指定したアイコンは覚えておくので、JS で後から出すアイコンも `update` で消えない。
 - 正解の見本は `starter/today.html`（中身は `starter/src/today.html`）。これは一覧の画面の見本なので、フォーム・設定・計器の画面では、形を写さずに 3.3・3.4 節で組む。
 
@@ -260,8 +261,8 @@ python3 gen/aicheck.py app.html
 ほかの部品（`Dialog`・`Toast`・`Readout`・`ErrorSummary`・`Tabs`・`Table` など）は、React の部品が描く HTML をそのまま使う。`bundle.js` を読んで写さず、道具で出す:
 
 ```bash
-node gen/km1_markup.js Readout     # 部品の見本が描く HTML（アイコンは <use href="#km1-i-…"> に置き換え済み）
-node gen/km1_markup.js --list      # 部品の名前
+node <KM1>/gen/km1_markup.js Readout     # 部品の見本が描く HTML（アイコンは <use href="#km1-i-…"> に置き換え済み）
+node <KM1>/gen/km1_markup.js --list      # 部品の名前
 ```
 
 出た HTML の文言を本物に、id を画面の中で重ならない名前に直して使う。開閉・キーボード操作（`Dialog` の Esc とフォーカスの戻り、`Tabs` の矢印キーなど）は自分で書き、決まりは `components/<名前>/README.md` に従う。クラスを自分で作り足さない。どうしても画面だけの CSS が要るときは、値をトークンだけで書く（`starter/src/today.html` の `.next` が例）。
@@ -272,7 +273,12 @@ node gen/km1_markup.js --list      # 部品の名前
 
 ### 5.3 Flutter
 
-**準備:** `km1_theme.dart`・`km1_widgets.dart`・`icons/km1_icons_b.dart`・`icons/km1_icons.dart` を `lib/` に、`icons/KM1Icons.ttf` を pubspec の `fonts`（`family: KM1Icons`）に入れ、`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
+**準備:**
+1. `km1_theme.dart`・`km1_widgets.dart`・`icons/km1_icons_b.dart`・`icons/km1_icons.dart` を `lib/` に写す（中は直さない。KM1 が変わったら写し直す）。
+2. `icons/KM1Icons.ttf` を pubspec の `fonts`（`family: KM1Icons`）に入れる。
+3. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。
+4. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
+5. `starter/flutter/km1_shots.dart` を `test/` に写し、`import` の `km1_verify` を自分のアプリの名前に直す（7 章の目の確認に使う）。
 
 **正解の見本は `starter/flutter/today_screen.dart`**（HTML の `starter/today.html` と同じ画面）。設計メモを先頭に書き、`Km1Page` で骨組みを作り、主役の帯の中だけを画面で組む、という作り方を写す。一覧の画面の見本なので、ほかの型の画面では形を写さない。
 
@@ -316,8 +322,9 @@ Scaffold(
 | `km1-li`（時刻・分類の帯・札） | `Km1ListItem(time:, category:, metaWidget:)` |
 | `km1-badge--danger` など | `Km1Badge(appearance: Km1BadgeAppearance.danger)` |
 | `km1-empty` | `Km1EmptyState` |
+| `km1-fig`（塗らない大きな数） | `Km1Figure(label:, value:, unit:, caption:)` |
 | `km1-alert` | `Km1Alert(status: Km1AlertStatus.warning, title:, body:)` |
-| `km1-field`・`km1-input` | `TextField`（テーマが KM1 にする）を `Km1FormGroup` に入れる |
+| `km1-field`・`km1-input` | `Km1Field(label:, required:, hint:, error:, child: TextField(...))`。赤い縁は `InputDecoration(error: const SizedBox.shrink())`。まとまりは `Km1FormGroup` |
 | `km1-errsum` | `Km1ErrorSummary` |
 | `Readout`・`Meter`・`Progress` | `Km1Readout`・`Km1Meter`・`Km1Progress` |
 | KM1 アイコン（`<use href="#km1-i-…">`） | `Km1BIcon(Km1BIconName.…)`。部品の中では `inherit: true` |
@@ -326,14 +333,25 @@ Scaffold(
 - 部品は KM1 のもの（一覧は `km1_widgets.dart` の冒頭）を先に使い、ないものだけ Flutter 標準の部品（テーマが KM1 にする）を使う。4.4 節の形を書かない。
 - 画面に出す文字の数と単位の間は `\u00a0`（`'3\u00a0件'`）。
 
-**撮る（7 章の目の確認）:** `verify/flutter/test/starter_test.dart` の撮る部分を、自分のアプリのテストに写して使う。本物の書体（Noto Sans JP）を読み込み、320・375・768・1280 の幅とダークで画像を書き出す。
+**撮る（7 章の目の確認）:** 準備の 5 で写した `km1_shots.dart` を使う。
 
-```bash
-KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf か、太さ違いのフォルダ> flutter test --update-goldens test/starter_test.dart
-# → test/shots/today_<幅>_<light|dark>.png
+```dart
+// test/screens_test.dart
+import 'km1_shots.dart';
+void main() {
+  km1SetUpFonts();
+  km1ScreenTests('today', () => const TodayScreen());   // 320・375・768・1280 × ライト・ダーク。例外・はみ出しで失敗
+}
 ```
 
-テストでは、例外・はみ出しがないこと、題名と一覧の左端がそろうこと、primary が 1 つで高さが足りることも確かめる（同じファイルが例）。
+```bash
+KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf・otf・ttc か、そのフォルダ> flutter test --update-goldens
+# → test/shots/today_<幅>_<light|dark>.png。全部開いて見る。test/shots/ は .gitignore に入れる
+```
+
+`check:` を渡すと、幅ごとの確かめ（題名と一覧の左端がそろう、primary が 1 つ、押す所の高さなど）を足せる。例は `verify/flutter/test/starter_test.dart`。
+
+- **一覧の行の右に置く札は短く:** 4 字ほどまで（「明日」「あと 3 日」）。長い札や、時刻の範囲（「17:00〜21:30」）を題名と並べると 320px で折れる。時刻の範囲は題名に入れ、札は行から外して主役の帯で示す。
 
 ### 5.4 PowerPoint・Word・PDF
 
@@ -343,10 +361,12 @@ KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf か、太さ違いのフォルダ>
 
 ## 6. 渡す前の検査 / Checks before handing over
 
+道具は KM1 のリポジトリの `gen/` にある。作ったものの場所から、KM1 のリポジトリの道具を呼ぶ（`<KM1>` は KM1 のリポジトリの場所）。
+
 ```bash
-python3 gen/aicheck.py <作ったファイル>...      # HTML・CSS・JS・Dart。FAIL を 0 にする（Flutter は lib/ の画面の .dart を全部）
-python3 gen/km1_single.py check <単体の HTML>    # KM1 の部分が今の版か
-node gen/shoot_page.js <単体の HTML>             # 7 章の幅とダークで撮る（横のはみ出し・JS のエラーも調べる）
+python3 <KM1>/gen/aicheck.py <作ったファイル>...  # HTML・CSS・JS・Dart。FAIL を 0 にする（Flutter は lib/ の自分の .dart を全部。写した km1_*.dart は除く）
+python3 <KM1>/gen/km1_single.py check <単体の HTML>  # KM1 の部分が今の版か
+node <KM1>/gen/shoot_page.js <単体の HTML>        # 7 章の幅とダークで撮る（横のはみ出し・JS のエラーも調べる）
 ```
 
 - `aicheck.py` の出力は、1 件ごとに「何が外れたか」と「→ 直し方」を出す。コードの意味は 4 章の表と同じ（`COLOR`・`GRADIENT`・`SHADOW`・`RADIUS`・`FONTSIZE`・`WEIGHT`・`FONT`・`SPACE`・`EMOJI`・`HYPE`・`SELF`・`BUTTONWORD`・`DIGIT` など）。
@@ -355,7 +375,7 @@ node gen/shoot_page.js <単体の HTML>             # 7 章の幅とダークで
 
 ## 7. 目の確認 / Look before you hand over
 
-画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る。Flutter は 5.3 節の「撮る」。単体の HTML は `node gen/shoot_page.js <ファイル>` が、ページと同じ場所の `shots/` に 6 枚撮る（375px はタッチとして 44px の部品で開く）。撮った画像は全部開いて見る。撮るだけで見ないのは、確認したことにならない。撮れない環境なら、撮っていないと報告する。
+画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る。Flutter は 5.3 節の「撮る」。単体の HTML は `node <KM1>/gen/shoot_page.js <ファイル>` が、ページと同じ場所の `shots/` に 6 枚撮る（375px はタッチとして 44px の部品で開く）。撮った画像は全部開いて見る。撮るだけで見ないのは、確認したことにならない。撮れない環境なら、撮っていないと報告する。
 
 1. 主役が 1 つで、いちばん大きく濃いか。ほかのまとまりが同じ重さで並んでいないか。
 2. 時刻の列・分類の帯・題名・右端の札が、縦に一直線にそろっているか（1px のずれも目立つ組み方）。

@@ -1,5 +1,13 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — Flutter での AI の試しで見つけた所を直す（D56）/ Fixes from the Flutter trial
+
+- **試し:** 別の AI（Sonnet・Haiku）に、`AGENTS.md` のことは伝えずに KM1 のリポジトリだけを渡し、Flutter で「立て替え精算」（2 画面）と「今週のシフト」を作らせた。2 つとも `AGENTS.md` を見つけ、`Km1Page` と見本の組み方で作り、`aicheck.py` は FAIL 0・WARN 0 だった。外れたのは下の所。
+- **`Km1Figure`・`Km1Field`:** HTML の `.km1-fig`（塗らない大きな数）と `.km1-field`（ラベル・補足・欄・エラー）を Flutter にも足した。2 つとも自作していた。Flutter の KM1 専用の部品は 52。
+- **目の確認の道具 `starter/flutter/km1_shots.dart`:** 自分のアプリの `test/` に写し、`km1ScreenTests('名前', () => 画面)` で 4 つの幅とダークを組み立てる。`KM1_SHOTS=1` で本物の書体の画像を書く。`verify` のテストもこれを使う。
+- **`AGENTS.md`:** Flutter の準備に書体（Noto Sans JP を同梱）と撮る道具を足した。道具の呼び方を `<KM1>/gen/…` にそろえた（Haiku が `gen/` を見つけられなかった）。行の右の札は短く（320px で時刻が折れた）。
+- **台帳:** `adoption.md` に A14（`material.dart` の非推奨と `material_ui` への移行）と A15（行の札の長さ）を足した。
+
 ## 2026-12-04 — Flutter を AI が作れる水準にする（D55）/ Flutter for AI agents
 
 - **実装先の既定:** アプリ・ツールは、指定がなければ Flutter で作る（スマホで使わないもの・スマホ版を別に作るものは単体の HTML でもよい）。`AGENTS.md` 2.1 節。
