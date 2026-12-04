@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- aicheck の悪い例。AI が既定で作りがちな画面をわざと再現したもの。gen/aicheck.py --selftest がこれを全部捕まえるか確かめる。
-     expect: LANG LIB FONT COLOR GRADIENT GLASS SHADOW RADIUS FONTSIZE WEIGHT SPACE HOVERMOVE REDUCED UPPER LETTER CENTER CARDGRID EMOJI EXCLAIM HYPE SELF BUTTONWORD LINKTEXT ICONBTN ALT EXAMPLE DIGIT YEN ZEROTIME PRIMARY HEADING UNITGAP -->
+     expect: LANG LIB FONT COLOR GRADIENT GLASS SHADOW RADIUS FONTSIZE WEIGHT SPACE HOVERMOVE REDUCED UPPER LETTER CENTER CARDGRID EMOJI EXCLAIM HYPE SELF BUTTONWORD LINKTEXT ICONBTN ALT EXAMPLE DIGIT YEN ZEROTIME PRIMARY HEADING UNITGAP KM1CLASS -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@ body{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#667eea 0%
   <div class="km1-card card"><h3>支出</h3><p>¥38,400</p><p>今月 71,400<span class="unit">円</span></p></div>
   <div class="km1-card card"><h3>次の授業</h3><p>09:30 開始 🎉</p></div>
 </div>
-<input placeholder="例：山田 花子">
+<div class="km1-formgrid"><input placeholder="例：山田 花子"></div>
 <img src="photo.png">
 <button class="km1-btn km1-btn--primary">OK</button>
 <button class="km1-btn km1-btn--primary">やめる</button>
