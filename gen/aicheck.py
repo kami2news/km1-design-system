@@ -88,6 +88,8 @@ HOW = {
     'DSHADOW': '浮いていない面に影・elevation を付けない',
     'DNULL': 'onPressed: null で無効にせず、押したときに理由を出す',
     'DSPLASH': '波紋（Ripple）は使わない。テーマの NoSplash のまま',
+    'DPART': 'Flutter 標準の部品より KM1 の部品を先に使う（Card → Km1Card、ListTile → Km1ListItem、ElevatedButton → FilledButton・OutlinedButton・TextButton）',
+    'DPAGE': '画面の骨組みは Km1Page（題名の行・まとまりの間 32・幅 720）。AppBar の大きな題名や手書きの Padding で組まない',
 }
 res = []
 def out(lv, code, path, line, msg):
@@ -294,7 +296,10 @@ def check_dart(path, text):
                               (r'InkSplash|InkRipple|InkSparkle', 'FAIL', 'DSPLASH', '波紋'),
                               (r'(?<![\w.])Colors\.(?!transparent\b)\w+', 'FAIL', 'DCOLOR', 'Colors.*'),
                               (r'FontWeight\.(?:w700|w800|w900|bold)', 'FAIL', 'WEIGHT', '太さ 700 以上'),
-                              (r'FontWeight\.w500', 'WARN', 'WEIGHT', '太さ 500')):
+                              (r'FontWeight\.w500', 'WARN', 'WEIGHT', '太さ 500'),
+                              (r'(?<![\w.])Card\(', 'WARN', 'DPART', 'Card'),
+                              (r'(?<![\w.])ListTile\(', 'WARN', 'DPART', 'ListTile'),
+                              (r'(?<![\w.])ElevatedButton(?:\.icon)?\(', 'WARN', 'DPART', 'ElevatedButton')):
         for m in re.finditer(rx, full): hit(lv, code, path, full, m.start(), f'{msg}: {m.group(0)}')
     for m in re.finditer(r'Color\(0x([0-9A-Fa-f]{8})\)', full):
         if _norm(m.group(1)[2:]) not in TOKEN_HEX: hit('FAIL', 'DCOLOR', path, full, m.start(), f'KM1 にない色 {m.group(0)}')
@@ -310,6 +315,8 @@ def check_dart(path, text):
         nums = [float(x) for x in re.findall(r'(?<![\w.])(\d+(?:\.\d+)?)(?![\w.])', m.group(1) or m.group(2) or '')]
         bad = [n for n in nums if n % 4 and n not in SPACE_OK]
         if bad: hit('FAIL', 'SPACE', path, full, m.start(), f'{m.group(0)[:50]}（{bad[0]:g} は 4 刻みでない）')
+    if re.search(r'(?<![\w.])Scaffold\(', full) and 'Km1Page(' not in full:
+        out('WARN', 'DPAGE', path, line_of(full, re.search(r'(?<![\w.])Scaffold\(', full).start()), 'Scaffold があるのに Km1Page を使っていない')
     check_text(path, full, literal_spans(full))
 
 # ---- 入口 / entry ----------------------------------------------------------------------------------
