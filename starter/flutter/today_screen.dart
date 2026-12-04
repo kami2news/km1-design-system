@@ -9,7 +9,8 @@
 //   次の一歩    = 予定を追加（primary は 1 つ）
 //   画面の型    = 一覧（このあと・締め切りの 2 つのまとまりを罫で区切る。カードを並べない）
 //   まとまり    = このあと・締め切り
-//   使う部品    = Km1Page・Km1Card・Km1ListSectionHeader・Km1ListItem・Km1Badge・Km1BIcon
+//   外枠        = Km1Shell（D63。1024 以上は左に移動の列、右に補助の列「明日」）
+//   使う部品    = Km1Shell・Km1Page・Km1Card・Km1ListSectionHeader・Km1ListItem・Km1Badge・Km1BIcon
 //
 // 使い方: アプリに km1_theme.dart・km1_widgets.dart・km1_icons.dart・km1_icons_b.dart と KM1Icons.ttf を入れ、
 //   MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), home: const TodayScreen())。
@@ -33,15 +34,23 @@ class TodayItem {
 }
 
 class TodayScreen extends StatelessWidget {
-  const TodayScreen({super.key, this.onAdd, this.onTimetable});
+  const TodayScreen({super.key, this.onAdd, this.onTimetable, this.onNavigate});
 
   final VoidCallback? onAdd;
   final VoidCallback? onTimetable;
+
+  /// 外枠の移動先を押したとき / When a shell destination is tapped
+  final ValueChanged<int>? onNavigate;
 
   // 中身は本物の内容で書く（AGENTS.md 4.3）。数と単位の間は改行しない空白（ ）/ real content; NBSP between number and unit
   static const later = [
     TodayItem(time: '13:00', title: '統計演習', kind: '授業', detail: 'W2-101', category: Km1Category.teal),
     TodayItem(time: '17:30', title: 'アルバイト', kind: 'バイト', detail: '〜21:30', category: Km1Category.darkOrange),
+  ];
+  static const tomorrow = [
+    TodayItem(time: '9:00', title: '気象学', kind: '授業', detail: 'W5-201', category: Km1Category.teal),
+    TodayItem(time: '13:00', title: '地球化学実験', kind: '授業', detail: '実験棟 2F', category: Km1Category.teal),
+    TodayItem(time: '18:00', title: 'アルバイト', kind: 'バイト', detail: '〜22:00', category: Km1Category.darkOrange),
   ];
   static const due = [
     TodayItem(time: '12/3', title: '統計演習 レポート 3', kind: '授業', detail: '17:00 まで', category: Km1Category.teal,
@@ -54,23 +63,34 @@ class TodayScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Km1Page(
-          title: '今日',
-          subtitle: '12/2（水）12:05 現在',
-          actions: [
-            // subtle のボタンにはアイコンを付ける（D32）/ subtle buttons carry an icon
-            TextButton.icon(onPressed: onTimetable ?? () {}, icon: const Km1BIcon(Km1BIconName.timetable, inherit: true), label: const Text('時間割')),
-            FilledButton(onPressed: onAdd ?? () {}, child: const Text('予定を追加')),
-          ],
-          children: [
-            const _NextCard(),
-            _Section(title: 'このあと', items: later),
-            _Section(title: '締め切り', items: due),
-          ],
-        ),
+    // 外枠（D63）: 1024 以上は左に移動の列と右に補助の列、それより狭いと下に移動のタブ / app shell
+    return Km1Shell(
+      appName: 'スケジュール',
+      destinations: const [
+        Km1ShellDestination(icon: Km1BIconName.home, label: '今日'),
+        Km1ShellDestination(icon: Km1BIconName.calendar, label: '予定表'),
+        Km1ShellDestination(icon: Km1BIconName.timetable, label: '時間割'),
+        Km1ShellDestination(icon: Km1BIconName.deadline, label: '締め切り'),
+        Km1ShellDestination(icon: Km1BIconName.settings, label: '設定', atEnd: true),
+      ],
+      selectedIndex: 0,
+      onSelect: onNavigate ?? (_) {},
+      body: Km1Page(
+        title: '今日',
+        subtitle: '12/2（水）12:05\u00a0現在',
+        actions: [
+          // subtle のボタンにはアイコンを付ける（D32）/ subtle buttons carry an icon
+          TextButton.icon(onPressed: onTimetable ?? () {}, icon: const Km1BIcon(Km1BIconName.timetable, inherit: true), label: const Text('時間割')),
+          FilledButton(onPressed: onAdd ?? () {}, child: const Text('予定を追加')),
+        ],
+        children: [
+          const _NextCard(),
+          _Section(title: 'このあと', items: later),
+          _Section(title: '締め切り', items: due),
+        ],
       ),
+      // 補助の列: ほかの画面（予定表）でも見られる情報だけ。狭い画面では出ない / aside: info also reachable elsewhere
+      aside: _Section(title: '明日 12/3（木）', items: tomorrow),
     );
   }
 }

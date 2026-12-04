@@ -131,7 +131,8 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 真ん中に大きなアイコン・見出し・説明・ボタンを積んだ空の状態やヒーロー | 中身がないのに場所を取る | 中身が入るはずの場所に左寄せで `km1-empty`。何がないかと、本物の次の一歩を書く |
 | 画面の上のあいさつ・大きな題名と説明文 | 開いた人が知りたいことではない | 題名の行 `km1-page__head` に、短い題名と「12/2（水）12:05 現在」のような今の状態 |
 | primary のボタンがあちこちにある | 次にすることが分からない | primary は 1 つ。ほかは secondary か、アイコンつきの subtle |
-| 浮いた丸いボタン（FAB） | Material の形 | 主な追加は題名の行の右（広い画面はサイドバーの上）の primary |
+| 浮いた丸いボタン（FAB） | Material の形 | 主な追加は題名の行の右の primary（どの幅でも） |
+| PC で 720px の 1 列だけを置き、右半分が空く | 作りかけに見える | 移動先が 2 つ以上なら外枠 `.km1-shell`・`Km1Shell`（左に移動の列、右に補助の列。`patterns.md`「アプリの外枠」、D63） |
 | 設定の項目を細かく全部並べる | 選ぶ人の負担になる | 求める結果（プリセット）から選ばせ、基本の値は初期値にする |
 | 10 秒以上かかる処理にくるくる回る印だけ | いつ終わるか分からない | `Progress` で工程（3〜7 個、利用者の言葉）と時間の見込み |
 
@@ -200,7 +201,7 @@ python3 <KM1>/gen/aicheck.py app.html
 
   | 画面の型 | 見本 | 見どころ |
   |---|---|---|
-  | 一覧（主役の帯つき） | `today.html` | `km1-page`、主役の帯、`km1-lsec`・`km1-li` |
+  | 一覧（主役の帯つき） | `today.html` | 外枠 `km1-shell`（移動の列・補助の列）、`km1-page`、主役の帯、`km1-lsec`・`km1-li` |
   | フォーム | `add_event.html` | `km1-field`・`km1-fgroup`・`km1-fgrid`・`km1-radiogroup`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum` |
   | 設定（その場で効く） | `settings.html` | `km1-switch`（状態の言葉も変える）、見える見出しつきの `km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
   | 計器（上限と比べて読む量） | `budget.html` | `km1-readout` を主役に、分類ごとの細い `km1-meter`、超えたら文言でも（同じことを 2 回書かない） |
@@ -292,7 +293,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.0.0
+       ref: km1-flutter-v1.1.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
@@ -302,7 +303,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 
 | 画面の型 | 見本 | 見どころ |
 |---|---|---|
-| 一覧（主役の帯つき） | `today_screen.dart` | `Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
+| 一覧（主役の帯つき） | `today_screen.dart` | 外枠 `Km1Shell`、`Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
 | フォーム | `add_event_screen.dart` | `Km1Field`・`Km1FormGroup`・`Km1FormGrid`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions` |
 | 設定（その場で効く） | `settings_screen.dart` | 1 行ずつ「名前と説明」＋スイッチ、`Km1Segmented` に見える見出し、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
 | 計器（上限と比べて読む量） | `budget_screen.dart` | `Km1Readout` を主役に、分類ごとの `Km1Meter(compact: true)`、超えたら計器の下に文言で（狭い幅で折れないよう 1 行に） |
@@ -340,6 +341,7 @@ Scaffold(
 
 | HTML | Flutter |
 |---|---|
+| `km1-shell`・`km1-shell__nav`・`km1-shell__main`・`km1-shell__aside` | `Km1Shell(appName:, destinations:, selectedIndex:, onSelect:, body:, aside:)` |
 | `km1-page`・`km1-page__head` | `Km1Page` |
 | `km1-btn--primary`・`--secondary`・`--subtle` | `FilledButton`・`OutlinedButton`・`TextButton.icon`（subtle はアイコンつき） |
 | `km1-card`・`km1-card--accent` | `Km1Card`・`Km1Card(accent: true)` |
