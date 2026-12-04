@@ -1808,6 +1808,66 @@ abstract final class Km1Icons {
   static const IconData filterDismiss24 = IconData(0xE382, fontFamily: _family, fontPackage: 'km1');
   /// 絞り込みを解除 / Clear filters（24px filled）
   static const IconData filterDismiss24Filled = IconData(0xE383, fontFamily: _family, fontPackage: 'km1');
+  /// ビデオ会議 / Video call（20px regular）
+  static const IconData videoCall = IconData(0xE384, fontFamily: _family, fontPackage: 'km1');
+  /// ビデオ会議 / Video call（20px filled）
+  static const IconData videoCallFilled = IconData(0xE385, fontFamily: _family, fontPackage: 'km1');
+  /// ビデオ会議 / Video call（16px regular）
+  static const IconData videoCall16 = IconData(0xE386, fontFamily: _family, fontPackage: 'km1');
+  /// ビデオ会議 / Video call（16px filled）
+  static const IconData videoCall16Filled = IconData(0xE387, fontFamily: _family, fontPackage: 'km1');
+  /// ビデオ会議 / Video call（24px regular）
+  static const IconData videoCall24 = IconData(0xE388, fontFamily: _family, fontPackage: 'km1');
+  /// ビデオ会議 / Video call（24px filled）
+  static const IconData videoCall24Filled = IconData(0xE389, fontFamily: _family, fontPackage: 'km1');
+  /// 端末 / Devices（20px regular）
+  static const IconData devices = IconData(0xE38A, fontFamily: _family, fontPackage: 'km1');
+  /// 端末 / Devices（20px filled）
+  static const IconData devicesFilled = IconData(0xE38B, fontFamily: _family, fontPackage: 'km1');
+  /// 端末 / Devices（16px regular）
+  static const IconData devices16 = IconData(0xE38C, fontFamily: _family, fontPackage: 'km1');
+  /// 端末 / Devices（16px filled）
+  static const IconData devices16Filled = IconData(0xE38D, fontFamily: _family, fontPackage: 'km1');
+  /// 端末 / Devices（24px regular）
+  static const IconData devices24 = IconData(0xE38E, fontFamily: _family, fontPackage: 'km1');
+  /// 端末 / Devices（24px filled）
+  static const IconData devices24Filled = IconData(0xE38F, fontFamily: _family, fontPackage: 'km1');
+  /// 未完了 / Not done（20px regular）
+  static const IconData taskOpen = IconData(0xE390, fontFamily: _family, fontPackage: 'km1');
+  /// 未完了 / Not done（20px filled）
+  static const IconData taskOpenFilled = IconData(0xE391, fontFamily: _family, fontPackage: 'km1');
+  /// 未完了 / Not done（16px regular）
+  static const IconData taskOpen16 = IconData(0xE392, fontFamily: _family, fontPackage: 'km1');
+  /// 未完了 / Not done（16px filled）
+  static const IconData taskOpen16Filled = IconData(0xE393, fontFamily: _family, fontPackage: 'km1');
+  /// 未完了 / Not done（24px regular）
+  static const IconData taskOpen24 = IconData(0xE394, fontFamily: _family, fontPackage: 'km1');
+  /// 未完了 / Not done（24px filled）
+  static const IconData taskOpen24Filled = IconData(0xE395, fontFamily: _family, fontPackage: 'km1');
+  /// 空き時間を探す / Find free time（20px regular）
+  static const IconData findTime = IconData(0xE396, fontFamily: _family, fontPackage: 'km1');
+  /// 空き時間を探す / Find free time（20px filled）
+  static const IconData findTimeFilled = IconData(0xE397, fontFamily: _family, fontPackage: 'km1');
+  /// 空き時間を探す / Find free time（16px regular）
+  static const IconData findTime16 = IconData(0xE398, fontFamily: _family, fontPackage: 'km1');
+  /// 空き時間を探す / Find free time（16px filled）
+  static const IconData findTime16Filled = IconData(0xE399, fontFamily: _family, fontPackage: 'km1');
+  /// 空き時間を探す / Find free time（24px regular）
+  static const IconData findTime24 = IconData(0xE39A, fontFamily: _family, fontPackage: 'km1');
+  /// 空き時間を探す / Find free time（24px filled）
+  static const IconData findTime24Filled = IconData(0xE39B, fontFamily: _family, fontPackage: 'km1');
+  /// 繰り返し / Repeat（20px regular）
+  static const IconData repeat = IconData(0xE39C, fontFamily: _family, fontPackage: 'km1');
+  /// 繰り返し / Repeat（20px filled）
+  static const IconData repeatFilled = IconData(0xE39D, fontFamily: _family, fontPackage: 'km1');
+  /// 繰り返し / Repeat（16px regular）
+  static const IconData repeat16 = IconData(0xE39E, fontFamily: _family, fontPackage: 'km1');
+  /// 繰り返し / Repeat（16px filled）
+  static const IconData repeat16Filled = IconData(0xE39F, fontFamily: _family, fontPackage: 'km1');
+  /// 繰り返し / Repeat（24px regular）
+  static const IconData repeat24 = IconData(0xE3A0, fontFamily: _family, fontPackage: 'km1');
+  /// 繰り返し / Repeat（24px filled）
+  static const IconData repeat24Filled = IconData(0xE3A1, fontFamily: _family, fontPackage: 'km1');
   @Deprecated('calendar を使う / use calendar')
   static const IconData calendarEmpty = calendar;
   @Deprecated('calendarFilled を使う / use calendarFilled')

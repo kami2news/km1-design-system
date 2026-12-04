@@ -141,6 +141,10 @@ IMPORT = {  # KM1 の名前: (Fluent の名前, 日本語, English)
  'weather-rain': ('weather_rain', '雨', 'Rain'), 'weather-snow': ('weather_snow', '雪', 'Snow'),
  'train': ('vehicle_subway', '電車', 'Train'), 'walk': ('person_walking', '徒歩', 'Walk'),
  'text-size': ('text_font_size', '文字の大きさ', 'Text size'), 'filter-dismiss': ('filter_dismiss', '絞り込みを解除', 'Clear filters'),
+ # 追加 4（2026-12-04、適用の台帳 A5〜A9 から）/ additions 4, from the gap ledger
+ 'video-call': ('video', 'ビデオ会議', 'Video call'), 'devices': ('phone_laptop', '端末', 'Devices'),
+ 'task-open': ('circle', '未完了', 'Not done'), 'find-time': ('calendar_search', '空き時間を探す', 'Find free time'),
+ 'repeat': ('arrow_repeat_all', '繰り返し', 'Repeat'),
 }
 # KM1 B 案（調整版）の原図は km1_bdefs.py / KM1 B drawings live in km1_bdefs.py
 import km1_bdefs

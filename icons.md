@@ -6,7 +6,7 @@ KM1-ICO-001。KM1 で使うアイコンの決まり。アイコンは **KM1 の�
 
 ## 1. 中身 / What is in the set
 
-- **全部のアイコンを KM1 B 案で描く（150 個）:** 「KM1 アイコン作成指示書」の B 案（調整版）を基準に、通常表示（Regular）も選択・強調の塗りの形（Filled）も KM1 が描いた。描き方は §8、塗りの形の決まりは §8.6。原図は `icons/km1_bdefs.py`。
+- **全部のアイコンを KM1 B 案で描く（155 個）:** 「KM1 アイコン作成指示書」の B 案（調整版）を基準に、通常表示（Regular）も選択・強調の塗りの形（Filled）も KM1 が描いた。描き方は §8、塗りの形の決まりは §8.6。原図は `icons/km1_bdefs.py`。
 - **もとにした絵:** KM1 のアイコンは、Fluent System Icons（MIT）の絵をもとに KM1 が描き直したもの。もとの絵の名前は `km1-icons.json` の `base` に、もとの形（20px）は `fluent` に、見比べるためだけに残す。画面には出さない（比べるときの `variant:'fluent'` だけ）。配布する zip に `LICENSE-Fluent.txt` を入れる。
 - **Alert の状態の記号（4 個）も B 案:** `status-info`（丸に i）・`status-success`（丸にチェック）・`status-warning`（三角に !）・`status-error`（丸に !）。形で区別でき、色は状態の色（`info-ink` など）。Alert の中では塗りの形を使う。
 - **別名:** `calendar-empty`（空の予定）は `calendar`（予定）と同じ意味・同じ絵柄だったので、1 つにまとめた。古い名前は別名として当分残す（Web の `Icon` は `calendar` を出し、Flutter の `Km1Icons.calendarEmpty…` は非推奨）。「予定がない」ことは絵柄ではなく文言で伝える。
@@ -33,9 +33,9 @@ KM1-ICO-001。KM1 で使うアイコンの決まり。アイコンは **KM1 の�
 
 ## 4. 一覧 / The set
 
-![KM1 アイコン一覧（150 個、名前と日本語名つき）/ KM1 icon list](icons/icon-list.svg)
+![KM1 アイコン一覧（155 個、名前と日本語名つき）/ KM1 icon list](icons/icon-list.svg)
 
-全部で 150 個。通常表示も塗りの形も B 案。淡い面があるのは 68 個。別名 `calendar-empty` → `calendar`。2026-11-14 に足したもの: `task-list`・`notification-off`・`lock-open`・`timer`・`sparkle`・`view-month`・`text-size`・`filter-dismiss`。2026-12-01 に足したもの: `weather-sunny`・`weather-cloudy`・`weather-rain`・`weather-snow`・`train`・`walk`（理由は §9）。
+全部で 155 個。通常表示も塗りの形も B 案。淡い面があるのは 71 個。別名 `calendar-empty` → `calendar`。2026-11-14 に足したもの: `task-list`・`notification-off`・`lock-open`・`timer`・`sparkle`・`view-month`・`text-size`・`filter-dismiss`。2026-12-01 に足したもの: `weather-sunny`・`weather-cloudy`・`weather-rain`・`weather-snow`・`train`・`walk`（理由は §9）。
 
 | 名前 | 日本語 | English | 面 | もとの絵 |
 |---|---|---|---|---|
@@ -183,6 +183,11 @@ KM1-ICO-001。KM1 で使うアイコンの決まり。アイコンは **KM1 の�
 | `view-month` | 月の表示 | Month view | あり | `calendar_month` |
 | `text-size` | 文字の大きさ | Text size | — | `text_font_size` |
 | `filter-dismiss` | 絞り込みを解除 | Clear filters | — | `filter_dismiss` |
+| `video-call` | ビデオ会議 | Video call | あり | `video` |
+| `devices` | 端末 | Devices | あり | `phone_laptop` |
+| `task-open` | 未完了 | Not done | — | `circle` |
+| `find-time` | 空き時間を探す | Find free time | あり | `calendar_search` |
+| `repeat` | 繰り返し | Repeat | — | `arrow_repeat_all` |
 
 ## 5. 使い方 / Using the icons
 
@@ -246,7 +251,7 @@ KM1-ICO-001。KM1 で使うアイコンの決まり。アイコンは **KM1 の�
 | 格子 | `viewBox="0 0 20 20"`。16・24px も同じ原図を拡大・縮小し、線の幅だけ大きさごとに直す |
 | 線 | 線の太さはここだけで決める（1 章の表には書かない）。20px で 1.45（検索は 1.35）。16px は 1.625（実寸 約 1.3px、検索 1.5）、24px は 1.3（実寸 約 1.55px、検索 1.2）。端と角は丸める |
 | 色 | 線と記号は `currentColor`。通常表示では `icon-ink`（ライト #657283・ダーク #9AA7B8）を当てる |
-| 淡い面 | 閉じた「もの」の形のうち、面があると形が分かりやすくなるものだけ（いま 68 個: 予定の仲間・書類・入れ物・建物・乗り物・機器など。一覧は §4 の「面」の列）。矢印・×・＋などの操作の記号、円の記号、人、目、星には付けない。閉じた面の内側に、上 `icon-tint-start`（#F6F8FB／ダーク #3B4452）から下 `icon-tint-end`（#D3DCE7／ダーク #2A313B）への縦のグラデーション |
+| 淡い面 | 閉じた「もの」の形のうち、面があると形が分かりやすくなるものだけ（いま 71 個: 予定の仲間・書類・入れ物・建物・乗り物・機器など。一覧は §4 の「面」の列）。矢印・×・＋などの操作の記号、円の記号、人、目、星には付けない。閉じた面の内側に、上 `icon-tint-start`（#F6F8FB／ダーク #3B4452）から下 `icon-tint-end`（#D3DCE7／ダーク #2A313B）への縦のグラデーション |
 | 状態 | ホバー・押下・押した・選んだ・今いる場所・無効では、線は親の文字色に従う。押した・選んだ・今いる場所では塗りの形（Filled、§8.6）に替える。主ボタンなど強い背景の上では面を描かない |
 | 強制カラー | 面を描かず、線は文字色。輪郭だけで区別できる |
 | コントラスト | `icon-ink` と背景（ライト 4.90:1・ダーク 5.95:1）、`icon-ink` と面の下端（ライト 3.54:1・ダーク 5.37:1）はどちらも 3:1 以上。`iconcheck.py` が確かめる |
@@ -286,6 +291,7 @@ KM1 を使うアプリ（スケジュール確認、イベント向け POS、作
 | `filter-dismiss`（絞り込みを解除） | 空の状態（`EmptyState`）と表で「絞り込みを解除」する操作 |
 | `weather-sunny`・`weather-cloudy`・`weather-rain`・`weather-snow`（晴れ・曇り・雨・雪） | 2026-12-01 の置き換えの検証（D50）で、天気の画面が「天気」1 つでは作れなかった。雲は `cloud` と同じ形で、雨は斜めの線、雪は点。色ではなく形で区別する |
 | `train`（電車）・`walk`（徒歩） | 同じ検証で、乗換の経路に電車と徒歩の区別がなかった。`bus` と並べて使う |
+| `video-call`（ビデオ会議）・`devices`（端末）・`task-open`（未完了）・`find-time`（空き時間を探す）・`repeat`（繰り返し） | 2026-12-04、適用の台帳の A5〜A9。スケジュール確認アプリでオンライン会議の場所・「システムに合わせる」の端末・タスクの未完了の丸・空き時間を探す操作・毎週以外の繰り返しに Fluent のままの絵や近い絵で代用していた。`task-open` は円の記号なので面なし、塗りの形でも輪のまま（未完了を塗ると完了に見えるため）。`repeat` は予定の枠なしの汎用のくり返しで、毎週は今までどおり `repeat-weekly` |
 
 | 足さなかったもの | 理由 |
 |---|---|

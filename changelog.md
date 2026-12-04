@@ -1,5 +1,11 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — アイコンを 5 つ足す（D61）/ Five new icons
+
+- `video-call`（ビデオ会議）・`devices`（端末）・`task-open`（未完了の丸）・`find-time`（空き時間を探す）・`repeat`（繰り返し）。適用の台帳の A5〜A9 を解消。全部で 155 個。
+- Web（`bundle.js`）・Flutter（`Km1BIconName`・`Km1Icons`、パッケージ）・配布の zip・一覧の図をまとめて作り直した。
+- `iconcheck.py` が `material_ui`・`cupertino_ui` の import を外のものとして扱うようにした（D60 の後に組み立てが落ちていた）。
+
 ## 2026-12-04 — material_ui に移す（D60）/ Migrate to material_ui
 
 - **移行:** Flutter 3.47 から非推奨の `package:flutter/material.dart`・`cupertino.dart` をやめ、`package:material_ui/material_ui.dart`・`cupertino_ui` を読む。正本（`km1_theme.dart`・`km1_widgets.dart`・アイコン）、見本、検証アプリ、パッケージをまとめて移した。`Radio.groupValue` の非推奨も `RadioGroup` に直し、解析の指摘は 0 件になった。

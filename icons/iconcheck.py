@@ -74,7 +74,7 @@ if os.path.exists(os.path.join(_B, 'km1_icons_b.dart')) and os.path.exists(_T):
         src = open(os.path.join(_B, f), encoding='utf-8').read()
         defs_self = defs | set(re.findall(r'\b(?:class|enum)\s+(\w+)', src))
         imps = re.findall(r"^import '([^']+)'", src, re.M)
-        local = [i for i in imps if not i.startswith(('package:flutter/', 'dart:'))]
+        local = [i for i in imps if not i.startswith(('package:flutter/', 'package:material_ui/', 'package:cupertino_ui/', 'dart:'))]
         bad_imp = [i for i in local if i not in ('km1_theme.dart', 'km1_icons.dart')]
         miss = sorted({u for u in re.findall(r'\b(Km1\w*)\b', src) if u not in defs_self})
         ext = re.findall(r'context\.(km1\w*)\b', src)
