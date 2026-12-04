@@ -1,5 +1,16 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — Flutter の見本を画面の型ごとに・Km1Link（D57）/ Flutter starters per screen type
+
+- **`Km1Link`:** いつも下線のリンク（ホバーで線が太く、フォーカスは 2 の枠、押す所の高さは端末の決まり、別の画面で開くときはアイコンと読み上げの注記）。開く処理は呼ぶ側。`coverage.md` G1 を解消。Flutter の KM1 専用の部品は 53。
+- **見本 `starter/flutter/add_event_screen.dart`（フォーム）:** `Km1Field`・`Km1FormGroup`・`Km1FormGrid`・`Km1FormActions`。欄を離れたらその欄だけ確かめ、直している最中は毎回確かめ、保存で全部を確かめて `Km1ErrorSummary` を出す。種類は 4 つなのでラジオ（`RadioGroup`、Flutter 3.35 以降）。
+- **見本 `starter/flutter/settings_screen.dart`（設定）:** 1 行ずつ「名前と説明」＋スイッチ（行を押しても切り替わる）、`Km1Segmented` は `Km1Field` で見える見出しを付けて中身の幅に、確定のボタンは置かない、取り消せない削除は見出しに対象の名前・実行は danger・フォーカスはキャンセルから、済んだら `Km1Alert`。
+- **`AGENTS.md` 5.3:** 見本を画面の型ごとの表にし、HTML のクラスとの対応表に `km1-link` を足した。
+- **単体 HTML の見本も型ごとに:** `starter/add_event.html`（フォーム）と `starter/settings.html`（設定）を足した。Flutter の見本と同じ画面・同じ決まりで組み、`aicheck.py` FAIL・WARN 0、axe の違反 0、6 つの幅とテーマではみ出しなし、操作（欄ごとの確かめ・保存で一覧・スイッチ・矢印キーの切り替え・削除の確認と Esc でフォーカスが戻る）を確かめた。
+- **`bundle.css`:** `[hidden]` を必ず消す（`km1-alert`・`km1-errsum` などが display を持つので、`hidden` 属性が効かず最初から出ていた）。欄の中の `km1-seg` は中身の幅にする（右に空の枠が広がっていた）。`km1_single.py` の土台は `html` にも面の色を塗る。
+- **`aicheck.py` の `KM1CLASS`:** `bundle.css`・`bundle.js` にない `km1-` のクラスを止める（見本を作る途中で `km1-formgrid` と推測して外した。正しくは `km1-fgrid`）。`--selftest` は `starter/` の見本すべて（HTML と Flutter）が FAIL・WARN 0 かも見る。
+- **CI:** `starter/flutter/*_screen.dart` を検証アプリに写す。`verify/flutter/test/starters_test.dart` が 4 つの幅とダーク・確かめ方・その場で効く設定・削除の確認・リンクの読み上げを見る。
+
 ## 2026-12-04 — Flutter での AI の試しで見つけた所を直す（D56）/ Fixes from the Flutter trial
 
 - **試し:** 別の AI（Sonnet・Haiku）に、`AGENTS.md` のことは伝えずに KM1 のリポジトリだけを渡し、Flutter で「立て替え精算」（2 画面）と「今週のシフト」を作らせた。2 つとも `AGENTS.md` を見つけ、`Km1Page` と見本の組み方で作り、`aicheck.py` は FAIL 0・WARN 0 だった。外れたのは下の所。

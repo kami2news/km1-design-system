@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 52 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 53 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -33,7 +33,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
 | `Button` | ◎ | ◯ `FilledButton`・`OutlinedButton`・`TextButton` | WinUI は標準のボタンが KM1 の紺になる。Compose・SwiftUI は主ボタンだけ |
-| `Link` | ◎ | 要確認 | G1 |
+| `Link` | ◎ | ◎ `Km1Link` | いつも下線、ホバーで線が太く、別の画面で開くときはアイコンと読み上げの注記（D57） |
 | `Menu` | ◎ | △ `MenuAnchor` | |
 | `Toolbar` | ◎ | △ `Row` に `Semantics` | |
 | `Chip` | ◎ | ◎ `Km1FilterChip` | |
@@ -149,7 +149,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 | # | 内容 | 状態 | 次の一手 |
 |---|---|---|---|
-| G1 | Flutter の `Alert` と `Link` の対応が `platforms.md` にない。`Alert` は「通信できないとき」「失敗・つながらない」の型で使う | 一部解消 | `Alert` は `Km1Alert` を足した（2026-12-04・D55）。`Link` が残り |
+| G1 | Flutter の `Alert` と `Link` の対応が `platforms.md` にない。`Alert` は「通信できないとき」「失敗・つながらない」の型で使う | 解消 | `Km1Alert`（D55）と `Km1Link`（D57）を足した（2026-12-04） |
 | G2 | Flutter の `Input` は、Web の「下辺だけ強調」をテーマで再現できない。スケジュール確認アプリは専用の入力部品で補った | 未判断 | 2 つ目の製品（`kami2pos`）でも同じ部品が要るなら、KM1 の部品にする合図（`product.md` 6 章） |
 | G3 | Flutter の △ の部品（`Select`・`Combobox`・`Menu`・`Nav`・`Slider`・`Spinner`・`Popover`・`Tooltip`・`Accordion`・`Toolbar`・`Badge`・`Input`）は、細部が Material の作法のまま | 未判断 | 製品で目立つ順に、△ を ◎ にするか決める |
 | G4 | ネイティブ 3 つに部品がない（`Button` だけ） | 未判断 | 実際にネイティブで作る製品が決まってから、必要な部品から足す |
@@ -159,7 +159,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 持ち主が決める。部品の増強は急務という方針に沿って、効果の大きい順に並べた。
 
-1. G1 の残り（Flutter の `Link`）を埋める。`Alert` は `Km1Alert` で済んだ。
+1. G1 は済んだ（`Km1Alert`・`Km1Link`）。
 2. 製品（`kami2pos`・スケジュール確認アプリ）で目立つ △ を ◎ にする（G2 の `Input`、`Select`、`Menu`、`Nav` の順に検討）。
 3. Flutter の解析とビルド（F1）で、◎ の実装が動くことを確かめる。
 4. 新しい部品の仕様案（`proposals.md`: 日付範囲・ツリー・グラフ）。

@@ -13,5 +13,5 @@ verify/flutter/build/
 verify/flutter/fonts/
 verify/flutter/pubspec.lock
 verify/flutter/lib/km1_*.dart
-verify/flutter/lib/today_screen.dart
+verify/flutter/lib/*_screen.dart
 verify/flutter/test/km1_shots.dart

@@ -150,7 +150,7 @@
     ]
   },
   "flutter": {
-    "widgets": 52,
+    "widgets": 53,
     "names": [
       "Km1EmptyState",
       "Km1Progress",
@@ -203,7 +203,8 @@
       "Km1Page",
       "Km1Alert",
       "Km1Figure",
-      "Km1Field"
+      "Km1Field",
+      "Km1Link"
     ]
   }
 }

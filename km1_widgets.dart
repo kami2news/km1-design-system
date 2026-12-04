@@ -13,7 +13,7 @@
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
 //   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable,
-//   Km1Page, Km1Alert, Km1Figure, Km1Field
+//   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -2542,6 +2542,83 @@ class Km1Field extends StatelessWidget {
         ),
       ],
     ]);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Link — 文のリンク（HTML の km1-link）/ Text link
+// ---------------------------------------------------------------------------
+
+/// 別の場所へ移るリンク。いつも下線を付け、色だけでリンクと分からせない。ホバーで線が太くなり、フォーカスは 2 の枠。
+/// 押す所の高さは端末の決まり（km1Target）。別のアプリ・ブラウザで開くときは external: true（アイコンと読み上げの注記が付く）。
+/// 開く処理は呼ぶ側で（url_launcher など）。ラベルは行き先が分かる言葉にする（「こちら」にしない）。HTML の km1-link と同じ。
+/// Always-underlined text link; same as HTML km1-link. Opening is up to the caller.
+class Km1Link extends StatefulWidget {
+  const Km1Link(this.label, {super.key, required this.onTap, this.external = false});
+
+  /// 行き先が分かる言葉（「提出の決まりを見る」）/ Says where it goes
+  final String label;
+  final VoidCallback onTap;
+
+  /// 別のアプリ・ブラウザで開く / Opens outside the app
+  final bool external;
+
+  @override
+  State<Km1Link> createState() => _Km1LinkState();
+}
+
+class _Km1LinkState extends State<Km1Link> {
+  bool _hover = false;
+  bool _focus = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final style = Km1Text.body1.copyWith(
+      color: c.brandInk,
+      decoration: TextDecoration.underline,
+      decorationColor: c.brandInk,
+      decorationThickness: _hover ? 2 : 1,
+    );
+    return Semantics(
+      link: true,
+      label: widget.external ? '${widget.label}（別の画面で開く）' : widget.label,
+      onTap: widget.onTap,
+      excludeSemantics: true,
+      child: FocusableActionDetector(
+        mouseCursor: SystemMouseCursors.click,
+        onShowHoverHighlight: (v) => setState(() => _hover = v),
+        onShowFocusHighlight: (v) => setState(() => _focus = v),
+        actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) { widget.onTap(); return null; })},
+        child: GestureDetector(
+          onTap: widget.onTap,
+          behavior: HitTestBehavior.opaque,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: context.km1Target),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Km1Radius.sm),
+                  border: Border.all(color: _focus ? c.focusRing : Colors.transparent, width: Km1Size.strokeThick),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Km1Space.xxs),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Flexible(child: Text(widget.label, style: style)),
+                    if (widget.external) ...[
+                      const SizedBox(width: Km1Space.xs),
+                      Km1BIcon(Km1BIconName.openExternal, size: 16, color: c.brandInk),
+                    ],
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

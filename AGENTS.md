@@ -110,7 +110,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | その場で効くオン・オフ（設定） | `Switch` |
 | 送信してから効くオン・オフ、同意、複数を選ぶ | `Checkbox` |
 | 5 件以下から 1 つ（全部見せて比べる） | `RadioGroup` |
-| 同じ中身の見せ方・並べ方を 2〜4 個から切り替える（短い言葉） | `Segmented`。見出しは `km1-label` を置き、`aria-labelledby` で結ぶ |
+| 同じ中身の見せ方・並べ方を 2〜4 個から切り替える（短い言葉） | `Segmented`。見出しは `km1-label` を置き、`aria-labelledby` で結ぶ（Flutter は `Km1Field` で包み、中身の幅にして左に寄せる） |
 | 6 件以上から 1 つ | `Select` |
 | 数（決まった刻み） | `SpinButton`、範囲の中の量は `Slider` |
 
@@ -195,7 +195,15 @@ python3 <KM1>/gen/aicheck.py app.html
 - `--offline` を付けると Google Fonts を読まない（書体は端末のゴシックに落ちる）。
 - アイコンの名前は `python3 <KM1>/gen/km1_single.py icons`。KM1 にない意味が要るときは、近いもので代えずに「足りない」と報告する。
 - `--icons` で指定したアイコンは覚えておくので、JS で後から出すアイコンも `update` で消えない。
-- 正解の見本は `starter/today.html`（中身は `starter/src/today.html`）。これは一覧の画面の見本なので、フォーム・設定・計器の画面では、形を写さずに 3.3・3.4 節で組む。
+- 正解の見本は `starter/` に、画面の型ごとにある（中身は `starter/src/`）。作る画面の型に近いものの組み方を写す（形をそのまま写さない）。
+
+  | 画面の型 | 見本 | 見どころ |
+  |---|---|---|
+  | 一覧（主役の帯つき） | `today.html` | `km1-page`、主役の帯、`km1-lsec`・`km1-li` |
+  | フォーム | `add_event.html` | `km1-field`・`km1-fgroup`・`km1-fgrid`・`km1-radiogroup`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum` |
+  | 設定（その場で効く） | `settings.html` | `km1-switch`（状態の言葉も変える）、見える見出しつきの `km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
+- 出したり消したりする要素は `hidden` 属性で切り替える（`bundle.css` が `[hidden]` を必ず消す）。`style.display` を書かない。
+- 部品のクラス名は推測しない。`km1_markup.js` で出した HTML のものを使う（推測した名前は `aicheck.py` の `KM1CLASS` で止まる）。
 
 よく使う組み方（クラスはこのまま使う。中の文言は本物にする）:
 
@@ -280,7 +288,13 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 4. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
 5. `starter/flutter/km1_shots.dart` を `test/` に写し、`import` の `km1_verify` を自分のアプリの名前に直す（7 章の目の確認に使う）。
 
-**正解の見本は `starter/flutter/today_screen.dart`**（HTML の `starter/today.html` と同じ画面）。設計メモを先頭に書き、`Km1Page` で骨組みを作り、主役の帯の中だけを画面で組む、という作り方を写す。一覧の画面の見本なので、ほかの型の画面では形を写さない。
+**正解の見本は `starter/flutter/` に、画面の型ごとにある。** 作る画面の型に近いものの組み方を写す（形をそのまま写さない）。どれも先頭に設計メモがある。
+
+| 画面の型 | 見本 | 見どころ |
+|---|---|---|
+| 一覧（主役の帯つき） | `today_screen.dart` | `Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
+| フォーム | `add_event_screen.dart` | `Km1Field`・`Km1FormGroup`・`Km1FormGrid`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions` |
+| 設定（その場で効く） | `settings_screen.dart` | 1 行ずつ「名前と説明」＋スイッチ、`Km1Segmented` に見える見出し、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
 
 **画面の骨組みは `Km1Page`**（HTML の `.km1-page` と同じ）。`AppBar` の大きな題名や、手で書いた `Padding`・`SizedBox` で組まない。
 
@@ -327,6 +341,7 @@ Scaffold(
 | `km1-field`・`km1-input` | `Km1Field(label:, required:, hint:, error:, child: TextField(...))`。赤い縁は `InputDecoration(error: const SizedBox.shrink())`。まとまりは `Km1FormGroup` |
 | `km1-errsum` | `Km1ErrorSummary` |
 | `Readout`・`Meter`・`Progress` | `Km1Readout`・`Km1Meter`・`Km1Progress` |
+| `km1-link` | `Km1Link('行き先が分かる言葉', onTap:, external:)`。開く処理（`url_launcher` など）は呼ぶ側 |
 | KM1 アイコン（`<use href="#km1-i-…">`） | `Km1BIcon(Km1BIconName.…)`。部品の中では `inherit: true` |
 
 - 色は `context.km1`（`Km1Colors`）、余白は `Km1Space`、角丸は `Km1Radius`、文字は `Km1Text`、動きは `Km1Motion`、画面幅は `Km1Breakpoint`。数値を直に書かない。
