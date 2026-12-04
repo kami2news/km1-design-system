@@ -15,3 +15,7 @@ verify/flutter/pubspec.lock
 verify/flutter/lib/km1_*.dart
 verify/flutter/lib/*_screen.dart
 verify/flutter/test/km1_shots.dart
+flutter/km1/.dart_tool/
+flutter/km1/pubspec.lock
+flutter/km1/build/
+flutter/km1/test/shots/

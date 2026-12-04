@@ -283,13 +283,20 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 ### 5.3 Flutter
 
 **準備:**
-1. `km1_theme.dart`・`km1_widgets.dart`・`icons/km1_icons_b.dart`・`icons/km1_icons.dart` を `lib/` に写す（中は直さない。KM1 が変わったら写し直す）。
-2. `icons/KM1Icons.ttf` を pubspec の `fonts`（`family: KM1Icons`）に入れる。
-3. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。
-4. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
-5. `starter/flutter/km1_shots.dart` を `test/` に写し、`import` の `km1_verify` を自分のアプリの名前に直す（7 章の目の確認に使う）。
+1. KM1 をパッケージで入れる。pubspec の `dependencies` に次を書き、`flutter pub get`。コードは `import 'package:km1/km1.dart';` だけで使える（テーマ・部品・アイコン）。KM1 のファイルをアプリに写さない。
 
-**正解の見本は `starter/flutter/` に、画面の型ごとにある。** 作る画面の型に近いものの組み方を写す（形をそのまま写さない）。どれも先頭に設計メモがある。
+   ```yaml
+   km1:
+     git:
+       url: https://github.com/kami2news/km1-design-system
+       path: flutter/km1
+       ref: km1-flutter-v0.1.0
+   ```
+2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
+3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
+4. 目の確認（7 章）は `import 'package:km1/testing.dart';` の `km1SetUpFonts()` と `km1ScreenTests()` を使う。
+
+**正解の見本は `starter/flutter/` に、画面の型ごとにある。** 作る画面の型に近いものの組み方を写す（形をそのまま写さない）。どれも先頭に設計メモがある。見本は KM1 の中で検査するため `import 'km1_widgets.dart';` などで書いてあるので、アプリでは `import 'package:km1/km1.dart';` 1 行に置き換える。
 
 | 画面の型 | 見本 | 見どころ |
 |---|---|---|
@@ -350,11 +357,11 @@ Scaffold(
 - 部品は KM1 のもの（一覧は `km1_widgets.dart` の冒頭）を先に使い、ないものだけ Flutter 標準の部品（テーマが KM1 にする）を使う。4.4 節の形を書かない。
 - 画面に出す文字の数と単位の間は `\u00a0`（`'3\u00a0件'`）。
 
-**撮る（7 章の目の確認）:** 準備の 5 で写した `km1_shots.dart` を使う。
+**撮る（7 章の目の確認）:** パッケージの `package:km1/testing.dart` を使う。
 
 ```dart
 // test/screens_test.dart
-import 'km1_shots.dart';
+import 'package:km1/testing.dart';
 void main() {
   km1SetUpFonts();
   km1ScreenTests('today', () => const TodayScreen());   // 320・375・768・1280 × ライト・ダーク。例外・はみ出しで失敗
@@ -379,7 +386,7 @@ KM1 の対象外。文書の標準 DS1（https://github.com/kami2news/ds1-docume
 道具は KM1 のリポジトリの `gen/` にある。作ったものの場所から、KM1 のリポジトリの道具を呼ぶ（`<KM1>` は KM1 のリポジトリの場所）。
 
 ```bash
-python3 <KM1>/gen/aicheck.py <作ったファイル>...  # HTML・CSS・JS・Dart。FAIL を 0 にする（Flutter は lib/ の自分の .dart を全部。写した km1_*.dart は除く）
+python3 <KM1>/gen/aicheck.py <作ったファイル>...  # HTML・CSS・JS・Dart。FAIL を 0 にする（Flutter は lib/ の自分の .dart を全部）
 python3 <KM1>/gen/km1_single.py check <単体の HTML>  # KM1 の部分が今の版か
 node <KM1>/gen/shoot_page.js <単体の HTML>        # 7 章の幅とダークで撮る（横のはみ出し・JS のエラーも調べる）
 ```

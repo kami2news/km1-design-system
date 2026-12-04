@@ -1,5 +1,13 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — Flutter のパッケージ（D59）/ Flutter package
+
+- **パッケージ `flutter/km1`:** アプリの pubspec に git の依存で書けば、`import 'package:km1/km1.dart';` でテーマ・部品・アイコンが使える。ファイルを手で写す必要がなくなった。版は `flutter/version.json`（今は 0.1.0）、タグ `km1-flutter-v0.1.0` で固定する。
+- **アイコンのフォント:** パッケージの中から読む（`fontPackage: 'km1'`）。アプリの pubspec にアイコンのフォントを書かない。
+- **目の確認の道具:** `starter/flutter/km1_shots.dart` を写す代わりに `package:km1/testing.dart`。
+- **作り方と検査:** パッケージは直下の正本の写しで、`gen/flutter_pkg.py` が作る。`check_all.sh` が古さを止め、CI がパッケージの解析とテスト（依存として入れたときに使えるか）を流す。
+- **これから:** `material_ui` への移行（A14）は v1.0.0 で行う。`material_ui` と `material.dart` の `ThemeData` は別の型で混ぜられないので、アプリは v1.0.0 に上げるときに `import` をまとめて置き換える。
+
 ## 2026-12-04 — KM1 を画面専用にし、DS1 と KP1 を分けた（D58）/ KM1 is now UI-only
 
 - **範囲:** KM1 はアプリと Web の画面（UI）だけを扱う。
