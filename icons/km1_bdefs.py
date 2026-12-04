@@ -173,6 +173,17 @@ d('density-regular', [L('M3.5 4.5h13M3.5 8.17h13M3.5 11.83h13M3.5 15.5h13')])
 d('density-spacious', [L('M3.5 4h13M3.5 10h13M3.5 16h13')])
 
 # ------------------------------------------------------------------ 輪郭にする / to outlines
+
+# 追加 4（2026-12-04、適用の台帳 A5〜A9）/ additions 4, from the gap ledger
+VID = 'M4 5.25h7.5a1.25 1.25 0 0 1 1.25 1.25v7a1.25 1.25 0 0 1-1.25 1.25H4a1.25 1.25 0 0 1-1.25-1.25v-7A1.25 1.25 0 0 1 4 5.25Z'
+d('video-call', [L(VID), L('M12.75 8.75l4.5-2.5v7.5l-4.5-2.5')], tint=P(VID))
+d('devices', [L(rr(3.5, 4.25, 8.75, 7, 1)), L('M2.75 14h10.5'), L(rr(14, 7.75, 3.25, 9.25, 1)), DOT(15.625, 14.75, 0.65)],
+  tint=rr(3.5, 4.25, 8.75, 7, 1))
+d('task-open', [L(circ(10, 10, 7.25))], hollow=True)   # 塗りの形でも輪のまま（未完了は塗らない）/ stays a ring when filled
+d('find-time', **cal(L(circ(9.25, 12.25, 2.35)), L('M11 14l2.25 2.25')))
+d('repeat', [L(arc(10, 10, 6.25, 200, 335)), L(head(10 + 6.25 * math.cos(math.radians(335)), 10 + 6.25 * math.sin(math.radians(335)), 65, 2.2)),
+             L(arc(10, 10, 6.25, 20, 155)), L(head(10 + 6.25 * math.cos(math.radians(155)), 10 + 6.25 * math.sin(math.radians(155)), 245, 2.2))])
+
 def _op(a, b, k):
     return pathops.op(a, b, k, fix_winding=True, keep_starting_points=False)
 def _stroke(p, w):
