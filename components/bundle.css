@@ -753,6 +753,22 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-field>.km1-seg{align-self:flex-start;max-width:100%}
 /* 画面の骨組み（D54）: 題名の行と、まとまりの間 32px。単体の HTML で題名やまとまりの間を手で書くと値がずれるので、このクラスを使う
    Page frame: title row and 32px between groups, so single-file pages need no hand-written layout values */
+/* アプリの外枠（D63）: 1024px 以上は左に移動の列（240）と右に補助の列（280、1366px 以上は 320）。1024px 未満は下に移動のタブで、補助の列は出さない */
+.km1-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"main" "nav";min-height:100vh;background:var(--surface);font-family:var(--font-sans);color:var(--ink)}
+.km1-shell__main{grid-area:main;box-sizing:border-box;min-width:0;padding:var(--space-xxl) var(--space-lg);container-type:inline-size}
+.km1-shell__nav{grid-area:nav;position:sticky;bottom:0;z-index:2}
+.km1-shell__app{display:none;margin:0;padding:0 var(--space-md);font:600 16px/22px var(--font-sans);color:var(--ink)}
+.km1-shell__aside{display:none}
+@media (min-width:640px){.km1-shell__main{padding:var(--space-xxxl) var(--space-xxl)}}
+@media (min-width:1024px){.km1-shell{grid-template-columns:240px minmax(0,1fr);grid-template-rows:none;grid-template-areas:"nav main"}
+.km1-shell__nav{position:sticky;top:0;bottom:auto;align-self:start;box-sizing:border-box;height:100vh;display:flex;flex-direction:column;gap:var(--space-lg);padding:var(--space-lg) var(--space-sm);background:var(--surface-subtle);border-right:1px solid var(--stroke-subtle);overflow-y:auto}
+.km1-shell__nav .km1-nav{display:flex;flex-direction:column;width:auto;flex:1;padding:0;border:0;background:transparent}
+.km1-shell__nav .km1-nav__list{flex:1}
+.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 280px;grid-template-areas:"nav main aside"}
+.km1-shell__aside{grid-area:aside;display:block;box-sizing:border-box;padding:var(--space-xxxl) var(--space-xl);border-left:1px solid var(--stroke-subtle)}
+.km1-shell__app{display:block}
+.km1-shell__nav .km1-nav__li--end{margin-top:auto}}
+@media (min-width:1366px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 320px}}
 .km1-page{display:flex;flex-direction:column;gap:var(--space-xxxl);max-inline-size:var(--content-width);font-family:var(--font-sans);color:var(--ink)}
 .km1-page--wide{max-inline-size:none}
 .km1-page__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-md)}

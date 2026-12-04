@@ -9,9 +9,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';
+import 'package:km1_verify/km1_widgets.dart';
 import 'package:km1_verify/today_screen.dart';
 
 import 'km1_shots.dart';
+
+// 外枠（Km1Shell）の移動の列にも同じ言葉が出るので、Km1Page の中だけを探す / look inside Km1Page only
+Finder inPage(Finder f) => find.descendant(of: find.byType(Km1Page), matching: f);
 
 void main() {
   km1SetUpFonts();
@@ -19,12 +23,12 @@ void main() {
   km1ScreenTests('today', () => const TodayScreen(), check: (t, size, dark) async {
     // 題名・一覧の見出し・行の題名が、同じ左端にそろう（Km1Page の中は一覧の左右の余白が 0）
     // title, section heading and row titles share one left edge
-    final left = t.getTopLeft(find.text('今日')).dx;
-    expect(t.getTopLeft(find.text('このあと')).dx, left);
-    expect(t.getTopLeft(find.text('12/3')).dx, left);
+    final left = t.getTopLeft(inPage(find.text('今日'))).dx;
+    expect(t.getTopLeft(inPage(find.text('このあと'))).dx, left);
+    expect(t.getTopLeft(inPage(find.text('12/3'))).dx, left);
 
     // 中身は 720 より広がらない / content never wider than 720
-    final right = t.getTopRight(find.text('締め切り').first).dx;
+    final right = t.getTopRight(inPage(find.text('締め切り')).first).dx;
     expect(right - left, lessThanOrEqualTo(720));
 
     // primary は 1 つ。押す所の高さは端末の決まり / one primary; its height follows the platform target
@@ -42,7 +46,7 @@ void main() {
 
   testWidgets('狭い幅では操作が題名の下の右に回る', (t) async {
     await pump(t, const Size(320, 900));
-    final title = t.getRect(find.text('今日'));
+    final title = t.getRect(inPage(find.text('今日')));
     final add = t.getRect(find.byType(FilledButton));
     expect(add.top, greaterThan(title.bottom));
     expect(add.right, closeTo(320 - Km1Space.lg, 0.5));
@@ -50,9 +54,19 @@ void main() {
 
   testWidgets('広い幅では操作が題名の行の右にある', (t) async {
     await pump(t, const Size(1280, 900));
-    final title = t.getRect(find.text('今日'));
+    final title = t.getRect(inPage(find.text('今日')));
     final add = t.getRect(find.byType(FilledButton));
     expect(add.top, lessThan(title.bottom));
     expect(add.left, greaterThan(title.right));
+  });
+
+  testWidgets('外枠: 1024 以上は移動の列と補助の列、狭いと下のタブ（D63）', (t) async {
+    await pump(t, const Size(1280, 900));
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.text('明日 12/3（木）'), findsOneWidget);
+    expect(t.getTopLeft(inPage(find.text('今日'))).dx, greaterThanOrEqualTo(Km1Shell.sidebarWidth));
+    await pump(t, const Size(375, 900));
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.text('明日 12/3（木）'), findsNothing);
   });
 }

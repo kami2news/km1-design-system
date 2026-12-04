@@ -1,5 +1,14 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — アプリの外枠（D63）/ App shell
+
+- **外枠:** Web の `.km1-shell`（`__nav`・`__main`・`__aside`、`--aside`）と Flutter の `Km1Shell`・`Km1ShellDestination`。1024px 以上は左に移動の列（240）、右に補助の列（280、1366px 以上は 320）。1024px 未満は下に移動のタブ。PC で画面の半分が空いていたのを直した。
+- **見本:** `starter/today.html` と `starter/flutter/today_screen.dart` を外枠に入れた（補助の列は「明日の予定」）。主役の帯は、外枠の中では中身の列の幅で切り替える（`@container`）。
+- **道具:** `km1_single.py` は、外枠を使う画面を `.app` で包まない。
+- **部品の直し:** `Km1ListSectionHeader` の見出しが狭い列ではみ出していたので、省略して収めるようにした。
+- **決まり:** 主な追加のボタンはどの幅でも題名の行の右（`patterns.md`「ナビゲーション」を直した）。
+- **Flutter のパッケージ:** 1.1.0（`Km1Shell` を足した）。
+
 ## 2026-12-04 — 曖昧だった決まりを 3 つ決める（D62）/ Three rules settled
 
 - **一覧の札:** 右端の札は全角 4 字まで。時刻の範囲や長い状態は題名か説明へ（A15）。
