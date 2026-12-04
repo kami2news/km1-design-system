@@ -1,6 +1,6 @@
 // パッケージとして入れたときに使えるかを確かめる（gen/flutter_pkg.py の写しではない。手で書いたテスト）
 // Checks that the package works when used as a dependency (hand-written, not generated).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1/km1.dart';
 import 'package:km1/testing.dart';

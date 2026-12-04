@@ -1,7 +1,7 @@
 // Flutter の見本「予定を追加」（フォーム）・「設定」・「今月の支出」（計器）と Km1Link（D57）の検査。
 // 4 つの幅とダークで組み立て、フォームの確かめ方（欄ごと・保存で一覧）、設定がその場で効くこと、削除の確認、リンクの読み上げを見る。
 // Checks the form and settings starters and Km1Link.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/add_event_screen.dart';
 import 'package:km1_verify/budget_screen.dart';

@@ -1,5 +1,12 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — material_ui に移す（D60）/ Migrate to material_ui
+
+- **移行:** Flutter 3.47 から非推奨の `package:flutter/material.dart`・`cupertino.dart` をやめ、`package:material_ui/material_ui.dart`・`cupertino_ui` を読む。正本（`km1_theme.dart`・`km1_widgets.dart`・アイコン）、見本、検証アプリ、パッケージをまとめて移した。`Radio.groupValue` の非推奨も `RadioGroup` に直し、解析の指摘は 0 件になった。
+- **パッケージ v1.0.0:** Flutter 3.47 以上。アプリも `material_ui` を読む必要がある（`material.dart` の `ThemeData` とは別の型で混ぜられない）。移していないアプリはタグ `km1-flutter-v0.1.0` を使いつづけられる。
+- **検査:** `aicheck.py` に `DMATIMPORT`（`material.dart`・`cupertino.dart` の import を落とす）。CI の `flutter analyze` は「情報」でも落とす。
+- **台帳:** A14 を解消。
+
 ## 2026-12-04 — Flutter のパッケージ（D59）/ Flutter package
 
 - **パッケージ `flutter/km1`:** アプリの pubspec に git の依存で書けば、`import 'package:km1/km1.dart';` でテーマ・部品・アイコンが使える。ファイルを手で写す必要がなくなった。版は `flutter/version.json`（今は 0.1.0）、タグ `km1-flutter-v0.1.0` で固定する。

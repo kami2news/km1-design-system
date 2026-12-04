@@ -68,11 +68,13 @@ version: {VERSION}
 repository: https://github.com/kami2news/km1-design-system
 publish_to: none
 environment:
-  sdk: ">=3.6.0 <4.0.0"
-  flutter: ">=3.27.0"
+  sdk: ">=3.13.0 <4.0.0"
+  flutter: ">=3.47.0"
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
   flutter_test:
     sdk: flutter
 flutter:
@@ -106,6 +108,8 @@ MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: Them
 ```
 
 日本語の書体 Noto Sans JP（400・600）は、アプリの pubspec の `fonts` に `family: Noto Sans JP` で入れる（パッケージには入っていない）。
+
+v1 は Flutter 3.47 以上。アプリの Material の部品も `package:material_ui/material_ui.dart` で読む（`package:flutter/material.dart` とは型が別で混ぜられない）。まだ `material.dart` のアプリは `ref: km1-flutter-v0.1.0` を使う。
 
 ## ライセンス / License
 

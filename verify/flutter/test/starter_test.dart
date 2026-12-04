@@ -6,7 +6,7 @@
 //   KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf か、太さ違いを入れたフォルダ> flutter test --update-goldens test/starter_test.dart
 //   → test/shots/today_<幅>_<light|dark>.png（.gitignore 済み）
 // Checks the Flutter starter and Km1Page; with KM1_SHOTS=1 it also writes screenshots for the visual check.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';
 import 'package:km1_verify/today_screen.dart';

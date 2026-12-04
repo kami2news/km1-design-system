@@ -33,7 +33,7 @@ React で使うときは `tokens.css`・`components/bundle.css`・`components/bu
 
 ## Flutter で使う / Flutter
 
-`tokens.json` から生成した `km1_theme.dart` を使う（`ThemeData` と `ThemeExtension`）。ほかのデザインを再現する既存パッケージ（`fluent_ui` など）は使わない。Material は部品の土台として使うだけで、色・形・大きさはテーマで上書きする。
+`tokens.json` から生成した `km1_theme.dart` を使う（`ThemeData` と `ThemeExtension`）。ほかのデザインを再現する既存パッケージ（`fluent_ui` など）は使わない。Material は部品の土台として使うだけで、色・形・大きさはテーマで上書きする。Material と Cupertino は、Flutter 3.47 から本体と別のパッケージ `material_ui`・`cupertino_ui` になったので、KM1 もアプリもそちらを読む（D60。`package:flutter/material.dart` は非推奨で、型が別なので混ぜられない）。
 
 **パッケージで入れる（D59）。** アプリの pubspec に次を書き、`import 'package:km1/km1.dart';` で使う。テーマ・部品・アイコン（フォントも）と、目の確認の道具 `package:km1/testing.dart` が入る。ファイルを手で写す方法は使わない（KM1 を直してもアプリに届かないため）。
 
@@ -43,11 +43,11 @@ dependencies:
     git:
       url: https://github.com/kami2news/km1-design-system
       path: flutter/km1
-      ref: km1-flutter-v0.1.0   # 版を固定する。KM1 の新しい版を使うときはここを上げる
+      ref: km1-flutter-v1.0.0   # 版を固定する。KM1 の新しい版を使うときはここを上げる
 ```
 
 パッケージ（`flutter/km1/`）は、下の `km1_theme.dart`（テーマ）と `km1_widgets.dart`（表・カレンダー・時間割・予定表など KM1 専用の 53 部品）、アイコンのファイルの写しで、`gen/flutter_pkg.py` が作る。アイコンは `icons/km1_icons_b.dart`（通常表示の B 案）・`icons/km1_icons.dart`（字形。B 案の 1 色の形と塗りの形）・`KM1Icons.ttf`。パッケージではフォントもパッケージの中から読む（`fontPackage: 'km1'`）ので、アプリの pubspec にアイコンのフォントを書かない（`fluentui_system_icons` も不要）。アイコンのファイルは `km1_theme.dart` だけに頼り、`km1_widgets.dart` がなくても組み込める。
-`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)`。色は `Theme.of(context).extension<Km1Colors>()!.ink` のように意味づけトークンで取る。Flutter 3.27 以降が必要（`CardThemeData` などを使うため）。
+`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)`。色は `Theme.of(context).extension<Km1Colors>()!.ink` のように意味づけトークンで取る。Flutter 3.47 以降が必要（`material_ui` のため）。
 
 | KM1 トークン | Flutter |
 |---|---|

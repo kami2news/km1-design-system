@@ -1,6 +1,6 @@
 // Km1Figure・Km1Field（D56）: 組み立て、読み上げ、エラーの出方、値の段。
 // Km1Figure and Km1Field: build, semantics, error display, type sizes.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';
 import 'package:km1_verify/km1_widgets.dart';

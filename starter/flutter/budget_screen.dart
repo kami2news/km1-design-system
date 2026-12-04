@@ -11,7 +11,7 @@
 //
 // 計器が合うのは上限か目標を言える量だけ（patterns.md「計器が合う所・合わない所」）。件数・残高・時刻には使わない。
 // 予算を超えたら、色だけでなく文言でも書く（「予算超え 2,800 円」）。
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'km1_theme.dart';
 import 'km1_widgets.dart';

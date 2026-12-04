@@ -91,6 +91,7 @@ HOW = {
     'DSHADOW': '浮いていない面に影・elevation を付けない',
     'DNULL': 'onPressed: null で無効にせず、押したときに理由を出す',
     'DSPLASH': '波紋（Ripple）は使わない。テーマの NoSplash のまま',
+    'DMATIMPORT': 'Flutter 3.47 から material.dart・cupertino.dart は非推奨。package:material_ui/material_ui.dart（と cupertino_ui）を読む。KM1 のパッケージ v1 は material_ui の型で、混ぜられない（D60）',
     'DPART': 'Flutter 標準の部品より KM1 の部品を先に使う（Card → Km1Card、ListTile → Km1ListItem、ElevatedButton → FilledButton・OutlinedButton・TextButton）',
     'DPAGE': '画面の骨組みは Km1Page（題名の行・まとまりの間 32・幅 720）。AppBar の大きな題名や手書きの Padding で組まない',
 }
@@ -302,6 +303,7 @@ def check_dart(path, text):
     full = mask(full, r'/\*.*?\*/')
     for rx, lv, code, msg in ((r'(?<![\w.])Icons\.\w+', 'FAIL', 'DARTICON', 'Material のアイコン'),
                               (r'FloatingActionButton', 'FAIL', 'FAB', 'FAB'),
+                              (r"package:flutter/(?:material|cupertino)\.dart", 'FAIL', 'DMATIMPORT', '非推奨の import'),
                               (r'\b(?:Linear|Radial|Sweep)Gradient\(', 'FAIL', 'GRADIENT', 'グラデーション'),
                               (r'\bBackdropFilter\b|ImageFilter\.blur', 'FAIL', 'GLASS', 'ぼかし'),
                               (r'\bBoxShadow\(|elevation\s*:\s*[1-9]', 'WARN', 'DSHADOW', '影'),

@@ -14,9 +14,9 @@
 // Material is only the base widget layer; the look is overridden below.
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-import 'package:flutter/material.dart';
-// Flutter 3.50 から material.dart が Cupertino の画面切り替えを含まないため、直接読む / Flutter 3.50+ no longer re-exports it from material.dart
-import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
+import 'package:material_ui/material_ui.dart';
+// Material と Cupertino は Flutter 3.47 から別のパッケージ（material_ui・cupertino_ui）になった。Cupertino の画面切り替えは cupertino_ui から読む（D60）/ Material and Cupertino moved to material_ui and cupertino_ui
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 
 @immutable
 class Km1Colors extends ThemeExtension<Km1Colors> {

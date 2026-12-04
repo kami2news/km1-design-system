@@ -170,6 +170,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 |---|---|
 | `Icons.add` | `Km1BIcon(Km1BIconName.add)` |
 | `FloatingActionButton` | 見出し行の右の `FilledButton`（テーマが KM1 の primary にする） |
+| `import 'package:flutter/material.dart';` | `import 'package:material_ui/material_ui.dart';`（Cupertino は `cupertino_ui`） |
 | `Colors.blue`・`Color(0xFF…)` | `Theme.of(context).extension<Km1Colors>()!.ink` など |
 | `BorderRadius.circular(16)`・`fontSize: 18`・`FontWeight.bold` | `Km1Radius.md`・`Km1Text.body1Strong` など |
 | `EdgeInsets.all(18)` | `EdgeInsets.all(Km1Space.lg)` |
@@ -284,19 +285,20 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 
 **準備:**
 1. KM1 をパッケージで入れる。pubspec の `dependencies` に次を書き、`flutter pub get`。コードは `import 'package:km1/km1.dart';` だけで使える（テーマ・部品・アイコン）。KM1 のファイルをアプリに写さない。
+   アプリの Material の部品は `import 'package:material_ui/material_ui.dart';` で読み、pubspec に `material_ui` を入れる。`package:flutter/material.dart` は Flutter 3.47 から非推奨で、型が別なので KM1 と混ぜられない（D60。`aicheck.py` の `DMATIMPORT`）。Flutter は 3.47 以上。
 
    ```yaml
    km1:
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v0.1.0
+       ref: km1-flutter-v1.0.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
 4. 目の確認（7 章）は `import 'package:km1/testing.dart';` の `km1SetUpFonts()` と `km1ScreenTests()` を使う。
 
-**正解の見本は `starter/flutter/` に、画面の型ごとにある。** 作る画面の型に近いものの組み方を写す（形をそのまま写さない）。どれも先頭に設計メモがある。見本は KM1 の中で検査するため `import 'km1_widgets.dart';` などで書いてあるので、アプリでは `import 'package:km1/km1.dart';` 1 行に置き換える。
+**正解の見本は `starter/flutter/` に、画面の型ごとにある。** 作る画面の型に近いものの組み方を写す（形をそのまま写さない）。どれも先頭に設計メモがある。見本は KM1 の中で検査するため `import 'km1_widgets.dart';` などで書いてあるので、アプリでは `import 'package:km1/km1.dart';` 1 行に置き換える（`package:material_ui/material_ui.dart` はそのまま）。
 
 | 画面の型 | 見本 | 見どころ |
 |---|---|---|

@@ -22,7 +22,7 @@
 // Every widget takes colors from Km1Colors, text from Km1Text and height from Km1Theme.targetFor().
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'km1_icons.dart';
@@ -4265,7 +4265,11 @@ class Km1FilterPanel extends StatelessWidget {
           child: Row(children: [
             g.multiple
                 ? Checkbox(value: o.selected, onChanged: none ? null : (v) => o.onChanged(v ?? false))
-                : Radio<bool>(value: true, groupValue: o.selected ? true : null, onChanged: none ? null : (_) => o.onChanged(true)),
+                : RadioGroup<bool>(
+                    groupValue: o.selected ? true : null,
+                    onChanged: (_) { if (!none) o.onChanged(true); },
+                    child: Radio<bool>(value: true, enabled: !none),
+                  ),
             const SizedBox(width: Km1Space.xs),
             Expanded(child: Text(o.label, style: Km1Text.body1.copyWith(color: fg))),
             if (o.count != null) Text('${o.count} 件', style: Km1Text.body1.copyWith(color: none ? c.inkDisabled : c.inkSecondary, fontFeatures: _km1Tab)),

@@ -1,5 +1,5 @@
 // KM1 の検証用ギャラリー / KM1 verification gallery
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'km1_theme.dart';
 import 'km1_icons.dart';
 import 'km1_icons_b.dart';
