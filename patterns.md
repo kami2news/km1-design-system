@@ -181,6 +181,8 @@ KM1-PAT-001。IBM Carbon の「Forms」「Fluid styles」の考え方を参考�
 - 2 列にしてよいのは、画面幅が 1024px 以上で、しかもフォームの幅が 560px 以上あるときだけ。対象は「姓・名」「開始・終了」「郵便番号・都道府県」のような、関係が強く短い欄の組。`FormGrid columns={2}` がこの 2 つの条件（メディアクエリとコンテナクエリ）を両方見る。
 - スマホ（1023px 以下）は必ず 1 列。ダイアログやドロワーの中のように狭い入れ物では、PC でも 1 列のまま。
 - 住所・メール・メモのように長い欄は `span="full"` で全幅にする。
+- **短い欄の組は 1 行に（D65）:** 「日付・開始〜終了」のように続けて読む短い欄は、`.km1-frow`（Flutter `Km1FieldRow`）で 1 行に並べ、欄の幅を中身に合わせる（日付 `.km1-input--date` 200px、時刻 `.km1-input--time` 128px）。範囲は間に「〜」（`.km1-frow__sep`）。狭い幅（480px 未満）では日付が 1 行を使い、時刻 2 つが残りの 1 行を分け合う。日付と時刻は端末の入力欄（`type="date"`・`type="time"`）にする。
+- **5 件以下の選択肢は横に（D65）:** 短い言葉の選択肢は `.km1-radiogroup--inline`（React `RadioGroup inline`、Flutter `Km1RadioRow`）で横に並べる。狭い幅では 2 列。縦に積むと、選択肢 4 つで欄 3 つ分の高さを使ってしまう。
 - 読む順・Tab の順・DOM の順を同じにする。CSS の `order` や `row-reverse` で見た目だけ並べ替えない（WCAG 1.3.2・2.4.3）。ボタンの並びをスマホで逆にするときは `FormActions` が DOM の順ごと入れ替える。
 - フォーム全体の幅は `content-width`（720px）まで、左寄せ。
 
@@ -190,18 +192,18 @@ KM1-PAT-001。IBM Carbon の「Forms」「Fluid styles」の考え方を参考�
 
 | 場所 | ページのフォーム（`.km1-form`） | 入れ物の中（`.km1-form--contained`: Dialog・Drawer） |
 |---|---|---|
-| 欄と欄 | `space-xxl` 24px | `space-lg` 16px |
-| グループとグループ | `space-xxxl` + `space-lg` 48px | `space-xxxl` 32px |
-| 見出しと最初の欄 | `space-xs` + `space-sm` 12px | 同じ |
-| 最後のグループとボタン | 48px（グループ間と同じ） | 32px |
+| 欄と欄 | `space-xl` 20px | `space-lg` 16px |
+| グループとグループ | `space-xxxl` 32px | `space-xxxl` 32px |
+| 見出しの罫と最初の欄 | `space-md` 12px | 同じ |
+| 最後のグループとボタン | 32px（グループ間と同じ） | 32px |
 
-- グループ間は必ず欄の間より広くする。これでまとまりが見え、枠や線を足さずに済む（Carbon は欄 32px・ボタン前 48px。KM1 は 4px/8px 刻みの既存トークンで近い比率にした）。
+- グループ間は必ず欄の間より広くする。見出しの下に太い罫（2px `ink`。設定の一覧と同じ）を引くので、まとまりは罫で見え、48px も空けなくてよい（D65。前は罫なしで 48px 空けていたため、画面が間延びして見えた）。
 
 ### グループ / Groups
 
 - まとまりごとに `FormGroup` で見出しを付ける。見出しは `<section>` + `<h2>`（`headingLevel` で変更可）。
 - 「1 つの問い」に答える選択肢の集まり（ラジオ・チェックボックスの組、生年月日の 3 欄など）は `as="fieldset"` にして `legend` で問いを読ませる（W3C WAI Forms Tutorial）。
-- グループごとにカードや枠で囲まない。区切りは見出しと間隔で示す。
+- グループごとにカードや枠で囲まない。区切りは見出しの下の太い罫と間隔で示す（D65）。
 - 長いフォームは段階に分ける。まず必須だけ見せ、詳しい設定は `Accordion`（「詳しい設定」）に入れるか、3 工程以上なら `StepFlow` で手順ごとの画面に分ける（処理を待つ工程の表示は `Progress steps`）。1 項目ずつ直す設定画面は `ExpansionEditor`。
 
 ### 条件で出る欄 / Conditional fields
@@ -224,8 +226,8 @@ KM1-PAT-001。IBM Carbon の「Forms」「Fluid styles」の考え方を参考�
 
 ### ボタン / Buttons
 
-- `Button` の既存の決まりに合わせる: PC は主ボタンを右、キャンセル・戻るを左。スマホ（479px 以下）は縦に積み、主ボタンを一番上。Carbon のページ内フォーム（主ボタン左）とは違うが、KM1 の他の画面と揃えることを優先する。
-- `FormActions` には PC の並び（左から右）で子を渡す。スマホでは DOM の順ごと逆になるので、Tab の順と見た目が一致する。
+- **画面のフォーム（D65）:** ボタンはフォームの左端にそろえ、主ボタンを先（左）に置く（`.km1-form__actions--start`・React `FormActions align="start"`・Flutter `Km1FormActions(align: Km1ActionsAlign.start)`）。720px の列の右端に置くと、広い画面では欄から目を離して右へ探しに行くことになる。Fluent 2 と Carbon のページ内フォームと同じ形。子は主ボタンを先に渡し、スマホ（479px 以下）でもその順に縦に積む（主ボタンが上。DOM の順＝見た目の順）。
+- **ダイアログ・ドロワー・その場の編集・工程（`StepFlow`）:** 今までどおり右寄せで、主ボタンを右、キャンセル・戻るを左。`FormActions` の既定（`align` を省く）はこちら。子は PC の並び（左から右）で渡し、スマホでは DOM の順ごと逆になるので、Tab の順と見た目が一致する。
 
 ### 密度 / Density
 
@@ -235,7 +237,7 @@ KM1-PAT-001。IBM Carbon の「Forms」「Fluid styles」の考え方を参考�
 ### Flutter
 
 - `Form(autovalidateMode: AutovalidateMode.onUnfocus)` が「欄を離れたら確かめる」に当たる。送信時は `formKey.currentState!.validate()`。
-- 部品は `Km1FormGroup`・`Km1FormGrid`・`Km1ConditionalField`・`Km1ErrorSummary`・`Km1FormActions`（`km1_widgets.dart`）。
+- 部品は `Km1FormGroup`・`Km1FormGrid`・`Km1RadioRow`・`Km1FieldRow`・`Km1ConditionalField`・`Km1ErrorSummary`・`Km1FormActions`（`km1_widgets.dart`）。
 
 出典: 「参考文献」（`references.md`）の 2・5 節。
 
@@ -253,7 +255,7 @@ KM1 はまず OS とブラウザの文字の大きさの設定に従う（`platf
 
 設定の画面は、1 行ずつ「左に名前と説明、右に操作」を並べた一覧で組む（Web は `.km1-setgroup`・`.km1-setrow`、Flutter は `Km1SettingGroup`・`Km1SettingRow`）。罫で区切る一覧（案内表示）と、行ごとに面で囲む設定カードの 2 案を比べ、ほかの画面（今日・締め切り）と組み方がそろう罫の一覧にした。
 
-- **まとまり:** 見出し（16/22・600）の下に 2px の `ink` の罫。行の間は 1px の `stroke-subtle`。まとまりの間は 32。行やまとまりをカード・枠・面で囲まない。
+- **まとまり:** 見出し（16/24・600）の下に 2px の `ink` の罫。行の間は 1px の `stroke-subtle`。まとまりの間は 32。行やまとまりをカード・枠・面で囲まない。
 - **行:** 名前は 14/20 の `ink`、説明は 12/18 の `ink-secondary` で、何が起きるかを 1 文で（「締め切りの前日 20:00 と当日 9:00 に知らせます。」）。操作は右端にそろえる。行の高さは操作の高さ＋上下 12。
 - **スイッチ:** 状態の言葉（オン・オフ）をスイッチの左に添える。行のどこを押しても切り替わる。
 - **狭い列（480px 未満）:** スイッチは右のまま、それ以外の操作（`Segmented`・ボタン）は説明の下に左寄せで回る。

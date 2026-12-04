@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 56 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 58 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -48,7 +48,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Select` | ◎ | △ `DropdownMenu` | 形が Material 寄り |
 | `Combobox` | ◎ | △ `Autocomplete` | |
 | `Checkbox` | ◎ | ◯ `CheckboxListTile` | |
-| `RadioGroup` | ◎ | ◯ `RadioListTile` | |
+| `RadioGroup` | ◎ | ◯ `RadioListTile`、横に並べるのは ◎ `Km1RadioRow`（D65） | |
 | `Switch` | ◎ | ◯ `SwitchListTile` | |
 | `Slider` | ◎ | △ `Slider` | 色のみ |
 | `SpinButton` | ◎ | ◯ `TextField` と `IconButton` | |
@@ -60,7 +60,8 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
 | `FormGroup` | ◎ | ◎ `Km1FormGroup`・`Km1Form` | `Km1Form` は全体の器 |
-| `FormActions` | ◎ | ◎ `Km1FormActions` | |
+| `FormActions` | ◎ | ◎ `Km1FormActions` | 画面のフォームは左寄せ・主ボタンが先（`align`、D65） |
+| `FieldRow`（短い欄を 1 行に） | ◎ `.km1-frow` のクラス | ◎ `Km1FieldRow` | 日付・開始〜終了など。狭い幅では日付が 1 行を使う（D65） |
 | `FormGrid` | ◎ | ◎ `Km1FormGrid`・`Km1FullSpan` | |
 | `ConditionalField` | ◎ | ◎ `Km1ConditionalField` | |
 | `ErrorSummary` | ◎ | ◎ `Km1ErrorSummary` | |

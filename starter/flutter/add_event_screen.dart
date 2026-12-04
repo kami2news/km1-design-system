@@ -7,7 +7,9 @@
 //   次の一歩    = 保存（primary は 1 つ。引き返すのはキャンセル）
 //   画面の型    = フォーム（patterns.md「フォーム」「入力の確認とエラー」）
 //   まとまり    = 予定・日時・メモ
-//   使う部品    = Km1Page・Km1FormGroup・Km1FormGrid・Km1Field・Km1ErrorSummary・Km1FormActions
+//   外枠        = Km1Shell（D63。補助の列なし）
+//   使う部品    = Km1Shell・Km1Page・Km1FormGroup・Km1Field・Km1RadioRow・Km1FieldRow・Km1ErrorSummary・Km1FormActions
+//   組み方（D65）= 見出しの下に太い罫。種類は横に並べる。日付・開始〜終了は 1 行。保存は左に先に置く
 //
 // 確かめ方（patterns.md「入力の確認とエラー」）:
 //   欄を離れたとき、その欄だけを確かめる。一度エラーが出た欄は、直している最中に毎回確かめる。
@@ -16,6 +18,7 @@
 // 必要: Flutter 3.35 以降（RadioGroup）。
 import 'package:material_ui/material_ui.dart';
 
+import 'km1_icons_b.dart';
 import 'km1_widgets.dart';
 
 /// 保存する予定 / The event to save
@@ -30,10 +33,13 @@ class NewEvent {
 }
 
 class AddEventScreen extends StatefulWidget {
-  const AddEventScreen({super.key, this.onSave, this.onCancel});
+  const AddEventScreen({super.key, this.onSave, this.onCancel, this.onNavigate});
 
   final ValueChanged<NewEvent>? onSave;
   final VoidCallback? onCancel;
+
+  /// 外枠の移動先を選んだとき / when a shell destination is chosen
+  final ValueChanged<int>? onNavigate;
 
   @override
   State<AddEventScreen> createState() => _AddEventScreenState();
@@ -45,7 +51,9 @@ class _AddEventScreenState extends State<AddEventScreen> {
   static const kinds = ['授業', 'バイト', 'サークル', 'その他'];
   static const labels = {_F.title: 'タイトル', _F.kind: '種類', _F.date: '日付', _F.start: '開始', _F.end: '終了', _F.memo: 'メモ'};
 
-  final _text = {for (final f in [_F.title, _F.date, _F.start, _F.end, _F.memo]) f: TextEditingController()};
+  final _text = {
+    for (final f in [_F.title, _F.date, _F.start, _F.end, _F.memo]) f: TextEditingController(),
+  };
   final _node = {for (final f in _F.values) f: FocusNode()};
   final _errors = <_F, String>{};
   final _touched = <_F>{};
@@ -59,7 +67,11 @@ class _AddEventScreenState extends State<AddEventScreen> {
     // 欄を離れたとき、その欄だけ確かめる / validate a field when it loses focus
     for (final e in _node.entries) {
       e.value.addListener(() {
-        if (!e.value.hasFocus) setState(() { _touched.add(e.key); _check(e.key); });
+        if (!e.value.hasFocus)
+          setState(() {
+            _touched.add(e.key);
+            _check(e.key);
+          });
       });
     }
   }
@@ -128,14 +140,16 @@ class _AddEventScreenState extends State<AddEventScreen> {
       if (_showSummary) _summaryKey++;
     });
     if (_errors.isEmpty) {
-      widget.onSave?.call(NewEvent(
-        title: _text[_F.title]!.text.trim(),
-        kind: _kind!,
-        date: _text[_F.date]!.text.trim(),
-        start: _text[_F.start]!.text.trim(),
-        end: _text[_F.end]!.text.trim(),
-        memo: _text[_F.memo]!.text.trim(),
-      ));
+      widget.onSave?.call(
+        NewEvent(
+          title: _text[_F.title]!.text.trim(),
+          kind: _kind!,
+          date: _text[_F.date]!.text.trim(),
+          start: _text[_F.start]!.text.trim(),
+          end: _text[_F.end]!.text.trim(),
+          memo: _text[_F.memo]!.text.trim(),
+        ),
+      );
     }
   }
 
@@ -164,60 +178,95 @@ class _AddEventScreenState extends State<AddEventScreen> {
   @override
   Widget build(BuildContext context) {
     final kindErr = _touched.contains(_F.kind) ? _errors[_F.kind] : null;
-    return Scaffold(
-      body: SafeArea(
-        child: Km1Page(
-          title: '予定を追加',
-          children: [
-            if (_showSummary && _errors.isNotEmpty)
-              Km1ErrorSummary(
-                focusKey: _summaryKey,
-                errors: [
-                  for (final f in _F.values)
-                    if (_errors[f] != null) Km1FormError(label: labels[f]!, message: _errors[f]!, focusNode: _node[f]!),
-                ],
-              ),
-            Km1Form(children: [
-              Km1FormGroup(title: '予定', children: [
-                _input(_F.title, hint: '40 字まで。例：統計演習'),
-                Km1Field(
-                  label: labels[_F.kind]!,
-                  required: true,
-                  error: kindErr,
-                  // 5 件以下から 1 つは、全部見せるラジオ（AGENTS.md 3.4）/ ≤5 options: radios
-                  child: RadioGroup<String>(
-                    groupValue: _kind,
-                    onChanged: (v) => setState(() {
-                      _kind = v;
-                      _touched.add(_F.kind);
-                      _check(_F.kind);
-                    }),
-                    child: Focus(
-                      focusNode: _node[_F.kind],
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        for (final k in kinds) RadioListTile<String>(value: k, title: Text(k), contentPadding: EdgeInsets.zero, dense: true),
-                      ]),
+    // 外枠（D63）。予定の追加は「今日」から開く / app shell
+    return Km1Shell(
+      appName: 'スケジュール',
+      destinations: const [
+        Km1ShellDestination(icon: Km1BIconName.home, label: '今日'),
+        Km1ShellDestination(icon: Km1BIconName.calendar, label: '予定表'),
+        Km1ShellDestination(icon: Km1BIconName.timetable, label: '時間割'),
+        Km1ShellDestination(icon: Km1BIconName.deadline, label: '締め切り'),
+        Km1ShellDestination(icon: Km1BIconName.settings, label: '設定', atEnd: true),
+      ],
+      selectedIndex: 0,
+      onSelect: widget.onNavigate ?? (_) {},
+      body: Km1Page(
+        title: '予定を追加',
+        children: [
+          if (_showSummary && _errors.isNotEmpty)
+            Km1ErrorSummary(
+              focusKey: _summaryKey,
+              errors: [
+                for (final f in _F.values)
+                  if (_errors[f] != null) Km1FormError(label: labels[f]!, message: _errors[f]!, focusNode: _node[f]!),
+              ],
+            ),
+          Km1Form(
+            children: [
+              Km1FormGroup(
+                title: '予定',
+                children: [
+                  _input(_F.title, hint: '40 字まで。例：統計演習'),
+                  Km1Field(
+                    label: labels[_F.kind]!,
+                    required: true,
+                    error: kindErr,
+                    // 5 件以下から 1 つは、全部見せるラジオ（AGENTS.md 3.4）/ ≤5 options: radios
+                    child: RadioGroup<String>(
+                      groupValue: _kind,
+                      onChanged: (v) => setState(() {
+                        _kind = v;
+                        _touched.add(_F.kind);
+                        _check(_F.kind);
+                      }),
+                      // 横に並べる（D65。狭い幅は 2 列）/ in a row
+                      child: Focus(
+                        focusNode: _node[_F.kind],
+                        child: Km1RadioRow<String>(options: {for (final k in kinds) k: k}),
+                      ),
                     ),
                   ),
-                ),
-              ]),
-              Km1FormGroup(title: '日時', children: [
-                _input(_F.date, hint: '例：2026/12/9', type: TextInputType.datetime),
-                Km1FormGrid(columns: 2, children: [
-                  _input(_F.start, hint: '例：9:00', type: TextInputType.datetime),
-                  _input(_F.end, hint: '例：10:30', type: TextInputType.datetime),
-                ]),
-              ]),
-              Km1FormGroup(title: 'メモ', children: [
-                _input(_F.memo, hint: '200 字まで。持ち物や教室の変更など', required: false, maxLines: 3),
-              ]),
-              Km1FormActions(children: [
-                OutlinedButton(onPressed: widget.onCancel ?? () {}, child: const Text('キャンセル')),
-                FilledButton(onPressed: _save, child: const Text('保存')),
-              ]),
-            ]),
-          ],
-        ),
+                ],
+              ),
+              Km1FormGroup(
+                title: '日時',
+                children: [
+                  // 日付・開始〜終了を 1 行に（D65）/ date and times on one line
+                  Km1FieldRow(
+                    children: [
+                      Km1FieldRowItem(
+                        width: Km1FieldRowItem.date,
+                        fullWhenNarrow: true,
+                        child: _input(_F.date, hint: '例：2026/12/9', type: TextInputType.datetime),
+                      ),
+                      Km1FieldRowItem(
+                        width: Km1FieldRowItem.time,
+                        child: _input(_F.start, hint: '例：9:00', type: TextInputType.datetime),
+                      ),
+                      Km1FieldRowItem.separator('〜'),
+                      Km1FieldRowItem(
+                        width: Km1FieldRowItem.time,
+                        child: _input(_F.end, hint: '例：10:30', type: TextInputType.datetime),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Km1FormGroup(
+                title: 'メモ',
+                children: [_input(_F.memo, hint: '200 字まで。持ち物や教室の変更など', required: false, maxLines: 3)],
+              ),
+              // 画面のフォームは左寄せで主ボタンを先に（D65）/ page form: primary first, left-aligned
+              Km1FormActions(
+                align: Km1ActionsAlign.start,
+                children: [
+                  FilledButton(onPressed: _save, child: const Text('保存')),
+                  OutlinedButton(onPressed: widget.onCancel ?? () {}, child: const Text('キャンセル')),
+                ],
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

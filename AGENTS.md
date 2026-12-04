@@ -202,7 +202,7 @@ python3 <KM1>/gen/aicheck.py app.html
   | 画面の型 | 見本 | 見どころ |
   |---|---|---|
   | 一覧（主役の帯つき） | `today.html` | 外枠 `km1-shell`（移動の列・補助の列）、`km1-page`、主役の帯、`km1-lsec`・`km1-li` |
-  | フォーム | `add_event.html` | `km1-field`・`km1-fgroup`・`km1-fgrid`・`km1-radiogroup`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum` |
+  | フォーム | `add_event.html` | 外枠 `km1-shell`、`km1-fgroup`（見出しの下に太い罫）・`km1-field`・横に並べる `km1-radiogroup--inline`・日付と時刻を 1 行にする `km1-frow`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum`、左寄せの `km1-form__actions--start`（D65） |
   | 設定（その場で効く） | `settings.html` | 外枠 `km1-shell`、設定の一覧 `km1-setgroup`・`km1-setrow`（左に名前と説明、右に操作。D64）、スイッチの状態の言葉、`km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
   | 計器（上限と比べて読む量） | `budget.html` | `km1-readout` を主役に、分類ごとの細い `km1-meter`、超えたら文言でも（同じことを 2 回書かない） |
 - 出したり消したりする要素は `hidden` 属性で切り替える（`bundle.css` が `[hidden]` を必ず消す）。`style.display` を書かない。
@@ -293,7 +293,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.2.0
+       ref: km1-flutter-v1.3.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
@@ -304,7 +304,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 | 画面の型 | 見本 | 見どころ |
 |---|---|---|
 | 一覧（主役の帯つき） | `today_screen.dart` | 外枠 `Km1Shell`、`Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
-| フォーム | `add_event_screen.dart` | `Km1Field`・`Km1FormGroup`・`Km1FormGrid`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions` |
+| フォーム | `add_event_screen.dart` | 外枠 `Km1Shell`、`Km1FormGroup`・`Km1Field`・`Km1RadioRow`・`Km1FieldRow`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions(align: Km1ActionsAlign.start)`（D65） |
 | 設定（その場で効く） | `settings_screen.dart` | 外枠 `Km1Shell`、`Km1SettingGroup`・`Km1SettingRow`（左に名前と説明、右に操作。D64）、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
 | 計器（上限と比べて読む量） | `budget_screen.dart` | `Km1Readout` を主役に、分類ごとの `Km1Meter(compact: true)`、超えたら計器の下に文言で（狭い幅で折れないよう 1 行に） |
 
@@ -354,6 +354,7 @@ Scaffold(
 | `km1-alert` | `Km1Alert(status: Km1AlertStatus.warning, title:, body:)` |
 | `km1-field`・`km1-input` | `Km1Field(label:, required:, hint:, error:, child: TextField(...))`。赤い縁は `InputDecoration(error: const SizedBox.shrink())`。まとまりは `Km1FormGroup` |
 | `km1-errsum` | `Km1ErrorSummary` |
+| `km1-radiogroup--inline`・`km1-frow`・`km1-form__actions--start` | `Km1RadioRow`・`Km1FieldRow`・`Km1FormActions(align: Km1ActionsAlign.start)` |
 | `Readout`・`Meter`・`Progress` | `Km1Readout`・`Km1Meter`・`Km1Progress` |
 | `km1-link` | `Km1Link('行き先が分かる言葉', onTap:, external:)`。開く処理（`url_launcher` など）は呼ぶ側 |
 | KM1 アイコン（`<use href="#km1-i-…">`） | `Km1BIcon(Km1BIconName.…)`。部品の中では `inherit: true` |

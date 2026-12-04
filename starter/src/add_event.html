@@ -1,14 +1,30 @@
 <!-- KM1 の単体 HTML の見本「予定を追加」— フォームの型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
-     作り方: python3 gen/km1_single.py new starter/add_event.html --title "予定を追加" --body starter/src/add_event.html --icons status-error
+     作り方: python3 gen/km1_single.py new starter/add_event.html --title "予定を追加" --body starter/src/add_event.html --icons home,calendar,timetable,deadline,settings,status-error
      設計メモ（AGENTS.md 2.3）:
        主役 = 入力欄（フォームの型なので、帯も計器も置かない）
        主役の見せ方 = 一覧の先頭（最初の欄）
        次の一歩 = 保存（primary は 1 つ。引き返すのはキャンセル）
        画面の型 = フォーム（patterns.md「フォーム」「入力の確認とエラー」）
        まとまり = 予定・日時・補足
-       使う部品 = km1-page・km1-form・km1-fgroup・km1-fgrid・km1-field・km1-radiogroup・km1-errsum・km1-form__actions（HTML は gen/km1_markup.js で出して写す）
+       外枠 = km1-shell（D63。補助の列なし）
+       使う部品 = km1-shell・km1-page・km1-form・km1-fgroup・km1-field・km1-radiogroup--inline・km1-frow・km1-input--date/--time・km1-errsum・km1-form__actions--start（D65。HTML は gen/km1_markup.js で出して写す）
+       組み方（D65）: まとまりの見出しの下に太い罫。5 件以下の選択肢は横に並べる。日付・開始〜終了は 1 行に、端末の入力欄（type=date・time）で。保存は左に先に置く。
      確かめ方: 欄を離れたらその欄だけ。一度エラーが出た欄は直している最中に毎回。保存で全部を確かめて上に一覧を出し、そこへフォーカス。
      保存ボタンは押せないようにしない。 -->
+<div class="km1-shell">
+  <div class="km1-shell__nav">
+    <p class="km1-shell__app">スケジュール</p>
+    <nav class="km1-nav km1-nav--auto" aria-label="メイン">
+      <ul class="km1-nav__list">
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item km1-nav__item--selected" aria-current="page"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-home"/></svg></span><span class="km1-nav__label">今日</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-calendar"/></svg></span><span class="km1-nav__label">予定表</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-timetable"/></svg></span><span class="km1-nav__label">時間割</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-deadline"/></svg></span><span class="km1-nav__label">締め切り</span></a></li>
+      <li class="km1-nav__li km1-nav__li--end"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-settings"/></svg></span><span class="km1-nav__label">設定</span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="km1-shell__main">
 <div class="km1-page">
   <header class="km1-page__head">
     <h1 class="km1-page__title">予定を追加</h1>
@@ -29,7 +45,7 @@
           <input id="title" name="title" class="km1-input" type="text" required aria-describedby="title-hint">
           <span id="title-error" class="km1-hint km1-hint--error" hidden></span>
         </div>
-        <fieldset id="kind" class="km1-radiogroup" aria-describedby="kind-error">
+        <fieldset id="kind" class="km1-radiogroup km1-radiogroup--inline" aria-describedby="kind-error">
           <legend class="km1-radiogroup__legend">種類<span class="km1-req" aria-hidden="true"> ※必須</span></legend>
           <label class="km1-radio" for="kind-class"><input id="kind-class" type="radio" class="km1-radio__dot" name="kind" value="授業"><span>授業</span></label>
           <label class="km1-radio" for="kind-work"><input id="kind-work" type="radio" class="km1-radio__dot" name="kind" value="バイト"><span>バイト</span></label>
@@ -43,25 +59,25 @@
     <section class="km1-fgroup" aria-labelledby="g-time">
       <h2 id="g-time" class="km1-fgroup__title">日時</h2>
       <div class="km1-fgroup__body">
-        <div class="km1-field">
-          <label class="km1-label" for="date">日付<span class="km1-req" aria-hidden="true"> ※必須</span></label>
-          <span id="date-hint" class="km1-hint">例：2026/12/9</span>
-          <input id="date" name="date" class="km1-input" type="text" inputmode="numeric" required aria-describedby="date-hint">
-          <span id="date-error" class="km1-hint km1-hint--error" hidden></span>
-        </div>
-        <div class="km1-fgrid km1-fgrid--2">
-          <div class="km1-fgrid__item"><div class="km1-field">
+        <div class="km1-frow">
+          <div class="km1-field">
+            <label class="km1-label" for="date">日付<span class="km1-req" aria-hidden="true"> ※必須</span></label>
+            <input id="date" name="date" class="km1-input km1-input--date" type="date" required>
+          </div>
+          <div class="km1-field">
             <label class="km1-label" for="start">開始<span class="km1-req" aria-hidden="true"> ※必須</span></label>
-            <span id="start-hint" class="km1-hint">例：9:00</span>
-            <input id="start" name="start" class="km1-input" type="text" inputmode="numeric" required aria-describedby="start-hint">
-            <span id="start-error" class="km1-hint km1-hint--error" hidden></span>
-          </div></div>
-          <div class="km1-fgrid__item"><div class="km1-field">
+            <input id="start" name="start" class="km1-input km1-input--time" type="time" required>
+          </div>
+          <span class="km1-frow__sep" aria-hidden="true">〜</span>
+          <div class="km1-field">
             <label class="km1-label" for="end">終了<span class="km1-req" aria-hidden="true"> ※必須</span></label>
-            <span id="end-hint" class="km1-hint">例：10:30</span>
-            <input id="end" name="end" class="km1-input" type="text" inputmode="numeric" required aria-describedby="end-hint">
-            <span id="end-error" class="km1-hint km1-hint--error" hidden></span>
-          </div></div>
+            <input id="end" name="end" class="km1-input km1-input--time" type="time" required>
+          </div>
+        </div>
+        <div class="km1-frow__errors">
+          <span id="date-error" class="km1-hint km1-hint--error" hidden></span>
+          <span id="start-error" class="km1-hint km1-hint--error" hidden></span>
+          <span id="end-error" class="km1-hint km1-hint--error" hidden></span>
         </div>
       </div>
     </section>
@@ -78,15 +94,17 @@
       </div>
     </section>
 
-    <div class="km1-form__actions">
-      <button type="button" class="km1-btn km1-btn--secondary" id="cancel">キャンセル</button>
+    <div class="km1-form__actions km1-form__actions--start">
       <button type="submit" class="km1-btn km1-btn--primary">保存</button>
+      <button type="button" class="km1-btn km1-btn--secondary" id="cancel">キャンセル</button>
     </div>
   </form>
 
   <div id="done" class="km1-alert km1-alert--success" role="status" hidden>
     <div class="km1-alert__body"><p class="km1-alert__title"><span class="km1-alert__kind">成功：</span><span id="done-text"></span></p></div>
   </div>
+</div>
+  </main>
 </div>
 
 <script>
@@ -99,11 +117,10 @@
   const rule = {
     title: v => !v ? 'タイトルを入力してください。' : v.length > 40 ? `タイトルは 40${NB}字以内にしてください（いま ${v.length}${NB}字）。` : '',
     kind: v => v ? '' : '種類を選んでください。',
-    date: v => !v ? '日付を入力してください。例：2026/12/9' : /^\d{4}\/\d{1,2}\/\d{1,2}$/.test(v) ? '' : '日付は「2026/12/9」の形で入力してください。',
-    start: v => !v ? '開始の時刻を入力してください。例：9:00' : mins(v) === null ? '開始は「9:00」の形で入力してください。' : '',
+    date: v => v ? '' : '日付を選んでください。',
+    start: v => v ? '' : '開始の時刻を選んでください。',
     end: v => {
-      if (!v) return '終了の時刻を入力してください。例：10:30';
-      if (mins(v) === null) return '終了は「10:30」の形で入力してください。';
+      if (!v) return '終了の時刻を選んでください。';
       const s = mins(val('start'));
       return s !== null && mins(v) <= s ? `終了は開始（${val('start')}）より後にしてください。` : '';
     },
@@ -117,7 +134,9 @@
     if (id === 'kind') input.classList.toggle('km1-radiogroup--error', !!msg);
     else {
       input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      input.setAttribute('aria-describedby', id + '-hint' + (msg ? ' ' + id + '-error' : ''));
+      const hint = document.getElementById(id + '-hint');
+      const ids = [hint ? id + '-hint' : '', msg ? id + '-error' : ''].filter(Boolean).join(' ');
+      if (ids) input.setAttribute('aria-describedby', ids); else input.removeAttribute('aria-describedby');
     }
     return msg;
   };
@@ -147,7 +166,8 @@
     }
     sum.hidden = true;
     const done = document.getElementById('done');
-    document.getElementById('done-text').textContent = `「${val('title')}」を ${val('date')} ${val('start')}〜${val('end')} に追加しました`;
+    const [y, mo, d] = val('date').split('-').map(Number), hm = t => t.replace(/^0(\d)/, '$1');
+    document.getElementById('done-text').textContent = `「${val('title')}」を ${y}/${mo}/${d} ${hm(val('start'))}〜${hm(val('end'))} に追加しました`;
     done.hidden = false;
   });
   document.getElementById('cancel').addEventListener('click', () => history.back());
