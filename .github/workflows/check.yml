@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # 冊子の PDF の検査に DS1 の道具を使う / DS1's PDF checker is used for the KM1 volumes
       - run: git clone --depth 1 https://github.com/kami2news/ds1-document-standard "$RUNNER_TEMP/ds1"
       - uses: actions/setup-python@v5
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # 版を固定する（stable の更新だけで必須の検査が落ちないように）。上げるときはここと goldens.yml を一緒に変え、画像を作り直す
       # Pinned so a new stable can't break the required check; bump together with goldens.yml and regenerate goldens
       - uses: subosito/flutter-action@v2
@@ -75,7 +75,7 @@ jobs:
     timeout-minutes: 20
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - name: 検証アプリに KM1 のファイルを入れる / put KM1 files into the verification app

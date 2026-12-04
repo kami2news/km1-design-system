@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 20
     if: github.ref != 'refs/heads/main'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with: { flutter-version: '3.50.0', channel: stable, cache: true }   # check.yml と同じ版 / same as check.yml
       - name: 検証アプリに KM1 のファイルを入れる / put KM1 files into the verification app
