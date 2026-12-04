@@ -502,7 +502,7 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-form__actions--start{justify-content:flex-start}
 @media (max-width:479px){.km1-form__actions{flex-direction:column;align-items:stretch}}
 .km1-fgroup{display:flex;flex-direction:column;gap:var(--space-xs);margin:0;padding:0;border:0;min-width:0}
-.km1-fgroup__title{margin:0;padding:0 0 var(--space-sm-nudge);border-bottom:2px solid var(--ink);font:600 16px/24px var(--font-sans);color:var(--ink)}
+.km1-fgroup__title{margin:0;padding:0 0 var(--space-sm-nudge);border-bottom:2px solid var(--brand-stroke);font:600 16px/24px var(--font-sans);color:var(--ink)}
 .km1-fgroup__desc{margin:0;font:400 14px/24px var(--font-sans);color:var(--ink-secondary)}
 .km1-fgroup__body{display:flex;flex-direction:column;gap:var(--space-xl);margin-top:var(--space-md)}
 .km1-form--contained .km1-fgroup__body{gap:var(--space-lg)}
@@ -562,14 +562,15 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-li__check{flex:none;display:flex;align-items:center;justify-content:center;width:var(--control-height);min-height:var(--control-height);padding-left:var(--space-xs);cursor:pointer}
 .km1-li--selected{background:var(--brand-tint);box-shadow:inset 3px 0 0 var(--brand)}
 /* 分類の帯（D44）: 行の左端に分類色の帯。色だけで伝えず、分類名を文字でも出す / category band, always paired with text */
-.km1-li__cat{flex:none;align-self:flex-start;width:var(--stroke-accent);height:20px;background:var(--km1-cat)}
+.km1-li__cat{flex:none;align-self:flex-start;width:var(--space-sm);height:20px;background:var(--km1-cat)}
+.km1-li__cat.km1-pat{--km1-pat-c:var(--km1-cat)}
 .km1-li__time{flex:none;min-width:3.25em;font:600 16px/24px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink);align-self:flex-start}
 /* 時刻の列がある行は、1 行目の高さ（24px）にそろえる / rows with a time column align to its first line */
 .km1-li__time~.km1-li__cat,.km1-li__time~.km1-li__text,.km1-li__time~.km1-li__meta{align-self:flex-start;margin-top:2px}
 /* 2 行の行を 52px（一覧の 2 行の高さ）に保つため、題名と説明の間は詰める / keep two-line rows at 52px */
 .km1-li__time~.km1-li__text{gap:0}
 @media (forced-colors:active){.km1-li__cat{background:CanvasText}}
-.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-lg) var(--space-lg) var(--space-sm-nudge);font:600 16px/24px var(--font-sans);color:var(--ink);border-bottom:var(--stroke-thick) solid var(--ink)}
+.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-lg) var(--space-lg) var(--space-sm-nudge);font:600 16px/24px var(--font-sans);color:var(--ink);border-bottom:var(--stroke-thick) solid var(--brand-stroke)}
 .km1-lsec+.km1-lsec .km1-lsec__head{margin-top:var(--space-sm)}
 .km1-lsec__count{font:600 14px/20px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink-secondary)}
 .km1-lsec__note{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
@@ -780,9 +781,11 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-shell__app{display:block}
 .km1-shell__nav .km1-nav__li--end{margin-top:auto}}
 @media (min-width:1366px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 320px}}
+/* 選んでいる移動先の印: 左に紺の筋（D66）/ selected destination: a navy bar on the left */
+@media (min-width:1024px){.km1-shell__nav .km1-nav__item--selected{position:relative} .km1-shell__nav .km1-nav__item--selected::before{content:"";position:absolute;left:0;top:var(--space-sm);bottom:var(--space-sm);width:var(--stroke-accent);border-radius:var(--radius-sm);background:var(--brand-stroke)}}
 /* 設定の一覧（D64）: 見出しの下に太い罫、1 行ずつ「名前と説明」と右に操作、行の間に細い罫。狭い列では操作が下に回る（スイッチは右のまま） */
 .km1-setgroup{display:flex;flex-direction:column;margin:0}
-.km1-setgroup__title{margin:0;padding-bottom:var(--space-sm-nudge);border-bottom:2px solid var(--ink);font:600 16px/24px var(--font-sans);color:var(--ink)}
+.km1-setgroup__title{margin:0;padding-bottom:var(--space-sm-nudge);border-bottom:2px solid var(--brand-stroke);font:600 16px/24px var(--font-sans);color:var(--ink)}
 .km1-setrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-xxl);row-gap:var(--space-sm);box-sizing:border-box;min-height:calc(var(--control-height) + 2 * var(--space-md));padding:var(--space-md) 0;border-bottom:1px solid var(--stroke-subtle)}
 .km1-setrow__text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .km1-setrow__name{font:400 14px/20px var(--font-sans);color:var(--ink)}

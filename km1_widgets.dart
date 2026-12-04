@@ -1927,7 +1927,7 @@ class Km1FormGroup extends StatelessWidget {
           header: true,
           child: Container(
             padding: const EdgeInsets.only(bottom: Km1Space.smNudge),
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink, width: Km1Size.strokeThick))),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.brandStroke, width: Km1Size.strokeThick))),
             child: Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink)),
           ),
         ),
@@ -2285,6 +2285,7 @@ class Km1ListItem extends StatelessWidget {
     this.selected = false,
     this.onSelectedChanged,
     this.category,
+    this.categoryPattern,
     this.metaWidget,
     this.time,
   });
@@ -2299,6 +2300,9 @@ class Km1ListItem extends StatelessWidget {
   /// 分類の色（Km1Category.teal など）。題名の前に短い縦の帯（4×20）を出す。分類名は description などの文字でも出す（D47）
   /// Category color: a short 4×20 mark before the title; always also name the category in text
   final Color? category;
+
+  /// 分類の模様。省くと分類色から決まる（Web の categoryPattern と同じ。D66）/ defaults from the category color
+  final Km1Pattern? categoryPattern;
 
   /// 右側に置く部品（Km1Badge など）。meta より優先 / Trailing-meta widget such as a Km1Badge; wins over meta
   final Widget? metaWidget;
@@ -2335,7 +2339,12 @@ class Km1ListItem extends StatelessWidget {
               if (category != null) ...[
                 Padding(
                   padding: EdgeInsets.only(top: time != null ? 2 : 0),
-                  child: Container(width: Km1Size.strokeAccent, height: 20, color: category),
+                  // 分類の帯は 8×20 に模様（D66。色だけに頼らない）/ an 8×20 patterned band
+                  child: SizedBox(
+                    width: Km1Space.sm,
+                    height: 20,
+                    child: CustomPaint(painter: Km1PatternPainter(color: category!, pattern: categoryPattern ?? km1PatternFor(category!), background: c.surface)),
+                  ),
                 ),
                 const SizedBox(width: Km1Space.md),
               ],
@@ -2472,7 +2481,7 @@ class Km1ListSectionHeader extends StatelessWidget {
       header: true,
       // 見出しの下に太い罫（D47 案内表示）/ heading over a thick rule
       child: Container(
-        decoration: BoxDecoration(color: c.surface, border: Border(bottom: BorderSide(color: c.ink, width: Km1Size.strokeThick))),
+        decoration: BoxDecoration(color: c.surface, border: Border(bottom: BorderSide(color: c.brandStroke, width: Km1Size.strokeThick))),
         padding: Km1Page.isFlush(context)
             ? const EdgeInsets.only(bottom: Km1Space.smNudge)
             : const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.lg, Km1Space.lg, Km1Space.smNudge),
@@ -3393,6 +3402,12 @@ const List<Color> km1CategoryOrder = [
   Km1Category.cranberry, Km1Category.cyan, Km1Category.brown, Km1Category.pink, Km1Category.green, Km1Category.berry,
   Km1Category.cornflower, Km1Category.darkOrange, Km1Category.purple, Km1Category.seafoam, Km1Category.red, Km1Category.gray,
 ];
+/// 分類色から既定の模様（km1CategoryOrder の順。D66）/ default pattern for a category color
+Km1Pattern km1PatternFor(Color color) {
+  final i = km1CategoryOrder.indexOf(color);
+  return i < 0 ? Km1Pattern.solid : Km1Pattern.values[i % Km1Pattern.values.length];
+}
+
 ({Color color, Km1Pattern pattern}) km1CategoryStyleAt(int i) =>
     (color: km1CategoryOrder[i % km1CategoryOrder.length], pattern: Km1Pattern.values[i % Km1Pattern.values.length]);
 
@@ -4825,7 +4840,7 @@ class Km1SettingGroup extends StatelessWidget {
         header: true,
         child: Container(
           padding: const EdgeInsets.only(bottom: Km1Space.smNudge),
-          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink, width: Km1Size.strokeThick))),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.brandStroke, width: Km1Size.strokeThick))),
           child: Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink)),
         ),
       ),

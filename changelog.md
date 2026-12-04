@@ -1,5 +1,11 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — KM1 の紺の筋と分類の模様（D66）/ Navy rules and category patterns
+
+- **紺の筋:** `.km1-lsec__head`・`.km1-fgroup__title`・`.km1-setgroup__title` と Flutter の見出しの太い罫を `brand-stroke` に。外枠の左の列で選んでいる移動先に紺の筋（Flutter は前から）。
+- **分類の模様:** `.km1-li__cat` を 8×20px にし、`km1-pat`＋`data-pattern` で模様。React `ListItem` は分類色から自動（`pattern` で変更、`KM1.categoryPattern`）。Flutter `Km1ListItem` も自動（`categoryPattern`、`km1PatternFor`）。
+- **Flutter のパッケージ:** 1.4.0。
+
 ## 2026-12-04 — 画面のフォームを詰める（D65）/ Tighter page forms
 
 - **まとまり:** `.km1-fgroup__title`・`Km1FormGroup` の見出しの下に太い罫。グループの間 48→32px、欄の間 24→20px。
