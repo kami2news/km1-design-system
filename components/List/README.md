@@ -14,6 +14,7 @@
 
 - 主操作と補助操作は入れ子にしない（ボタンの中にボタンを置かない）。補助操作は同じ一覧の中で位置と意味をそろえる。各行に同じ「共有」を並べるような重複は避ける（M1 Lists）。
 - 主操作が画面の移動なら、右端に矢印アイコンを足さない（M1 Lists: Controls）。
+- **右端の札（`meta`）は全角 4 字まで**（「明日」「あと 3 日」「済み」）。320px で題名を折らないため。時刻の範囲（「17:00〜21:30」）や長い状態は札にせず、題名か `description` に入れる。いちばん大事な 1 件の時刻は主役の帯で見せる（D62、A15）。
 - 「開く」と「まとめて選ぶ」を同じ行に同時に出さない。ふだんの行は押すと開く。まとめて操作するときだけ、一覧の見出しの横の「まとめて選ぶ」（`subtle` ＋アイコン）で選ぶモードに入る。選ぶモードでは `selectable` を渡し、行全体が 1 つのチェックボックスになって、押すと選ぶ（`onClick` は使わない）。「選び終える」で抜けて選択を消す（D31）。
   *Never offer "open" and "select" on the same row at once. Rows open by default; a "まとめて選ぶ" button next to the list heading enters selection mode, where `selectable` makes the whole row one checkbox that selects on tap (`onClick` is ignored). "選び終える" leaves and clears.*
 
