@@ -2,7 +2,7 @@
 // アイコンの一覧は、承認済みの画像（test/goldens/）と比べる。違えば失敗する（回帰の検査）。
 // 画像を作り直すのは、GitHub の「goldens」ワークフローを手で動かしたときだけ（verification.md 6 章）。
 // Builds the gallery at phone and desktop widths in light and dark; icon sheets are compared against approved goldens.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';

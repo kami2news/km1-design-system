@@ -51,9 +51,8 @@ jobs:
           mkdir -p verify/flutter/fonts && cp icons/KM1Icons.ttf verify/flutter/fonts/
       - run: flutter pub get
         working-directory: verify/flutter
-      # material.dart の非推奨（Flutter 3.47 以降、material_ui への移行）の「情報」では落とさない。エラーと警告では落とす
-      # Don't fail on the material.dart deprecation infos (material_ui migration); errors and warnings still fail
-      - run: flutter analyze --no-fatal-infos
+      # material_ui に移したので、非推奨の「情報」も含めて 1 件でも出たら落とす（D60）/ infos are fatal since the material_ui migration
+      - run: flutter analyze
         working-directory: verify/flutter
       # 承認済みの画像（test/goldens/*.png）と比べる。違えば失敗する。--update-goldens は使わない（使うと違いを見逃す）
       # Compare against approved goldens; never --update-goldens here, which would hide regressions
@@ -72,7 +71,7 @@ jobs:
       # パッケージ（flutter/km1）を依存として使えるか / the package works as a dependency (D59)
       - run: flutter pub get
         working-directory: flutter/km1
-      - run: flutter analyze --no-fatal-infos
+      - run: flutter analyze
         working-directory: flutter/km1
       - run: flutter test
         working-directory: flutter/km1

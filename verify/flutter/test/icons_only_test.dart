@@ -1,6 +1,6 @@
 // アイコンのファイルが km1_theme.dart・km1_icons.dart だけで組み込めるか（km1_widgets.dart を読み込まない）
 // The icon files build and render with only km1_theme.dart and km1_icons.dart (no km1_widgets.dart).
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';
 import 'package:km1_verify/km1_icons.dart';

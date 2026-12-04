@@ -1,6 +1,6 @@
 // D50 の部品を、スマホと PC の幅、ライトとダークで組み立てて、例外や はみ出しがないかを見る。画像でも比べる。
 // Builds the D50 components at phone and desktop widths in light and dark; also compared against goldens.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';

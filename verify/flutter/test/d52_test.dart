@@ -1,6 +1,6 @@
 // D52（計器と動く数）: 組み立て・数が変わったときの回り方・動きを減らす設定・画像での比較。
 // D52: builds, rolls on change, stays still with reduced motion, and is compared against goldens.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';

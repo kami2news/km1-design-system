@@ -1,6 +1,6 @@
 // Km1Alert（D55）: 4 つの種類で組み立て、種類の言葉が出ること、閉じるボタンの大きさと読み上げ、すぐ読み上げる種類を見る。
 // Km1Alert: kind words, close button size and label, live region for warning and danger.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/km1_theme.dart';

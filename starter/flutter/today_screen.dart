@@ -13,7 +13,7 @@
 //
 // 使い方: アプリに km1_theme.dart・km1_widgets.dart・km1_icons.dart・km1_icons_b.dart と KM1Icons.ttf を入れ、
 //   MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), home: const TodayScreen())。
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'km1_icons_b.dart';
 import 'km1_theme.dart';

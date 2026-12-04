@@ -14,7 +14,7 @@
 //   保存を押したら全部を確かめ、誤りがあれば上に Km1ErrorSummary を出してそこへフォーカスを移す。保存ボタンは押せないようにしない。
 //
 // 必要: Flutter 3.35 以降（RadioGroup）。
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'km1_widgets.dart';
 

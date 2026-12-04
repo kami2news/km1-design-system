@@ -1,5 +1,5 @@
 // aicheck の悪い例（Flutter）。AI が既定で書きがちな形をわざと再現したもの。
-// expect: DARTICON FAB GRADIENT DSHADOW DCOLOR RADIUS FONTSIZE WEIGHT SPACE DNULL EMOJI DIGIT FONT DPART DPAGE
+// expect: DARTICON FAB GRADIENT DSHADOW DCOLOR RADIUS FONTSIZE WEIGHT SPACE DNULL EMOJI DIGIT FONT DPART DPAGE DMATIMPORT
 import 'package:flutter/material.dart';
 
 class Home extends StatelessWidget {

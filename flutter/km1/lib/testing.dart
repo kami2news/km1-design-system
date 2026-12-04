@@ -12,7 +12,7 @@
 //         → test/shots/<名前>_<幅>_<light|dark>.png。撮った画像は全部開いて見る。test/shots/ は .gitignore に入れる。
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
