@@ -1,5 +1,11 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — 計器の画面の見本 / Gauge starters
+
+- **見本「今月の支出」:** Flutter の `starter/flutter/budget_screen.dart` と単体 HTML の `starter/budget.html`。主役は予算に対する支出の計器（`Km1Readout`・`km1-readout`）で、主役の帯は置かない。分類ごとの予算は細い計器（`Km1Meter(compact: true)`・`km1-meter--compact`）、予算を超えた分類は計器の下に「予算超え 2,800 円」と文言でも書く（値の横に重ねて書かない）。最近の記録は一覧で、金額は本文の大きさ・等幅の数字。
+- **これで見本は 4 つの型（一覧・フォーム・設定・計器）**を、Flutter と単体 HTML の両方にそろえた。`AGENTS.md` の見本の表に足した。
+- 確かめたこと: Flutter は 4 つの幅とダークで例外・はみ出しなし（作る途中で 320・375px の行のはみ出しを見つけて直した）、超えた分類の文言。HTML は aicheck FAIL・WARN 0、axe 違反 0、6 つの幅とテーマではみ出しなし。
+
 ## 2026-12-04 — Flutter の見本を画面の型ごとに・Km1Link（D57）/ Flutter starters per screen type
 
 - **`Km1Link`:** いつも下線のリンク（ホバーで線が太く、フォーカスは 2 の枠、押す所の高さは端末の決まり、別の画面で開くときはアイコンと読み上げの注記）。開く処理は呼ぶ側。`coverage.md` G1 を解消。Flutter の KM1 専用の部品は 53。

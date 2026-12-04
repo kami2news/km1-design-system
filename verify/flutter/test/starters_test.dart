@@ -1,9 +1,10 @@
-// Flutter の見本「予定を追加」（フォーム）・「設定」と Km1Link（D57）の検査。
+// Flutter の見本「予定を追加」（フォーム）・「設定」・「今月の支出」（計器）と Km1Link（D57）の検査。
 // 4 つの幅とダークで組み立て、フォームの確かめ方（欄ごと・保存で一覧）、設定がその場で効くこと、削除の確認、リンクの読み上げを見る。
 // Checks the form and settings starters and Km1Link.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:km1_verify/add_event_screen.dart';
+import 'package:km1_verify/budget_screen.dart';
 import 'package:km1_verify/km1_theme.dart';
 import 'package:km1_verify/km1_widgets.dart';
 import 'package:km1_verify/settings_screen.dart';
@@ -26,6 +27,16 @@ void main() {
   });
   km1ScreenTests('settings', () => const SettingsScreen(), check: (t, size, dark) async {
     expect(find.byType(FilledButton), findsNothing); // その場で効くので確定のボタンはない
+  });
+  km1ScreenTests('budget', () => const BudgetScreen(), check: (t, size, dark) async {
+    expect(find.byType(Km1Readout), findsOneWidget); // 計器は 1 つ
+    expect(find.byType(FilledButton), findsOneWidget);
+  });
+
+  testWidgets('今月の支出: 予算を超えた分類は文言でも書く', (t) async {
+    await _pump(t, const BudgetScreen());
+    expect(find.text('予算超え 2,800\u00a0円'), findsOneWidget);
+    expect(find.text('交際'), findsWidgets);
   });
 
   group('予定を追加', () {

@@ -202,6 +202,7 @@ python3 <KM1>/gen/aicheck.py app.html
   | 一覧（主役の帯つき） | `today.html` | `km1-page`、主役の帯、`km1-lsec`・`km1-li` |
   | フォーム | `add_event.html` | `km1-field`・`km1-fgroup`・`km1-fgrid`・`km1-radiogroup`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum` |
   | 設定（その場で効く） | `settings.html` | `km1-switch`（状態の言葉も変える）、見える見出しつきの `km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
+  | 計器（上限と比べて読む量） | `budget.html` | `km1-readout` を主役に、分類ごとの細い `km1-meter`、超えたら文言でも（同じことを 2 回書かない） |
 - 出したり消したりする要素は `hidden` 属性で切り替える（`bundle.css` が `[hidden]` を必ず消す）。`style.display` を書かない。
 - 部品のクラス名は推測しない。`km1_markup.js` で出した HTML のものを使う（推測した名前は `aicheck.py` の `KM1CLASS` で止まる）。
 
@@ -295,6 +296,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 | 一覧（主役の帯つき） | `today_screen.dart` | `Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
 | フォーム | `add_event_screen.dart` | `Km1Field`・`Km1FormGroup`・`Km1FormGrid`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions` |
 | 設定（その場で効く） | `settings_screen.dart` | 1 行ずつ「名前と説明」＋スイッチ、`Km1Segmented` に見える見出し、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
+| 計器（上限と比べて読む量） | `budget_screen.dart` | `Km1Readout` を主役に、分類ごとの `Km1Meter(compact: true)`、超えたら計器の下に文言で（狭い幅で折れないよう 1 行に） |
 
 **画面の骨組みは `Km1Page`**（HTML の `.km1-page` と同じ）。`AppBar` の大きな題名や、手で書いた `Padding`・`SizedBox` で組まない。
 
