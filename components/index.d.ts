@@ -7,7 +7,7 @@ export interface CardProps { /** 密度（既定 regular）。余白だけが変
 export interface BadgeProps { /** 塗るのは brand と danger（今すぐ）だけ。ほかは文字の色（D47）*/ appearance?: 'brand'|'subtle'|'danger'|'success'|'warning'|'neutral'|'outline'; children?: React.ReactNode }
 export interface SelectOption { value: string; label: string; disabled?: boolean }
 export interface SelectProps { label?: string; required?: boolean; options: SelectOption[]; value?: string; defaultValue?: string; hint?: string; error?: string; disabled?: boolean; id?: string; name?: string; span?: 'full'; onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void; onBlur?: (e: React.FocusEvent<HTMLSelectElement>) => void }
-export interface RadioGroupProps { id?: string; hint?: string; error?: string; span?: 'full'; legend: string; required?: boolean; options: SelectOption[]; value?: string; defaultValue?: string; name?: string; disabled?: boolean; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }
+export interface RadioGroupProps { /** 選択肢を横に並べる（狭い幅では 2 列。D65）/ lay options out in a row */ inline?: boolean; id?: string; hint?: string; error?: string; span?: 'full'; legend: string; required?: boolean; options: SelectOption[]; value?: string; defaultValue?: string; name?: string; disabled?: boolean; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void }
 export interface SwitchProps { checked?: boolean; defaultChecked?: boolean; disabled?: boolean; id?: string; onLabel?: string; offLabel?: string; onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void; children?: React.ReactNode }
 export interface TabItem { value: string; label: string; content: React.ReactNode }
 export interface TabsProps { items: TabItem[]; label?: string; value?: string; defaultValue?: string; onChange?: (value: string) => void }
@@ -95,7 +95,7 @@ export interface FormGridProps { columns?: 1 | 2; className?: string; children?:
 export declare function FormGrid(props: FormGridProps): JSX.Element;
 export declare function FormItem(props: { span?: 'full'; children?: React.ReactNode }): JSX.Element;
 /** 子は PC の並び（左から: 戻る/キャンセル … 主ボタン）で渡す。幅 479px 以下では DOM 順ごと逆にし、主ボタンを上に置く。 */
-export declare function FormActions(props: { className?: string; children?: React.ReactNode }): JSX.Element;
+export declare function FormActions(props: { /** 'start': 画面のフォーム。左寄せで主ボタンを先に渡す（D65）/ page forms: left-aligned, primary first */ align?: 'end' | 'start'; className?: string; children?: React.ReactNode }): JSX.Element;
 export interface ConditionalFieldProps { show: boolean; announce?: string; announceHide?: string; id?: string; className?: string; children?: React.ReactNode }
 export declare function ConditionalField(props: ConditionalFieldProps): JSX.Element;
 export interface FormError { id: string; label: string; message: string; name?: string }

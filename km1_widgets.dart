@@ -8,7 +8,7 @@
 //   Km1EmptyState, Km1Progress, Km1Skeleton, Km1FilterChip, Km1Breadcrumb,
 //   Km1Pagination, Km1Table, Km1Calendar, Km1Timetable, Km1FileList, Km1Avatar, Km1TimeGrid,
 //   Km1TagPicker, Km1SortableList,
-//   Km1Form, Km1FormGroup, Km1FormGrid, Km1FullSpan, Km1ConditionalField, Km1ErrorSummary, Km1FormActions,
+//   Km1Form, Km1FormGroup, Km1FormGrid, Km1FullSpan, Km1ConditionalField, Km1ErrorSummary, Km1FormActions, Km1RadioRow, Km1FieldRow,
 //   Km1ListItem, Km1ListSectionHeader, Km1ContextualActionBar, Km1ExpansionEditor, Km1ExpansionEditorGroup, Km1StepFlow,
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
@@ -1865,8 +1865,8 @@ class Km1SortableList extends StatelessWidget {
 /// ページのフォームか、ダイアログ・ドロワーの中か / Page form or contained (dialog, drawer)
 enum Km1FormDensity { page, contained }
 
-double _km1FieldGap(Km1FormDensity d) => d == Km1FormDensity.page ? Km1Space.xxl : Km1Space.lg;
-double _km1GroupGap(Km1FormDensity d) => d == Km1FormDensity.page ? Km1Space.xxxl + Km1Space.lg : Km1Space.xxxl;
+double _km1FieldGap(Km1FormDensity d) => d == Km1FormDensity.page ? Km1Space.xl : Km1Space.lg;
+double _km1GroupGap(Km1FormDensity d) => Km1Space.xxxl;
 
 /// フォーム全体の器。最大 720px・左寄せ、グループの間を広く取る。
 /// Form shell: max 720px, left-aligned, wide gaps between groups.
@@ -1922,9 +1922,17 @@ class Km1FormGroup extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Semantics(header: true, child: Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink))),
+        // 見出しの下に太い罫（D65。設定の一覧と同じ）/ a thick rule under the heading
+        Semantics(
+          header: true,
+          child: Container(
+            padding: const EdgeInsets.only(bottom: Km1Space.smNudge),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.ink, width: Km1Size.strokeThick))),
+            child: Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink)),
+          ),
+        ),
         if (description != null) ...[
-          const SizedBox(height: Km1Space.xs),
+          const SizedBox(height: Km1Space.sm),
           Text(description!, style: Km1Text.body1Para.copyWith(color: c.inkSecondary)),
         ],
         const SizedBox(height: Km1Space.md),
@@ -2123,23 +2131,137 @@ class _Km1ErrorSummaryState extends State<Km1ErrorSummary> {
   }
 }
 
-/// 子は PC の並び（左から: キャンセル … 主ボタン）で渡す。幅 479px 以下は縦に積み、順を逆にして主ボタンを上に置く。
-/// Pass children in PC order (Cancel … primary). At ≤479px they stack in reverse so the primary is on top.
+/// ボタンの並び。[align] が end（既定。ダイアログ・その場の編集・工程）は、子を PC の並び（左から: キャンセル … 主ボタン）で渡す。
+/// 幅 479px 以下は縦に積み、順を逆にして主ボタンを上に置く。
+/// start（画面のフォーム。D65）は、主ボタンを先に渡す。左寄せで、狭い幅でもその順に縦に積む。
+/// end (default; dialogs, inline editors, steps): pass Cancel … primary, reversed when stacked.
+/// start (page forms, D65): pass the primary first; left-aligned, stacked in the same order.
+enum Km1ActionsAlign { end, start }
+
 class Km1FormActions extends StatelessWidget {
-  const Km1FormActions({super.key, required this.children});
+  const Km1FormActions({super.key, required this.children, this.align = Km1ActionsAlign.end});
 
   final List<Widget> children;
+  final Km1ActionsAlign align;
 
   @override
   Widget build(BuildContext context) {
     final narrow = MediaQuery.sizeOf(context).width < 480;
+    final start = align == Km1ActionsAlign.start;
     if (narrow) {
-      final list = children.reversed.toList();
+      final list = start ? children : children.reversed.toList();
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         for (var i = 0; i < list.length; i++) ...[if (i > 0) const SizedBox(height: Km1Space.sm), list[i]],
       ]);
     }
-    return Wrap(alignment: WrapAlignment.end, spacing: Km1Space.sm, runSpacing: Km1Space.sm, children: children);
+    return Wrap(alignment: start ? WrapAlignment.start : WrapAlignment.end, spacing: Km1Space.sm, runSpacing: Km1Space.sm, children: children);
+  }
+}
+
+/// 5 件以下の選択肢を横に並べる（HTML の `.km1-radiogroup--inline`。D65）。`RadioGroup<T>` の中に置く。
+/// 幅 480 未満は 2 列。行のどこを押しても選べる。
+/// Radio options in a row (2 columns under 480). Place inside a `RadioGroup<T>`.
+class Km1RadioRow<T> extends StatelessWidget {
+  const Km1RadioRow({super.key, required this.options});
+
+  /// 値と表示する言葉 / value → label
+  final Map<T, String> options;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final h = Km1Theme.targetFor(Theme.of(context).platform);
+    return LayoutBuilder(builder: (context, box) {
+      final narrow = box.maxWidth < 480;
+      final itemW = narrow ? (box.maxWidth - Km1Space.xxl) / 2 : null;
+      final group = RadioGroup.maybeOf<T>(context);
+      return Wrap(spacing: Km1Space.xxl, children: [
+        for (final e in options.entries)
+          SizedBox(
+            width: itemW,
+            child: MergeSemantics(
+              child: InkWell(
+                onTap: () => group?.onChanged(e.key),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: h),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Radio<T>(value: e.key, materialTapTargetSize: MaterialTapTargetSize.shrinkWrap, visualDensity: VisualDensity.compact),
+                    const SizedBox(width: Km1Space.xs),
+                    Flexible(child: Text(e.value, style: Km1Text.body1.copyWith(color: c.ink))),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+      ]);
+    });
+  }
+}
+
+/// 短い欄を 1 行に並べる（HTML の `.km1-frow`。D65）。例: 日付・開始〜終了。
+/// 幅 480 未満では [Km1FieldRowItem.fullWhenNarrow] の欄が 1 行を使う。
+/// Short fields on one line (date, start – end); [Km1FieldRowItem.fullWhenNarrow] items take a whole line under 480.
+class Km1FieldRow extends StatelessWidget {
+  const Km1FieldRow({super.key, required this.children});
+
+  final List<Km1FieldRowItem> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      if (box.maxWidth >= 480) {
+        return Wrap(spacing: Km1Space.lg, runSpacing: Km1Space.xl, crossAxisAlignment: WrapCrossAlignment.end, children: [
+          for (final it in children) SizedBox(width: it.width, child: it.child),
+        ]);
+      }
+      // 狭い幅: fullWhenNarrow の欄は 1 行ずつ、残りは 1 行で幅を分け合う / narrow: full items stacked, the rest share one row
+      final full = [for (final it in children) if (it.fullWhenNarrow) it.child];
+      final rest = [for (final it in children) if (!it.fullWhenNarrow) it];
+      final rows = <Widget>[...full];
+      if (rest.isNotEmpty) {
+        rows.add(Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          for (var i = 0; i < rest.length; i++) ...[
+            if (i > 0) const SizedBox(width: Km1Space.lg),
+            rest[i].width == null ? rest[i].child : Expanded(child: rest[i].child),
+          ],
+        ]));
+      }
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+        for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: Km1Space.xl), rows[i]],
+      ]);
+    });
+  }
+}
+
+/// [Km1FieldRow] の 1 つ。[width] を省くと中身の幅（区切りの「〜」など）。
+/// One item of a [Km1FieldRow]; omit [width] for content width (e.g. the "〜" separator).
+class Km1FieldRowItem {
+  const Km1FieldRowItem({required this.child, this.width, this.fullWhenNarrow = false});
+
+  /// 区切りの言葉（「〜」）。入力欄の高さの真ん中にそろえる / a separator aligned to the inputs
+  factory Km1FieldRowItem.separator(String text) => Km1FieldRowItem(child: _Km1FieldSep(text));
+
+  final Widget child;
+  final double? width;
+  final bool fullWhenNarrow;
+
+  /// 日付の欄の幅 / date field width
+  static const double date = 200;
+
+  /// 時刻の欄の幅 / time field width
+  static const double time = 128;
+}
+
+class _Km1FieldSep extends StatelessWidget {
+  const _Km1FieldSep(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = Km1Theme.targetFor(Theme.of(context).platform);
+    return ExcludeSemantics(
+      child: SizedBox(height: h, child: Center(widthFactor: 1, child: Text(text, style: Km1Text.body1.copyWith(color: context.km1.inkSecondary)))),
+    );
   }
 }
 

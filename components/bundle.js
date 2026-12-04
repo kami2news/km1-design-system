@@ -71,7 +71,7 @@ function Select(p){
 function RadioGroup(p){
   var nameRef=React.useRef(null); if(!nameRef.current) nameRef.current=p.name||nextId('radio');
   var name=nameRef.current,gid=p.id||name+'-group',desc=[p.hint?gid+'-hint':null,p.error?gid+'-error':null].filter(Boolean).join(' ')||undefined;
-  return h('fieldset',{id:gid,className:cx('km1-radiogroup',p.error&&'km1-radiogroup--error'),disabled:p.disabled,'aria-required':p.required?'true':undefined,'aria-describedby':desc,'aria-invalid':p.error?'true':undefined},
+  return h('fieldset',{id:gid,className:cx('km1-radiogroup',p.inline&&'km1-radiogroup--inline',p.error&&'km1-radiogroup--error'),disabled:p.disabled,'aria-required':p.required?'true':undefined,'aria-describedby':desc,'aria-invalid':p.error?'true':undefined},
     h('legend',{className:'km1-radiogroup__legend'},p.legend,p.required?h('span',{className:'km1-req','aria-hidden':'true'},' ※必須'):null),
     p.hint?h('span',{id:gid+'-hint',className:'km1-hint'},p.hint):null,
     (p.options||[]).map(function(o){
@@ -749,7 +749,8 @@ function ActionRow(p){var narrow=useNarrow('(max-width: 479px)'),kids=actionList
    Initial focus stays on the first button in PC order (the safe action) even when the row is reversed on phones */
 function keepSafeFocus(d){var a=document.activeElement,row=a&&a.closest&&a.closest('[data-reversed="true"]');
   if(row&&d.contains(row)){var b=row.querySelectorAll('button,a[href],input');if(b.length)b[b.length-1].focus();}}
-function FormActions(p){return h(ActionRow,{className:cx('km1-form__actions',p.className)},p.children);}
+/* align='start': 画面のフォーム。左寄せで主ボタンを先に渡す。狭い幅でもその順に縦に積む（D65） */
+function FormActions(p){if(p.align==='start')return h('div',{className:cx('km1-form__actions km1-form__actions--start',p.className)},actionList(p.children));return h(ActionRow,{className:cx('km1-form__actions',p.className)},p.children);}
 function FormItem(p){return h(React.Fragment,null,p.children);}
 function ConditionalField(p){
   var first=React.useRef(true),msg=React.useState('');

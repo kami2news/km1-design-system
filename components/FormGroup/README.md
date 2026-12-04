@@ -15,14 +15,14 @@
   <FormGroup title="予定の内容" description="時間割に表示されます。">
     <Input label="タイトル" required {...f.field('title')} />
   </FormGroup>
-  <FormActions>
-    <Button>キャンセル</Button>
+  <FormActions align="start">
     <Button appearance="primary" type="submit">登録する</Button>
+    <Button>キャンセル</Button>
   </FormActions>
 </form>
 ```
 
-`FormActions`: 子を PC の並び（左から: キャンセル … 主ボタン）で渡す。PC は右寄せで横並び、幅 479px 以下は縦に積み、DOM の順ごと逆にして主ボタンを上にする（Tab の順と見た目が一致する）。
+`FormActions`: 画面のフォームは `align="start"`（D65）。主ボタンを先に渡し、左寄せで並べ、幅 479px 以下もその順に縦に積む。ダイアログ・ドロワー・その場の編集では `align` を省き、子を PC の並び（左から: キャンセル … 主ボタン）で渡す。右寄せで、幅 479px 以下は DOM の順ごと逆にして主ボタンを上にする（Tab の順と見た目が一致する）。見出しの下には太い罫が付く（D65）。
 
 `.km1-form--contained` を付けると、ダイアログやドロワー向けの詰めた間隔（欄 16px・グループ 32px）になる。
 

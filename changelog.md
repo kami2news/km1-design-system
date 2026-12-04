@@ -1,5 +1,14 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — 画面のフォームを詰める（D65）/ Tighter page forms
+
+- **まとまり:** `.km1-fgroup__title`・`Km1FormGroup` の見出しの下に太い罫。グループの間 48→32px、欄の間 24→20px。
+- **横に並べる選択肢:** `.km1-radiogroup--inline`（React `RadioGroup inline`）・`Km1RadioRow`。
+- **短い欄を 1 行に:** `.km1-frow`・`.km1-frow__sep`・`.km1-frow__errors`・`.km1-input--date`・`.km1-input--time`、Flutter `Km1FieldRow`。
+- **ボタン:** 画面のフォームは左寄せで主ボタンが先（`.km1-form__actions--start`・`FormActions align="start"`・`Km1FormActions(align: Km1ActionsAlign.start)`）。既定（右寄せ）は変えない。
+- **見本:** `starter/add_event.html`・`add_event_screen.dart` を外枠に入れ、日付と時刻は端末の入力欄に。
+- **Flutter のパッケージ:** 1.3.0。
+
 ## 2026-12-04 — 設定の一覧（D64）/ Settings list
 
 - **設定の一覧:** Web の `.km1-setgroup`・`.km1-setrow`（`__text`・`__name`・`__desc`・`__control`・`__switch`）と Flutter の `Km1SettingGroup`・`Km1SettingRow`。1 行ずつ左に名前と説明、右に操作。見出しの下に太い罫、行の間に細い罫。狭い列ではスイッチ以外の操作が下に回る。
