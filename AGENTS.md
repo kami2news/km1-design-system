@@ -115,7 +115,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 数（決まった刻み） | `SpinButton`、範囲の中の量は `Slider` |
 
 - **同じ入力を何度も求めない:** 31 日分を 1 つずつ選ばせる、のような形にしない。よくある値を既定にして、違う所だけ直させる（「平日はすべて夜のみ」を先に選び、違う日だけ変える）。原則の「設定は求める結果から選ばせ、基本の値は初期値にする」（`principles.md` 2.2）。
-- **その場で保存される設定の画面:** 確定のボタンを置かない。変えたら効いたことを、スイッチの状態か短い文言で示す。
+- **その場で保存される設定の画面:** 確定のボタンを置かない。変えたら効いたことを、スイッチの状態か短い文言で示す。設定は 1 行ずつ「左に名前と説明、右に操作」の一覧（`km1-setrow`・`Km1SettingRow`、D64）で並べ、まとまりは見出しの下の太い罫で分ける（カードや枠で囲まない）。
 - **欄の確かめ方:** 欄を離れたときは、その欄だけを確かめる（触っていない欄に先にエラーを出さない）。送信したときは全部を確かめ、`ErrorSummary` を出す（`patterns.md`「入力の確認とエラー」）。
 
 ## 4. AI がやりがちな形と、KM1 での形 / Defaults to replace
@@ -203,7 +203,7 @@ python3 <KM1>/gen/aicheck.py app.html
   |---|---|---|
   | 一覧（主役の帯つき） | `today.html` | 外枠 `km1-shell`（移動の列・補助の列）、`km1-page`、主役の帯、`km1-lsec`・`km1-li` |
   | フォーム | `add_event.html` | `km1-field`・`km1-fgroup`・`km1-fgrid`・`km1-radiogroup`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum` |
-  | 設定（その場で効く） | `settings.html` | `km1-switch`（状態の言葉も変える）、見える見出しつきの `km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
+  | 設定（その場で効く） | `settings.html` | 外枠 `km1-shell`、設定の一覧 `km1-setgroup`・`km1-setrow`（左に名前と説明、右に操作。D64）、スイッチの状態の言葉、`km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
   | 計器（上限と比べて読む量） | `budget.html` | `km1-readout` を主役に、分類ごとの細い `km1-meter`、超えたら文言でも（同じことを 2 回書かない） |
 - 出したり消したりする要素は `hidden` 属性で切り替える（`bundle.css` が `[hidden]` を必ず消す）。`style.display` を書かない。
 - 部品のクラス名は推測しない。`km1_markup.js` で出した HTML のものを使う（推測した名前は `aicheck.py` の `KM1CLASS` で止まる）。
@@ -293,7 +293,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.1.0
+       ref: km1-flutter-v1.2.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
@@ -305,7 +305,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 |---|---|---|
 | 一覧（主役の帯つき） | `today_screen.dart` | 外枠 `Km1Shell`、`Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
 | フォーム | `add_event_screen.dart` | `Km1Field`・`Km1FormGroup`・`Km1FormGrid`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions` |
-| 設定（その場で効く） | `settings_screen.dart` | 1 行ずつ「名前と説明」＋スイッチ、`Km1Segmented` に見える見出し、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
+| 設定（その場で効く） | `settings_screen.dart` | 外枠 `Km1Shell`、`Km1SettingGroup`・`Km1SettingRow`（左に名前と説明、右に操作。D64）、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
 | 計器（上限と比べて読む量） | `budget_screen.dart` | `Km1Readout` を主役に、分類ごとの `Km1Meter(compact: true)`、超えたら計器の下に文言で（狭い幅で折れないよう 1 行に） |
 
 **画面の骨組みは `Km1Page`**（HTML の `.km1-page` と同じ）。`AppBar` の大きな題名や、手で書いた `Padding`・`SizedBox` で組まない。
@@ -343,6 +343,7 @@ Scaffold(
 |---|---|
 | `km1-shell`・`km1-shell__nav`・`km1-shell__main`・`km1-shell__aside` | `Km1Shell(appName:, destinations:, selectedIndex:, onSelect:, body:, aside:)` |
 | `km1-page`・`km1-page__head` | `Km1Page` |
+| `km1-setgroup`・`km1-setrow`（設定の一覧） | `Km1SettingGroup(title:, children:)`・`Km1SettingRow(title:, description:, control:)`（スイッチは `switchValue:`・`onSwitch:`） |
 | `km1-btn--primary`・`--secondary`・`--subtle` | `FilledButton`・`OutlinedButton`・`TextButton.icon`（subtle はアイコンつき） |
 | `km1-card`・`km1-card--accent` | `Km1Card`・`Km1Card(accent: true)` |
 | `km1-lsec__head` | `Km1ListSectionHeader` |

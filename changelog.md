@@ -1,5 +1,11 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — 設定の一覧（D64）/ Settings list
+
+- **設定の一覧:** Web の `.km1-setgroup`・`.km1-setrow`（`__text`・`__name`・`__desc`・`__control`・`__switch`）と Flutter の `Km1SettingGroup`・`Km1SettingRow`。1 行ずつ左に名前と説明、右に操作。見出しの下に太い罫、行の間に細い罫。狭い列ではスイッチ以外の操作が下に回る。
+- **見本:** `starter/settings.html` と `starter/flutter/settings_screen.dart` を外枠と設定の一覧で組み直した。
+- **Flutter のパッケージ:** 1.2.0。
+
 ## 2026-12-04 — アプリの外枠（D63）/ App shell
 
 - **外枠:** Web の `.km1-shell`（`__nav`・`__main`・`__aside`、`--aside`）と Flutter の `Km1Shell`・`Km1ShellDestination`。1024px 以上は左に移動の列（240）、右に補助の列（280、1366px 以上は 320）。1024px 未満は下に移動のタブ。PC で画面の半分が空いていたのを直した。
