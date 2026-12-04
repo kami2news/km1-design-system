@@ -85,7 +85,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 主役の帯 | `brand-band` の塗り + `on-brand` の文字、帯の中の罫は `on-brand-subtle` | 1 画面に 1 つ。ダークでも明るくしない |
 | メインカラー | `brand`（紺 `#10218B`。塗り）・`brand-ink`（文字・リンク）・`brand-stroke`（縁・選択の下線）・`brand-tint`（淡い面） | 1 画面で primary のボタンは 1 つ。紺の文字だけで選択や強調を示さない（面・線・太字と組む） |
 | 状態 | `danger`・`danger-ink`（エラー・取り消せない操作・今日明日の締め切り）、`warning-ink`（近い締め切り）、`success-ink`（完了）、`info-ink`（補足） | 色だけで伝えない（アイコンか文言を添える）。塗るのは `danger` と `brand` だけ |
-| 分類 | `cat-*` の 18 色（`cat-teal` など） | 4px の帯と淡い塗りだけ。文字色・ボタンの塗りにしない。分類名を文字でも書き、模様（`CategoryMark`）も使う |
+| 分類 | `cat-*` の 18 色（`cat-teal` など） | 一覧の 8px の模様つきの帯（`km1-li__cat km1-pat`＋`data-pattern`、D66）と淡い塗りだけ。文字色・ボタンの塗りにしない。分類名を文字でも書き、模様（`CategoryMark`）も使う |
 | 線 | `stroke`・`stroke-subtle`（飾りの境界）、`stroke-strong`（操作できる物の縁） | — |
 
 コントラストは文字 4.5:1、操作の縁・アイコン・フォーカスは 3:1 以上。トークンの組み合わせで作れば満たす。
@@ -126,7 +126,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 | やりがちな形 | 何がまずいか | KM1 では |
 |---|---|---|
-| 同じ大きさのカードを 3 つ・4 つ並べたダッシュボード | どれが大事か分からない。どこにでもある管理画面の顔 | 主役を 1 つ（3.3 節）。残りは見出しの太い罫（2px `ink`）と行の細い罫（1px `stroke-subtle`）で区切る一覧（`km1-list`・`km1-lsec`） |
+| 同じ大きさのカードを 3 つ・4 つ並べたダッシュボード | どれが大事か分からない。どこにでもある管理画面の顔 | 主役を 1 つ（3.3 節）。残りは見出しの太い罫（2px 紺 `brand-stroke`、D66）と行の細い罫（1px `stroke-subtle`）で区切る一覧（`km1-list`・`km1-lsec`） |
 | 一覧の 1 行ずつをカードにする | 箱が並んで縦の揃えが崩れる | `km1-li`。時刻は左の列、分類は 4px の帯、状態の札は右端で、縦に一直線にそろえる |
 | 真ん中に大きなアイコン・見出し・説明・ボタンを積んだ空の状態やヒーロー | 中身がないのに場所を取る | 中身が入るはずの場所に左寄せで `km1-empty`。何がないかと、本物の次の一歩を書く |
 | 画面の上のあいさつ・大きな題名と説明文 | 開いた人が知りたいことではない | 題名の行 `km1-page__head` に、短い題名と「12/2（水）12:05 現在」のような今の状態 |
@@ -293,7 +293,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.3.0
+       ref: km1-flutter-v1.4.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
