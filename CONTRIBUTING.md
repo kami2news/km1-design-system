@@ -16,9 +16,10 @@ KM1 は個人が管理するデザイン標準です。変更の決め方（提�
 
 1. `changelog.md` に `## YYYY-MM-DD — 題名` の節を書く。
 2. `KM1_DATE=YYYY-MM-DD python3 gen/build_pdf.py dist` で KM1 の冊子の PDF を作り直す（PDF の組みは DS1 の道具を使う。DS1 を隣に clone するか `DS1_DIR` で場所を指定する）。Office のひな形は DS1 のリポジトリで作る。
-3. `bash gen/check_all.sh` が通ることを確かめて `main` に入れる。
-4. タグを付ける: `git tag -a km1-YYYY-MM-DD -m "KM1 YYYY-MM-DD" && git push origin km1-YYYY-MM-DD`。付けたタグは動かさない。同じ日の 2 回目は `km1-YYYY-MM-DD.2`。
-5. GitHub の Release をそのタグで作る: 本文は変更履歴のその日の節、添付は `dist/` の PDF 2 冊・`KM1_icons.zip`・`dist/tokens/*.json`。
+3. Flutter の正本（`km1_theme.dart`・`km1_widgets.dart`・`icons/` のアイコン）を変えたときは、`flutter/version.json` の版を上げ（壊れる変更は 1 つ目の数、部品や値を足したら 2 つ目、直しだけなら 3 つ目）、`python3 gen/flutter_pkg.py` でパッケージを作り直す。
+4. `bash gen/check_all.sh` が通ることを確かめて `main` に入れる。
+5. タグを付ける: `git tag -a km1-YYYY-MM-DD -m "KM1 YYYY-MM-DD" && git push origin km1-YYYY-MM-DD`。付けたタグは動かさない。同じ日の 2 回目は `km1-YYYY-MM-DD.2`。Flutter のパッケージの版を上げたときは、`km1-flutter-v<版>`（例: `km1-flutter-v0.2.0`）のタグも付ける。アプリはこのタグを `ref` に書いて版を固定する。
+6. GitHub の Release をそのタグで作る: 本文は変更履歴のその日の節、添付は `dist/` の PDF 2 冊・`KM1_icons.zip`・`dist/tokens/*.json`。
    `gh release create km1-YYYY-MM-DD dist/*.pdf dist/*.zip dist/tokens/*.json --title "KM1 YYYY-MM-DD" --notes-file <その日の節>`
 
 ## 3. 対応の段階 / Support levels

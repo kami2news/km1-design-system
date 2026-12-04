@@ -18,6 +18,7 @@ regen() {
   git diff --exit-code -- tokens.css km1_theme.dart KM1.xaml Km1Theme.kt KM1Theme.swift dist/tokens
 }
 step "トークンの生成物 / generated token files" regen
+step "Flutter のパッケージが今の版 / Flutter package is current" python3 gen/flutter_pkg.py --check
 step "トークンの別名 / token roles" python3 gen/tokens_check.py
 step "色の組み合わせのコントラスト / contrast pairs" python3 gen/contrast_check.py
 step "部品の数と文書 / counts" python3 gen/sync_counts.py --check

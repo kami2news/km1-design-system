@@ -69,6 +69,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: flutter-golden-failures, path: verify/flutter/test/failures/, if-no-files-found: ignore }
+      # パッケージ（flutter/km1）を依存として使えるか / the package works as a dependency (D59)
+      - run: flutter pub get
+        working-directory: flutter/km1
+      - run: flutter analyze --no-fatal-infos
+        working-directory: flutter/km1
+      - run: flutter test
+        working-directory: flutter/km1
   flutter-latest:
     name: Flutter 最新の stable（参考・必須ではない）/ Flutter latest stable (advisory)
     runs-on: ubuntu-24.04
