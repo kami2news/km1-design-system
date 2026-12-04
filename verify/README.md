@@ -12,13 +12,12 @@ Windows の実機（XP9 など）で、headless Chrome では確かめられな�
 1. `KM1_verify.zip` を好きな場所に展開する（例: ドキュメント\KM1_verify）。
 2. フォルダで PowerShell を開き、次を実行する:
    `powershell -ExecutionPolicy Bypass -File .\verify.ps1`
-3. `results\` に log.txt・アイコンの画像（goldens）・Office から書き出した PDF・Edge の画像ができる。results フォルダごと Claude に渡すと、中身を読んで判定し、`verification.md` に記録する。
+3. `results\` に log.txt・アイコンの画像（goldens）・Edge の画像ができる。results フォルダごと Claude に渡すと、中身を読んで判定し、`verification.md` に記録する。
 
 このセットが読み書きするのは自分のフォルダの中（results）だけ。Flutter・Word・PowerPoint・Edge を使う。
 
 ## 確かめること / What it checks
 
 1. **Flutter:** `flutter analyze`、部品の見本（`gallery.dart`）とアイコンの画像比較（`test/`）
-2. **Office:** Word・PowerPoint でひな形と見本を開き、PDF に書き出す。使われた書体の一覧
-3. **書体:** 端末に入っている日本語と英語の書体
-4. **Edge:** 部品の見本 6 件を Edge で開いて画像にする
+2. **書体:** 端末に入っている日本語と英語の書体
+3. **Edge:** 部品の見本 6 件を Edge で開いて画像にする

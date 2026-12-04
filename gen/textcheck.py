@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """見本と文書の文字の組みを調べる（D48）/ Typesetting lint for previews and print sources
-使い方 / Usage: python3 gen/textcheck.py [files...]   （省略時は components/*/preview.html と pdf/*.html）
+使い方 / Usage: python3 gen/textcheck.py [files...]   （省略時は components/*/preview.html と bundle.js）
 - UNIT   数と単位・助数詞の間が普通の空白（改行してしまう）。改行しない空白 U+00A0 にする
 - PRE    言葉と数の間（「第 8」「レポート 3」）が普通の空白。U+00A0 にする
 - PCT    「%」の前に空白（KM1 は「40%」と詰める）
@@ -44,7 +44,7 @@ def check(path):
     if n_lead and re.search(r'class="band"', src): bad.append(('COVER', '主役の帯と表紙の紺の帯が両方ある'))
     return bad
 
-files = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'components', '*', 'preview.html')) + glob.glob(os.path.join(ROOT, 'pdf', '*.html'))) + [os.path.join(ROOT, 'components', 'bundle.js')]
+files = sys.argv[1:] or sorted(glob.glob(os.path.join(ROOT, 'components', '*', 'preview.html'))) + [os.path.join(ROOT, 'components', 'bundle.js')]
 total = 0
 for f in files:
     for code, t in check(f):

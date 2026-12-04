@@ -10,11 +10,13 @@ permissions:
   contents: read
 jobs:
   web-docs:
-    name: トークン・Web・Office・PDF / tokens, web, Office, PDF
+    name: トークン・Web・冊子の PDF / tokens, web, PDF volumes
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      # 冊子の PDF の検査に DS1 の道具を使う / DS1's PDF checker is used for the KM1 volumes
+      - run: git clone --depth 1 https://github.com/kami2news/ds1-document-standard "$RUNNER_TEMP/ds1"
       - uses: actions/setup-python@v5
         with: { python-version: '3.12', cache: pip }
       - uses: actions/setup-node@v4
@@ -28,12 +30,11 @@ jobs:
       - run: pip install -r requirements.txt
       - run: npm ci
         working-directory: gen
-      - run: npm ci
-        working-directory: office
       - name: 検査 / checks
         run: bash gen/check_all.sh
         env:
           CHROME: /usr/bin/google-chrome
+          DS1_DIR: ${{ runner.temp }}/ds1
   flutter:
     name: Flutter（解析・テスト）/ Flutter analyze and test
     runs-on: ubuntu-24.04

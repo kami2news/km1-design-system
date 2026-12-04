@@ -19,7 +19,7 @@ KM1-VIZ-001。状態は**提案**（試行前）。グラフの部品はまだ�
 
 ## 2. 原則 / Defaults
 
-理由を書けば外してよい（`product.md` の原則と同じ扱い）。
+理由を書けば外してよい（KP1 の [`product.md`](https://github.com/kami2news/kp1-kamiya-product/blob/main/product.md) の原則と同じ扱い）。
 
 ### 2.1 形の選び方 / Which form
 
@@ -56,11 +56,13 @@ KM1-VIZ-001。状態は**提案**（試行前）。グラフの部品はまだ�
 ### 2.5 大きさ・状態 / Size and states
 
 - 高さは PC で 240px 以上、スマホで 200px 以上（暫定）。幅 320px で横にはみ出さない。はみ出すなら、表と同じく枠の中で横にスクロールする。
-- 空・読み込み中・失敗は `EmptyState`・`Skeleton`・`Alert` で出し、グラフの形を保つ（6 つの状態は `product.md`）。10 秒以上かかる集計は、待ち時間の規則に従う。
+- 空・読み込み中・失敗は `EmptyState`・`Skeleton`・`Alert` で出し、グラフの形を保つ（6 つの状態は KP1 の [`product.md`](https://github.com/kami2news/kp1-kamiya-product/blob/main/product.md)）。10 秒以上かかる集計は、待ち時間の規則に従う。
 
 ### 2.6 印刷・PDF・Office / Print, PDF and Office
 
-- 白黒で印刷しても系列を区別できること（M1 を印刷で確かめる）。PDF の図は `<figure role="group">` に代替テキストと説明を付ける（`documents.md`）。
+PDF と Office の図の作り方そのものは DS1 で決める。ここでは画面のグラフと同じに保つ点だけを書く。
+
+- 白黒で印刷しても系列を区別できること（M1 を印刷で確かめる）。PDF の図は `<figure role="group">` に代替テキストと説明を付ける（DS1 の [`pdf.md`](https://github.com/kami2news/ds1-document-standard/blob/main/pdf.md)）。
 - 見本や図の大きさは KM1 で決めた寸法に準拠させる。
 
 ## 3. 連続量の色の段階 / Sequential color scales

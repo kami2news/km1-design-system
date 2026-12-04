@@ -56,8 +56,8 @@ PDF と Office のひな形にはこの文だけを載せ、個人名は書か�
 | Material Design 1 | Google | 「用途と目的がはっきりした UI」の考え方だけ。見た目・コード・アイコンは取り込まない | 2.1 | 一般 |
 | Adobe Spectrum 2 | Adobe | トークンの考え方（三段・余白の二系統）だけ | 2.1 | 一般 |
 | WCAG 2.2・WAI-ARIA APG | W3C | 達成基準の番号と、部品のキーボード挙動を実装の根拠にした。文章は転記していない | 出典の表示 | 一般 |
-| Nielsen の 10 のユーザビリティ原則 | Nielsen Norman Group | 趣旨を KM1 の言葉で書き直した | 出典（`product.md`） | 一般 |
-| ISO 9241-210 | ISO | 4 つの活動の順番だけ。規格の文章は転記していない | 出典（`product.md`） | 一般 |
+| Nielsen の 10 のユーザビリティ原則 | Nielsen Norman Group | 趣旨を KM1 の言葉で書き直した | 出典（KP1 の `product.md`） | 一般 |
+| ISO 9241-210 | ISO | 4 つの活動の順番だけ。規格の文章は転記していない | 出典（KP1 の `product.md`） | 一般 |
 | axe-core | Deque、MPL-2.0 | 検査の道具として使うだけ。配布物に含めない | 不要 | 一般 |
 | React 18 | Meta、MIT | 部品の実行に使う。`bundle.js` には同梱せず、外で読み込んだ React（`window.React`）を使う。見本の描画では `gen/package.json` で入れる（2026-11-18 に確認） | 同梱しないので不要。同梱するなら MIT の表記 | 済 |
 
@@ -66,7 +66,7 @@ PDF と Office のひな形にはこの文だけを載せ、個人名は書か�
 | 配布物 | 入れるもの |
 |---|---|
 | KM1 の PDF（本編・部品カタログ）| 奥付に 2.1・2.2・2.3・2.5。作成者は 2.4 |
-| Office のひな形と見本（`.dotx`・`.potx`・`.docx`・`.pptx`）| 2.1 と 2.5。見本は最後のページかノートに。ひな形は本文に入れず、PowerPoint はノート、Word はファイルの説明に |
+| DS1 の Office のひな形と見本（`.dotx`・`.potx`・`.docx`・`.pptx`。DS1 のリポジトリにある）| 2.1 と 2.5。見本は最後のページかノートに。ひな形は本文に入れず、PowerPoint はノート、Word はファイルの説明に |
 | アイコンの素材集（SVG・PNG）| 2.2、KM1 の `LICENSE` と `LICENSE-Fluent.txt` の全文 |
 | Flutter のコード・パッケージ | README に 2.1・2.2、KM1 の `LICENSE` の全文。フォントを同梱するなら `OFL.txt`（2.3） |
 | Web の部品（`bundle.js`・`bundle.css`）| README に 2.1、KM1 の `LICENSE` の全文。React を同梱するなら MIT の表記 |

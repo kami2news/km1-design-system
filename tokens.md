@@ -99,9 +99,9 @@ Noto Sans JP と Hind は Google Fonts から読み込む（自前配信にす�
 
 #### 検査 / Checks
 
-- `gen/fontcheck.py`: ソース（CSS・JS・Dart・Kotlin・Swift・XAML・HTML）の書体の指定、Office のテーマ（見出し・本文と言語ごとの補助の書体）、PDF に埋め込んだ書体に、使わない書体がないかと、並びの最後が `sans-serif` かを見る。
+- `gen/fontcheck.py`: ソース（CSS・JS・Dart・Kotlin・Swift・XAML・HTML）の書体の指定、PDF に埋め込んだ書体に、使わない書体がないかと、並びの最後が `sans-serif` かを見る。
 - `gen/fontcheck_render.js`: 部品の見本を Chrome で開き、文字ごとに**実際に描かれた書体**を取り出して、セリフ体・明朝・手書き風・筆文字がないかを見る。
-- `gen/fontcheck.py` の警告（追加）: `bundle.css`・`pdf/km1-print.css` に基本の書体の指定がないとき、フォーム部品に書体の継承がないときに WARN。`gen/fonttest.html` が `--font-sans` を読んでいないときは FAIL。
+- `gen/fontcheck.py` の警告（追加）: `bundle.css` に基本の書体の指定がないとき（PDF の印刷用 CSS は DS1 で調べる）、フォーム部品に書体の継承がないときに WARN。`gen/fonttest.html` が `--font-sans` を読んでいないときは FAIL。
 - `gen/fonttest.html`: いま開いている端末で、`--font-sans`・`--font-sans-en`・`--font-mono` のどの書体が実際に使えるかを PASS / WARN / FAIL で見るページ。手順は `verification.md` 5 章。
 - `OFFLINE=1`: `gen/fontcheck_render.js` を外部通信なしで流す。読み込みに失敗したときの代替を見る。
 - 限り: この検査の環境には日本語の明朝体が入っていないため、描画の検査では「和文が明朝に落ちる」ことは見つけられない（ソースの検査で見る）。Office と各 OS で実際に描かれる書体は、手元で確かめる（`verification.md` の T1）。

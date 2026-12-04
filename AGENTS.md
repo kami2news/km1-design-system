@@ -22,7 +22,9 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 | 作るもの | 使う標準 |
 |---|---|
-| アプリ・ツールの画面（HTML・React・Flutter・Windows・Android・iOS）、スライド（研究発表を含む）、Word、PDF | **KM1**（このファイル） |
+| アプリ・ツールの画面（HTML・React・Flutter・Windows・Android・iOS） | **KM1**（このファイル） |
+| スライド（研究発表を含む）・Word・PDF | KM1 の対象外。文書の標準 DS1（[ds1-document-standard](https://github.com/kami2news/ds1-document-standard)）で作る |
+| 何を・誰のために作るかの企画 | KP1（[kp1-kamiya-product](https://github.com/kami2news/kp1-kamiya-product)）の型を先に埋める |
 | ゲームの画面 | KM1 の対象外。ゲームは別の型で作る |
 | 授業・研究のレポート | KM1 の対象外。研究レポートの標準（RS1）で作る |
 
@@ -39,9 +41,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 単体の HTML | 5.1 節、`platforms.md` の「React を使わない単体の HTML」 | 使う部品の `components/<名前>/README.md` |
 | React | 5.2 節、使う部品の `components/<名前>/README.md` | `components/index.d.ts` |
 | Flutter | 5.3 節、見本 `starter/flutter/today_screen.dart` | `platforms.md` の「Flutter で使う」、`km1_widgets.dart` の冒頭の部品一覧 |
-| PowerPoint・Word | `office.md` | `dist/` のひな形 |
-| PDF | `documents.md` | `pdf/` の見本 |
-| 新しい製品を一から | `product.md`（使う場面 → 要求 → 形） | `adoption.md` |
+| 新しい製品を一から | KP1 の `product.md`（使う場面 → 要求 → 形） | `adoption.md` |
 | アイコンを足す・描く | `icons.md` の 8 章 | — |
 
 ### 2.3 設計メモを先に書く / Write the design note first
@@ -372,9 +372,7 @@ KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf・otf・ttc か、そのフォル�
 
 ### 5.4 PowerPoint・Word・PDF
 
-- 新しく作るときは `dist/KM1_スライド.potx`・`dist/KM1_文書.dotx` か、`office/` の道具から始める。PDF は `pdf/template.html` と `pdf/km1-print.css` から始め、`pdf/km1_finish.py` で仕上げる。
-- 入りきらないときは文字を縮めない。言葉を削るか、2 枚・2 ページに分ける。
-- 検査は `python3 office/officecheck.py <ファイル>`、`python3 pdf/pdfcheck.py <ファイル>`。FAIL を 0 にする。
+KM1 の対象外。文書の標準 DS1（https://github.com/kami2news/ds1-document-standard）の `README.md` から読み、DS1 のひな形と検査で作る。色と文字の値は DS1 も KM1 のトークンを使う。
 
 ## 6. 渡す前の検査 / Checks before handing over
 

@@ -24,8 +24,8 @@ KM1 の決まりの根拠と、参考にした資料の一覧。各章の出典�
 
 | 文献 | 使っているところ | 章 |
 |---|---|---|
-| ISO 9241-210:2019 "Human-centred design for interactive systems" | 4 つの活動（7.2〜7.5）の順番だけ。本文は読んでおらず、公開の目次と解説から確認 | プロダクトデザイン |
-| [Jakob Nielsen: 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)（Nielsen Norman Group） | 作ったものを点検する 10 項目。趣旨を KM1 の言葉で書き直した | プロダクトデザイン |
+| ISO 9241-210:2019 "Human-centred design for interactive systems" | 4 つの活動（7.2〜7.5）の順番だけ。本文は読んでおらず、公開の目次と解説から確認 | KP1 |
+| [Jakob Nielsen: 10 Usability Heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/)（Nielsen Norman Group） | 作ったものを点検する 10 項目。趣旨を KM1 の言葉で書き直した | KP1 |
 | [Jakob Nielsen: Response Times, the 3 Important Limits](https://www.nngroup.com/articles/response-times-3-important-limits/) | 待ち時間の区切り（0.1・1・10 秒） | 画面の組み立て › 待ち時間 |
 
 ## 4. プラットフォーム / Platforms

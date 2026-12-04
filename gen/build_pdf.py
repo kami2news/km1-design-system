@@ -3,7 +3,7 @@
 使い方 / Usage: python3 build_pdf.py <出力フォルダ / out dir> [--skip-checks]
 必要 / Requires: markdown, pypdf, Pillow, Google Chrome（headless）。見本の画像は先に
   `node gen/shoot_previews.js` で撮っておく（gen で npm i が要る）。
-documents.md「PDF の規定」（KM1-DOC-001）どおりに作る:
+DS1 の「PDF の規定」（DS1-001）どおりに作る。組みと仕上げは DS1 の道具（`DS1_DIR`、既定は隣の ../ds1-document-standard）を使う:
 - 表紙（題名・副題・版・作成者「KM1 作成者」・全 2 冊の組とファイル名・部品の数）。表紙に柱とページ番号を出さない
 - 目次（章と節、ページ番号つき。2 回書き出してページ番号を入れる）とPDF のしおり
 - 章の番号は 2 冊で通し。本編の第 5 章（部品）は別冊の案内。本編の最後に変更履歴。どちらも最後に奥付（notices.md §2）
@@ -12,7 +12,7 @@ documents.md「PDF の規定」（KM1-DOC-001）どおりに作る:
   ページの幅に入らないものだけ縮め、倍率を図の説明に書く。説明は見本の下に 3 段
 - 作る前に sync_counts.py --check と sizecheck.py を通す（--skip-checks で省略。配布物では省略しない）
 - 名前・勤め先など個人の情報は扱わない（見本は架空の名前だけ）
-Builds both volumes per documents.md (KM1-DOC-001): cover with set info, paged contents, bookmarks, chapter numbers
+Builds both volumes per DS1's PDF rules (DS1-001), using DS1's tools ($DS1_DIR, default ../ds1-document-standard): cover with set info, paged contents, bookmarks, chapter numbers
 across volumes, changelog and colophon, true-size previews split at blank gaps, checks before building.
 """
 import os, re, sys, glob, html, json, shutil, subprocess, tempfile
@@ -30,11 +30,14 @@ SKIP = '--skip-checks' in sys.argv
 DATE = os.environ.get('KM1_DATE') or __import__('datetime').date.today().isoformat()
 CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium') or 'google-chrome'
 MAIN_FILE, CAT_FILE = 'KM1_デザイン標準.pdf', 'KM1_部品カタログ.pdf'
-CAT_CHAPTER = 5
+CAT_CHAPTER = 4
 # 本編の章（ファイル）。None は別冊の案内の章 / main-volume chapters; None marks the pointer chapter
-MAIN = ['README', 'principles', 'product', 'patterns', None, 'content', 'tokens', 'icons', 'platforms', 'dataviz',
-        'documents', 'office', 'governance', 'verification', 'coverage', 'adoption', 'proposals', 'notices', 'references', 'm1']
+MAIN = ['README', 'principles', 'patterns', None, 'content', 'tokens', 'icons', 'platforms', 'dataviz',
+        'governance', 'verification', 'coverage', 'adoption', 'proposals', 'notices', 'references', 'm1']
 assert MAIN.index(None) + 1 == CAT_CHAPTER
+DS1 = os.path.abspath(os.environ.get('DS1_DIR') or os.path.join(ROOT, '..', 'ds1-document-standard'))
+if not os.path.isdir(os.path.join(DS1, 'pdf')):
+    sys.exit(f'DS1 が見つからない / DS1 not found: {DS1}（kami2news/ds1-document-standard を隣に clone するか DS1_DIR を指定する）')
 PX_MM = 25.4 / 96                       # CSS 1px = 0.2646mm
 FIG = [0]
 
@@ -169,7 +172,7 @@ def outline_pages(pdf):
     walk(r.outline); return out
 
 def render(title, body_html, pdf, landscape):
-    css = open(os.path.join(ROOT, 'pdf', 'km1-print.css'), encoding='utf-8').read()
+    css = open(os.path.join(DS1, 'pdf', 'ds1-print.css'), encoding='utf-8').read()
     css = css.replace('content:"文書名 / Document name"', f'content:"{title}"').replace('content:"YYYY-MM-DD"', f'content:"{DATE}"')
     if landscape: css = css.replace('@page{size:A4;', '@page{size:A4 landscape;') + '.cover{height:160mm}'
     else: css += '.cover{height:245mm}'
@@ -193,13 +196,13 @@ def build(title, front, body, pdf, landscape=False):
     body, heads = ids(body)
     raw = render(title, front + toc(heads) + body, pdf, landscape)          # 1 回目 / pass 1
     fixed = raw + '.fixed.pdf'                                               # Chrome のしおりの題名の重複を直してから読む
-    subprocess.run([sys.executable, os.path.join(ROOT, 'pdf', 'km1_finish.py'), raw, fixed], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, os.path.join(DS1, 'pdf', 'ds1_finish.py'), raw, fixed], check=True, stdout=subprocess.DEVNULL)
     ol = outline_pages(fixed); pages = []; i = 0
     for lvl, text, _ in heads:                                              # しおりと順に照らす / match in order
         while i < len(ol) and ol[i][0] != re.sub(r'\s+', ' ', text): i += 1
         pages.append(ol[i][1] if i < len(ol) else ''); i += 1
     raw = render(title, front + toc(heads, pages) + body, pdf, landscape)  # 2 回目 / pass 2
-    subprocess.run([sys.executable, os.path.join(ROOT, 'pdf', 'km1_finish.py'), raw, pdf, '--title', title, '--lang', 'ja'], check=True)
+    subprocess.run([sys.executable, os.path.join(DS1, 'pdf', 'ds1_finish.py'), raw, pdf, '--title', title, '--lang', 'ja'], check=True)
     print('pdf', pdf, len(PdfReader(pdf).pages), 'pages')
 
 def main():

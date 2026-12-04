@@ -3,7 +3,8 @@
 # 使い方 / Usage: bash gen/check_all.sh   （CI も同じものを流す / CI runs the same script）
 # 前もって / Prerequisites:
 #   pip install -r requirements.txt
-#   (cd gen && npm ci) && (cd office && npm ci)
+#   (cd gen && npm ci)
+#   KM1 の冊子の PDF の検査には DS1（kami2news/ds1-document-standard）が要る。隣に clone するか DS1_DIR で場所を指定する
 #   Google Chrome（CHROME で場所を指定できる）、poppler-utils（pdffonts）、librsvg（rsvg-convert）
 # 1 つでも落ちたら終了コード 1。最後に結果の一覧を出す。/ Exits 1 if any step fails; prints a summary.
 set -u
@@ -35,19 +36,10 @@ step "部品の寸法 / sizes" python3 gen/sizecheck.py
 step "CSS の名前の重なり / CSS name collisions" python3 gen/csscheck.py
 step "トークンの見本の図 / token sheets" python3 gen/sheetcheck.py
 step "見本の画像が空でない / preview images not blank" python3 gen/pngcheck.py
-# 3. Office と PDF / Office and PDF
-# PDF の作った例（pdf/sample-*.html すべて）を作って調べる（短い文書・数と単位の改行・空きページ・はみ出し）
-# build and check every sample PDF (pdf/sample-*.html)
-sample() { local c="${CHROME:-$(command -v google-chrome || command -v chromium)}" r=0 f n t
-  for f in pdf/sample-*.html; do n="$(basename "$f" .html)"; t="$(python3 -c "import re,sys;print(re.search(r'<title>(.*?)</title>',open(sys.argv[1],encoding='utf-8').read()).group(1))" "$f")"
-    "$c" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --generate-pdf-document-outline --export-tagged-pdf --print-to-pdf="$WORK/$n-raw.pdf" "file://$PWD/$f" 2>/dev/null &&
-    python3 pdf/km1_finish.py "$WORK/$n-raw.pdf" "$WORK/$n.pdf" --title "$t" --lang ja >/dev/null || { echo "FAIL $n: 書き出せない / export failed"; r=1; continue; }
-    echo "$n: $(python3 pdf/pdfcheck.py "$WORK/$n.pdf" | tail -1)"; python3 pdf/pdfcheck.py "$WORK/$n.pdf" >/dev/null || r=1
-  done; return $r; }
-step "PDF の作った例（すべて）/ sample PDFs" sample
-office() { mkdir -p "$WORK/office" && (cd office && node km1_docx.js "$WORK/office" && node km1_pptx.js "$WORK/office") >/dev/null && python3 office/officecheck.py "$WORK"/office/*; }
-step "Office のひな形 / Office templates" office
-pdfs() { local r=0; for f in dist/*.pdf; do python3 pdf/pdfcheck.py "$f" | tail -1; python3 pdf/pdfcheck.py "$f" >/dev/null || r=1; done; return $r; }
+# 3. KM1 の冊子の PDF（検査は DS1 の道具）/ KM1's PDF volumes, checked with DS1's tool
+DS1="${DS1_DIR:-$ROOT/../ds1-document-standard}"
+pdfs() { local r=0; [ -f "$DS1/pdf/pdfcheck.py" ] || { echo "DS1 が見つからない / DS1 not found: $DS1"; return 1; }
+  for f in dist/*.pdf; do python3 "$DS1/pdf/pdfcheck.py" "$f" | tail -1; python3 "$DS1/pdf/pdfcheck.py" "$f" >/dev/null || r=1; done; return $r; }
 step "PDF（dist）/ PDFs" pdfs
 step "書体 / fonts" python3 gen/fontcheck.py . dist
 
