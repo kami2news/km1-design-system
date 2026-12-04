@@ -66,7 +66,7 @@ for p in sorted(glob.glob(os.path.join(OUT, '*.pdf'))):
             out('FAIL', f'{os.path.basename(p)}: 埋め込み書体 / embedded font {fam}')
 
 # 5 基本の書体とフォーム部品 / base font on the root and inheritance on form controls (KM1-TYP-002)
-for rel in ('components/bundle.css', 'pdf/km1-print.css'):
+for rel in ('components/bundle.css',):
     p = os.path.join(PROJ, rel)
     if not os.path.exists(p): continue
     s = open(p, encoding='utf-8', errors='ignore').read()

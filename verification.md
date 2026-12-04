@@ -34,7 +34,7 @@ KM1 の検証は「自動の検査（ここで実施）」と「実機・読み�
 ## 3. 各 OS の手順 / Per-OS procedures
 
 ### Windows（N1・N2）
-- 自動で確かめられる部分（Flutter の解析とアイコンの画像比較、Word・PowerPoint での書き出し、入っている書体、Edge での見本の表示）は、検証セット `verify/`（`python3 verify/make_kit.py` で組み立て、Windows で `verify.ps1`）でまとめて走らせる。結果の `results` を 1 章に記録する。
+- 自動で確かめられる部分（Flutter の解析とアイコンの画像比較、入っている書体、Edge での見本の表示）は、検証セット `verify/`（`python3 verify/make_kit.py` で組み立て、Windows で `verify.ps1`）でまとめて走らせる。結果の `results` を 1 章に記録する。
 - NVDA（最新版）とナレーターで S1〜S3。見出しで移動（H キー）、フォームのモードの切り替え、ダイアログの中に読み上げが閉じ込められるか、Tab の順が見た目と同じか。
 - キーボードだけで S1〜S3（Tab・Shift+Tab・Enter・Space・Esc・矢印）。フォーカスの枠が常に見えるか。
 - WinUI 3: `KM1.xaml` を `App.xaml` の MergedDictionaries に入れてビルド。ライト・ダーク・ハイコントラスト（設定 › アクセシビリティ › コントラスト テーマ）で、主ボタン・入力欄・フォーカスの見え方を確認。
@@ -100,8 +100,8 @@ CI の Flutter のテストは、`verify/flutter/test/goldens/` にある承認�
 clone したままの状態から、次の手順で全部の検査を流せる。GitHub の CI（`.github/workflows/check.yml`）も push のたびに同じものを流し、Flutter の解析とテストも別に流す。
 
 1. 必要なもの: Python 3.10 以上、Node 22、Google Chrome、poppler-utils（`pdffonts`）、librsvg（`rsvg-convert`）、日本語のゴシック体（Noto Sans CJK など）。
-2. `pip install -r requirements.txt`、`(cd gen && npm ci)`、`(cd office && npm ci)`
-3. `bash gen/check_all.sh` → トークンの生成物の差分・トークンの別名・色の組み合わせのコントラスト・部品の数・保留の期限・理由の確認（`reasoncheck.py`）・アイコン・見本の描画・Web の自動検査（axe・キーボード・320px・再発防止・シナリオ）・精度の監査（PC・タブレット・スマホの幅で全要素の値を 16 項目、`precision_audit.js`）・寸法・文字の組み（`textcheck.py`）・Office・PDF の作った例（`pdf/sample-report.html`）・PDF・書体の 16 項目・AI の作ったものの検査（`aicheck.py --selftest`: 見本が通り、悪い例を全部捕まえるか）・単体の HTML の見本が今の版か（`km1_single.py check`）。1 つでも落ちれば終了コードが 0 以外になる。
+2. `pip install -r requirements.txt`、`(cd gen && npm ci)`
+3. `bash gen/check_all.sh` → トークンの生成物の差分・トークンの別名・色の組み合わせのコントラスト・部品の数・保留の期限・理由の確認（`reasoncheck.py`）・アイコン・見本の描画・Web の自動検査（axe・キーボード・320px・再発防止・シナリオ）・精度の監査（PC・タブレット・スマホの幅で全要素の値を 16 項目、`precision_audit.js`）・寸法・文字の組み（`textcheck.py`）・KM1 の冊子の PDF（DS1 の `pdfcheck.py`）・書体の 16 項目・AI の作ったものの検査（`aicheck.py --selftest`: 見本が通り、悪い例を全部捕まえるか）・単体の HTML の見本が今の版か（`km1_single.py check`）。1 つでも落ちれば終了コードが 0 以外になる。
 
 実機・読み上げソフト（NVDA・ナレーター・VoiceOver・TalkBack）・各 OS のネイティブのビルドは、ここでは流せない。手順と記録はこの章の 1〜6、Windows 用の検証セットは `verify/`。
 
@@ -125,7 +125,7 @@ clone したままの状態から、次の手順で全部の検査を流せる�
 | 点検 | 方法 | 結果 |
 |---|---|---|
 | ソースの書体の指定 | `gen/fontcheck.py`（CSS・JS・Dart・Kotlin・Swift・XAML・HTML） | 使わない書体 0。等幅の並びにあった Courier New（タイプライター風のセリフ体）を外した |
-| Office のテーマ | `gen/fontcheck.py`・`office/officecheck.py` | ひな形と見本の 4 つで、言語ごとの補助の書体に残っていた Office 既定の明朝・セリフ体・手書き風（新細明體・Times New Roman・Angsana New・MV Boli など）をゴシック系に置き換え、FAIL 0 |
+| Office のテーマ（2026-12-04 から DS1 で調べる） | `gen/fontcheck.py`・`office/officecheck.py`（今は DS1） | ひな形と見本の 4 つで、言語ごとの補助の書体に残っていた Office 既定の明朝・セリフ体・手書き風（新細明體・Times New Roman・Angsana New・MV Boli など）をゴシック系に置き換え、FAIL 0 |
 | PDF の埋め込み書体 | `gen/fontcheck.py`（`pdffonts`） | 2 冊ともゴシック系と等幅だけ |
 | 描かれた書体 | `gen/fontcheck_render.js`（Chrome、見本 175 ページ（ライト・ダーク）、文字ごとに実際の書体） | セリフ体・明朝・手書き風 0。ただしこの環境に日本語の明朝体がないため、和文が明朝に落ちることはここでは見つけられない |
 | 道具 | 検査と生成の道具を `gen/` に置いた（`KM1_PROJECT` でフォルダを指定できる） | — |

@@ -11,10 +11,6 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: 'react-dom'
         update-types: ['version-update:semver-major']
-  - package-ecosystem: npm
-    directory: /office
-    schedule: { interval: weekly }
-    groups: { office: { patterns: ['*'] } }
   - package-ecosystem: pip
     directory: /
     schedule: { interval: weekly }

@@ -242,7 +242,7 @@ def check_html(path, text):
     css += [(m.start(1), m.end(1)) for m in re.finditer(r'\sstyle\s*=\s*"([^"]*)"', full)]
     n0 = len(res)
     check_css(path, full, css)
-    if '@page' in full or 'km1-print' in full:   # 紙の文書は documents.md の型（pt・700）で、pdfcheck.py が調べる
+    if '@page' in full or 'km1-print' in full:   # 紙の文書は DS1 の型（pt・700）で、DS1 の pdfcheck.py が調べる
         res[n0:] = [r for r in res[n0:] if r['code'] not in ('WEIGHT', 'FONTSIZE')]
     own = {m.group(1) for m in re.finditer(r'\.(km1-[a-z0-9_-]+)', ' '.join(full[a:b] for a, b in css))}   # 画面で定めたクラス
     seen = set()

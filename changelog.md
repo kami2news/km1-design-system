@@ -1,5 +1,13 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — KM1 を画面専用にし、DS1 と KP1 を分けた（D58）/ KM1 is now UI-only
+
+- **範囲:** KM1 はアプリと Web の画面（UI）だけを扱う。
+- **DS1（文書の標準）:** PDF・Word・PowerPoint の規定と道具を https://github.com/kami2news/ds1-document-standard に移した。`documents.md`（KM1-DOC-001）→ DS1 の `pdf.md`（DS1-001）、`office.md`（KM1-DOC-002・003）→ DS1 の `office.md`（DS1-002・003）。`office/`・`pdf/`、ひな形と見本（`KM1_文書.dotx` → `DS1_文書.dotx`、`KM1_スライド.potx` → `DS1_スライド.potx` ほか）、`KM1_表示バッジ.pptx`、`KM1_グラフの模様.zip` も DS1 へ。
+- **KP1（プロダクトデザイン）:** `product.md` を https://github.com/kami2news/kp1-kamiya-product に移した（KP1-001）。
+- **KM1 の冊子の PDF:** 本編から「プロダクトデザイン」「PDF」「Word と PowerPoint」の章を外して作り直した。PDF の組みと検査は DS1 の道具を使う（`DS1_DIR`、既定は隣の `../ds1-document-standard`）。
+- **検査:** `check_all.sh` と CI から Office と PDF の作った例の検査を外した（DS1 で流す）。KM1 の冊子の PDF の検査は DS1 の `pdfcheck.py` で流す。
+
 ## 2026-12-04 — 計器の画面の見本 / Gauge starters
 
 - **見本「今月の支出」:** Flutter の `starter/flutter/budget_screen.dart` と単体 HTML の `starter/budget.html`。主役は予算に対する支出の計器（`Km1Readout`・`km1-readout`）で、主役の帯は置かない。分類ごとの予算は細い計器（`Km1Meter(compact: true)`・`km1-meter--compact`）、予算を超えた分類は計器の下に「予算超え 2,800 円」と文言でも書く（値の横に重ねて書かない）。最近の記録は一覧で、金額は本文の大きさ・等幅の数字。
