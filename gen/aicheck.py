@@ -27,6 +27,8 @@ def _norm(h):
 
 TOKCSS = open(os.path.join(ROOT, 'tokens.css'), encoding='utf-8').read()
 TOKEN_HEX = {_norm(h) for h in re.findall(r'#([0-9a-fA-F]{3,8})\b', TOKCSS)}
+KM1_CLASSES = set(re.findall(r'\.(km1-[a-z0-9_-]+)', open(os.path.join(ROOT, 'components', 'bundle.css'), encoding='utf-8').read()))
+KM1_CLASSES |= {'km1-num', 'km1-sr'} | set(re.findall(r'["\' ](km1-[a-z0-9_-]+)', open(os.path.join(ROOT, 'components', 'bundle.js'), encoding='utf-8').read()))
 SIZES = {12, 14, 16, 20, 28, 40, 56, 68}            # 型の表（56 は Readout だけ）/ type ramp
 RADII = {0, 2, 4, 6, 8, 12, 999, 9999}               # radius-*
 SPACE_OK = {0, 1, 2, 6, 10}                           # 4 の倍数のほかに認める値（1px の線・nudge）
@@ -66,6 +68,7 @@ HOW = {
     'LIB': 'Tailwind・Bootstrap・Material の部品やアイコンを入れない。KM1 の bundle.css と KM1 アイコン（km1_single.py）を使う',
     'NOKM1': 'KM1 の部品のクラス（km1-btn・km1-list など）を使う。km1_single.py new から始める',
     'PRIMARY': 'primary のボタンは 1 画面に 1 つ。ほかは secondary か subtle',
+    'KM1CLASS': 'KM1 にない km1- のクラス。名前を推測せず、node <KM1>/gen/km1_markup.js <部品> で出した HTML のクラスを使う',
     'ICONBTN': '文字のないボタンには aria-label を付ける',
     'ALT': '画像に alt を付ける（飾りは alt=""）',
     'EXAMPLE': '入力の例はプレースホルダに書かず、欄の説明（km1-hint）に「例：」で書く',
@@ -241,6 +244,16 @@ def check_html(path, text):
     check_css(path, full, css)
     if '@page' in full or 'km1-print' in full:   # 紙の文書は documents.md の型（pt・700）で、pdfcheck.py が調べる
         res[n0:] = [r for r in res[n0:] if r['code'] not in ('WEIGHT', 'FONTSIZE')]
+    own = {m.group(1) for m in re.finditer(r'\.(km1-[a-z0-9_-]+)', ' '.join(full[a:b] for a, b in css))}   # 画面で定めたクラス
+    seen = set()
+    for m in re.finditer(r'\bclass(?:Name)?\s*=\s*["\']([^"\']*)["\']', full):
+        for c in m.group(1).split():
+            if c.startswith('km1-') and c not in KM1_CLASSES and c not in own and c not in seen:
+                seen.add(c); hit('FAIL', 'KM1CLASS', path, full, m.start(), c)
+    for m in re.finditer(r"classList\.(?:add|toggle|remove)\(\s*['\"](km1-[a-z0-9_-]+)", full):
+        c = m.group(1)
+        if c not in KM1_CLASSES and c not in own and c not in seen:
+            seen.add(c); hit('FAIL', 'KM1CLASS', path, full, m.start(), c)
     if 'km1-' not in full and 'KM1.' not in full: out('WARN', 'NOKM1', path, 1, 'KM1 の部品のクラスを 1 つも使っていない')
     np = len(re.findall(r'km1-btn--primary|appearance\s*:\s*[\'"]primary', full))
     if np > 1: out('WARN', 'PRIMARY', path, 1, f'primary のボタンが {np} 個（ダイアログなど別の画面ならよい）')
@@ -332,15 +345,17 @@ def check_file(path):
 def selftest():
     global res
     ok = True
-    good = os.path.join(ROOT, 'starter', 'today.html')
-    res = []; check_file(good)
-    f = [r for r in res if r['level'] == 'FAIL']
-    print(('PASS' if not f else 'FAIL') + f' 見本 starter/today.html: FAIL {len(f)}')
-    for r in f: print('   ', r['code'], r['line'], r['message'])
-    ok &= not f
+    import glob
+    goods = sorted(glob.glob(os.path.join(ROOT, 'starter', '*.html'))) + sorted(glob.glob(os.path.join(ROOT, 'starter', 'flutter', '*_screen.dart')))
+    for good in goods:
+        res = []; check_file(good)
+        f = [r for r in res if r['level'] in ('FAIL', 'WARN')]
+        print(('PASS' if not f else 'FAIL') + f' 見本 {os.path.relpath(good, ROOT)}: FAIL・WARN {len(f)}')
+        for r in f: print('   ', r['level'], r['code'], r['line'], r['message'])
+        ok &= not f
     for bad in sorted(os.listdir(os.path.join(G, 'fixtures'))):
         p = os.path.join(G, 'fixtures', bad)
-        want = set(re.search(r'expect:\s*([A-Z ,]+)', open(p, encoding='utf-8').read()).group(1).replace(',', ' ').split())
+        want = set(re.search(r'expect:\s*([A-Z0-9 ,]+)', open(p, encoding='utf-8').read()).group(1).replace(',', ' ').split())
         res = []; check_file(p)
         got = {r['code'] for r in res}
         miss = want - got

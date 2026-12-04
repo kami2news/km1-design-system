@@ -25,7 +25,7 @@ step "理由の確認（機械の部分）/ reason review" python3 gen/reasonche
 step "文字の組み（数と単位・主役の帯）/ typesetting" python3 gen/textcheck.py
 step "アイコン / icons" python3 icons/iconcheck.py icons/km1-icons.json icons/KM1Icons.ttf
 step "AI の作ったものの検査（見本が通り、悪い例を捕まえる）/ aicheck self-test" python3 gen/aicheck.py --selftest
-step "単体の HTML の見本が今の版 / starter is current" python3 gen/km1_single.py check starter/today.html
+step "単体の HTML の見本が今の版 / starters are current" bash -c 'for f in starter/*.html; do python3 gen/km1_single.py check "$f" || exit 1; done'
 step "部品の HTML を出す道具 / component markup tool" bash -c 'node gen/km1_markup.js Toast | grep -q km1-toast'
 # 2. Web の見本 / web previews
 step "見本の描画 / render previews" python3 gen/render_previews.py "$WORK/rc"

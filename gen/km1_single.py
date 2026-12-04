@@ -93,7 +93,8 @@ def page(title, body, names, offline):
 {b}
 <style>
 /* この画面だけの組み方。値は var(--…) のトークンだけを使う（AGENTS.md 3 章） */
-body{{margin:0;background:var(--surface);color:var(--ink)}}
+html{{background:var(--surface)}}
+body{{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}}
 .app{{box-sizing:border-box;padding:var(--space-xxl) var(--space-lg)}}
 @media (min-width:640px){{.app{{padding:var(--space-xxxl) var(--space-xxl)}}}}
 </style>
