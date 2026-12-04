@@ -6,3 +6,12 @@ results/
 .DS_Store
 verify/build/
 verify/flutter/test/failures/
+verify/flutter/test/shots/
+# 検証アプリに CI が写す KM1 のファイルと、手元の Flutter の生成物 / files CI copies into the verify app, local Flutter output
+verify/flutter/.dart_tool/
+verify/flutter/build/
+verify/flutter/fonts/
+verify/flutter/pubspec.lock
+verify/flutter/lib/km1_*.dart
+verify/flutter/lib/*_screen.dart
+verify/flutter/test/km1_shots.dart

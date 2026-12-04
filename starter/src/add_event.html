@@ -1,0 +1,155 @@
+<!-- KM1 の単体 HTML の見本「予定を追加」— フォームの型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
+     作り方: python3 gen/km1_single.py new starter/add_event.html --title "予定を追加" --body starter/src/add_event.html --icons status-error
+     設計メモ（AGENTS.md 2.3）:
+       主役 = 入力欄（フォームの型なので、帯も計器も置かない）
+       主役の見せ方 = 一覧の先頭（最初の欄）
+       次の一歩 = 保存（primary は 1 つ。引き返すのはキャンセル）
+       画面の型 = フォーム（patterns.md「フォーム」「入力の確認とエラー」）
+       まとまり = 予定・日時・補足
+       使う部品 = km1-page・km1-form・km1-fgroup・km1-fgrid・km1-field・km1-radiogroup・km1-errsum・km1-form__actions（HTML は gen/km1_markup.js で出して写す）
+     確かめ方: 欄を離れたらその欄だけ。一度エラーが出た欄は直している最中に毎回。保存で全部を確かめて上に一覧を出し、そこへフォーカス。
+     保存ボタンは押せないようにしない。 -->
+<div class="km1-page">
+  <header class="km1-page__head">
+    <h1 class="km1-page__title">予定を追加</h1>
+  </header>
+
+  <div id="errsum" class="km1-errsum" role="region" aria-labelledby="errsum-title" tabindex="-1" hidden>
+    <h2 id="errsum-title" class="km1-errsum__title"><svg class="km1-icon km1-icon--b km1-icon--inherit km1-errsum__icon" width="16" height="16" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-status-error"/></svg><span id="errsum-text">入力内容を確認してください</span></h2>
+    <ul id="errsum-list" class="km1-errsum__list"></ul>
+  </div>
+
+  <form id="form" class="km1-form" novalidate>
+    <section class="km1-fgroup" aria-labelledby="g-event">
+      <h2 id="g-event" class="km1-fgroup__title">予定</h2>
+      <div class="km1-fgroup__body">
+        <div class="km1-field">
+          <label class="km1-label" for="title">タイトル<span class="km1-req" aria-hidden="true"> ※必須</span></label>
+          <span id="title-hint" class="km1-hint">40&nbsp;字まで。例：統計演習</span>
+          <input id="title" name="title" class="km1-input" type="text" required aria-describedby="title-hint">
+          <span id="title-error" class="km1-hint km1-hint--error" hidden></span>
+        </div>
+        <fieldset id="kind" class="km1-radiogroup" aria-describedby="kind-error">
+          <legend class="km1-radiogroup__legend">種類<span class="km1-req" aria-hidden="true"> ※必須</span></legend>
+          <label class="km1-radio" for="kind-class"><input id="kind-class" type="radio" class="km1-radio__dot" name="kind" value="授業"><span>授業</span></label>
+          <label class="km1-radio" for="kind-work"><input id="kind-work" type="radio" class="km1-radio__dot" name="kind" value="バイト"><span>バイト</span></label>
+          <label class="km1-radio" for="kind-club"><input id="kind-club" type="radio" class="km1-radio__dot" name="kind" value="サークル"><span>サークル</span></label>
+          <label class="km1-radio" for="kind-other"><input id="kind-other" type="radio" class="km1-radio__dot" name="kind" value="その他"><span>その他</span></label>
+          <span id="kind-error" class="km1-hint km1-hint--error" hidden></span>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="km1-fgroup" aria-labelledby="g-time">
+      <h2 id="g-time" class="km1-fgroup__title">日時</h2>
+      <div class="km1-fgroup__body">
+        <div class="km1-field">
+          <label class="km1-label" for="date">日付<span class="km1-req" aria-hidden="true"> ※必須</span></label>
+          <span id="date-hint" class="km1-hint">例：2026/12/9</span>
+          <input id="date" name="date" class="km1-input" type="text" inputmode="numeric" required aria-describedby="date-hint">
+          <span id="date-error" class="km1-hint km1-hint--error" hidden></span>
+        </div>
+        <div class="km1-fgrid km1-fgrid--2">
+          <div class="km1-fgrid__item"><div class="km1-field">
+            <label class="km1-label" for="start">開始<span class="km1-req" aria-hidden="true"> ※必須</span></label>
+            <span id="start-hint" class="km1-hint">例：9:00</span>
+            <input id="start" name="start" class="km1-input" type="text" inputmode="numeric" required aria-describedby="start-hint">
+            <span id="start-error" class="km1-hint km1-hint--error" hidden></span>
+          </div></div>
+          <div class="km1-fgrid__item"><div class="km1-field">
+            <label class="km1-label" for="end">終了<span class="km1-req" aria-hidden="true"> ※必須</span></label>
+            <span id="end-hint" class="km1-hint">例：10:30</span>
+            <input id="end" name="end" class="km1-input" type="text" inputmode="numeric" required aria-describedby="end-hint">
+            <span id="end-error" class="km1-hint km1-hint--error" hidden></span>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="km1-fgroup" aria-labelledby="g-memo">
+      <h2 id="g-memo" class="km1-fgroup__title">補足</h2>
+      <div class="km1-fgroup__body">
+        <div class="km1-field">
+          <label class="km1-label" for="memo">メモ</label>
+          <span id="memo-hint" class="km1-hint">200&nbsp;字まで。持ち物や教室の変更など</span>
+          <textarea id="memo" name="memo" class="km1-input km1-textarea" rows="3" aria-describedby="memo-hint"></textarea>
+          <span id="memo-error" class="km1-hint km1-hint--error" hidden></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="km1-form__actions">
+      <button type="button" class="km1-btn km1-btn--secondary" id="cancel">キャンセル</button>
+      <button type="submit" class="km1-btn km1-btn--primary">保存</button>
+    </div>
+  </form>
+
+  <div id="done" class="km1-alert km1-alert--success" role="status" hidden>
+    <div class="km1-alert__body"><p class="km1-alert__title"><span class="km1-alert__kind">成功：</span><span id="done-text"></span></p></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const NB = ' ';
+  const label = { title: 'タイトル', kind: '種類', date: '日付', start: '開始', end: '終了', memo: 'メモ' };
+  const val = id => id === 'kind' ? (document.querySelector('input[name=kind]:checked') || {}).value || '' : document.getElementById(id).value.trim();
+  const mins = s => { const m = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(s); return m ? +m[1] * 60 + +m[2] : null; };
+  // 何がだめか＋どうするかを 1 文で / one sentence: what is wrong and what to do
+  const rule = {
+    title: v => !v ? 'タイトルを入力してください。' : v.length > 40 ? `タイトルは 40${NB}字以内にしてください（いま ${v.length}${NB}字）。` : '',
+    kind: v => v ? '' : '種類を選んでください。',
+    date: v => !v ? '日付を入力してください。例：2026/12/9' : /^\d{4}\/\d{1,2}\/\d{1,2}$/.test(v) ? '' : '日付は「2026/12/9」の形で入力してください。',
+    start: v => !v ? '開始の時刻を入力してください。例：9:00' : mins(v) === null ? '開始は「9:00」の形で入力してください。' : '',
+    end: v => {
+      if (!v) return '終了の時刻を入力してください。例：10:30';
+      if (mins(v) === null) return '終了は「10:30」の形で入力してください。';
+      const s = mins(val('start'));
+      return s !== null && mins(v) <= s ? `終了は開始（${val('start')}）より後にしてください。` : '';
+    },
+    memo: v => v.length > 200 ? `メモは 200${NB}字以内にしてください（いま ${v.length}${NB}字）。` : '',
+  };
+  const errs = {};
+  const show = id => {
+    const msg = rule[id](val(id)); const el = document.getElementById(id + '-error');
+    errs[id] = msg; el.textContent = msg; el.hidden = !msg;
+    const input = id === 'kind' ? document.getElementById('kind') : document.getElementById(id);
+    if (id === 'kind') input.classList.toggle('km1-radiogroup--error', !!msg);
+    else {
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      input.setAttribute('aria-describedby', id + '-hint' + (msg ? ' ' + id + '-error' : ''));
+    }
+    return msg;
+  };
+  // 欄を離れたら、その欄だけ / on blur, that field only
+  for (const id of ['title', 'date', 'start', 'end', 'memo']) {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => show(id));
+    el.addEventListener('input', () => { if (errs[id]) show(id); });   // 直している最中は毎回
+  }
+  document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', () => show('kind')));
+
+  const sum = document.getElementById('errsum');
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = Object.keys(rule).filter(id => show(id));
+    const list = document.getElementById('errsum-list'); list.textContent = '';
+    if (bad.length) {
+      document.getElementById('errsum-text').textContent = `入力内容を確認してください（${bad.length}${NB}件）`;
+      for (const id of bad) {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.className = 'km1-link'; a.href = '#' + (id === 'kind' ? 'kind-class' : id); a.textContent = `${label[id]}：${errs[id]}`;
+        a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.hash.slice(1)).focus(); });
+        li.append(a); list.append(li);
+      }
+      sum.hidden = false; sum.focus();
+      return;
+    }
+    sum.hidden = true;
+    const done = document.getElementById('done');
+    document.getElementById('done-text').textContent = `「${val('title')}」を ${val('date')} ${val('start')}〜${val('end')} に追加しました`;
+    done.hidden = false;
+  });
+  document.getElementById('cancel').addEventListener('click', () => history.back());
+})();
+</script>

@@ -27,6 +27,8 @@ def _norm(h):
 
 TOKCSS = open(os.path.join(ROOT, 'tokens.css'), encoding='utf-8').read()
 TOKEN_HEX = {_norm(h) for h in re.findall(r'#([0-9a-fA-F]{3,8})\b', TOKCSS)}
+KM1_CLASSES = set(re.findall(r'\.(km1-[a-z0-9_-]+)', open(os.path.join(ROOT, 'components', 'bundle.css'), encoding='utf-8').read()))
+KM1_CLASSES |= {'km1-num', 'km1-sr'} | set(re.findall(r'["\' ](km1-[a-z0-9_-]+)', open(os.path.join(ROOT, 'components', 'bundle.js'), encoding='utf-8').read()))
 SIZES = {12, 14, 16, 20, 28, 40, 56, 68}            # 型の表（56 は Readout だけ）/ type ramp
 RADII = {0, 2, 4, 6, 8, 12, 999, 9999}               # radius-*
 SPACE_OK = {0, 1, 2, 6, 10}                           # 4 の倍数のほかに認める値（1px の線・nudge）
@@ -66,6 +68,7 @@ HOW = {
     'LIB': 'Tailwind・Bootstrap・Material の部品やアイコンを入れない。KM1 の bundle.css と KM1 アイコン（km1_single.py）を使う',
     'NOKM1': 'KM1 の部品のクラス（km1-btn・km1-list など）を使う。km1_single.py new から始める',
     'PRIMARY': 'primary のボタンは 1 画面に 1 つ。ほかは secondary か subtle',
+    'KM1CLASS': 'KM1 にない km1- のクラス。名前を推測せず、node <KM1>/gen/km1_markup.js <部品> で出した HTML のクラスを使う',
     'ICONBTN': '文字のないボタンには aria-label を付ける',
     'ALT': '画像に alt を付ける（飾りは alt=""）',
     'EXAMPLE': '入力の例はプレースホルダに書かず、欄の説明（km1-hint）に「例：」で書く',
@@ -78,6 +81,7 @@ HOW = {
     'SELF': '部品や見本を説明する文を書かない。本物の内容を書く',
     'HYPE': '宣伝文句・あいさつは書かない。画面の中身を書く',
     'DIGIT': '数と単位・助数詞の間を半角あける（画面では &nbsp; / \\u00a0）',
+    'UNITGAP': '数と単位を別の要素に分けるときも間を空ける（数の後ろに &nbsp; を入れるか、km1-fig__unit・km1-readout__unit を使う）',
     'YEN': '金額は「38,400 円」。¥ は付けない',
     'ZEROTIME': '時刻の先頭に 0 を付けない（9:00）',
     'MINUS': '負の数は「−」（U+2212）',
@@ -87,6 +91,8 @@ HOW = {
     'DSHADOW': '浮いていない面に影・elevation を付けない',
     'DNULL': 'onPressed: null で無効にせず、押したときに理由を出す',
     'DSPLASH': '波紋（Ripple）は使わない。テーマの NoSplash のまま',
+    'DPART': 'Flutter 標準の部品より KM1 の部品を先に使う（Card → Km1Card、ListTile → Km1ListItem、ElevatedButton → FilledButton・OutlinedButton・TextButton）',
+    'DPAGE': '画面の骨組みは Km1Page（題名の行・まとまりの間 32・幅 720）。AppBar の大きな題名や手書きの Padding で組まない',
 }
 res = []
 def out(lv, code, path, line, msg):
@@ -203,6 +209,13 @@ def check_text(path, full, spans):
             hit('WARN', 'ZEROTIME', path, full, s + m.start(), m.group(0))
         for m in re.finditer(r'(?<![\w-])-\d[\d,]*(?:\s| |&nbsp;)?円', t): hit('WARN', 'MINUS', path, full, s + m.start(), m.group(0))
 
+UNITS = r'(?:円|件|分|秒|時間|日|週|か月|年|人|回|個|台|枚|冊|本|コマ|点|ページ|字|歩|km|kg|m|g|℃|%|ms|MB|GB)'
+UNIT_SPAN = re.compile(r"(?:\d|\)\s*\+\s*['\"])<span\b(?![^>]*class=[\"']km1-)[^>]*>\s*" + UNITS + r"\s*</span>")
+def check_unitgap(path, full):
+    """「29,800<span>円</span>」「yen(n)+'<span>円</span>'」のように、数のすぐ後ろに単位だけの要素が来る形 / unit-only element glued to a number"""
+    for m in UNIT_SPAN.finditer(full):
+        hit('FAIL', 'UNITGAP', path, full, m.start(), m.group(0)[:60])
+
 def literal_spans(code, base=0):
     sp = []
     for m in re.finditer(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"|`((?:[^`\\]|\\.)*)`", code):
@@ -231,6 +244,16 @@ def check_html(path, text):
     check_css(path, full, css)
     if '@page' in full or 'km1-print' in full:   # 紙の文書は documents.md の型（pt・700）で、pdfcheck.py が調べる
         res[n0:] = [r for r in res[n0:] if r['code'] not in ('WEIGHT', 'FONTSIZE')]
+    own = {m.group(1) for m in re.finditer(r'\.(km1-[a-z0-9_-]+)', ' '.join(full[a:b] for a, b in css))}   # 画面で定めたクラス
+    seen = set()
+    for m in re.finditer(r'\bclass(?:Name)?\s*=\s*["\']([^"\']*)["\']', full):
+        for c in m.group(1).split():
+            if c.startswith('km1-') and c not in KM1_CLASSES and c not in own and c not in seen:
+                seen.add(c); hit('FAIL', 'KM1CLASS', path, full, m.start(), c)
+    for m in re.finditer(r"classList\.(?:add|toggle|remove)\(\s*['\"](km1-[a-z0-9_-]+)", full):
+        c = m.group(1)
+        if c not in KM1_CLASSES and c not in own and c not in seen:
+            seen.add(c); hit('FAIL', 'KM1CLASS', path, full, m.start(), c)
     if 'km1-' not in full and 'KM1.' not in full: out('WARN', 'NOKM1', path, 1, 'KM1 の部品のクラスを 1 つも使っていない')
     np = len(re.findall(r'km1-btn--primary|appearance\s*:\s*[\'"]primary', full))
     if np > 1: out('WARN', 'PRIMARY', path, 1, f'primary のボタンが {np} 個（ダイアログなど別の画面ならよい）')
@@ -255,6 +278,7 @@ def check_html(path, text):
     for m in re.finditer(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>', full, re.S):
         check_js(path, full, m.start(1), m.end(1))
     check_text(path, full, spans)
+    check_unitgap(path, full)
 
 def check_js(path, full, s, e):
     code = full[s:e]
@@ -285,7 +309,10 @@ def check_dart(path, text):
                               (r'InkSplash|InkRipple|InkSparkle', 'FAIL', 'DSPLASH', '波紋'),
                               (r'(?<![\w.])Colors\.(?!transparent\b)\w+', 'FAIL', 'DCOLOR', 'Colors.*'),
                               (r'FontWeight\.(?:w700|w800|w900|bold)', 'FAIL', 'WEIGHT', '太さ 700 以上'),
-                              (r'FontWeight\.w500', 'WARN', 'WEIGHT', '太さ 500')):
+                              (r'FontWeight\.w500', 'WARN', 'WEIGHT', '太さ 500'),
+                              (r'(?<![\w.])Card\(', 'WARN', 'DPART', 'Card'),
+                              (r'(?<![\w.])ListTile\(', 'WARN', 'DPART', 'ListTile'),
+                              (r'(?<![\w.])ElevatedButton(?:\.icon)?\(', 'WARN', 'DPART', 'ElevatedButton')):
         for m in re.finditer(rx, full): hit(lv, code, path, full, m.start(), f'{msg}: {m.group(0)}')
     for m in re.finditer(r'Color\(0x([0-9A-Fa-f]{8})\)', full):
         if _norm(m.group(1)[2:]) not in TOKEN_HEX: hit('FAIL', 'DCOLOR', path, full, m.start(), f'KM1 にない色 {m.group(0)}')
@@ -301,6 +328,8 @@ def check_dart(path, text):
         nums = [float(x) for x in re.findall(r'(?<![\w.])(\d+(?:\.\d+)?)(?![\w.])', m.group(1) or m.group(2) or '')]
         bad = [n for n in nums if n % 4 and n not in SPACE_OK]
         if bad: hit('FAIL', 'SPACE', path, full, m.start(), f'{m.group(0)[:50]}（{bad[0]:g} は 4 刻みでない）')
+    if re.search(r'(?<![\w.])Scaffold\(', full) and 'Km1Page(' not in full:
+        out('WARN', 'DPAGE', path, line_of(full, re.search(r'(?<![\w.])Scaffold\(', full).start()), 'Scaffold があるのに Km1Page を使っていない')
     check_text(path, full, literal_spans(full))
 
 # ---- 入口 / entry ----------------------------------------------------------------------------------
@@ -316,15 +345,17 @@ def check_file(path):
 def selftest():
     global res
     ok = True
-    good = os.path.join(ROOT, 'starter', 'today.html')
-    res = []; check_file(good)
-    f = [r for r in res if r['level'] == 'FAIL']
-    print(('PASS' if not f else 'FAIL') + f' 見本 starter/today.html: FAIL {len(f)}')
-    for r in f: print('   ', r['code'], r['line'], r['message'])
-    ok &= not f
+    import glob
+    goods = sorted(glob.glob(os.path.join(ROOT, 'starter', '*.html'))) + sorted(glob.glob(os.path.join(ROOT, 'starter', 'flutter', '*_screen.dart')))
+    for good in goods:
+        res = []; check_file(good)
+        f = [r for r in res if r['level'] in ('FAIL', 'WARN')]
+        print(('PASS' if not f else 'FAIL') + f' 見本 {os.path.relpath(good, ROOT)}: FAIL・WARN {len(f)}')
+        for r in f: print('   ', r['level'], r['code'], r['line'], r['message'])
+        ok &= not f
     for bad in sorted(os.listdir(os.path.join(G, 'fixtures'))):
         p = os.path.join(G, 'fixtures', bad)
-        want = set(re.search(r'expect:\s*([A-Z ,]+)', open(p, encoding='utf-8').read()).group(1).replace(',', ' ').split())
+        want = set(re.search(r'expect:\s*([A-Z0-9 ,]+)', open(p, encoding='utf-8').read()).group(1).replace(',', ' ').split())
         res = []; check_file(p)
         got = {r['code'] for r in res}
         miss = want - got

@@ -1,5 +1,44 @@
 # 変更履歴 / Changelog
 
+## 2026-12-04 — Flutter の見本を画面の型ごとに・Km1Link（D57）/ Flutter starters per screen type
+
+- **`Km1Link`:** いつも下線のリンク（ホバーで線が太く、フォーカスは 2 の枠、押す所の高さは端末の決まり、別の画面で開くときはアイコンと読み上げの注記）。開く処理は呼ぶ側。`coverage.md` G1 を解消。Flutter の KM1 専用の部品は 53。
+- **見本 `starter/flutter/add_event_screen.dart`（フォーム）:** `Km1Field`・`Km1FormGroup`・`Km1FormGrid`・`Km1FormActions`。欄を離れたらその欄だけ確かめ、直している最中は毎回確かめ、保存で全部を確かめて `Km1ErrorSummary` を出す。種類は 4 つなのでラジオ（`RadioGroup`、Flutter 3.35 以降）。
+- **見本 `starter/flutter/settings_screen.dart`（設定）:** 1 行ずつ「名前と説明」＋スイッチ（行を押しても切り替わる）、`Km1Segmented` は `Km1Field` で見える見出しを付けて中身の幅に、確定のボタンは置かない、取り消せない削除は見出しに対象の名前・実行は danger・フォーカスはキャンセルから、済んだら `Km1Alert`。
+- **`AGENTS.md` 5.3:** 見本を画面の型ごとの表にし、HTML のクラスとの対応表に `km1-link` を足した。
+- **単体 HTML の見本も型ごとに:** `starter/add_event.html`（フォーム）と `starter/settings.html`（設定）を足した。Flutter の見本と同じ画面・同じ決まりで組み、`aicheck.py` FAIL・WARN 0、axe の違反 0、6 つの幅とテーマではみ出しなし、操作（欄ごとの確かめ・保存で一覧・スイッチ・矢印キーの切り替え・削除の確認と Esc でフォーカスが戻る）を確かめた。
+- **`bundle.css`:** `[hidden]` を必ず消す（`km1-alert`・`km1-errsum` などが display を持つので、`hidden` 属性が効かず最初から出ていた）。欄の中の `km1-seg` は中身の幅にする（右に空の枠が広がっていた）。`km1_single.py` の土台は `html` にも面の色を塗る。
+- **`aicheck.py` の `KM1CLASS`:** `bundle.css`・`bundle.js` にない `km1-` のクラスを止める（見本を作る途中で `km1-formgrid` と推測して外した。正しくは `km1-fgrid`）。`--selftest` は `starter/` の見本すべて（HTML と Flutter）が FAIL・WARN 0 かも見る。
+- **CI:** `starter/flutter/*_screen.dart` を検証アプリに写す。`verify/flutter/test/starters_test.dart` が 4 つの幅とダーク・確かめ方・その場で効く設定・削除の確認・リンクの読み上げを見る。
+
+## 2026-12-04 — Flutter での AI の試しで見つけた所を直す（D56）/ Fixes from the Flutter trial
+
+- **試し:** 別の AI（Sonnet・Haiku）に、`AGENTS.md` のことは伝えずに KM1 のリポジトリだけを渡し、Flutter で「立て替え精算」（2 画面）と「今週のシフト」を作らせた。2 つとも `AGENTS.md` を見つけ、`Km1Page` と見本の組み方で作り、`aicheck.py` は FAIL 0・WARN 0 だった。外れたのは下の所。
+- **`Km1Figure`・`Km1Field`:** HTML の `.km1-fig`（塗らない大きな数）と `.km1-field`（ラベル・補足・欄・エラー）を Flutter にも足した。2 つとも自作していた。Flutter の KM1 専用の部品は 52。
+- **目の確認の道具 `starter/flutter/km1_shots.dart`:** 自分のアプリの `test/` に写し、`km1ScreenTests('名前', () => 画面)` で 4 つの幅とダークを組み立てる。`KM1_SHOTS=1` で本物の書体の画像を書く。`verify` のテストもこれを使う。
+- **`AGENTS.md`:** Flutter の準備に書体（Noto Sans JP を同梱）と撮る道具を足した。道具の呼び方を `<KM1>/gen/…` にそろえた（Haiku が `gen/` を見つけられなかった）。行の右の札は短く（320px で時刻が折れた）。
+- **台帳:** `adoption.md` に A14（`material.dart` の非推奨と `material_ui` への移行）と A15（行の札の長さ）を足した。
+
+## 2026-12-04 — Flutter を AI が作れる水準にする（D55）/ Flutter for AI agents
+
+- **実装先の既定:** アプリ・ツールは、指定がなければ Flutter で作る（スマホで使わないもの・スマホ版を別に作るものは単体の HTML でもよい）。`AGENTS.md` 2.1 節。
+- **`Km1Page`:** 画面の骨組み（題名の行・まとまりの間 32・幅 720 で左寄せ。狭い幅では操作が題名の下の右に回る）。HTML の `.km1-page` と同じ。中の `Km1ListItem`・`Km1ListSectionHeader` は左右の余白を 0 にして題名とそろえる。
+- **`Km1Alert`:** 状態の帯（種類の言葉・アイコン・tint の面、閉じるボタンは余白に食い込ませる、注意とエラーはすぐ読み上げる）。`coverage.md` G1 の `Alert` 分を解消。Flutter の KM1 専用の部品は 50。
+- **見本 `starter/flutter/today_screen.dart`:** HTML の見本と同じ「今日」の画面。CI が検証アプリに写し、`verify/flutter/test/starter_test.dart` が 320・375・768・1280 とダークで組み立て、題名と一覧の左端がそろうこと、720 を超えないこと、primary が 1 つで高さが足りることを見る。`KM1_SHOTS=1` と本物の書体を渡すと、目の確認の画像を書き出す。
+- **`AGENTS.md` 5.3 節:** Flutter の組み方を書き直した（準備・見本・`Km1Page` の使い方・HTML のクラスと Flutter の部品の対応表・撮り方）。
+- **`aicheck.py`:** Flutter の `DPART`（`Card`・`ListTile`・`ElevatedButton` より KM1 の部品）と `DPAGE`（`Scaffold` があるのに `Km1Page` がない）を足した。
+- **細かい直し:** `Km1ListSectionHeader` の件数を「3\u00a0件」（改行しない空白）にした。
+
+## 2026-12-02 — 別の AI での試しで見つけた所を直す / Fixes from an AI trial
+
+- **試し:** 別の AI（Sonnet 2・Haiku 1）に、`AGENTS.md` のことは伝えずに KM1 のリポジトリだけを渡し、家計簿・設定・シフト希望のフォームを単体の HTML で作らせた。3 つとも `CLAUDE.md` から `AGENTS.md` を見つけ、設計メモ・`km1_single.py`・`aicheck.py` を使い、FAIL 0 だった。外れたのは下の所。
+- **撮る道具 `gen/shoot_page.js`:** 目の確認の幅（320・375・768・1280px、375px はタッチ）とダークで撮り、横のはみ出し・JS のエラーも調べる。2 つの AI は撮る仕組みを自分で書き、1 つは撮らずに済ませていた。
+- **部品の HTML を出す道具 `gen/km1_markup.js`:** React の部品が描く HTML を、アイコンを `<use>` に置き換えて出す。3 つとも `bundle.js` を読んで `Readout`・`Toast`・`ErrorSummary` の DOM を手で写していた。
+- **検査 `UNITGAP`:** 数と単位を別の要素に分けて間が消える形（`29,800<span>円</span>`）を `aicheck.py` が止める。家計簿の一覧で「29,800円」が 2px しか空いていなかった。
+- **`AGENTS.md`:** 選ぶ部品の表（3.4 節）、同じ入力を何度も求めない、その場で保存される設定には確定のボタンを置かない、欄を離れたらその欄だけ確かめる、見本は一覧の画面なので形を写さない、を足した。
+- **道具の不具合:** `km1_single.py` が、`--icons` で指定したが本文で使っていないアイコンを「古い」と判定していた（指定を `data-icons` に残すようにした）。`nbsp.py` が `' km1-new'` のクラス名を単位の km と見なして JS を壊していた。
+- **台帳:** `adoption.md` に A10〜A13（割合の棒・文字の大きさの設定・削除の確認の強さ・日ごとの繰り返し入力）を足した。
+
 ## 2026-12-02 — AI が KM1 で正しく作れるようにする（D54）/ Making KM1 usable by AI
 
 - **入口:** `AGENTS.md` を足した。AI が作るときに読むものを作るものごとに絞り、作る前の設計メモ（主役・主役の見せ方・次の一歩・画面の型・まとまり・使う部品）、使える値の早見表、AI がやりがちな形と KM1 での形の対照（組み方・見た目・言葉・Flutter）、組み方の見本、検査、目の確認、迷ったときの決め方をまとめた。Claude は `CLAUDE.md` から読む。

@@ -13,9 +13,10 @@ UNITS = r'(?:分|秒|時間|時|日|週間|週|か月|ヶ月|月|年|円|人|件
 JP = r'[぀-ヿ㐀-鿿]'
 NB = "\u00a0"
 R = [
-    (re.compile(r'(\d) (' + UNITS + r')(?![A-Za-z])'), r'\1' + NB + r'\2'),
+    # 単位の後ろに英数字・-・_ が続くものは名前（km1-new・px2 など）なので変えない / km1-new is a class name, not a unit
+    (re.compile(r'(\d) (' + UNITS + r')(?![A-Za-z0-9_-])'), r'\1' + NB + r'\2'),
     (re.compile(r'(' + JP + r') (\d)'), r'\1' + NB + r'\2'),
-    (re.compile(r"(['\"]) (" + UNITS + r')(?![A-Za-z])'), r'\1' + NB + r'\2'),
+    (re.compile(r"(['\"]) (" + UNITS + r')(?![A-Za-z0-9_-])'), r'\1' + NB + r'\2'),
     # '残り約 '+n のように、実行時に後ろへ数がつながる文字列 / string end joined to a number at runtime
     (re.compile(r'(' + JP + r") (['\"]\s*\+)"), r'\1' + NB + r'\2'),
     (re.compile(r'(\d)[  ]+%'), r'\1%'),

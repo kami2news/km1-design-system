@@ -3,6 +3,7 @@
 このファイルは、AI（Claude・Copilot・Codex など）が KM1 を読んで画面・文書を作るときの入口である。人が読む本編（`README.md` の「読む順」）は判断の理由まで書いてあり長いので、AI が作るときに外せないことだけを、手順と数値にしてここに集めた。
 
 - **値の正本は `tokens.json`、決まりの正本は各章。** このファイルと各章が食い違ったら各章が正しい。食い違いに気づいたら、作業の最後に報告する。
+- **`<KM1>`** は KM1 のリポジトリの場所（このファイルがあるフォルダ）。道具は `<KM1>/gen/`、見本は `<KM1>/starter/` にある。作るものは KM1 のリポジトリの外に置き、道具だけをここから呼ぶ。
 - **KM1 そのものを直す作業**（部品・トークン・文書を変える）は、このファイルではなく `CONTRIBUTING.md` と `governance.md` 7 章に従う。
 
 ## 1. なぜこのファイルがあるか / Why
@@ -25,6 +26,8 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | ゲームの画面 | KM1 の対象外。ゲームは別の型で作る |
 | 授業・研究のレポート | KM1 の対象外。研究レポートの標準（RS1）で作る |
 
+アプリ・ツールは、指定がなければ **Flutter** で作る（スマホ・PC・Web を 1 つで出せるため）。スマホで使わないもの、スマホ版を別に作るものは、単体の HTML でもよい。
+
 ### 2.2 読むもの / What to read
 
 全部は読まなくてよい。作るものに合わせて、下の表の「必ず」を読んでから作る。
@@ -35,7 +38,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 画面（どの端末でも） | `patterns.md` の「わかりやすさ」「案内表示の組み方」「計器が合う所・合わない所」 | 同じ章のフォーム・待ち時間・ダイアログ、`tokens.md` |
 | 単体の HTML | 5.1 節、`platforms.md` の「React を使わない単体の HTML」 | 使う部品の `components/<名前>/README.md` |
 | React | 5.2 節、使う部品の `components/<名前>/README.md` | `components/index.d.ts` |
-| Flutter | 5.3 節、`platforms.md` の「Flutter で使う」 | `km1_widgets.dart` の冒頭の部品一覧 |
+| Flutter | 5.3 節、見本 `starter/flutter/today_screen.dart` | `platforms.md` の「Flutter で使う」、`km1_widgets.dart` の冒頭の部品一覧 |
 | PowerPoint・Word | `office.md` | `dist/` のひな形 |
 | PDF | `documents.md` | `pdf/` の見本 |
 | 新しい製品を一から | `product.md`（使う場面 → 要求 → 形） | `adoption.md` |
@@ -98,6 +101,23 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 帯と計器は 1 画面にどちらか 1 つ。上限か目標を言えない数を計器にしない。
 
+### 3.4 選ぶ部品 / Choosing input controls
+
+各部品の README の決まりを 1 つの表にしたもの。
+
+| 選ぶもの | 部品 |
+|---|---|
+| その場で効くオン・オフ（設定） | `Switch` |
+| 送信してから効くオン・オフ、同意、複数を選ぶ | `Checkbox` |
+| 5 件以下から 1 つ（全部見せて比べる） | `RadioGroup` |
+| 同じ中身の見せ方・並べ方を 2〜4 個から切り替える（短い言葉） | `Segmented`。見出しは `km1-label` を置き、`aria-labelledby` で結ぶ（Flutter は `Km1Field` で包み、中身の幅にして左に寄せる） |
+| 6 件以上から 1 つ | `Select` |
+| 数（決まった刻み） | `SpinButton`、範囲の中の量は `Slider` |
+
+- **同じ入力を何度も求めない:** 31 日分を 1 つずつ選ばせる、のような形にしない。よくある値を既定にして、違う所だけ直させる（「平日はすべて夜のみ」を先に選び、違う日だけ変える）。原則の「設定は求める結果から選ばせ、基本の値は初期値にする」（`principles.md` 2.2）。
+- **その場で保存される設定の画面:** 確定のボタンを置かない。変えたら効いたことを、スイッチの状態か短い文言で示す。
+- **欄の確かめ方:** 欄を離れたときは、その欄だけを確かめる（触っていない欄に先にエラーを出さない）。送信したときは全部を確かめ、`ErrorSummary` を出す（`patterns.md`「入力の確認とエラー」）。
+
 ## 4. AI がやりがちな形と、KM1 での形 / Defaults to replace
 
 作り終えたら、この表を上から見直す。左の形が 1 つでも残っていたら直す。
@@ -140,6 +160,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | ボタン「OK」「はい」「送信する」「やめる」「中止」 | 動詞で何が起きるか（「保存」「予定を削除」）。引き返すのは「キャンセル」、読むだけの画面を消すのは「閉じる」、前の画面へは「戻る」、済んだ操作は「元に戻す」 |
 | 「詳しくはこちら」 | 行き先が分かる言葉（「提出の決まりを見る」） |
 | 「3件」「10:00〜12:00まで」「¥38,400」「09:00」「-1,200円」 | 「3 件」（数と単位の間は改行しない空白 `&nbsp;`）・「38,400 円」・「9:00」・「−1,200 円」（U+2212）。日付は「12/2（水）」 |
+| 数と単位を別の要素に分けて、間が消える（`29,800<span>円</span>`） | 単位を小さくするときも間を空ける。数の後ろに `&nbsp;` を入れるか、`km1-fig__unit`・`km1-readout__unit` を使う |
 | 入力例をプレースホルダに書く | 欄の説明（`km1-hint`）に「例：」で書く |
 | エラー「エラーが発生しました」 | 何が起きたか＋どうすればよいかを 1 文で |
 
@@ -164,16 +185,25 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 ```bash
 # 1. 中身（<div class="km1-page">…</div>）を書いてから、KM1 の部分を埋め込んだ 1 ファイルを作る
-python3 gen/km1_single.py new app.html --title "今日の予定" --body body.html --icons add,calendar
+python3 <KM1>/gen/km1_single.py new app.html --title "今日の予定" --body body.html --icons add,calendar
 # 2. 直したあと、使ったアイコンを足して KM1 の部分を新しくする（KM1 が更新されたときも同じ）
-python3 gen/km1_single.py update app.html
+python3 <KM1>/gen/km1_single.py update app.html
 # 3. 検査（6 章）
-python3 gen/aicheck.py app.html
+python3 <KM1>/gen/aicheck.py app.html
 ```
 
 - `--offline` を付けると Google Fonts を読まない（書体は端末のゴシックに落ちる）。
-- アイコンの名前は `python3 gen/km1_single.py icons`。KM1 にない意味が要るときは、近いもので代えずに「足りない」と報告する。
-- 正解の見本は `starter/today.html`（中身は `starter/src/today.html`）。まずこれを写して、中身を入れ替える。
+- アイコンの名前は `python3 <KM1>/gen/km1_single.py icons`。KM1 にない意味が要るときは、近いもので代えずに「足りない」と報告する。
+- `--icons` で指定したアイコンは覚えておくので、JS で後から出すアイコンも `update` で消えない。
+- 正解の見本は `starter/` に、画面の型ごとにある（中身は `starter/src/`）。作る画面の型に近いものの組み方を写す（形をそのまま写さない）。
+
+  | 画面の型 | 見本 | 見どころ |
+  |---|---|---|
+  | 一覧（主役の帯つき） | `today.html` | `km1-page`、主役の帯、`km1-lsec`・`km1-li` |
+  | フォーム | `add_event.html` | `km1-field`・`km1-fgroup`・`km1-fgrid`・`km1-radiogroup`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum` |
+  | 設定（その場で効く） | `settings.html` | `km1-switch`（状態の言葉も変える）、見える見出しつきの `km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
+- 出したり消したりする要素は `hidden` 属性で切り替える（`bundle.css` が `[hidden]` を必ず消す）。`style.display` を書かない。
+- 部品のクラス名は推測しない。`km1_markup.js` で出した HTML のものを使う（推測した名前は `aicheck.py` の `KM1CLASS` で止まる）。
 
 よく使う組み方（クラスはこのまま使う。中の文言は本物にする）:
 
@@ -236,7 +266,14 @@ python3 gen/aicheck.py app.html
 <div class="km1-fig"><span class="km1-fig__label">今月の合計</span><span><span class="km1-fig__value">38,400</span><span class="km1-fig__unit">円</span></span></div>
 ```
 
-ほかの部品（`Dialog`・`Tabs`・`Table`・`Calendar` など）のクラスと構造は、`components/<名前>/README.md` と、動く見本 `preview.html` を描いた DOM に従う。クラスを自分で作り足さない。どうしても画面だけの CSS が要るときは、値をトークンだけで書く（`starter/src/today.html` の `.next` が例）。
+ほかの部品（`Dialog`・`Toast`・`Readout`・`ErrorSummary`・`Tabs`・`Table` など）は、React の部品が描く HTML をそのまま使う。`bundle.js` を読んで写さず、道具で出す:
+
+```bash
+node <KM1>/gen/km1_markup.js Readout     # 部品の見本が描く HTML（アイコンは <use href="#km1-i-…"> に置き換え済み）
+node <KM1>/gen/km1_markup.js --list      # 部品の名前
+```
+
+出た HTML の文言を本物に、id を画面の中で重ならない名前に直して使う。開閉・キーボード操作（`Dialog` の Esc とフォーカスの戻り、`Tabs` の矢印キーなど）は自分で書き、決まりは `components/<名前>/README.md` に従う。クラスを自分で作り足さない。どうしても画面だけの CSS が要るときは、値をトークンだけで書く（`starter/src/today.html` の `.next` が例）。
 
 ### 5.2 React
 
@@ -244,10 +281,92 @@ python3 gen/aicheck.py app.html
 
 ### 5.3 Flutter
 
-- `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)`。`km1_theme.dart`・`km1_widgets.dart`・`icons/km1_icons_b.dart`・`icons/km1_icons.dart`・`KM1Icons.ttf` をアプリに入れる。
-- 色は `Theme.of(context).extension<Km1Colors>()!`、余白は `Km1Space`、角丸は `Km1Radius`、文字は `Km1Text`、動きは `Km1Motion`、画面幅は `Km1Breakpoint`。
-- 部品は `Km1ListSectionHeader`・`Km1ListItem`・`Km1Card`・`Km1Badge`・`Km1EmptyState`・`Km1Readout`・`Km1Meter`・`Km1Progress`・`Km1Form` などを先に使い、ないものだけ Flutter 標準の部品（テーマが KM1 にする）を使う。一覧は `km1_widgets.dart` の冒頭。
-- 4.4 節の形を書かない。
+**準備:**
+1. `km1_theme.dart`・`km1_widgets.dart`・`icons/km1_icons_b.dart`・`icons/km1_icons.dart` を `lib/` に写す（中は直さない。KM1 が変わったら写し直す）。
+2. `icons/KM1Icons.ttf` を pubspec の `fonts`（`family: KM1Icons`）に入れる。
+3. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。
+4. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
+5. `starter/flutter/km1_shots.dart` を `test/` に写し、`import` の `km1_verify` を自分のアプリの名前に直す（7 章の目の確認に使う）。
+
+**正解の見本は `starter/flutter/` に、画面の型ごとにある。** 作る画面の型に近いものの組み方を写す（形をそのまま写さない）。どれも先頭に設計メモがある。
+
+| 画面の型 | 見本 | 見どころ |
+|---|---|---|
+| 一覧（主役の帯つき） | `today_screen.dart` | `Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
+| フォーム | `add_event_screen.dart` | `Km1Field`・`Km1FormGroup`・`Km1FormGrid`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions` |
+| 設定（その場で効く） | `settings_screen.dart` | 1 行ずつ「名前と説明」＋スイッチ、`Km1Segmented` に見える見出し、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
+
+**画面の骨組みは `Km1Page`**（HTML の `.km1-page` と同じ）。`AppBar` の大きな題名や、手で書いた `Padding`・`SizedBox` で組まない。
+
+```dart
+Scaffold(
+  body: SafeArea(
+    child: Km1Page(
+      title: '今日',
+      subtitle: '12/2（水）12:05\u00a0現在',          // 今の状態。説明文は書かない
+      actions: [                                       // primary は 1 つ。狭い幅では題名の下の右に回る
+        TextButton.icon(onPressed: openTimetable, icon: const Km1BIcon(Km1BIconName.timetable, inherit: true), label: const Text('時間割')),
+        FilledButton(onPressed: addEvent, child: const Text('予定を追加')),
+      ],
+      children: [                                      // まとまり。間は 32。幅 720 で左寄せ
+        Km1Card(accent: true, title: '次の予定', child: next),
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          const Km1ListSectionHeader(title: '締め切り', count: 3),   // 見出しの下に太い罫
+          Km1ListItem(time: '12/3', title: '統計演習 レポート\u00a03', description: '授業　17:00 まで',
+              category: Km1Category.teal, metaWidget: const Km1Badge('明日', appearance: Km1BadgeAppearance.danger)),
+          Divider(height: 1, thickness: 1, color: context.km1.strokeSubtle),   // 行の間に細い罫
+          // …
+        ]),
+      ],
+    ),
+  ),
+)
+```
+
+`Km1Page` の中の `Km1ListItem`・`Km1ListSectionHeader` は、左右の余白が 0 になり、題名と縦にそろう。中で `ListView` などが自分で縦に流れるときは `scrollable: false`、表や時間割のように 720 より広く使うときは `wide: true`。
+
+**HTML のクラスと Flutter の部品**（どちらで作っても同じ見た目になる組み合わせ）:
+
+| HTML | Flutter |
+|---|---|
+| `km1-page`・`km1-page__head` | `Km1Page` |
+| `km1-btn--primary`・`--secondary`・`--subtle` | `FilledButton`・`OutlinedButton`・`TextButton.icon`（subtle はアイコンつき） |
+| `km1-card`・`km1-card--accent` | `Km1Card`・`Km1Card(accent: true)` |
+| `km1-lsec__head` | `Km1ListSectionHeader` |
+| `km1-li`（時刻・分類の帯・札） | `Km1ListItem(time:, category:, metaWidget:)` |
+| `km1-badge--danger` など | `Km1Badge(appearance: Km1BadgeAppearance.danger)` |
+| `km1-empty` | `Km1EmptyState` |
+| `km1-fig`（塗らない大きな数） | `Km1Figure(label:, value:, unit:, caption:)` |
+| `km1-alert` | `Km1Alert(status: Km1AlertStatus.warning, title:, body:)` |
+| `km1-field`・`km1-input` | `Km1Field(label:, required:, hint:, error:, child: TextField(...))`。赤い縁は `InputDecoration(error: const SizedBox.shrink())`。まとまりは `Km1FormGroup` |
+| `km1-errsum` | `Km1ErrorSummary` |
+| `Readout`・`Meter`・`Progress` | `Km1Readout`・`Km1Meter`・`Km1Progress` |
+| `km1-link` | `Km1Link('行き先が分かる言葉', onTap:, external:)`。開く処理（`url_launcher` など）は呼ぶ側 |
+| KM1 アイコン（`<use href="#km1-i-…">`） | `Km1BIcon(Km1BIconName.…)`。部品の中では `inherit: true` |
+
+- 色は `context.km1`（`Km1Colors`）、余白は `Km1Space`、角丸は `Km1Radius`、文字は `Km1Text`、動きは `Km1Motion`、画面幅は `Km1Breakpoint`。数値を直に書かない。
+- 部品は KM1 のもの（一覧は `km1_widgets.dart` の冒頭）を先に使い、ないものだけ Flutter 標準の部品（テーマが KM1 にする）を使う。4.4 節の形を書かない。
+- 画面に出す文字の数と単位の間は `\u00a0`（`'3\u00a0件'`）。
+
+**撮る（7 章の目の確認）:** 準備の 5 で写した `km1_shots.dart` を使う。
+
+```dart
+// test/screens_test.dart
+import 'km1_shots.dart';
+void main() {
+  km1SetUpFonts();
+  km1ScreenTests('today', () => const TodayScreen());   // 320・375・768・1280 × ライト・ダーク。例外・はみ出しで失敗
+}
+```
+
+```bash
+KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf・otf・ttc か、そのフォルダ> flutter test --update-goldens
+# → test/shots/today_<幅>_<light|dark>.png。全部開いて見る。test/shots/ は .gitignore に入れる
+```
+
+`check:` を渡すと、幅ごとの確かめ（題名と一覧の左端がそろう、primary が 1 つ、押す所の高さなど）を足せる。例は `verify/flutter/test/starter_test.dart`。
+
+- **一覧の行の右に置く札は短く:** 4 字ほどまで（「明日」「あと 3 日」）。長い札や、時刻の範囲（「17:00〜21:30」）を題名と並べると 320px で折れる。時刻の範囲は題名に入れ、札は行から外して主役の帯で示す。
 
 ### 5.4 PowerPoint・Word・PDF
 
@@ -257,9 +376,12 @@ python3 gen/aicheck.py app.html
 
 ## 6. 渡す前の検査 / Checks before handing over
 
+道具は KM1 のリポジトリの `gen/` にある。作ったものの場所から、KM1 のリポジトリの道具を呼ぶ（`<KM1>` は KM1 のリポジトリの場所）。
+
 ```bash
-python3 gen/aicheck.py <作ったファイル>...      # HTML・CSS・JS・Dart。FAIL を 0 にする
-python3 gen/km1_single.py check <単体の HTML>    # KM1 の部分が今の版か
+python3 <KM1>/gen/aicheck.py <作ったファイル>...  # HTML・CSS・JS・Dart。FAIL を 0 にする（Flutter は lib/ の自分の .dart を全部。写した km1_*.dart は除く）
+python3 <KM1>/gen/km1_single.py check <単体の HTML>  # KM1 の部分が今の版か
+node <KM1>/gen/shoot_page.js <単体の HTML>        # 7 章の幅とダークで撮る（横のはみ出し・JS のエラーも調べる）
 ```
 
 - `aicheck.py` の出力は、1 件ごとに「何が外れたか」と「→ 直し方」を出す。コードの意味は 4 章の表と同じ（`COLOR`・`GRADIENT`・`SHADOW`・`RADIUS`・`FONTSIZE`・`WEIGHT`・`FONT`・`SPACE`・`EMOJI`・`HYPE`・`SELF`・`BUTTONWORD`・`DIGIT` など）。
@@ -268,7 +390,7 @@ python3 gen/km1_single.py check <単体の HTML>    # KM1 の部分が今の版�
 
 ## 7. 目の確認 / Look before you hand over
 
-画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る（撮れない環境なら、撮っていないと報告する）。
+画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る。Flutter は 5.3 節の「撮る」。単体の HTML は `node <KM1>/gen/shoot_page.js <ファイル>` が、ページと同じ場所の `shots/` に 6 枚撮る（375px はタッチとして 44px の部品で開く）。撮った画像は全部開いて見る。撮るだけで見ないのは、確認したことにならない。撮れない環境なら、撮っていないと報告する。
 
 1. 主役が 1 つで、いちばん大きく濃いか。ほかのまとまりが同じ重さで並んでいないか。
 2. 時刻の列・分類の帯・題名・右端の札が、縦に一直線にそろっているか（1px のずれも目立つ組み方）。

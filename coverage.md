@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 48 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 53 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -33,7 +33,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
 | `Button` | ◎ | ◯ `FilledButton`・`OutlinedButton`・`TextButton` | WinUI は標準のボタンが KM1 の紺になる。Compose・SwiftUI は主ボタンだけ |
-| `Link` | ◎ | 要確認 | G1 |
+| `Link` | ◎ | ◎ `Km1Link` | いつも下線、ホバーで線が太く、別の画面で開くときはアイコンと読み上げの注記（D57） |
 | `Menu` | ◎ | △ `MenuAnchor` | |
 | `Toolbar` | ◎ | △ `Row` に `Semantics` | |
 | `Chip` | ◎ | ◎ `Km1FilterChip` | |
@@ -80,7 +80,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
-| `Alert` | ◎ | 要確認 | G1。「通信できないとき」「失敗」の型が使う |
+| `Alert` | ◎ | ◎ `Km1Alert` | 種類の言葉・アイコン・tint の面。danger と warning はすぐ読み上げる（G1 の Alert 分は解消） |
 | `Toast` | ◎ | ◯ `SnackBar` | |
 | `Progress` | ◎ | ◎ `Km1Progress` | 工程と時間の見込みを出せる |
 | `Meter` | ◎ | ◎ `Km1Meter` | 範囲の中の量（予算・気温の幅）。目盛りつき、超えたら赤と上限の線（D50・D52） |
@@ -101,6 +101,9 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `BottomSheet` | ◎ | ◯ `showKm1BottomSheet` | 640 以上は `Dialog` |
 | `Popover` | ◎ | △ `MenuAnchor` か小さい `showDialog` | |
 | `Tooltip` | ◎ | △ `Tooltip` | |
+| `Page`（画面の骨組み） | ◎ `.km1-page` のクラス | ◎ `Km1Page` | 題名の行・まとまりの間 32・幅 720 で左寄せ（D54）。中の一覧は題名と縦にそろう |
+| `Figure`（塗らない大きな数） | ◎ `.km1-fig` のクラス | ◎ `Km1Figure` | 小見出し 12/18・数 40/52・単位 20/28（D56） |
+| `Field`（ラベル・補足・欄・エラー） | ◎ `.km1-field` のクラス | ◎ `Km1Field` | `TextField` などを包む。赤い縁は `InputDecoration(error: SizedBox.shrink())`（D56） |
 | `Card` | ◎ | ◎ `Km1Card` | `accent` つき。`Card`（テーマ）も薄い縁＋小さな影（D46） |
 | `Accordion` | ◎ | △ `ExpansionTile` | |
 
@@ -146,7 +149,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 | # | 内容 | 状態 | 次の一手 |
 |---|---|---|---|
-| G1 | Flutter の `Alert` と `Link` の対応が `platforms.md` にない。`Alert` は「通信できないとき」「失敗・つながらない」の型で使う | 未判断 | 対応を決めて `platforms.md` に書く。専用のウィジェットが要るなら提案にする |
+| G1 | Flutter の `Alert` と `Link` の対応が `platforms.md` にない。`Alert` は「通信できないとき」「失敗・つながらない」の型で使う | 解消 | `Km1Alert`（D55）と `Km1Link`（D57）を足した（2026-12-04） |
 | G2 | Flutter の `Input` は、Web の「下辺だけ強調」をテーマで再現できない。スケジュール確認アプリは専用の入力部品で補った | 未判断 | 2 つ目の製品（`kami2pos`）でも同じ部品が要るなら、KM1 の部品にする合図（`product.md` 6 章） |
 | G3 | Flutter の △ の部品（`Select`・`Combobox`・`Menu`・`Nav`・`Slider`・`Spinner`・`Popover`・`Tooltip`・`Accordion`・`Toolbar`・`Badge`・`Input`）は、細部が Material の作法のまま | 未判断 | 製品で目立つ順に、△ を ◎ にするか決める |
 | G4 | ネイティブ 3 つに部品がない（`Button` だけ） | 未判断 | 実際にネイティブで作る製品が決まってから、必要な部品から足す |
@@ -156,7 +159,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 持ち主が決める。部品の増強は急務という方針に沿って、効果の大きい順に並べた。
 
-1. G1 を埋める（Flutter の `Alert`・`Link`）。他の型が `Alert` を前提にしている。
+1. G1 は済んだ（`Km1Alert`・`Km1Link`）。
 2. 製品（`kami2pos`・スケジュール確認アプリ）で目立つ △ を ◎ にする（G2 の `Input`、`Select`、`Menu`、`Nav` の順に検討）。
 3. Flutter の解析とビルド（F1）で、◎ の実装が動くことを確かめる。
 4. 新しい部品の仕様案（`proposals.md`: 日付範囲・ツリー・グラフ）。
