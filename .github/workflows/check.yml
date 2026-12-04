@@ -46,7 +46,7 @@ jobs:
         with: { flutter-version: '3.50.0', channel: stable, cache: true }
       - name: 検証アプリに KM1 のファイルを入れる / put KM1 files into the verification app
         run: |
-          cp km1_theme.dart km1_widgets.dart icons/km1_icons.dart icons/km1_icons_b.dart verify/flutter/lib/
+          cp km1_theme.dart km1_widgets.dart icons/km1_icons.dart icons/km1_icons_b.dart starter/flutter/today_screen.dart verify/flutter/lib/
           mkdir -p verify/flutter/fonts && cp icons/KM1Icons.ttf verify/flutter/fonts/
       - run: flutter pub get
         working-directory: verify/flutter
@@ -79,7 +79,7 @@ jobs:
         with: { channel: stable, cache: true }
       - name: 検証アプリに KM1 のファイルを入れる / put KM1 files into the verification app
         run: |
-          cp km1_theme.dart km1_widgets.dart icons/km1_icons.dart icons/km1_icons_b.dart verify/flutter/lib/
+          cp km1_theme.dart km1_widgets.dart icons/km1_icons.dart icons/km1_icons_b.dart starter/flutter/today_screen.dart verify/flutter/lib/
           mkdir -p verify/flutter/fonts && cp icons/KM1Icons.ttf verify/flutter/fonts/
       - run: flutter pub get
         working-directory: verify/flutter
