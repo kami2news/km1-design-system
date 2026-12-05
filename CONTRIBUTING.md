@@ -14,6 +14,8 @@ KM1 は個人が管理するデザイン標準です。変更の決め方（提�
 
 ## 2. 公開（リリース）/ Releasing
 
+**版はまとめて出す。** 関係する直し（同じ部品・同じ判断・同じ試しから出た直し）は 1 つの pull request にまとめ、版を 1 回だけ上げる。1 つ直すたびに版とタグを作らない。版を上げるたびに、使う側の固定の書き換え・タグ作り・AI の読み直しが起きるため。急ぎの不具合の直し（画面が壊れる・検査が落ちる）だけは単独で出してよい。版の番号は `flutter/version.json` だけに書き、`AGENTS.md`・`README.md`・`platforms.md` には `km1-flutter-v<版>` と書く（`check_all.sh` の「版の番号の書き場所」が止める）。
+
 1. `changelog.md` に `## YYYY-MM-DD — 題名` の節を書く。
 2. `KM1_DATE=YYYY-MM-DD python3 gen/build_pdf.py dist` で KM1 の冊子の PDF を作り直す（PDF の組みは DS1 の道具を使う。DS1 を隣に clone するか `DS1_DIR` で場所を指定する）。Office のひな形は DS1 のリポジトリで作る。
 3. Flutter の正本（`km1_theme.dart`・`km1_widgets.dart`・`icons/` のアイコン）を変えたときは、`flutter/version.json` の版を上げ（壊れる変更は 1 つ目の数、部品や値を足したら 2 つ目、直しだけなら 3 つ目）、`python3 gen/flutter_pkg.py` でパッケージを作り直す。

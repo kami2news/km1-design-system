@@ -1,5 +1,11 @@
 # 変更履歴 / Changelog
 
+## 2026-12-05 — 原則を判定できる形に（D67）/ Testable principles
+
+- **原則:** 3 つの軸に合否の問い、優先の順番のぶつかりの例、6 章「画面の決まり」（主役は 1 つ・次の一歩・状態・エラーを防ぐ・取り消しを既定に）、7 章「利用条件」、8 章「部品の判断表」、9 章「守ること・避けること」、10 章「AI っぽさの 15 の原因」。
+- **版の番号:** `AGENTS.md`・`README.md`・`platforms.md` には `km1-flutter-v<版>` と書き、番号は `flutter/version.json` だけに。`check_all.sh` が止める。関係する直しは 1 回の版にまとめる（`CONTRIBUTING.md` 2 章）。
+- **UI 専用の整理:** `tokens.md`・`icons.md`・`notices.md`・`verification.md`・`CategoryPattern` の Office・PDF の作り方の記述を、DS1 への案内にした。
+
 ## 2026-12-05 — Flutter の △ の部品を上げる、2 段目（G3）/ Flutter parity, part 2
 
 - **`Km1Accordion`・`Km1AccordionItem`:** 細い罫で区切り、左の山形が開くと下を向く。見出しは 14/20・600、読み上げに開閉の状態。
