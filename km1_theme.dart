@@ -676,6 +676,15 @@ abstract final class Km1Theme {
     final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(Km1Radius.md));
     final focusSide = BorderSide(color: c.focusRing, width: 2);
 
+    final menuStyle = MenuStyle(
+      backgroundColor: WidgetStatePropertyAll(c.surface),
+      surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+      elevation: const WidgetStatePropertyAll(2),
+      shadowColor: WidgetStatePropertyAll(Km1Shadow.shadow8.first.color),
+      padding: const WidgetStatePropertyAll(EdgeInsets.all(Km1Space.xs)),
+      shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(Km1Radius.md), side: BorderSide(color: c.stroke))),
+    );
+
     OutlineInputBorder border(Color color, [double w = 1]) => OutlineInputBorder(
           borderRadius: BorderRadius.circular(Km1Radius.md),
           borderSide: BorderSide(color: color, width: w),
@@ -829,11 +838,12 @@ abstract final class Km1Theme {
         floatingLabelBehavior: FloatingLabelBehavior.never,
         helperStyle: Km1Text.caption1.copyWith(color: c.inkSecondary),
         errorStyle: Km1Text.caption1.copyWith(color: c.dangerInk),
-        border: border(c.strokeStrong),
-        enabledBorder: border(c.strokeStrong),
-        focusedBorder: border(c.focusRing, 2),
+        // 4 辺は stroke、下の辺だけ strokeStrong。フォーカスで下の辺が 2px の brandStroke（Web の .km1-input と同じ。G2）
+        border: Km1InputBorder(borderSide: BorderSide(color: c.stroke), bottom: BorderSide(color: c.strokeStrong)),
+        enabledBorder: Km1InputBorder(borderSide: BorderSide(color: c.stroke), bottom: BorderSide(color: c.strokeStrong)),
+        focusedBorder: Km1InputBorder(borderSide: BorderSide(color: c.stroke), bottom: BorderSide(color: c.brandStroke, width: 2)),
         errorBorder: border(c.danger),
-        focusedErrorBorder: border(c.danger, 2),
+        focusedErrorBorder: Km1InputBorder(borderSide: BorderSide(color: c.danger), bottom: BorderSide(color: c.danger, width: 2)),
         disabledBorder: border(c.stroke),
       ),
       textSelectionTheme: TextSelectionThemeData(cursorColor: c.brandInk, selectionColor: c.brandTint),
@@ -931,6 +941,121 @@ abstract final class Km1Theme {
         textColor: c.ink,
         iconColor: c.ink,
       ),
+
+      // 浮く物 / Flyouts — メニュー・選ぶ欄の一覧・ツールチップ。面は surface、縁は stroke、角丸 4、影は shadow-8（G3）
+      menuTheme: MenuThemeData(style: menuStyle),
+      dropdownMenuTheme: DropdownMenuThemeData(
+        textStyle: Km1Text.body1.copyWith(color: c.ink),
+        menuStyle: menuStyle,
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: c.surface,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(horizontal: Km1Space.mdNudge),
+          constraints: BoxConstraints(minHeight: target, maxHeight: target),
+          border: Km1InputBorder(borderSide: BorderSide(color: c.stroke), bottom: BorderSide(color: c.strokeStrong)),
+          enabledBorder: Km1InputBorder(borderSide: BorderSide(color: c.stroke), bottom: BorderSide(color: c.strokeStrong)),
+          focusedBorder: Km1InputBorder(borderSide: BorderSide(color: c.stroke), bottom: BorderSide(color: c.brandStroke, width: 2)),
+        ),
+      ),
+      menuButtonTheme: MenuButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: WidgetStatePropertyAll(Size(0, target)),
+          padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: Km1Space.md)),
+          textStyle: WidgetStatePropertyAll(Km1Text.body1),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.disabled) ? c.inkDisabled : c.ink),
+          iconColor: WidgetStatePropertyAll(c.inkSecondary),
+          overlayColor: const WidgetStatePropertyAll(Colors.transparent),
+          backgroundColor: WidgetStateProperty.resolveWith((s) {
+            if (s.contains(WidgetState.pressed)) return c.surfacePressed;
+            if (s.contains(WidgetState.hovered) || s.contains(WidgetState.focused)) return c.surfaceHover;
+            return Colors.transparent;
+          }),
+          shape: const WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Km1Radius.md)))),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: c.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 4,
+        shadowColor: Km1Shadow.shadow8.first.color,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Km1Radius.md), side: BorderSide(color: c.stroke)),
+        textStyle: Km1Text.body1.copyWith(color: c.ink),
+        menuPadding: const EdgeInsets.symmetric(vertical: Km1Space.xs),
+      ),
+      tooltipTheme: TooltipThemeData(
+        textStyle: Km1Text.caption1.copyWith(color: c.ink),
+        padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm, vertical: Km1Space.xs),
+        decoration: BoxDecoration(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(Km1Radius.md),
+          border: Border.all(color: c.stroke),
+          boxShadow: Km1Shadow.shadow8,
+        ),
+        waitDuration: const Duration(milliseconds: 500),
+      ),
     );
   }
+}
+
+/// 入力欄の縁（Web の `.km1-input` と同じ「下辺だけ強調」。G2）。
+/// 4 辺は [side]、下の辺だけ [bottom]（ふだんは strokeStrong、フォーカスで 2px の brandStroke）。
+/// Input border like the Web: four sides in [side], the bottom edge in [bottom] (2px brand on focus).
+class Km1InputBorder extends InputBorder {
+  const Km1InputBorder({
+    super.borderSide = const BorderSide(),
+    this.bottom = const BorderSide(),
+    this.radius = Km1Radius.md,
+  });
+
+  /// 下の辺 / bottom edge
+  final BorderSide bottom;
+  final double radius;
+
+  @override
+  bool get isOutline => true;
+
+  @override
+  EdgeInsetsGeometry get dimensions =>
+      EdgeInsets.fromLTRB(borderSide.width, borderSide.width, borderSide.width, bottom.width);
+
+  @override
+  Km1InputBorder copyWith({BorderSide? borderSide, BorderSide? bottom, double? radius}) =>
+      Km1InputBorder(borderSide: borderSide ?? this.borderSide, bottom: bottom ?? this.bottom, radius: radius ?? this.radius);
+
+  @override
+  ShapeBorder scale(double t) =>
+      Km1InputBorder(borderSide: borderSide.scale(t), bottom: bottom.scale(t), radius: radius * t);
+
+  RRect _rrect(Rect rect) => RRect.fromRectAndRadius(rect, Radius.circular(radius));
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      Path()..addRRect(_rrect(rect).deflate(borderSide.width));
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) => Path()..addRRect(_rrect(rect));
+
+  @override
+  void paint(Canvas canvas, Rect rect,
+      {double? gapStart, double gapExtent = 0.0, double gapPercentage = 0.0, TextDirection? textDirection}) {
+    final rr = _rrect(rect);
+    if (borderSide.style != BorderStyle.none && borderSide.width > 0) {
+      canvas.drawRRect(rr.deflate(borderSide.width / 2), borderSide.toPaint());
+    }
+    if (bottom.style != BorderStyle.none && bottom.width > 0) {
+      // 角丸の内側にそろえた下の辺 / bottom edge clipped to the rounded corners
+      canvas.save();
+      canvas.clipRRect(rr);
+      canvas.drawRect(Rect.fromLTRB(rect.left, rect.bottom - bottom.width, rect.right, rect.bottom), Paint()..color = bottom.color);
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is Km1InputBorder && other.borderSide == borderSide && other.bottom == bottom && other.radius == radius;
+
+  @override
+  int get hashCode => Object.hash(borderSide, bottom, radius);
 }

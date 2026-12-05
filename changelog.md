@@ -1,5 +1,13 @@
 # 変更履歴 / Changelog
 
+## 2026-12-05 — Flutter の △ の部品を上げる（G2・G3）/ Flutter parity
+
+- **入力欄の縁:** テーマの縁を `Km1InputBorder` に（4 辺は stroke、下辺だけ strokeStrong、フォーカスで 2px の brandStroke。Web の `.km1-input` と同じ）。G2 を解消。
+- **`Km1Select`:** 6 件以上から 1 つを選ぶ欄。`DropdownMenu` を KM1 の縁・山形のアイコン・一覧にしたもの。
+- **浮く物のテーマ:** `menuTheme`・`dropdownMenuTheme`・`menuButtonTheme`・`popupMenuTheme`・`tooltipTheme`（面 surface・縁 stroke・角丸 4・項目の高さ・12px の文字）。
+- **対応表:** `Input`・`Select`・`Nav` を ◎、`Menu`・`Popover`・`Tooltip` を ◯ に。
+- **Flutter のパッケージ:** 1.6.0。
+
 ## 2026-12-05 — 設定の行のスイッチの絵をアプリの部品に替える / Km1SettingRow.switchBuilder
 
 - **`Km1SettingRow(switchBuilder:)`:** スイッチの絵だけをアプリの部品に替える（独自のテーマのスイッチを持つアプリ向け。スケジュール確認アプリで、設定のスイッチだけほかと形が違ったため）。状態の言葉・行のどこでも押せること・読み上げの状態（toggled）は KM1 が付ける。
