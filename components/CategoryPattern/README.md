@@ -14,6 +14,6 @@
 ## 他の環境 / Other platforms
 
 - Flutter: `Km1Pattern`、`Km1CategoryMark`、`Km1CategoryLegend`、`Km1Category.styleAt(i)`。
-- PowerPoint・Word・Excel: 図形とグラフの系列の「塗りつぶし › パターン」で、塗り＝塗りつぶし（単色）、横線＝`dkHorz`（横線: 太）、縦線＝`dkVert`（縦線: 太）、斜線＝`wdDnDiag`（右下がり対角線: 太）、格子＝`smGrid`（格子: 小）、斜め格子＝`diagCross`（斜め格子）、点＝`dotGrid`（点線: 格子）、市松＝`lgCheck`（市松模様: 大）。前景色に分類の色、背景色に白を選ぶ。
+- PowerPoint・Word・Excel: KM1 の対象外（D58）。文書での指定は DS1 で決める。参考までに、模様と Office の「塗りつぶし › パターン」の対応は、塗り＝塗りつぶし（単色）、横線＝`dkHorz`（横線: 太）、縦線＝`dkVert`（縦線: 太）、斜線＝`wdDnDiag`（右下がり対角線: 太）、格子＝`smGrid`（格子: 小）、斜め格子＝`diagCross`（斜め格子）、点＝`dotGrid`（点線: 格子）、市松＝`lgCheck`（市松模様: 大）。前景色に分類の色、背景色に白を選ぶ。
 
 **理由:** 分類を色だけで見分けられない人がいる。色に模様を重ね、白黒でも区別できる。

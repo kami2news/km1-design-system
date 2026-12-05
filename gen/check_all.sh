@@ -19,6 +19,7 @@ regen() {
 }
 step "トークンの生成物 / generated token files" regen
 step "Flutter のパッケージが今の版 / Flutter package is current" python3 gen/flutter_pkg.py --check
+step "版の番号の書き場所（version.json だけ）/ version lives only in version.json" bash -c '! grep -nE "km1-flutter-v[1-9][0-9]*\.[0-9]+\.[0-9]+" AGENTS.md README.md platforms.md'
 step "トークンの別名 / token roles" python3 gen/tokens_check.py
 step "色の組み合わせのコントラスト / contrast pairs" python3 gen/contrast_check.py
 step "部品の数と文書 / counts" python3 gen/sync_counts.py --check

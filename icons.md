@@ -196,7 +196,7 @@ KM1-ICO-001。KM1 で使うアイコンの決まり。アイコンは **KM1 の�
 | Web（React）| `h(Icon,{name:'deadline'})`。大きさは `size`（16・20・24・32）、塗りは `filled`。名前の一覧は `ICONS` |
 | Web（React 以外）| `icons/build/sprite-20.svg` の `<symbol>`（`#km1-deadline-regular`）か、`km1-icons.json` のパス |
 | Flutter | **標準は `Km1BIcon(Km1BIconName.deadline)`**（B 案の形）。大きさは `size`（16・20・24、32 は 24 の形を拡大）、選択・強調は `filled: true`（B 案の塗りの形）、部品の中では `inherit: true` でまわりの色に従う、状態の色は `color`。ファイルは `km1_icons_b.dart` と、字形の `km1_icons.dart`＋`KM1Icons.ttf`（pubspec の `fonts` に `family: KM1Icons`）。組み込みに要るのはこの 3 つと `km1_theme.dart`（色の定義。同じ版のもの）だけで、`km1_widgets.dart` は要らない（色は `Theme.of(context).extension<Km1Colors>()` から直接読み、なければ `Km1Colors.light`）。`Icon(Km1Icons.deadline)` もフォントの字形として B 案の形が出るが、1 色で淡い面がない。通常表示は `Km1BIcon` を使い、字形は文字と並べるときや `Km1Icons.deadlineFilled` で塗りの形を直接出すときに使う|
-| PowerPoint・Word | Office 用の素材集の SVG（「挿入 › 画像」）。色は「グラフィックの塗りつぶし」で変えられる。PNG もある（256px）|
+| PowerPoint・Word | KM1 の対象外（D58）。文書でのアイコンの使い方は DS1 で決める。素材集の SVG・PNG（`KM1_icons.zip`）はそのまま使える |
 | Windows・iOS・Android のネイティブ | SVG を各環境の画像として取り込む（iOS は Asset Catalog で「Preserve Vector Data」、Android は Vector Asset）|
 
 - 意味を持つアイコンには読み上げの名前を付ける（Web は `label`、Flutter は `semanticLabel`）。文字の横に置く飾りのアイコンには付けない（同じことを 2 度読ませない）。
@@ -365,8 +365,8 @@ Web（ライトとダークを OS の設定で切り替える）:
 </a>
 ```
 
-Flutter は `designed-with-km1.png`（と `@2x`・`@3x`）を assets に入れ、`Image.asset` で高さ 24 にして出す。読み上げ用に `semanticLabel: 'Designed with KM1'` を付ける。PowerPoint は DS1 の `dist/KM1_表示バッジ.pptx` からコピーして貼る（GitHub へのリンクと代替テキストが付いている。置き場所は `office.md` §4.5）。Word は PNG の 3 倍を高さ 24px（6.35 mm）で貼り、「挿入 › リンク」で GitHub の URL を付ける。
-*Flutter: ship the PNGs as assets and show at height 24 with `semanticLabel`. PowerPoint: copy from DS1's `dist/KM1_表示バッジ.pptx` (linked, with alt text). Word: paste the @3x PNG at 24px (6.35 mm) and add the GitHub link.*
+Flutter は `designed-with-km1.png`（と `@2x`・`@3x`）を assets に入れ、`Image.asset` で高さ 24 にして出す。読み上げ用に `semanticLabel: 'Designed with KM1'` を付ける。PowerPoint・Word での出し方は DS1 で決める（KM1 の対象外、D58）。
+*Flutter: ship the PNGs as assets and show at height 24 with `semanticLabel`. PowerPoint and Word: see DS1.*
 
 KM1 は個人の標準なので、このロゴはどの企業・団体の承認も示さない（`notices.md`）。
 

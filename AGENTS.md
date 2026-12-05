@@ -293,8 +293,9 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.7.0
+       ref: km1-flutter-v<版>   # <版> は flutter/version.json の version（例: 1.7.0）
    ```
+   版の番号はこのファイルに書かない。いつも `<KM1>/flutter/version.json` を見て、その版のタグを書く。
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
 4. 目の確認（7 章）は `import 'package:km1/testing.dart';` の `km1SetUpFonts()` と `km1ScreenTests()` を使う。

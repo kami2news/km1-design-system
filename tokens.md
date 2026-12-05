@@ -60,8 +60,7 @@ KM1 の書体は**ゴシック体（サンセリフ）だけ**。癖が少なく
 | コード・数値の桁そろえ | Cascadia Mono → Consolas → Noto Sans Mono CJK JP → Menlo → monospace（`--font-mono`）。`code` だけに使う |
 | Flutter | Noto Sans JP を同梱。なければ Hiragino Sans・Yu Gothic UI・Meiryo UI・Noto Sans CJK JP・Segoe UI（`Km1Text`） |
 | iOS・Android・WinUI 3 | 端末のゴシック体（ヒラギノ角ゴ・Noto Sans CJK・Segoe UI Variable / Yu Gothic UI） |
-| Office | 游ゴシック（テーマの見出し・本文、和文・欧文とも）。言語ごとの補助の書体もゴシック系（繁体字は Microsoft JhengHei、アラビア文字・ヘブライ文字・ベトナム語は Segoe UI、タイ文字は Leelawadee UI、インドの文字は Nirmala UI など） |
-| PDF | Noto Sans CJK JP（等幅は Noto Sans Mono CJK JP）を埋め込む |
+| Office・PDF | KM1 の対象外（D58）。文書の書体は DS1（[ds1-document-standard](https://github.com/kami2news/ds1-document-standard)）で決める |
 
 #### 使わない書体 / Not used
 
@@ -104,7 +103,7 @@ Noto Sans JP と Hind は Google Fonts から読み込む（自前配信にす�
 - `gen/fontcheck.py` の警告（追加）: `bundle.css` に基本の書体の指定がないとき（PDF の印刷用 CSS は DS1 で調べる）、フォーム部品に書体の継承がないときに WARN。`gen/fonttest.html` が `--font-sans` を読んでいないときは FAIL。
 - `gen/fonttest.html`: いま開いている端末で、`--font-sans`・`--font-sans-en`・`--font-mono` のどの書体が実際に使えるかを PASS / WARN / FAIL で見るページ。手順は `verification.md` 5 章。
 - `OFFLINE=1`: `gen/fontcheck_render.js` を外部通信なしで流す。読み込みに失敗したときの代替を見る。
-- 限り: この検査の環境には日本語の明朝体が入っていないため、描画の検査では「和文が明朝に落ちる」ことは見つけられない（ソースの検査で見る）。Office と各 OS で実際に描かれる書体は、手元で確かめる（`verification.md` の T1）。
+- 限り: この検査の環境には日本語の明朝体が入っていないため、描画の検査では「和文が明朝に落ちる」ことは見つけられない（ソースの検査で見る）。各 OS で実際に描かれる書体は、手元で確かめる（`verification.md` の T1）。
 
 ## 4. 余白 / Spacing
 

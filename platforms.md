@@ -43,7 +43,7 @@ dependencies:
     git:
       url: https://github.com/kami2news/km1-design-system
       path: flutter/km1
-      ref: km1-flutter-v1.7.0   # 版を固定する。KM1 の新しい版を使うときはここを上げる
+      ref: km1-flutter-v<版>   # <版> は flutter/version.json の version。版を固定し、新しい版を使うときはここを上げる
 ```
 
 パッケージ（`flutter/km1/`）は、下の `km1_theme.dart`（テーマ）と `km1_widgets.dart`（表・カレンダー・時間割・予定表など KM1 専用の 62 部品）、アイコンのファイルの写しで、`gen/flutter_pkg.py` が作る。アイコンは `icons/km1_icons_b.dart`（通常表示の B 案）・`icons/km1_icons.dart`（字形。B 案の 1 色の形と塗りの形）・`KM1Icons.ttf`。パッケージではフォントもパッケージの中から読む（`fontPackage: 'km1'`）ので、アプリの pubspec にアイコンのフォントを書かない（`fluentui_system_icons` も不要）。アイコンのファイルは `km1_theme.dart` だけに頼り、`km1_widgets.dart` がなくても組み込める。

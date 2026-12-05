@@ -33,14 +33,14 @@ PDF の奥付、Office のひな形、素材集の README などに、必要な�
 
 ### 2.4 作成者の表記 / Author line
 
-既定は「KM1 作成者」。実名を書くかどうかは持ち主が決める。「PDF」の 7 章は、外に配る PDF に個人名を残さない決まりなので、実名を書くなら、その決まりとの食い違いを先に直す。
+既定は「KM1 作成者」。実名を書くかどうかは持ち主が決める。DS1 の PDF の決まりは外に配る PDF に個人名を残さないので、実名を書くなら、その決まりとの食い違いを先に直す。
 
 ### 2.5 KM1 のライセンス / KM1 license
 
 > KM1 は MIT License で公開しています。ライセンスの全文と著作権表示は https://github.com/kami2news/km1-design-system の LICENSE を参照してください。
 > *KM1 is released under the MIT License. See the LICENSE in https://github.com/kami2news/km1-design-system for the full text and copyright notice.*
 
-PDF と Office のひな形にはこの文だけを載せ、個人名は書かない（「PDF」の 7 章）。名前は `LICENSE` の著作権表示にだけ書く。コードや素材集を配るときは `LICENSE` の全文を同梱する。
+KM1 の冊子の PDF にはこの文だけを載せ、個人名は書かない（DS1 の PDF の決まり）。名前は `LICENSE` の著作権表示にだけ書く。コードや素材集を配るときは `LICENSE` の全文を同梱する。
 
 ## 3. 使っている素材と参考 / Material used and referenced
 
