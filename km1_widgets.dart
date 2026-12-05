@@ -13,7 +13,7 @@
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
 //   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable,
-//   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link, Km1Shell, Km1SettingGroup, Km1SettingRow
+//   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link, Km1Shell, Km1SettingGroup, Km1SettingRow, Km1Select
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -4919,5 +4919,51 @@ class Km1SettingRow extends StatelessWidget {
       body = MergeSemantics(child: InkWell(onTap: onSwitch == null ? null : () => onSwitch!(!switchValue!), child: body));
     }
     return body;
+  }
+}
+
+/// 6 件以上から 1 つを選ぶ欄（Web の `.km1-select`。G3）。
+/// `DropdownMenu` を KM1 の形にしたもの: 縁は「下辺だけ強調」（Km1InputBorder）、開く印は KM1 の山形、
+/// 一覧はテーマの menuStyle（面・縁・角丸 4）。見出しは外の `Km1Field` に置く（欄の中に浮く見出しは使わない）。
+/// A Select: DropdownMenu with the KM1 input border, KM1 chevrons and the themed menu. Put the label in a Km1Field.
+class Km1Select<T> extends StatelessWidget {
+  const Km1Select({
+    super.key,
+    required this.items,
+    required this.labelOf,
+    required this.value,
+    required this.onChanged,
+    this.width,
+    this.semanticLabel,
+  });
+
+  final List<T> items;
+  final String Function(T) labelOf;
+  final T? value;
+  final ValueChanged<T>? onChanged;
+
+  /// 欄の幅。省くと中身の幅 / field width (content width when omitted)
+  final double? width;
+
+  /// 見出しを外に置かないときの読み上げの名前 / accessible name when no visible label is linked
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final menu = DropdownMenu<T>(
+      width: width,
+      initialSelection: value,
+      enabled: onChanged != null,
+      requestFocusOnTap: false,
+      textStyle: Km1Text.body1.copyWith(color: c.ink),
+      trailingIcon: Km1BIcon(Km1BIconName.chevronDown, size: Km1Size.iconMd, color: c.inkSecondary),
+      selectedTrailingIcon: Km1BIcon(Km1BIconName.chevronUp, size: Km1Size.iconMd, color: c.inkSecondary),
+      onSelected: (v) {
+        if (v != null) onChanged?.call(v);
+      },
+      dropdownMenuEntries: [for (final it in items) DropdownMenuEntry<T>(value: it, label: labelOf(it))],
+    );
+    return semanticLabel == null ? menu : Semantics(label: semanticLabel, child: menu);
   }
 }

@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 58 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 59 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -34,7 +34,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 |---|---|---|---|
 | `Button` | ◎ | ◯ `FilledButton`・`OutlinedButton`・`TextButton` | WinUI は標準のボタンが KM1 の紺になる。Compose・SwiftUI は主ボタンだけ |
 | `Link` | ◎ | ◎ `Km1Link` | いつも下線、ホバーで線が太く、別の画面で開くときはアイコンと読み上げの注記（D57） |
-| `Menu` | ◎ | △ `MenuAnchor` | |
+| `Menu` | ◎ | ◯ `MenuAnchor`（テーマが面・縁・角丸 4・項目の高さを KM1 に） | 2026-12-05 に △ から上げた（G3） |
 | `Toolbar` | ◎ | △ `Row` に `Semantics` | |
 | `Chip` | ◎ | ◎ `Km1FilterChip` | |
 
@@ -42,10 +42,10 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
-| `Input` | ◎ | △ `TextField` | 「下辺だけ強調」をテーマで再現できない（G2） |
+| `Input` | ◎ | ◎ `TextField`（テーマの `Km1InputBorder` で「下辺だけ強調」、フォーカスで 2px の紺） | 2026-12-05 に △ から上げた（G2） |
 | `Textarea` | ◎ | ◯ `TextField` | |
 | `SearchBox` | ◎ | ◯ `TextField` と検索アイコン | `SearchBar` は使わない |
-| `Select` | ◎ | △ `DropdownMenu` | 形が Material 寄り |
+| `Select` | ◎ | ◎ `Km1Select`（`DropdownMenu` を KM1 の縁・山形・一覧に） | 2026-12-05 に △ から上げた（G3） |
 | `Combobox` | ◎ | △ `Autocomplete` | |
 | `Checkbox` | ◎ | ◯ `CheckboxListTile` | |
 | `RadioGroup` | ◎ | ◯ `RadioListTile`、横に並べるのは ◎ `Km1RadioRow`（D65） | |
@@ -71,7 +71,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 
 | 部品 | Web | Flutter | 備考 |
 |---|---|---|---|
-| `Nav` | ◎ | △ `NavigationBar`・`NavigationRail` | 色のみ |
+| `Nav` | ◎ | ◎ `Km1Shell`（PC は左の移動の列、狭い幅は下のタブ） | 単体の `NavigationBar`・`NavigationRail` は色のみ（D63 から外枠で使う） |
 | `Tabs` | ◎ | ◯ `TabBar` | |
 | `Breadcrumb` | ◎ | ◎ `Km1Breadcrumb` | |
 | `Pagination` | ◎ | ◎ `Km1Pagination` | |
@@ -100,8 +100,8 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Dialog` | ◎ | ◯ `showDialog` と `AlertDialog` | |
 | `Drawer` | ◎ | ◯ `Drawer` | |
 | `BottomSheet` | ◎ | ◯ `showKm1BottomSheet` | 640 以上は `Dialog` |
-| `Popover` | ◎ | △ `MenuAnchor` か小さい `showDialog` | |
-| `Tooltip` | ◎ | △ `Tooltip` | |
+| `Popover` | ◎ | ◯ `MenuAnchor`（テーマが面・縁・角丸 4）か小さい `showDialog` | |
+| `Tooltip` | ◎ | ◯ `Tooltip`（テーマが面 surface・縁・角丸 4・shadow-8・12px の文字、出るまで 0.5 秒） | 2026-12-05 に △ から上げた |
 | `Page`（画面の骨組み） | ◎ `.km1-page` のクラス | ◎ `Km1Page` | 題名の行・まとまりの間 32・幅 720 で左寄せ（D54）。中の一覧は題名と縦にそろう |
 | `Shell`（アプリの外枠） | ◎ `.km1-shell` のクラス | ◎ `Km1Shell` | 1024px 以上は左に移動の列・右に補助の列、未満は下に移動のタブ（D63） |
 | `SettingRow`（設定の一覧） | ◎ `.km1-setgroup`・`.km1-setrow` のクラス | ◎ `Km1SettingGroup`・`Km1SettingRow` | 左に名前と説明、右に操作。狭い列ではスイッチ以外が下に回る（D64） |
@@ -153,8 +153,8 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | # | 内容 | 状態 | 次の一手 |
 |---|---|---|---|
 | G1 | Flutter の `Alert` と `Link` の対応が `platforms.md` にない。`Alert` は「通信できないとき」「失敗・つながらない」の型で使う | 解消 | `Km1Alert`（D55）と `Km1Link`（D57）を足した（2026-12-04） |
-| G2 | Flutter の `Input` は、Web の「下辺だけ強調」をテーマで再現できない。スケジュール確認アプリは専用の入力部品で補った | 未判断 | 2 つ目の製品（`kami2pos`）でも同じ部品が要るなら、KM1 の部品にする合図（`product.md` 6 章） |
-| G3 | Flutter の △ の部品（`Select`・`Combobox`・`Menu`・`Nav`・`Slider`・`Spinner`・`Popover`・`Tooltip`・`Accordion`・`Toolbar`・`Badge`・`Input`）は、細部が Material の作法のまま | 未判断 | 製品で目立つ順に、△ を ◎ にするか決める |
+| G2 | Flutter の `Input` は、Web の「下辺だけ強調」をテーマで再現できない。スケジュール確認アプリは専用の入力部品で補った | 解消 | テーマの縁を `Km1InputBorder`（下辺だけ強調）にした（2026-12-05） |
+| G3 | Flutter の △ の部品は、細部が Material の作法のまま | 進行中 | 2026-12-05 に `Input`・`Select`・`Nav` を ◎、`Menu`・`Popover`・`Tooltip` を ◯ にした。残りは `Combobox`・`Slider`・`Spinner`・`Accordion`・`Toolbar` |
 | G4 | ネイティブ 3 つに部品がない（`Button` だけ） | 未判断 | 実際にネイティブで作る製品が決まってから、必要な部品から足す |
 | G5 | Flutter・ネイティブは、実装はあっても検証が追いついていない（2 章） | 進行中 | `verification.md` の F1・N2・A1・I1 を実機で行う |
 
