@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 59 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 62 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -35,7 +35,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Button` | ◎ | ◯ `FilledButton`・`OutlinedButton`・`TextButton` | WinUI は標準のボタンが KM1 の紺になる。Compose・SwiftUI は主ボタンだけ |
 | `Link` | ◎ | ◎ `Km1Link` | いつも下線、ホバーで線が太く、別の画面で開くときはアイコンと読み上げの注記（D57） |
 | `Menu` | ◎ | ◯ `MenuAnchor`（テーマが面・縁・角丸 4・項目の高さを KM1 に） | 2026-12-05 に △ から上げた（G3） |
-| `Toolbar` | ◎ | △ `Row` に `Semantics` | |
+| `Toolbar` | ◎ | ◎ `Km1Toolbar`（縁・角丸 4、左右の矢印キーで中を移る、読み上げの名前） | 2026-12-05 に △ から上げた（G3） |
 | `Chip` | ◎ | ◎ `Km1FilterChip` | |
 
 ### 入力 / Forms
@@ -50,7 +50,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Checkbox` | ◎ | ◯ `CheckboxListTile` | |
 | `RadioGroup` | ◎ | ◯ `RadioListTile`、横に並べるのは ◎ `Km1RadioRow`（D65） | |
 | `Switch` | ◎ | ◯ `SwitchListTile` | |
-| `Slider` | ◎ | △ `Slider` | 色のみ |
+| `Slider` | ◎ | ◎ `Slider`（テーマ: 4px の線、白い丸に 2px の紺の縁のつまみ `Km1SliderThumb`） | 2026-12-05 に △ から上げた（G3） |
 | `SpinButton` | ◎ | ◯ `TextField` と `IconButton` | |
 | `TagPicker` | ◎ | ◎ `Km1TagPicker` | |
 | `FileUpload` | ◎ | ◎ `Km1FileList` | 選ぶ処理はアプリ側 |
@@ -88,7 +88,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Readout`・`RollingNumber`・新しい行（`isNew`） | ◎ | ◎ `Km1Readout`・`Km1RollingNumber`・`Km1NewHighlight` | 計器の読み。量を目盛りの上の位置で見せる。変わった数だけ回る（D52） |
 | `FilterBar`・`FilterPanel` | ◎ | ◎ `Km1FilterBar`・`Km1FilterPanel` | 絞り込み。件数・効いている条件・並べ替えをまとめる。選択肢ごとに件数（D53） |
 | `CompareTray`・`CompareTable` | ◎ | ◎ `Km1CompareTray`・`Km1CompareTable` | 2〜4 個を比べる。良い値は文字で印、違いだけ表示（D53）。Flutter は表全体が横に動く |
-| `Spinner` | ◎ | △ `CircularProgressIndicator` | 文言は自分で付ける |
+| `Spinner` | ◎ | ◯ `CircularProgressIndicator`（テーマ: 紺と stroke の輪）。文言は自分で付ける | 2026-12-05 に △ から上げた |
 | `Skeleton` | ◎ | ◎ `Km1Skeleton` | |
 | `EmptyState` | ◎ | ◎ `Km1EmptyState` | |
 | `Badge` | ◎ | ◎ `Km1Badge` | 淡い塗り＋濃い文字（D46） |
@@ -108,7 +108,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Figure`（塗らない大きな数） | ◎ `.km1-fig` のクラス | ◎ `Km1Figure` | 小見出し 12/18・数 40/52・単位 20/28（D56） |
 | `Field`（ラベル・補足・欄・エラー） | ◎ `.km1-field` のクラス | ◎ `Km1Field` | `TextField` などを包む。赤い縁は `InputDecoration(error: SizedBox.shrink())`（D56） |
 | `Card` | ◎ | ◎ `Km1Card` | `accent` つき。`Card`（テーマ）も薄い縁＋小さな影（D46） |
-| `Accordion` | ◎ | △ `ExpansionTile` | |
+| `Accordion` | ◎ | ◎ `Km1Accordion`・`Km1AccordionItem`（細い罫、左の山形、見出し 600、読み上げの開閉の状態） | 2026-12-05 に △ から上げた（G3） |
 
 ### データ・一覧と選択 / Data, lists and selection
 
@@ -154,7 +154,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 |---|---|---|---|
 | G1 | Flutter の `Alert` と `Link` の対応が `platforms.md` にない。`Alert` は「通信できないとき」「失敗・つながらない」の型で使う | 解消 | `Km1Alert`（D55）と `Km1Link`（D57）を足した（2026-12-04） |
 | G2 | Flutter の `Input` は、Web の「下辺だけ強調」をテーマで再現できない。スケジュール確認アプリは専用の入力部品で補った | 解消 | テーマの縁を `Km1InputBorder`（下辺だけ強調）にした（2026-12-05） |
-| G3 | Flutter の △ の部品は、細部が Material の作法のまま | 進行中 | 2026-12-05 に `Input`・`Select`・`Nav` を ◎、`Menu`・`Popover`・`Tooltip` を ◯ にした。残りは `Combobox`・`Slider`・`Spinner`・`Accordion`・`Toolbar` |
+| G3 | Flutter の △ の部品は、細部が Material の作法のまま | 進行中 | 2026-12-05 に `Input`・`Select`・`Nav`・`Slider`・`Accordion`・`Toolbar` を ◎、`Menu`・`Popover`・`Tooltip`・`Spinner` を ◯ にした。残る △ は `Combobox`（候補の一覧を `Autocomplete` の `optionsViewBuilder` で KM1 の形にするか、製品で要るときに決める） |
 | G4 | ネイティブ 3 つに部品がない（`Button` だけ） | 未判断 | 実際にネイティブで作る製品が決まってから、必要な部品から足す |
 | G5 | Flutter・ネイティブは、実装はあっても検証が追いついていない（2 章） | 進行中 | `verification.md` の F1・N2・A1・I1 を実機で行う |
 

@@ -1,5 +1,13 @@
 # 変更履歴 / Changelog
 
+## 2026-12-05 — Flutter の △ の部品を上げる、2 段目（G3）/ Flutter parity, part 2
+
+- **`Km1Accordion`・`Km1AccordionItem`:** 細い罫で区切り、左の山形が開くと下を向く。見出しは 14/20・600、読み上げに開閉の状態。
+- **`Km1Toolbar`:** 縁と角丸 4 の帯。左右の矢印キーで中を移り、読み上げの名前を付ける。
+- **テーマ:** スライダー（4px の線、白い丸に 2px の紺の縁のつまみ `Km1SliderThumb`）、回る印と線の進み具合（紺と stroke）。
+- **対応表:** `Slider`・`Accordion`・`Toolbar` を ◎、`Spinner` を ◯。残る △ は `Combobox` だけ。
+- **Flutter のパッケージ:** 1.7.0。
+
 ## 2026-12-05 — Flutter の △ の部品を上げる（G2・G3）/ Flutter parity
 
 - **入力欄の縁:** テーマの縁を `Km1InputBorder` に（4 辺は stroke、下辺だけ strokeStrong、フォーカスで 2px の brandStroke。Web の `.km1-input` と同じ）。G2 を解消。
