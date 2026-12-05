@@ -1,5 +1,10 @@
 # 変更履歴 / Changelog
 
+## 2026-12-05 — 設定の行のスイッチの絵をアプリの部品に替える / Km1SettingRow.switchBuilder
+
+- **`Km1SettingRow(switchBuilder:)`:** スイッチの絵だけをアプリの部品に替える（独自のテーマのスイッチを持つアプリ向け。スケジュール確認アプリで、設定のスイッチだけほかと形が違ったため）。状態の言葉・行のどこでも押せること・読み上げの状態（toggled）は KM1 が付ける。
+- **Flutter のパッケージ:** 1.5.0。
+
 ## 2026-12-04 — KM1 の紺の筋と分類の模様（D66）/ Navy rules and category patterns
 
 - **紺の筋:** `.km1-lsec__head`・`.km1-fgroup__title`・`.km1-setgroup__title` と Flutter の見出しの太い罫を `brand-stroke` に。外枠の左の列で選んでいる移動先に紺の筋（Flutter は前から）。
