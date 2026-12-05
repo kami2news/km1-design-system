@@ -4856,7 +4856,7 @@ class Km1SettingGroup extends StatelessWidget {
 /// 狭い列（480 未満）では、スイッチ以外の操作は説明の下に回る。
 /// One settings row: name and description on the left, the control on the right; switches toggle on row tap.
 class Km1SettingRow extends StatelessWidget {
-  const Km1SettingRow({super.key, required this.title, this.description, this.control, this.switchValue, this.onSwitch})
+  const Km1SettingRow({super.key, required this.title, this.description, this.control, this.switchValue, this.onSwitch, this.switchBuilder})
       : assert((control == null) != (switchValue == null), 'control か switchValue のどちらか 1 つ / exactly one of control or switchValue');
 
   final String title;
@@ -4868,6 +4868,10 @@ class Km1SettingRow extends StatelessWidget {
   /// スイッチの値。渡すとスイッチの行になる / Makes this a switch row
   final bool? switchValue;
   final ValueChanged<bool>? onSwitch;
+
+  /// スイッチの絵をアプリの部品に替える（アプリが独自のテーマのスイッチを持つとき）。
+  /// 状態の言葉・行のどこでも押せること・読み上げの状態は KM1 が付ける / draw the switch with the app's own widget
+  final Widget Function(bool value, ValueChanged<bool>? onChanged)? switchBuilder;
 
   @override
   Widget build(BuildContext context) {
@@ -4887,7 +4891,10 @@ class Km1SettingRow extends StatelessWidget {
           const SizedBox(width: Km1Space.xxl),
           ExcludeSemantics(child: Text(switchValue! ? 'オン' : 'オフ', style: Km1Text.body1.copyWith(color: c.inkSecondary))),
           const SizedBox(width: Km1Space.sm),
-          Switch(value: switchValue!, onChanged: onSwitch),
+          if (switchBuilder != null)
+            Semantics(toggled: switchValue, child: switchBuilder!(switchValue!, onSwitch))
+          else
+            Switch(value: switchValue!, onChanged: onSwitch),
         ]);
       }
       if (box.maxWidth < Km1Breakpoint.md) {

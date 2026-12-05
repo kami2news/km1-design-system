@@ -293,7 +293,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.4.0
+       ref: km1-flutter-v1.5.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
@@ -343,7 +343,7 @@ Scaffold(
 |---|---|
 | `km1-shell`・`km1-shell__nav`・`km1-shell__main`・`km1-shell__aside` | `Km1Shell(appName:, destinations:, selectedIndex:, onSelect:, body:, aside:)` |
 | `km1-page`・`km1-page__head` | `Km1Page` |
-| `km1-setgroup`・`km1-setrow`（設定の一覧） | `Km1SettingGroup(title:, children:)`・`Km1SettingRow(title:, description:, control:)`（スイッチは `switchValue:`・`onSwitch:`） |
+| `km1-setgroup`・`km1-setrow`（設定の一覧） | `Km1SettingGroup(title:, children:)`・`Km1SettingRow(title:, description:, control:)`（スイッチは `switchValue:`・`onSwitch:`。アプリ独自のスイッチの絵にするときは `switchBuilder:`） |
 | `km1-btn--primary`・`--secondary`・`--subtle` | `FilledButton`・`OutlinedButton`・`TextButton.icon`（subtle はアイコンつき） |
 | `km1-card`・`km1-card--accent` | `Km1Card`・`Km1Card(accent: true)` |
 | `km1-lsec__head` | `Km1ListSectionHeader` |
