@@ -15,7 +15,8 @@
 //   showKm1BottomSheet, Km1ImageGrid, Km1CategoryMark, Km1CategoryLegend, Km1Badge, Km1Card,
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
 //   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable,
-//   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link, Km1Shell, Km1SettingGroup, Km1SettingRow, Km1Select
+//   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link, Km1Shell, Km1SettingGroup, Km1SettingRow, Km1Select,
+//   Km1Accordion, Km1AccordionItem, Km1Toolbar
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -4967,5 +4968,120 @@ class Km1Select<T> extends StatelessWidget {
       dropdownMenuEntries: [for (final it in items) DropdownMenuEntry<T>(value: it, label: labelOf(it))],
     );
     return semanticLabel == null ? menu : Semantics(label: semanticLabel, child: menu);
+  }
+}
+
+/// 見出しを押して開け閉めする区切り（Web の `.km1-acc`。G3）。
+/// 上と各項目の下に細い罫、見出しは 14/20・600、左の山形が開くと下を向く。
+/// Accordion: rules between items, 600 headings, a left chevron that turns down when open.
+class Km1Accordion extends StatelessWidget {
+  const Km1Accordion({super.key, required this.children});
+
+  final List<Km1AccordionItem> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(border: Border(top: BorderSide(color: context.km1.strokeSubtle))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+    );
+  }
+}
+
+/// [Km1Accordion] の 1 項目 / one item of a [Km1Accordion]
+class Km1AccordionItem extends StatefulWidget {
+  const Km1AccordionItem({super.key, required this.title, required this.child, this.initiallyOpen = false});
+
+  final String title;
+  final Widget child;
+  final bool initiallyOpen;
+
+  @override
+  State<Km1AccordionItem> createState() => _Km1AccordionItemState();
+}
+
+class _Km1AccordionItemState extends State<Km1AccordionItem> {
+  late bool _open = widget.initiallyOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final d = reduce ? Duration.zero : Km1Motion.fast;
+    return DecoratedBox(
+      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.strokeSubtle))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Semantics(
+          button: true,
+          expanded: _open,
+          child: InkWell(
+            onTap: () => setState(() => _open = !_open),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: Km1Theme.targetFor(Theme.of(context).platform)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm, vertical: Km1Space.smNudge),
+                child: Row(children: [
+                  AnimatedRotation(
+                    turns: _open ? 0.25 : 0,
+                    duration: d,
+                    child: Km1BIcon(Km1BIconName.chevronRight, size: Km1Size.iconMd, color: c.inkSecondary),
+                  ),
+                  const SizedBox(width: Km1Space.sm),
+                  Expanded(child: Text(widget.title, style: Km1Text.body1Strong.copyWith(color: c.ink))),
+                ]),
+              ),
+            ),
+          ),
+        ),
+        AnimatedSize(
+          duration: d,
+          alignment: Alignment.topCenter,
+          child: _open
+              ? Padding(
+                  padding: const EdgeInsets.fromLTRB(Km1Space.sm + Km1Size.iconMd + Km1Space.sm, 0, Km1Space.sm, Km1Space.md),
+                  child: widget.child,
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ]),
+    );
+  }
+}
+
+/// ボタンを並べた道具の帯（Web の `.km1-toolbar`。G3）。縁 stroke・角丸 4・間 2。
+/// 左右の矢印キーで中を移る（Tab では帯に 1 回入って出る）。[label] は読み上げの名前。
+/// Toolbar: a bordered row of buttons; arrow keys move inside, [label] names it for screen readers.
+class Km1Toolbar extends StatelessWidget {
+  const Km1Toolbar({super.key, required this.label, required this.children});
+
+  final String label;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    return Semantics(
+      container: true,
+      label: label,
+      child: Shortcuts(
+        shortcuts: const {
+          SingleActivator(LogicalKeyboardKey.arrowRight): NextFocusIntent(),
+          SingleActivator(LogicalKeyboardKey.arrowLeft): PreviousFocusIntent(),
+        },
+        child: FocusTraversalGroup(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.surface,
+              border: Border.all(color: c.stroke),
+              borderRadius: BorderRadius.circular(Km1Radius.md),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(Km1Space.xxs),
+              child: Wrap(spacing: Km1Space.xxs, runSpacing: Km1Space.xxs, crossAxisAlignment: WrapCrossAlignment.center, children: children),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

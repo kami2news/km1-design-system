@@ -293,7 +293,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.6.0
+       ref: km1-flutter-v1.7.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
@@ -356,6 +356,7 @@ Scaffold(
 | `km1-errsum` | `Km1ErrorSummary` |
 | `km1-radiogroup--inline`・`km1-frow`・`km1-form__actions--start` | `Km1RadioRow`・`Km1FieldRow`・`Km1FormActions(align: Km1ActionsAlign.start)` |
 | `km1-select`（6 件以上から 1 つ） | `Km1Select(items:, labelOf:, value:, onChanged:)`。見出しは外の `Km1Field` に |
+| `km1-acc`・`km1-toolbar` | `Km1Accordion`・`Km1AccordionItem`・`Km1Toolbar(label:, children:)` |
 | `Readout`・`Meter`・`Progress` | `Km1Readout`・`Km1Meter`・`Km1Progress` |
 | `km1-link` | `Km1Link('行き先が分かる言葉', onTap:, external:)`。開く処理（`url_launcher` など）は呼ぶ側 |
 | KM1 アイコン（`<use href="#km1-i-…">`） | `Km1BIcon(Km1BIconName.…)`。部品の中では `inherit: true` |

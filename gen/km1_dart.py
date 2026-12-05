@@ -468,6 +468,26 @@ abstract final class Km1Theme {
         iconColor: c.ink,
       ),
 
+      // スライダー・回る印 / Slider and spinner — Web の .km1-slider・.km1-spinner と同じ（G3）
+      sliderTheme: SliderThemeData(
+        trackHeight: 4,
+        activeTrackColor: c.brandStroke,
+        inactiveTrackColor: c.strokeStrong,
+        disabledActiveTrackColor: c.stroke,
+        disabledInactiveTrackColor: c.stroke,
+        thumbShape: Km1SliderThumb(ring: c.brandStroke, fill: c.surface),
+        overlayColor: Colors.transparent,
+        overlayShape: SliderComponentShape.noOverlay,
+        trackShape: const RoundedRectSliderTrackShape(),
+        showValueIndicator: ShowValueIndicator.never,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: c.brandStroke,
+        circularTrackColor: c.stroke,
+        linearTrackColor: c.stroke,
+        linearMinHeight: 4,
+      ),
+
       // 浮く物 / Flyouts — メニュー・選ぶ欄の一覧・ツールチップ。面は surface、縁は stroke、角丸 4、影は shadow-8（G3）
       menuTheme: MenuThemeData(style: menuStyle),
       dropdownMenuTheme: DropdownMenuThemeData(
@@ -521,6 +541,38 @@ abstract final class Km1Theme {
         waitDuration: const Duration(milliseconds: 500),
       ),
     );
+  }
+}
+
+/// スライダーのつまみ: 白い丸に 2px の紺の縁（Web の .km1-slider と同じ）/ white thumb with a 2px brand ring
+class Km1SliderThumb extends SliderComponentShape {
+  const Km1SliderThumb({required this.ring, required this.fill, this.radius = 10});
+
+  final Color ring;
+  final Color fill;
+  final double radius;
+
+  @override
+  Size getPreferredSize(bool isEnabled, bool isDiscrete) => Size.fromRadius(radius);
+
+  @override
+  void paint(PaintingContext context, Offset center,
+      {required Animation<double> activationAnimation,
+      required Animation<double> enableAnimation,
+      required bool isDiscrete,
+      required TextPainter labelPainter,
+      required RenderBox parentBox,
+      required SliderThemeData sliderTheme,
+      required TextDirection textDirection,
+      required double value,
+      required double textScaleFactor,
+      required Size sizeWithOverflow}) {
+    final canvas = context.canvas;
+    canvas.drawCircle(center, radius, Paint()..color = fill);
+    canvas.drawCircle(center, radius - 1, Paint()
+      ..color = enableAnimation.value < 1 ? (sliderTheme.disabledThumbColor ?? ring) : ring
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2);
   }
 }
 
