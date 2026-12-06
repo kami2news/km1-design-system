@@ -75,3 +75,21 @@ KM1 の決まりの根拠と、参考にした資料の一覧。各章の出典�
 |---|---|
 | [axe-core](https://github.com/dequelabs/axe-core)（Deque、MPL-2.0） | Web の自動検査。配布物には含めない |
 | [React](https://react.dev/)（Meta、MIT） | Web の部品の実行。`bundle.js` には同梱しない |
+
+## 9. 広告 / Ads
+
+参照日 2026-12-06。広告の章（`ads.md`）の根拠。KM1 の決まりは、ここより数を厳しくしたところがある（見えている範囲に 1 つ、一覧は 8 件に 1 つ、押せる物から 16px など）。
+
+| 文献 | 使っているところ | 章 |
+|---|---|---|
+| Coalition for Better Ads: Better Ads Standards（原典は未確認。Google の解説で確認: [モバイル](https://support.google.com/webtools/answer/7073774)・[デスクトップ](https://support.google.com/webtools/answer/7129127)） | 広告の高さの合計 30%、全画面の数え下げ、大きな固定の広告、点滅、音の自動再生 | 広告 3・6 |
+| [AdMob: バナー広告の実装](https://support.google.com/admob/answer/6128877)・[押せる物から離す](https://support.google.com/admob/answer/6275335)・[禁止の例](https://support.google.com/admob/answer/6275345) | 押せる物の隣・中身とナビの間に挟まない、スクロールで動かさない、枠の場所を先に取る | 広告 3・5 |
+| [AdMob: 全画面の広告の実装](https://support.google.com/admob/answer/6201362)・[よい置き方](https://support.google.com/admob/answer/6066980) | 起動・終了時に出さない、2 回の操作に 1 回まで、続けて出さない、不意に出さない | 広告 2・6.1 |
+| [AdMob: 報酬つき広告の決まり](https://support.google.com/admob/answer/7313578) | 自分で選んだときだけ、見る前に報酬と条件を書く、報酬を必ず渡す | 広告 6.2 |
+| [AdMob: ネイティブ広告](https://support.google.com/admob/answer/6329638) | 「広告」の表示（札は 15px 以上）、中身やナビに似せない | 広告 4 |
+| [AdSense: 広告の配置のポリシー](https://support.google.com/adsense/answer/1346295) | 札の言葉（「広告」「スポンサーリンク」のみ）、押させる言葉・矢印の禁止、ダウンロードやナビの近くに置かない | 広告 4 |
+| [Google Play: よりよい広告体験（FAQ）](https://support.google.com/googleplay/android-developer/answer/12271244) | 作業の始めに不意に出る全画面の広告の禁止 | 広告 6.1 |
+| [Apple: App Review Guidelines 2.5.18](https://developer.apple.com/app-store/review/guidelines/) | 広告と分かること、閉じるボタン、不適切な広告の報告の手段 | 広告 6.1・8 |
+| [消費者庁: ステルスマーケティング（景品表示法、2023-10-01 施行）](https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/) | 広告と分かる表示、周りより小さく・薄くしない | 広告 4・6.4 |
+| [総務省: 外部送信規律（電気通信事業法、2023-06-16 施行）](https://www.soumu.go.jp/main_sosiki/joho_tsusin/d_syohi/gaibusoushin_kiritsu.html) | 広告の SDK・タグが外に送る情報の公表 | 広告 8 |
+| [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) 2.2.2・2.3.1 | 動き続ける物を止められる、点滅 | 広告 6.3 |
