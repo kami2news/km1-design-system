@@ -32,7 +32,7 @@ CHROME = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.whi
 MAIN_FILE, CAT_FILE = 'KM1_デザイン標準.pdf', 'KM1_部品カタログ.pdf'
 CAT_CHAPTER = 4
 # 本編の章（ファイル）。None は別冊の案内の章 / main-volume chapters; None marks the pointer chapter
-MAIN = ['README', 'principles', 'patterns', None, 'content', 'tokens', 'icons', 'platforms', 'dataviz',
+MAIN = ['README', 'principles', 'patterns', None, 'content', 'tokens', 'icons', 'platforms', 'dataviz', 'ads',
         'governance', 'verification', 'coverage', 'adoption', 'proposals', 'notices', 'references', 'm1']
 assert MAIN.index(None) + 1 == CAT_CHAPTER
 DS1 = os.path.abspath(os.environ.get('DS1_DIR') or os.path.join(ROOT, '..', 'ds1-document-standard'))

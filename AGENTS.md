@@ -41,6 +41,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 単体の HTML | 5.1 節、`platforms.md` の「React を使わない単体の HTML」 | 使う部品の `components/<名前>/README.md` |
 | React | 5.2 節、使う部品の `components/<名前>/README.md` | `components/index.d.ts` |
 | Flutter | 5.3 節、見本 `starter/flutter/today_screen.dart` | `platforms.md` の「Flutter で使う」、`km1_widgets.dart` の冒頭の部品一覧 |
+| 広告を入れる画面 | `ads.md`（9 章の検査まで） | `references.md` 9 章 |
 | 新しい製品を一から | KP1 の `product.md`（使う場面 → 要求 → 形） | `adoption.md` |
 | アイコンを足す・描く | `icons.md` の 8 章 | — |
 

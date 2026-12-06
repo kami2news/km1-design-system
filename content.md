@@ -22,6 +22,7 @@
   *Words for not proceeding: "キャンセル" backs out with no change, "閉じる" dismisses a read-only view, "戻る" goes to the previous screen, "元に戻す" undoes a finished action. "やめる", "中止" and "取り消し" are not used, since what they stop depends on context. When the action itself cancels something (a booking), name the object on the confirming side ("予約を取り消す") and use "戻る" for the other.*
 - 取り消せない操作の確認は、見出しに対象の名前を入れる（「『環境化学 第 8 回』を削除しますか？」）。本文で何が消えるかを 1 文で書く。
 - 同じ操作に違う言葉を使わない。どの画面でも同じ言葉にする。
+- 広告の札は「広告」だけ（英語は「Ad」）。「PR」「おすすめ」「関連リンク」は使わない。広告を押させる言葉は書かない（`ads.md` 4 章、D67）。
 
 ## 4. 状態とエラー / States and errors
 
