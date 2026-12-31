@@ -1,14 +1,13 @@
 // KM1 の Flutter の見本「設定」— その場で効く設定の型。AI はこの組み方を写して始める（AGENTS.md 5.3）。
 // The Flutter settings starter: settings that apply at once, plus an irreversible delete with a confirmation.
 //
-// 設計メモ（AGENTS.md 2.3）:
-//   主役        = なし（数のない画面。帯も計器も置かない）
-//   主役の見せ方 = 一覧の先頭（よく変える通知を上に）
-//   次の一歩    = なし。変えたらその場で効くので、確定のボタンを置かない（AGENTS.md 3.4）
-//   画面の型    = 設定（見出しで分けたまとまりに、1 行ずつ「名前と説明」＋「操作」）
-//   まとまり    = 通知・表示・データ
-//   外枠        = Km1Shell（D63。補助の列なし）
-//   使う部品    = Km1Shell・Km1Page・Km1SettingGroup・Km1SettingRow（D64）・Km1Segmented・Km1Alert・AlertDialog
+// 設計メモ（AGENTS.md 2.3 節）:
+//   用事     = 通知と見え方を変える。予定を手元に残す
+//   手本     = 端末の設定の画面
+//   主役     = なし。よく変える通知を上に置く
+//   次の一歩 = なし。変えたらその場で効くので、確定のボタンを置かない
+//   面       = 1 つ。まとまりの名前は左の見出しセル（Km1SettingGroup）
+//   使う部品 = Km1Shell・Km1Page・Km1SettingGroup・Km1SettingRow・Km1Segmented・Km1Alert・AlertDialog
 //
 // 部品の選び方（AGENTS.md 3.4）: その場で効くオン・オフは Switch、見せ方を 2〜4 個から選ぶのは Km1Segmented、
 // 取り消せない削除は確認ダイアログ（見出しに対象の名前、実行は danger、フォーカスはキャンセルから）。
@@ -107,17 +106,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         children: [
           if (_deleted)
             Km1Alert(status: Km1AlertStatus.success, title: '予定と締め切りをすべて削除しました', onClose: () => setState(() => _deleted = false)),
-          // 設定の一覧（D64）: 見出しの下に太い罫、1 行ずつ「名前と説明」と右に操作 / settings list
+          // まとまりの名前は左のセル、1 行ずつ「名前と補足」と右に操作 / settings list
           Km1SettingGroup(title: '通知', children: [
             Km1SettingRow(
-              title: '締め切りの通知',
-              description: '締め切りの前日 20:00 と当日 9:00 に知らせます。',
+              title: '締め切り',
+              description: '前の日の 20:00 と、当日の 9:00',
               switchValue: _s.dueReminder,
               onSwitch: (v) => _set(_s.copyWith(dueReminder: v)),
             ),
             Km1SettingRow(
-              title: '授業の開始前の通知',
-              description: '授業の 10\u00a0分前に知らせます。',
+              title: '授業の 10\u00a0分前',
               switchValue: _s.classReminder,
               onSwitch: (v) => _set(_s.copyWith(classReminder: v)),
             ),
@@ -125,7 +123,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Km1SettingGroup(title: '表示', children: [
             Km1SettingRow(
               title: '週の始まり',
-              description: '予定表と時間割の左端の曜日です。',
               control: Km1Segmented<WeekStart>(
                 label: '週の始まり',
                 value: _s.weekStart,
@@ -134,10 +131,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
             Km1SettingRow(
-              title: '画面の明るさ',
-              description: '端末に合わせると、夜は自動でダークになります。',
+              title: '明るさ',
               control: Km1Segmented<Appearance>(
-                label: '画面の明るさ',
+                label: '明るさ',
                 value: _s.appearance,
                 onChanged: (v) => _set(_s.copyWith(appearance: v)),
                 options: const [
@@ -150,21 +146,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ]),
           Km1SettingGroup(title: 'データ', children: [
             Km1SettingRow(
-              title: 'データを書き出す',
-              description: '予定と締め切りを 1\u00a0つのファイル（JSON）にします。',
-              control: OutlinedButton.icon(
+              title: '予定と締め切りを保存',
+              description: 'JSON のファイル 1\u00a0つ',
+              control: OutlinedButton(
                 onPressed: widget.onExport ?? () {},
-                icon: const Km1BIcon(Km1BIconName.download, inherit: true),
-                label: const Text('書き出す'),
+                child: const Text('書き出す'),
               ),
             ),
             Km1SettingRow(
-              title: 'すべて削除',
-              description: 'この端末に保存した予定・締め切り・設定を消します。元に戻せません。',
-              control: OutlinedButton.icon(
+              title: 'この端末の予定と設定',
+              description: '消すと元に戻せません',
+              control: OutlinedButton(
                 onPressed: _confirmDelete,
-                icon: const Km1BIcon(Km1BIconName.delete, inherit: true),
-                label: const Text('すべて削除'),
+                child: const Text('すべて削除'),
               ),
             ),
           ]),

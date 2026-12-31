@@ -1,128 +1,88 @@
-<!-- KM1 の単体 HTML の見本「今月の支出」— 計器の型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
-     作り方: python3 gen/km1_single.py new starter/budget.html --title "今月の支出" --body starter/src/budget.html
-     設計メモ（AGENTS.md 2.3）:
-       主役 = 今月の支出が予算のどこまで来たか（上限を言える量なので計器）
-       主役の見せ方 = 計器（km1-readout）。主役の帯は置かない（1 画面にどちらか 1 つ）
-       次の一歩 = 記録を追加（primary は 1 つ）
-       画面の型 = 一覧（計器の下に、分類ごとの予算と最近の記録）
-       まとまり = 分類ごとの予算・最近の記録
-       使う部品 = km1-page・km1-readout・km1-meter（compact）・km1-lsec・km1-li（HTML は gen/km1_markup.js で出して写す）
-     計器が合うのは上限か目標を言える量だけ。予算を超えたら、色だけでなく文言でも書く。
-     数が変わるときに回して見せるなら、km1_markup.js Readout が出す km1-roll の形を使う。ここは動かない数なので km1-num で書く。 -->
-<div class="km1-page">
-  <header class="km1-page__head">
-    <div>
-      <h1 class="km1-page__title">今月の支出</h1>
-      <p class="km1-page__sub"><span class="km1-num">12/1〜12/4</span>（金）</p>
-    </div>
-    <div class="km1-page__actions">
-      <button type="button" class="km1-btn km1-btn--primary">記録を追加</button>
-    </div>
-  </header>
-
-  <section class="km1-readout" aria-label="今月の支出">
-    <div class="km1-readout__head"><span>今月の支出</span><span class="km1-num">予算&nbsp;119,000</span></div>
-    <p class="km1-readout__value"><span class="km1-num">71,400</span><span class="km1-readout__unit">円</span></p>
-    <div class="km1-readout__scale">
-      <div class="km1-meter km1-readout__meter">
-        <div class="km1-meter__row"><span class="km1-meter__label">今月の支出</span><span class="km1-meter__value">71,400&nbsp;円 / 119,000&nbsp;円</span></div>
-        <div class="km1-meter__track" role="meter" aria-label="今月の支出" aria-valuemin="0" aria-valuemax="119000" aria-valuenow="71400" aria-valuetext="71,400&nbsp;円 / 119,000&nbsp;円">
-          <span class="km1-meter__bar km1-meter__bar--brand" style="left: 0%; width: 60.0%;"></span>
-        </div>
-        <span class="km1-meter__ticks" aria-hidden="true"></span>
-        <span class="km1-meter__scale" aria-hidden="true"><span>0</span><span>50%</span><span>100%</span></span>
-      </div>
-    </div>
-    <dl class="km1-readout__foot">
-      <div class="km1-readout__cell"><dt>残り</dt><dd class="km1-num">47,600&nbsp;円</dd></div>
-      <div class="km1-readout__cell"><dt>1&nbsp;日の目安</dt><dd class="km1-num">1,763&nbsp;円</dd></div>
-    </dl>
-  </section>
-
-  <section aria-labelledby="sec-lines">
-    <h2 id="sec-lines" class="km1-lsec__head"><span class="km1-lsec__title">分類ごとの予算</span><span class="km1-lsec__count">4&nbsp;件</span></h2>
-    <ul role="list" class="lines">
-      <li class="row">
-        <div class="km1-meter km1-meter--compact">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-marigold)" aria-hidden="true"></span>食費</span><span class="km1-meter__value">28,400&nbsp;円 / 40,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="食費" aria-valuemin="0" aria-valuemax="40000" aria-valuenow="28400" aria-valuetext="28,400&nbsp;円 / 40,000&nbsp;円">
-            <span class="km1-meter__bar km1-meter__bar--context" style="left: 0%; width: 71.0%;"></span>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="km1-meter km1-meter--compact">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-blue)" aria-hidden="true"></span>交通</span><span class="km1-meter__value">9,600&nbsp;円 / 15,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="交通" aria-valuemin="0" aria-valuemax="15000" aria-valuenow="9600" aria-valuetext="9,600&nbsp;円 / 15,000&nbsp;円">
-            <span class="km1-meter__bar km1-meter__bar--context" style="left: 0%; width: 64.0%;"></span>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="km1-meter km1-meter--compact">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-teal)" aria-hidden="true"></span>日用品</span><span class="km1-meter__value">20,600&nbsp;円 / 30,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="日用品" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="20600" aria-valuetext="20,600&nbsp;円 / 30,000&nbsp;円">
-            <span class="km1-meter__bar km1-meter__bar--context" style="left: 0%; width: 68.7%;"></span>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="km1-meter km1-meter--compact km1-meter--over">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-grape)" aria-hidden="true"></span>交際</span><span class="km1-meter__value">12,800&nbsp;円 / 10,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="交際" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="12800" aria-valuetext="12,800&nbsp;円 / 10,000&nbsp;円（予算超え）">
-            <span class="km1-meter__bar km1-meter__bar--danger" style="left: 0%; width: 100.0%;"></span>
-        <span class="km1-meter__limit" aria-hidden="true"></span>
-          </div>
-        </div>
-        <p class="over">予算超え 2,800&nbsp;円</p>
-      </li>
-    </ul>
-  </section>
-
-  <ul role="list" class="km1-list km1-list--dividers" aria-label="最近の記録">
-    <li class="km1-lsec">
-      <h2 id="sec-recent" class="km1-lsec__head"><span class="km1-lsec__title">最近の記録</span><span class="km1-lsec__count">4&nbsp;件</span></h2>
-      <ul role="list" class="km1-lsec__list" aria-labelledby="sec-recent">
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-marigold)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/4</span><span class="km1-li__cat km1-pat" data-pattern="horizontal" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">学食 昼</span><span class="km1-li__desc">食費</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">520&nbsp;円</span></span>
-          </div>
-        </li>
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-grape)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/3</span><span class="km1-li__cat km1-pat" data-pattern="grid" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">サークルの打ち上げ</span><span class="km1-li__desc">交際</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">4,800&nbsp;円</span></span>
-          </div>
-        </li>
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-blue)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/3</span><span class="km1-li__cat km1-pat" data-pattern="solid" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">IC カードのチャージ</span><span class="km1-li__desc">交通</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">3,000&nbsp;円</span></span>
-          </div>
-        </li>
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/2</span><span class="km1-li__cat km1-pat" data-pattern="vertical" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">ドラッグストア</span><span class="km1-li__desc">日用品</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">2,140&nbsp;円</span></span>
-          </div>
-        </li>
+<!-- KM1 の単体 HTML の見本「家計簿」— 上限と比べて読む量の型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
+     作り方: python3 gen/km1_single.py new starter/budget.html --title "家計簿" --body starter/src/budget.html
+     設計メモ（AGENTS.md 2.3 節）:
+       用事 = 使った記録を付ける。月末まであといくら使えるか見る
+       手本 = 預金通帳（日付・内容・使った額・残り）
+       主役 = 残りの額。通帳のいちばん下の行と、右の面の計器が同じ数を指す
+       次の一歩 = 記録を追加
+       面 = 2 つ（記録・残り）
+     金額の列は右寄せ・等幅の数字。単位は列の見出しに 1 回だけ書く。予算を超えた分は「超過」と文字でも書く。 -->
+<div class="km1-shell">
+  <div class="km1-shell__nav">
+    <p class="km1-shell__app">家計簿</p>
+    <nav class="km1-nav km1-nav--auto" aria-label="メイン">
+      <ul class="km1-nav__list">
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item km1-nav__item--selected" aria-current="page"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-list"/></svg></span><span class="km1-nav__label">記録</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-calendar"/></svg></span><span class="km1-nav__label">月ごと</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-edit"/></svg></span><span class="km1-nav__label">予算</span></a></li>
+      <li class="km1-nav__li km1-nav__li--end"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-settings"/></svg></span><span class="km1-nav__label">設定</span></a></li>
       </ul>
-    </li>
-  </ul>
+    </nav>
+  </div>
+  <main class="km1-shell__main">
+    <div class="km1-panes km1-panes--main">
+    <section class="km1-pane" aria-labelledby="t-rec">
+      <header class="km1-pane__head">
+        <h1 id="t-rec" class="km1-pane__title"><span class="km1-num">12</span>&nbsp;月の記録</h1>
+        <div class="km1-pane__actions"><button type="button" class="km1-btn km1-btn--primary">記録を追加</button></div>
+      </header>
+      <div class="km1-pane__body km1-pane__body--flush">
+      <div class="km1-table-wrap book" role="region" aria-labelledby="t-rec" tabindex="0">
+        <table class="km1-table">
+          <thead><tr><th scope="col">日付</th><th scope="col">内容</th><th scope="col">分類</th><th scope="col" class="km1-table__num">使った<span class="u">（円）</span></th><th scope="col" class="km1-table__num">残り<span class="u">（円）</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="km1-num">12/1</span><span class="wd">（火）</span></td><td>予算</td><td></td><td></td><td class="km1-table__num">53,000</td></tr>
+            <tr><td></td><td>スーパー</td><td>食費</td><td class="km1-table__num">2,380</td><td class="km1-table__num">50,620</td></tr>
+            <tr><td></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">480</td><td class="km1-table__num">50,140</td></tr>
+            <tr><td><span class="km1-num">12/2</span><span class="wd">（水）</span></td><td>ドラッグストア</td><td>日用品</td><td class="km1-table__num">2,140</td><td class="km1-table__num">48,000</td></tr>
+            <tr><td><span class="km1-num">12/3</span><span class="wd">（木）</span></td><td>IC カードのチャージ</td><td>交通</td><td class="km1-table__num">3,000</td><td class="km1-table__num">45,000</td></tr>
+            <tr><td></td><td>サークルの打ち上げ</td><td>交際</td><td class="km1-table__num">4,800</td><td class="km1-table__num">40,200</td></tr>
+            <tr><td><span class="km1-num">12/4</span><span class="wd">（金）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">520</td><td class="km1-table__num">39,680</td></tr>
+            <tr><td><span class="km1-num">12/6</span><span class="wd">（日）</span></td><td>スーパー</td><td>食費</td><td class="km1-table__num">3,126</td><td class="km1-table__num">36,554</td></tr>
+            <tr><td><span class="km1-num">12/8</span><span class="wd">（火）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">480</td><td class="km1-table__num">36,074</td></tr>
+            <tr><td><span class="km1-num">12/9</span><span class="wd">（水）</span></td><td>洗剤と電球</td><td>日用品</td><td class="km1-table__num">1,254</td><td class="km1-table__num">34,820</td></tr>
+            <tr><td><span class="km1-num">12/11</span><span class="wd">（金）</span></td><td>定食屋</td><td>食費</td><td class="km1-table__num">890</td><td class="km1-table__num">33,930</td></tr>
+            <tr><td><span class="km1-num">12/12</span><span class="wd">（土）</span></td><td>映画と夕食</td><td>交際</td><td class="km1-table__num">5,200</td><td class="km1-table__num">28,730</td></tr>
+            <tr><td><span class="km1-num">12/13</span><span class="wd">（日）</span></td><td>スーパー</td><td>食費</td><td class="km1-table__num">2,871</td><td class="km1-table__num">25,859</td></tr>
+            <tr><td><span class="km1-num">12/15</span><span class="wd">（火）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">520</td><td class="km1-table__num">25,339</td></tr>
+            <tr><td><span class="km1-num">12/16</span><span class="wd">（水）</span></td><td>IC カードのチャージ</td><td>交通</td><td class="km1-table__num">3,000</td><td class="km1-table__num">22,339</td></tr>
+            <tr><td><span class="km1-num">12/18</span><span class="wd">（金）</span></td><td>友人の誕生日</td><td>交際</td><td class="km1-table__num">2,800</td><td class="km1-table__num">19,539</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+    <section class="km1-pane" aria-labelledby="t-left">
+      <header class="km1-pane__head"><h2 id="t-left" class="km1-pane__title">予算</h2></header>
+      <div class="km1-pane__body left">
+        <div class="km1-fig"><span class="km1-fig__label">月末までに使える額</span><span><span class="km1-fig__value">19,539</span><span class="km1-fig__unit">円</span></span></div>
+        <div class="km1-meter__track" role="meter" aria-label="予算のうち使った額" aria-valuemin="0" aria-valuemax="53000" aria-valuenow="33461" aria-valuetext="33,461&nbsp;円 / 53,000&nbsp;円"><span class="km1-meter__bar km1-meter__bar--brand" style="left:0;width:63.1%"></span></div>
+        <p class="note">あと <span class="km1-num">13</span>&nbsp;日。<span class="km1-num">1</span>&nbsp;日 <span class="km1-num">1,503</span>&nbsp;円まで</p>
+        <div class="km1-table-wrap" role="region" aria-label="分類ごとの予算" tabindex="0">
+        <table class="km1-table">
+          <thead><tr><th scope="col">分類</th><th scope="col" class="km1-table__num">使った</th><th scope="col" class="km1-table__num">予算</th><th scope="col" class="km1-table__num">残り</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">食費</th><td class="km1-table__num">11,267</td><td class="km1-table__num">30,000</td><td class="km1-table__num">18,733</td></tr>
+            <tr><th scope="row">交通</th><td class="km1-table__num">6,000</td><td class="km1-table__num">8,000</td><td class="km1-table__num">2,000</td></tr>
+            <tr><th scope="row">日用品</th><td class="km1-table__num">3,394</td><td class="km1-table__num">5,000</td><td class="km1-table__num">1,606</td></tr>
+            <tr class="over"><th scope="row">交際</th><td class="km1-table__num">12,800</td><td class="km1-table__num">10,000</td><td class="km1-table__num">2,800&nbsp;超過</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">計</th><td class="km1-table__num">33,461</td><td class="km1-table__num">53,000</td><td class="km1-table__num">19,539</td></tr></tfoot>
+        </table>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
 </div>
 
 <style>
-/* 分類ごとの予算の行だけ、この画面で組む。値はトークンだけ */
-.km1-page section > .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
-.lines{margin:0;padding:0;list-style:none}
-.lines .row{padding:var(--space-sm) 0;border-bottom:1px solid var(--stroke-subtle)}
-.lines .km1-meter__label{display:inline-flex;align-items:center;gap:var(--space-sm);font-weight:600;color:var(--ink)}
-.lines .cat{inline-size:var(--stroke-accent,4px);block-size:var(--space-lg);background:var(--c)}
-.lines .over{margin:var(--space-xs) 0 0;font:600 12px/18px var(--font-sans);color:var(--danger-ink)}
-.amt{font:400 14px/20px var(--font-sans-en);color:var(--ink)}
+/* この画面だけの組み方。値はトークンだけ */
+.book{border-width:0 0 1px}
+.book td:first-child{white-space:nowrap}
+@media (max-width:479px){.book .u{display:block} .wd,.book :is(th,td):nth-child(3){display:none} .km1-table :is(th,td){padding-left:var(--space-sm);padding-right:var(--space-sm)}}
+.left{display:flex;flex-direction:column;gap:var(--space-md)}
+.left .km1-fig{margin:0}
+.left .note{margin:0 0 var(--space-md);font:400 14px/20px var(--font-sans);color:var(--ink)}
+.over .km1-table__num:last-child{color:var(--danger-ink);font-weight:600}
 </style>

@@ -36,36 +36,36 @@
       <section class="km1-setgroup" aria-labelledby="g-notice">
         <h2 id="g-notice" class="km1-setgroup__title">通知</h2>
         <div class="km1-setrow">
-          <div class="km1-setrow__text"><span class="km1-setrow__name" id="due-name">締め切りの通知</span><span class="km1-setrow__desc" id="due-desc">締め切りの前日&nbsp;20:00 と当日&nbsp;9:00 に知らせます。</span></div>
+          <div class="km1-setrow__text"><span class="km1-setrow__name" id="due-name">締め切り</span><span class="km1-setrow__desc" id="due-desc">前の日の&nbsp;20:00 と、当日の&nbsp;9:00</span></div>
           <div class="km1-setrow__control"><span class="km1-setrow__switch"><span class="km1-switch__state" aria-hidden="true">オン</span><input id="due" type="checkbox" role="switch" class="km1-switch__track" checked aria-labelledby="due-name" aria-describedby="due-desc"></span></div>
         </div>
         <div class="km1-setrow">
-          <div class="km1-setrow__text"><span class="km1-setrow__name" id="class-name">授業の開始前の通知</span><span class="km1-setrow__desc" id="class-desc">授業の&nbsp;10&nbsp;分前に知らせます。</span></div>
-          <div class="km1-setrow__control"><span class="km1-setrow__switch"><span class="km1-switch__state" aria-hidden="true">オフ</span><input id="class" type="checkbox" role="switch" class="km1-switch__track" aria-labelledby="class-name" aria-describedby="class-desc"></span></div>
+          <div class="km1-setrow__text"><span class="km1-setrow__name" id="class-name">授業の&nbsp;10&nbsp;分前</span></div>
+          <div class="km1-setrow__control"><span class="km1-setrow__switch"><span class="km1-switch__state" aria-hidden="true">オフ</span><input id="class" type="checkbox" role="switch" class="km1-switch__track" aria-labelledby="class-name"></span></div>
         </div>
       </section>
 
       <section class="km1-setgroup" aria-labelledby="g-view">
         <h2 id="g-view" class="km1-setgroup__title">表示</h2>
         <div class="km1-setrow">
-          <div class="km1-setrow__text"><span class="km1-setrow__name" id="week-name">週の始まり</span><span class="km1-setrow__desc" id="week-desc">予定表と時間割の左端の曜日です。</span></div>
-          <div class="km1-setrow__control"><div role="radiogroup" aria-labelledby="week-name" aria-describedby="week-desc" class="km1-seg" data-key="weekStart"><button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="sunday"><span>日曜</span></button><button type="button" role="radio" aria-checked="true" tabindex="0" class="km1-seg__opt km1-seg__opt--on" data-value="monday"><span>月曜</span></button></div></div>
+          <div class="km1-setrow__text"><span class="km1-setrow__name" id="week-name">週の始まり</span></div>
+          <div class="km1-setrow__control"><div role="radiogroup" aria-labelledby="week-name" class="km1-seg" data-key="weekStart"><button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="sunday"><span>日曜</span></button><button type="button" role="radio" aria-checked="true" tabindex="0" class="km1-seg__opt km1-seg__opt--on" data-value="monday"><span>月曜</span></button></div></div>
         </div>
         <div class="km1-setrow">
-          <div class="km1-setrow__text"><span class="km1-setrow__name" id="theme-name">画面の明るさ</span><span class="km1-setrow__desc" id="theme-desc">端末に合わせると、夜は自動でダークになります。</span></div>
-          <div class="km1-setrow__control"><div role="radiogroup" aria-labelledby="theme-name" aria-describedby="theme-desc" class="km1-seg" data-key="theme"><button type="button" role="radio" aria-checked="true" tabindex="0" class="km1-seg__opt km1-seg__opt--on" data-value="system"><span>端末に合わせる</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="light"><span>ライト</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="dark"><span>ダーク</span></button></div></div>
+          <div class="km1-setrow__text"><span class="km1-setrow__name" id="theme-name">明るさ</span></div>
+          <div class="km1-setrow__control"><div role="radiogroup" aria-labelledby="theme-name" class="km1-seg" data-key="theme"><button type="button" role="radio" aria-checked="true" tabindex="0" class="km1-seg__opt km1-seg__opt--on" data-value="system"><span>端末に合わせる</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="light"><span>ライト</span></button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="km1-seg__opt" data-value="dark"><span>ダーク</span></button></div></div>
         </div>
       </section>
 
       <section class="km1-setgroup" aria-labelledby="g-data">
         <h2 id="g-data" class="km1-setgroup__title">データ</h2>
         <div class="km1-setrow">
-          <div class="km1-setrow__text"><span class="km1-setrow__name" id="export-name">データを書き出す</span><span class="km1-setrow__desc" id="export-desc">予定と締め切りを&nbsp;1&nbsp;つのファイル（JSON）にします。</span></div>
-          <div class="km1-setrow__control"><button type="button" id="export" class="km1-btn km1-btn--secondary" aria-describedby="export-desc"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-download"/></svg>書き出す</button></div>
+          <div class="km1-setrow__text"><span class="km1-setrow__name" id="export-name">予定と締め切りを保存</span><span class="km1-setrow__desc" id="export-desc">JSON のファイル 1&nbsp;つ</span></div>
+          <div class="km1-setrow__control"><button type="button" id="export" class="km1-btn km1-btn--secondary" aria-describedby="export-desc">書き出す</button></div>
         </div>
         <div class="km1-setrow">
-          <div class="km1-setrow__text"><span class="km1-setrow__name" id="del-name">すべて削除</span><span class="km1-setrow__desc" id="del-desc">この端末に保存した予定・締め切り・設定を消します。元に戻せません。</span></div>
-          <div class="km1-setrow__control"><button type="button" id="ask-delete" class="km1-btn km1-btn--secondary" aria-describedby="del-desc"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-delete"/></svg>すべて削除</button></div>
+          <div class="km1-setrow__text"><span class="km1-setrow__name" id="del-name">この端末の予定と設定</span><span class="km1-setrow__desc" id="del-desc">消すと元に戻せません</span></div>
+          <div class="km1-setrow__control"><button type="button" id="ask-delete" class="km1-btn km1-btn--secondary" aria-describedby="del-desc">すべて削除</button></div>
         </div>
       </section>
     </div>

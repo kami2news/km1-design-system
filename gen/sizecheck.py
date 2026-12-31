@@ -31,7 +31,7 @@ EXC={
  ('CompareTable','button.km1-cmp__remove'):'::after で四方に 6px 広げ 44px（D53）/ ::after extends to 44px',
  ('CompareTray','button.km1-ctray__remove'):'::after で四方に 6px 広げ 44px（D53）/ ::after extends to 44px',
 }
-LIST2={'52'}  # 2 行の一覧の行 / two-line list row
+LIST2={'50','52'}  # 2 段の一覧の行。時刻つきは上下 6 + 題名 20 + 補足 18 + 上下 6 で 50（時刻を 14/20 にしたため。D69）、時刻なしは題名と補足の間が 2 で 52 / two-line rows
 def run(mode):
   o=os.path.join(WORK,mode+'.json')
   subprocess.run(['timeout','300','node',os.path.join(G,'sizeprobe.js'),mode,RC,o],check=True,env=dict(os.environ,NODE_PATH=os.path.join(G,'node_modules')))

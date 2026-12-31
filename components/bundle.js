@@ -588,17 +588,17 @@ function TimeGrid(p){
   var nowDay=-1,nowMin=null;if(p.now){var nm=/^(\d{4}-\d{2}-\d{2})T(\d{1,2}:\d{2})/.exec(p.now);if(nm){days.forEach(function(dd,i){if(dd.date===nm[1])nowDay=i;});nowMin=hm(nm[2]);}}
   function dayLabel(i){return days[i]?days[i].label:'';}
   // 名前は見えている文字の順（題名・時刻・補足）のあとに日付（WCAG 2.5.3）/ visible text in order, then the day
-  function evLabel(e){var timed=e.kind!=='deadline'&&!e.allDay,vis=e.title+(timed?' '+e.start+'〜'+e.end:'')+(e.sub?' '+e.sub:'');return vis+'、'+dayLabel(e.day)+(e.allDay?' 終日':e.kind==='deadline'?' '+e.start+' 締め切り':'');}
+  function evLabel(e){var timed=e.kind!=='deadline'&&!e.allDay,vis=e.title+(timed?' '+e.start+'〜'+e.end:'')+(e.sub?' '+e.sub:'');return vis+'、'+dayLabel(e.day)+(e.allDay?' 終日':e.kind==='deadline'?' '+e.start+' 締め切り':'')+(e.until?'、'+e.until.before+' '+e.until.value+' '+e.until.after:'');}
   function body(e){return [e.kind==='deadline'?icon16('flag','km1-tg__flag'):null,e.pattern?h('span',{key:'t',className:'km1-tg__evhead'},h(CategoryMark,{color:e.cat||'blue',pattern:e.pattern}),h('span',{className:'km1-tg__title'},e.title)):h('span',{key:'t',className:'km1-tg__title'},e.title),
-    e.kind!=='deadline'&&!e.allDay?[' ',h('span',{key:'m',className:'km1-tg__time'},e.start+'〜'+e.end)]:null,e.sub?[' ',h('span',{key:'s',className:'km1-tg__sub'},e.sub)]:null];}  // 空白で区切り、文字としてつながらないように / spaces keep words apart in the text
-  function item(e,style,cls){var a={className:cx('km1-tg__ev',e.kind==='deadline'&&'km1-tg__ev--deadline',e.tentative&&'km1-tg__ev--tentative',cls),style:Object.assign({'--km1-cat':'var(--cat-'+(e.cat||'blue')+')'},style),'aria-label':evLabel(e)};
+    e.kind!=='deadline'&&!e.allDay?[' ',h('span',{key:'m',className:'km1-tg__time'},e.start+'〜'+e.end)]:null,e.sub?[' ',h('span',{key:'s',className:'km1-tg__sub'},e.sub)]:null,e.until?[' ',h('span',{key:'u',className:'km1-tg__until'},h('small',null,e.until.before),e.until.value,h('small',null,e.until.after))]:null];}  // 空白で区切り、文字としてつながらないように / spaces keep words apart in the text
+  function item(e,style,cls){var a={className:cx('km1-tg__ev',e.kind==='deadline'&&'km1-tg__ev--deadline',e.tentative&&'km1-tg__ev--tentative',e.state&&'km1-tg__ev--'+e.state,cls),style:Object.assign({'--km1-cat':'var(--cat-'+(e.cat||'blue')+')'},style),'aria-label':evLabel(e)};
     return typeof p.onSelect==='function'?h('button',Object.assign({key:e._i,type:'button',onClick:function(){p.onSelect(e);}},a),body(e)):h('div',Object.assign({key:e._i,role:'listitem'},a),body(e));}
   var hours=[];for(var k=sh;k<eh;k++)hours.push(k);
   var total=(eh-sh)*60*ppm;
-  return h('section',{className:cx('km1-tg',days.length===1&&'km1-tg--day',p.className),'aria-label':p.label,style:{'--km1-cols':days.length,'--km1-tg-half':(hh/2)+'px','--km1-tg-height':p.height?p.height+'px':undefined}},
+  return h('section',{className:cx('km1-tg',days.length===1&&'km1-tg--day',p.flush&&'km1-tg--flush',p.className),'aria-label':p.label,style:{'--km1-cols':days.length,'--km1-tg-half':(hh/2)+'px','--km1-tg-height':p.height?p.height+'px':undefined}},
     h('div',{className:'km1-tg__scroll'},
       h('div',{className:'km1-tg__inner'},
-        h('div',{className:'km1-tg__head','aria-hidden':'true'},h('div',{className:'km1-tg__corner'}),days.map(function(dd,i){return h('div',{key:i,className:cx('km1-tg__dayhead',i===nowDay&&'km1-tg__dayhead--today')},dd.label);})),
+        p.flush?null:h('div',{className:'km1-tg__head','aria-hidden':'true'},h('div',{className:'km1-tg__corner'}),days.map(function(dd,i){return h('div',{key:i,className:cx('km1-tg__dayhead',i===nowDay&&'km1-tg__dayhead--today')},dd.label);})),
         allDay.length?h('div',{className:'km1-tg__allday'},h('div',{className:'km1-tg__alllabel','aria-hidden':'true'},'終日'),days.map(function(dd,i){
           var list=allDay.filter(function(e){return e.day===i;});
           return h('div',{key:i,className:'km1-tg__allcell',role:typeof p.onSelect==='function'?'group':'list','aria-label':dd.label+' 終日'},list.map(function(e){return item(e,{},'km1-tg__ev--allday');}));})):null,
@@ -612,7 +612,7 @@ function TimeGrid(p){
               list
                 .sort(function(a,b){return a._s-b._s;}).map(function(e){var top=e.kind==='deadline'?(e._mark-sh*60)*ppm-12:(e._s-sh*60)*ppm,ht=Math.max((e._e-e._s)*ppm,20);
                 return item(e,{top:top+'px',height:(e.kind==='deadline'?24:ht)+'px',left:'calc('+(e._col/e._cols*100)+'% + 2px)',width:'calc('+(100/e._cols)+'% - 4px)'});}),
-              i===nowDay&&nowMin!=null&&nowMin>=sh*60&&nowMin<=eh*60?h('div',{className:'km1-tg__now',style:{top:((nowMin-sh*60)*ppm)+'px'},role:'img','aria-label':'現在 '+fmtHm(nowMin)}):null);})))));
+              i===nowDay&&nowMin!=null&&nowMin>=sh*60&&nowMin<=eh*60?h('div',{className:'km1-tg__now',style:{top:((nowMin-sh*60)*ppm)+'px'},role:typeof p.onSelect==='function'?'img':'listitem','aria-label':'現在 '+fmtHm(nowMin)}):null);})))));
 }
 
 I20.grip='M7 5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm0 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm1 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm5-11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm1 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-1 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z';I20.more='M6.25 10a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Zm5 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0ZM15 11.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z';

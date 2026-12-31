@@ -37,7 +37,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 作るもの | 必ず | 必要なら |
 |---|---|---|
 | どれでも | このファイル、`content.md`（言葉） | `principles.md` |
-| 画面（どの端末でも） | `patterns.md` の「わかりやすさ」「案内表示の組み方」「計器が合う所・合わない所」 | 同じ章のフォーム・待ち時間・ダイアログ、`tokens.md` |
+| 画面（どの端末でも） | `patterns.md` の「わかりやすさ」「画面の組み方」「計器が合う所・合わない所」 | 同じ章のフォーム・待ち時間・ダイアログ、`tokens.md` |
 | 単体の HTML | 5.1 節、`platforms.md` の「React を使わない単体の HTML」 | 使う部品の `components/<名前>/README.md` |
 | React | 5.2 節、使う部品の `components/<名前>/README.md` | `components/index.d.ts` |
 | Flutter | 5.3 節、見本 `starter/flutter/today_screen.dart` | `platforms.md` の「Flutter で使う」、`km1_widgets.dart` の冒頭の部品一覧 |
@@ -49,11 +49,11 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 コードを書く前に、次の 6 行を決めて、返事の最初（またはファイルの先頭のコメント）に書く。決められない行があるなら、作り始めない。見本は `starter/src/today.html` の先頭。
 
 ```
-主役:        この画面を開いた人が最初に知りたいこと 1 つ（例: 次の予定まであと何分か）
-主役の見せ方: 主役の帯 / 計器（Readout・Meter）/ 大きな数字（km1-fig）/ 一覧の先頭 のどれか 1 つ（3.3 節）
+用事:        この画面を開いた人が済ませたいこと 1 つ（例: 次にどこへ行くかを見る）
+手本:        その用事に昔から使われている形（例: 手帳の 1 日のページ・通帳・申込書・問題集）
+主役:        最初に目が行く所 1 つと、その見せ方（3.3 節。例: 目盛りの中の次の予定を紺で塗る）
 次の一歩:     primary のボタン 1 つの言葉（例: 予定を追加）
-画面の型:     一覧 → 追加 / 一覧・詳細 / 一覧・まとめて操作 / フォーム / 通信できないとき（patterns.md「画面の型」）
-まとまり:     見出しで分ける 2〜4 個のまとまりの名前（例: このあと・締め切り）
+面:          線で仕切る 1〜3 の面と、その名前（例: 今日・この先）。狭い画面での順番
 使う部品:     km1- のクラスか Km1 の部品の名前。KM1 にない物は「足りない」と書く
 ```
 
@@ -69,9 +69,9 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 文字の太さ | 400・600（`Readout` の数字だけ 300） | 700・bold は使わない |
 | 文字の色 | `ink`・`ink-secondary` の 2 段 | 3 段目を作らない。分類色の面の上は補足も `ink` |
 | 書体 | `--font-sans`（日本語）・`--font-sans-en`（数字・時刻・英語）・`--font-mono`（コードだけ） | `<html lang="ja">`。明朝・セリフ・丸ゴシック・手書き風・Inter・Roboto は使わない |
-| 余白 | 4px 刻み: 4・8・12・16・20・24・32（`space-xs`〜`space-xxxl`）。6・10 はコントロールの内側、2 は詰めた行の中だけ | まとまりの中 4〜12、まとまりの間 32（`space-xxxl`）。中より間を必ず広く |
+| 余白 | 4px 刻み: 4・8・12・16・20・24・32（`space-xs`〜`space-xxxl`）。6・10 はコントロールの内側、2 は詰めた行の中だけ | まとまりの中 4〜12、まとまりの間 20（`space-xl`）、面どうしは線 1 本。中より間を必ず広く |
 | 角丸 | 2（札）・4（標準。カード・ボタン・主役の帯）・6（Alert・ポップオーバー）・8（ダイアログ）・12・円（アバター・スイッチだけ） | 16 以上は使わない |
-| 線 | 1px（境界）・2px（見出しの下の罫・フォーカス・選択の下線）・4px（外枠で選んでいる移動先の筋）。一覧の分類の帯は 8px で模様つき（D66） | 操作できる物の縁は `stroke-strong` |
+| 線 | 1px（境界）・2px（フォーカス・選択の下線・現在時刻）・4px（上の帯で選んでいる移動先の白い線）。見出しの下の太い罫は使わない（D68） | 操作できる物の縁は `stroke-strong` |
 | 影 | `shadow-8`（メニュー）・`shadow-16`（ポップオーバー）・`shadow-28`（ダイアログ） | 浮く物だけ。カード・ボタン・一覧には付けない |
 | 部品の高さ | PC 32px、タッチ 44px（`--control-height` が自動で切り替わる） | 小さいボタン 24px（タッチでは押せる範囲を 44px に広げる） |
 | 動き | 100（色）・150（消える・切り替え）・200（現れる）ms、移動は 8px まで | `prefers-reduced-motion` で止める。ホバーで持ち上げ・拡大しない |
@@ -82,24 +82,26 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 役割 | トークン | 決まり |
 |---|---|---|
 | 地 | `surface`（白）。アプリの外枠だけ `canvas` | 灰色の地に白いカードを並べない |
-| 主役の帯 | `brand-band` の塗り + `on-brand` の文字、帯の中の罫は `on-brand-subtle` | 1 画面に 1 つ。ダークでも明るくしない |
+| 見出しセル | `ink` を 4% 重ねた淡い面に 1px の `stroke`（部品のクラスが持つ。Flutter は `context.km1Cell`） | 自分で灰色を選ばない |
+| 主役の塗り | `brand-band` の塗り + `on-brand` の文字 | いま・次の 1 つだけを、その場で塗る（D70）。1 画面に 1 つ。ダークでも明るくしない |
 | メインカラー | `brand`（紺 `#10218B`。塗り）・`brand-ink`（文字・リンク）・`brand-stroke`（縁・選択の下線）・`brand-tint`（淡い面） | 1 画面で primary のボタンは 1 つ。紺の文字だけで選択や強調を示さない（面・線・太字と組む） |
 | 状態 | `danger`・`danger-ink`（エラー・取り消せない操作・今日明日の締め切り）、`warning-ink`（近い締め切り）、`success-ink`（完了）、`info-ink`（補足） | 色だけで伝えない（アイコンか文言を添える）。塗るのは `danger` と `brand` だけ |
-| 分類 | `cat-*` の 18 色（`cat-teal` など） | 一覧の 8px の模様つきの帯（`km1-li__cat km1-pat`＋`data-pattern`、D66）と淡い塗りだけ。文字色・ボタンの塗りにしない。分類名を文字でも書き、模様（`CategoryMark`）も使う |
+| 分類 | `cat-*` の 18 色（`cat-teal` など） | 利用者が分類で探す画面だけ（D71）。一覧の 8px の模様つきの帯（`km1-li__cat km1-pat`＋`data-pattern`、D66）と淡い塗りだけ。文字色・ボタンの塗りにしない。分類名を文字でも書き、模様（`CategoryMark`）も使う |
 | 線 | `stroke`・`stroke-subtle`（飾りの境界）、`stroke-strong`（操作できる物の縁） | — |
 
 コントラストは文字 4.5:1、操作の縁・アイコン・フォーカスは 3:1 以上。トークンの組み合わせで作れば満たす。
 
 ### 3.3 主役の見せ方 / How to show the main figure
 
-| 主役の数 | 見せ方 | 例 |
+| 主役 | 見せ方 | 例 |
 |---|---|---|
-| 見たら次の行動が決まる数（出発時刻・請求額・残り時間） | 主役の帯 `km1-card km1-card--accent`、数字 68/84（640px 未満は 40/52） | 次の予定まで 55 分 |
-| 上限・目標と比べて読む量 | 計器 `Readout`（範囲の中の量は `Meter`） | 今月の支出と予算 |
-| ただ大きく見せたい数 | 塗らない `km1-fig`（小見出し 12/18・数字 40/52・単位 20/28） | 今の気温、今月の合計 |
-| 数がない画面（予定・一覧・設定・会話） | 一覧の先頭を主役にする。帯も計器も置かない | 今日の予定の一覧 |
+| 一覧や予定表の中の 1 件（いま・次） | その行・その予定を紺で塗る（`km1-li--now`・`km1-tg__ev--next`、Flutter は `now: true`・`Km1EventState.next`）。残りの数はその中に大きく（`km1-tg__until`・`until`） | 次の予定まで 55 分 |
+| 上限・目標と比べて読む量 | 塗らない大きな数 `km1-fig` と `Meter`、または `Readout` | 月末までに使える額 |
+| 読む・答える中身 | 中身そのものを大きく（`km1-read`・`Km1Text.title`）。見出しセルの表にしない | 問題文、記事、お客様の一言 |
+| 画面の用事がその数字 1 つで終わる | 主役の帯 `km1-card km1-card--accent`、数字 68/84（640px 未満は 40/52） | 乗換の出発時刻、請求額 |
+| 主役の数がない（設定・記入） | 帯も計器も置かない。よく使うものを上に | 設定、予定を追加 |
 
-帯と計器は 1 画面にどちらか 1 つ。上限か目標を言えない数を計器にしない。
+塗った主役・帯・計器は 1 画面にどれか 1 つ。**同じ件を、帯と一覧の両方に出さない。** 上限か目標を言えない数を計器にしない。
 
 ### 3.4 選ぶ部品 / Choosing input controls
 
@@ -115,7 +117,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 | 数（決まった刻み） | `SpinButton`、範囲の中の量は `Slider` |
 
 - **同じ入力を何度も求めない:** 31 日分を 1 つずつ選ばせる、のような形にしない。よくある値を既定にして、違う所だけ直させる（「平日はすべて夜のみ」を先に選び、違う日だけ変える）。原則の「設定は求める結果から選ばせ、基本の値は初期値にする」（`principles.md` 2.2）。
-- **その場で保存される設定の画面:** 確定のボタンを置かない。変えたら効いたことを、スイッチの状態か短い文言で示す。設定は 1 行ずつ「左に名前と説明、右に操作」の一覧（`km1-setrow`・`Km1SettingRow`、D64）で並べ、まとまりは見出しの下の太い罫で分ける（カードや枠で囲まない）。
+- **その場で保存される設定の画面:** 確定のボタンを置かない。変えたら効いたことを、スイッチの状態か短い文言で示す。設定は 1 行ずつ「左に名前と補足、右に操作」の一覧（`km1-setrow`・`Km1SettingRow`、D64）で並べ、まとまりの名前は左の見出しセルに置く（D68）。
 - **欄の確かめ方:** 欄を離れたときは、その欄だけを確かめる（触っていない欄に先にエラーを出さない）。送信したときは全部を確かめ、`ErrorSummary` を出す（`patterns.md`「入力の確認とエラー」）。
 
 ## 4. AI がやりがちな形と、KM1 での形 / Defaults to replace
@@ -126,13 +128,17 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 | やりがちな形 | 何がまずいか | KM1 では |
 |---|---|---|
-| 同じ大きさのカードを 3 つ・4 つ並べたダッシュボード | どれが大事か分からない。どこにでもある管理画面の顔 | 主役を 1 つ（3.3 節）。残りは見出しの太い罫（2px 紺 `brand-stroke`、D66）と行の細い罫（1px `stroke-subtle`）で区切る一覧（`km1-list`・`km1-lsec`） |
-| 一覧の 1 行ずつをカードにする | 箱が並んで縦の揃えが崩れる | `km1-li`。時刻は左の列、分類は 8px の模様つきの帯（D66）、状態の札は右端で、縦に一直線にそろえる |
+| 同じ大きさのカードを 3 つ・4 つ並べたダッシュボード | どれが大事か分からない。どこにでもある管理画面の顔 | その用事の手本の形で組む（2.3 節）。画面は線で仕切った 1〜3 の面、まとまりは見出しセル（`km1-lsec`・`Km1ListGroup`） |
+| 一覧の 1 行ずつをカードにする | 箱が並んで縦の揃えが崩れる | `km1-li`。時刻は左の列、題名、補足は右の列、札は右端で、縦に一直線にそろえる |
+| どの画面も、上に紺の箱・見出しの下に太い線・題名と灰色の説明の 2 段の行 | 中身が違っても同じ顔になる。KM1 自身がこの形だった（D67〜D70） | 用事の手本から形を決める。主役はその場で塗る。行は 1 段 |
+| 左に淡い灰色の移動の列、選んだ項目に左の筋、全部にアイコン | 生成された管理画面の顔 | 上に紺の帯 1 本、言葉だけの移動先（`km1-shell`・`Km1Shell`） |
+| どの行にも分類の帯・分類名・件数・残り日数の札 | 全部に付いた印は、何も目立たせない | 分類で探す画面だけ帯、数に意味があるときだけ件数、扱いが違う行だけ札（D71） |
+| 何でも表にする | 今度は全部が同じ表の顔になる。読む・練習する画面では中身が小さくなる | 読む・答える中身は `km1-read` で大きく |
 | 真ん中に大きなアイコン・見出し・説明・ボタンを積んだ空の状態やヒーロー | 中身がないのに場所を取る | 中身が入るはずの場所に左寄せで `km1-empty`。何がないかと、本物の次の一歩を書く |
 | 画面の上のあいさつ・大きな題名と説明文 | 開いた人が知りたいことではない | 題名の行 `km1-page__head` に、短い題名と「12/2（水）12:05 現在」のような今の状態 |
 | primary のボタンがあちこちにある | 次にすることが分からない | primary は 1 つ。ほかは secondary か、アイコンつきの subtle |
 | 浮いた丸いボタン（FAB） | Material の形 | 主な追加は題名の行の右の primary（どの幅でも） |
-| PC で 720px の 1 列だけを置き、右半分が空く | 作りかけに見える | 移動先が 2 つ以上なら外枠 `.km1-shell`・`Km1Shell`（左に移動の列、右に補助の列。`patterns.md`「アプリの外枠」、D63） |
+| PC で 720px の 1 列だけを置き、右半分が空く | 作りかけに見える | 移動先が 2 つ以上なら外枠 `.km1-shell`・`Km1Shell` の中を面で仕切り、用事の途中で見たくなるものを横に出す（`patterns.md`「画面の組み方」、D67）。なければ空けてよい。飾りで埋めない |
 | 設定の項目を細かく全部並べる | 選ぶ人の負担になる | 求める結果（プリセット）から選ばせ、基本の値は初期値にする |
 | 10 秒以上かかる処理にくるくる回る印だけ | いつ終わるか分からない | `Progress` で工程（3〜7 個、利用者の言葉）と時間の見込み |
 
@@ -183,7 +189,7 @@ KM1 はこの 3 つを、**値は決まった段からだけ選ぶ・主役を 1
 
 ### 5.1 単体の HTML / Single HTML file
 
-**CSS を書き起こさない。** KM1 の値と部品のクラスは道具で埋め込み、自分で書く CSS は主役の帯の中身くらいにとどめる。
+**CSS を書き起こさない。** KM1 の値と部品のクラスは道具で埋め込み、自分で書く CSS は、その画面だけの組み方にとどめる。
 
 ```bash
 # 1. 中身（<div class="km1-page">…</div>）を書いてから、KM1 の部分を埋め込んだ 1 ファイルを作る
@@ -197,48 +203,47 @@ python3 <KM1>/gen/aicheck.py app.html
 - `--offline` を付けると Google Fonts を読まない（書体は端末のゴシックに落ちる）。
 - アイコンの名前は `python3 <KM1>/gen/km1_single.py icons`。KM1 にない意味が要るときは、近いもので代えずに「足りない」と報告する。
 - `--icons` で指定したアイコンは覚えておくので、JS で後から出すアイコンも `update` で消えない。
-- 正解の見本は `starter/` に、画面の型ごとにある（中身は `starter/src/`）。作る画面の型に近いものの組み方を写す（形をそのまま写さない）。
+- 正解の見本は `starter/` に、用事ごとにある（中身は `starter/src/`）。作る画面の型に近いものの組み方を写す（形をそのまま写さない）。
 
   | 画面の型 | 見本 | 見どころ |
   |---|---|---|
-  | 一覧（主役の帯つき） | `today.html` | 外枠 `km1-shell`（移動の列・補助の列）、`km1-page`、主役の帯、`km1-lsec`・`km1-li` |
-  | フォーム | `add_event.html` | 外枠 `km1-shell`、`km1-fgroup`（見出しの下に太い罫）・`km1-field`・横に並べる `km1-radiogroup--inline`・日付と時刻を 1 行にする `km1-frow`、欄を離れたらその欄だけ確かめる、保存で `km1-errsum`、左寄せの `km1-form__actions--start`（D65） |
-  | 設定（その場で効く） | `settings.html` | 外枠 `km1-shell`、設定の一覧 `km1-setgroup`・`km1-setrow`（左に名前と説明、右に操作。D64）、スイッチの状態の言葉、`km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
-  | 計器（上限と比べて読む量） | `budget.html` | `km1-readout` を主役に、分類ごとの細い `km1-meter`、超えたら文言でも（同じことを 2 回書かない） |
+  | 予定・一覧 | `today.html` | 外枠 `km1-shell`、面 2 つ `km1-panes--2`、時間の目盛り `km1-tg--flush` の中で次の予定だけ塗る、日付を左のセルに置く `km1-lsec`・1 段の `km1-li` |
+  | フォーム | `add_event.html` | 記入欄 `km1-form--cells`・`km1-fcells`（欄の名前は左のセル）、横にその日の予定を出し、書いた時刻がすぐ入る、欄を離れたらその欄だけ確かめる、保存で `km1-errsum`、左寄せの `km1-form__actions--start` |
+  | 設定（その場で効く） | `settings.html` | `km1-setgroup`（名前は左のセル）・`km1-setrow`、スイッチの状態の言葉、`km1-seg`（矢印キー）、確定のボタンなし、`<dialog>` の削除の確認、`km1-alert` |
+  | 帳簿・上限と比べて読む量 | `budget.html` | 通帳の形の表 `km1-table`（残りを 1 行ずつ計算）、横に `km1-fig` と `km1-meter`、分類ごとの計、超過は文言でも |
+  | 読む・答える | `practice.html` | 目次と問題の 2 面 `km1-panes--index`、問題文を主役にする `km1-read`・`km1-read__lead`。表にしない |
 - 出したり消したりする要素は `hidden` 属性で切り替える（`bundle.css` が `[hidden]` を必ず消す）。`style.display` を書かない。
 - 部品のクラス名は推測しない。`km1_markup.js` で出した HTML のものを使う（推測した名前は `aicheck.py` の `KM1CLASS` で止まる）。
 
-よく使う組み方（クラスはこのまま使う。中の文言は本物にする）:
+よく使う組み方（クラスはこのまま使う。中の文言は本物にする。外枠と移動先は `starter/src/today.html` から写す）:
 
 ```html
-<div class="km1-page">                                <!-- まとまりの間 32px、幅 720px で左寄せ -->
-  <header class="km1-page__head">
-    <div>
-      <h1 class="km1-page__title">今日</h1>
-      <p class="km1-page__sub"><span class="km1-num">12/2</span>（水）<span class="km1-num">12:05</span>&nbsp;現在</p>
-    </div>
-    <div class="km1-page__actions">
-      <button type="button" class="km1-btn km1-btn--subtle"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-timetable"/></svg>時間割</button>
-      <button type="button" class="km1-btn km1-btn--primary">予定を追加</button>
-    </div>
-  </header>
-
-  <!-- 一覧のまとまり: 見出しの下に 2px の罫、行の間に 1px の罫 -->
-  <ul role="list" class="km1-list km1-list--dividers" aria-label="締め切り">
-    <li class="km1-lsec">
-      <h2 id="sec-due" class="km1-lsec__head"><span class="km1-lsec__title">締め切り</span><span class="km1-lsec__count">3&nbsp;件</span></h2>
-      <ul role="list" class="km1-lsec__list" aria-labelledby="sec-due">
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/3</span><span class="km1-li__cat" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">統計演習 レポート&nbsp;3</span><span class="km1-li__desc">授業　17:00 まで</span></span>
-            <span class="km1-li__meta"><span class="km1-badge km1-badge--danger">明日</span></span>
-          </div>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</div>
+<main class="km1-shell__main">
+  <div class="km1-panes km1-panes--2">              <!-- 半分ずつ。--main は 13:7、--index は左 240px -->
+    <section class="km1-pane" aria-labelledby="t-next">
+      <header class="km1-pane__head">               <!-- 題名・今の状態・操作を 1 行に -->
+        <h1 id="t-next" class="km1-pane__title">この先</h1>
+        <p class="km1-pane__note"><span class="km1-num">12:05</span>&nbsp;現在</p>
+        <div class="km1-pane__actions"><button type="button" class="km1-btn km1-btn--primary">予定を追加</button></div>
+      </header>
+      <div class="km1-pane__body km1-pane__body--flush">     <!-- 一覧・表・目盛りは面の端まで使う -->
+        <ul role="list" class="km1-list km1-list--dividers" style="--km1-th:112px">   <!-- 見出しセルの幅 -->
+          <li class="km1-lsec">
+            <h2 id="d3" class="km1-lsec__head"><span><span class="km1-num">12/3</span>（木）</span></h2>
+            <ul role="list" class="km1-lsec__list" aria-labelledby="d3">
+              <li class="km1-li"><div class="km1-li__primary km1-li__primary--static">
+                <span class="km1-li__time">17:00</span>
+                <span class="km1-li__text"><span class="km1-li__title">統計演習 レポート&nbsp;3</span><span class="km1-li__desc">Moodle に提出</span></span>
+                <span class="km1-li__meta"><span class="km1-badge km1-badge--danger">締め切り</span></span>
+              </div></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- もう 1 つの面 -->
+  </div>
+</main>
 ```
 
 ```html
@@ -293,7 +298,7 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
      git:
        url: https://github.com/kami2news/km1-design-system
        path: flutter/km1
-       ref: km1-flutter-v1.7.0
+       ref: km1-flutter-v2.0.0
    ```
 2. 書体は `Noto Sans JP` を pubspec の `fonts`（`family: Noto Sans JP`、太さ 400 と 600）に同梱する。同梱しないときは端末の書体（ヒラギノ角ゴ・Yu Gothic UI・Noto Sans CJK）になり、端末ごとに字幅が変わる（`platforms.md`「書体」）。アイコンのフォントはパッケージに入っているので書かない。
 3. `MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark(), themeMode: ThemeMode.system)` にする。
@@ -303,46 +308,54 @@ node <KM1>/gen/km1_markup.js --list      # 部品の名前
 
 | 画面の型 | 見本 | 見どころ |
 |---|---|---|
-| 一覧（主役の帯つき） | `today_screen.dart` | 外枠 `Km1Shell`、`Km1Page`、主役の帯、見出しの太い罫と行の細い罫、時刻の列・分類の帯・札 |
-| フォーム | `add_event_screen.dart` | 外枠 `Km1Shell`、`Km1FormGroup`・`Km1Field`・`Km1RadioRow`・`Km1FieldRow`、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary`、`Km1FormActions(align: Km1ActionsAlign.start)`（D65） |
-| 設定（その場で効く） | `settings_screen.dart` | 外枠 `Km1Shell`、`Km1SettingGroup`・`Km1SettingRow`（左に名前と説明、右に操作。D64）、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
-| 計器（上限と比べて読む量） | `budget_screen.dart` | `Km1Readout` を主役に、分類ごとの `Km1Meter(compact: true)`、超えたら計器の下に文言で（狭い幅で折れないよう 1 行に） |
+| 予定・一覧 | `today_screen.dart` | `Km1Shell`・`Km1Panes`・`Km1Pane`、`Km1TimeGrid(flush: true)` の中で次の予定だけ塗る、`Km1ListGroup`・1 段の `Km1ListItem` |
+| フォーム | `add_event_screen.dart` | `Km1FormCells`・`Km1Field`・`Km1RadioRow`・`Km1FieldRow`、横の `Km1TimeGrid` に書いた時刻がすぐ入る、欄を離れたらその欄だけ確かめる、保存で `Km1ErrorSummary` |
+| 設定（その場で効く） | `settings_screen.dart` | `Km1SettingGroup`（名前は左のセル）・`Km1SettingRow`、確定のボタンなし、取り消せない削除の確認、`Km1Alert` |
+| 帳簿・上限と比べて読む量 | `budget_screen.dart` | 通帳の形の `Table`（見出しの行は `context.km1Cell`）、横に `Km1Figure` と `Km1Meter`、計は記録から計算、超過は文言でも |
+| 読む・答える | `practice_screen.dart` | 目次と問題の 2 面、問題文を `Km1Text.title` で主役にする、狭い画面では問題が先（`narrowOrder`） |
 
-**画面の骨組みは `Km1Page`**（HTML の `.km1-page` と同じ）。`AppBar` の大きな題名や、手で書いた `Padding`・`SizedBox` で組まない。
+**画面の骨組みは `Km1Shell` と `Km1Panes`**（HTML の `.km1-shell`・`.km1-panes` と同じ）。面が 1 つの画面（設定など）は `Km1Page`。`AppBar` の大きな題名や、手で書いた `Padding`・`SizedBox` で組まない。
 
 ```dart
-Scaffold(
-  body: SafeArea(
-    child: Km1Page(
-      title: '今日',
-      subtitle: '12/2（水）12:05\u00a0現在',          // 今の状態。説明文は書かない
-      actions: [                                       // primary は 1 つ。狭い幅では題名の下の右に回る
-        TextButton.icon(onPressed: openTimetable, icon: const Km1BIcon(Km1BIconName.timetable, inherit: true), label: const Text('時間割')),
-        FilledButton(onPressed: addEvent, child: const Text('予定を追加')),
-      ],
-      children: [                                      // まとまり。間は 32。幅 720 で左寄せ
-        Km1Card(accent: true, title: '次の予定', child: next),
-        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const Km1ListSectionHeader(title: '締め切り', count: 3),   // 見出しの下に太い罫
-          Km1ListItem(time: '12/3', title: '統計演習 レポート\u00a03', description: '授業　17:00 まで',
-              category: Km1Category.teal, metaWidget: const Km1Badge('明日', appearance: Km1BadgeAppearance.danger)),
-          Divider(height: 1, thickness: 1, color: context.km1.strokeSubtle),   // 行の間に細い罫
-          // …
-        ]),
-      ],
+Km1Shell(
+  appName: 'スケジュール',
+  destinations: const [/* Km1ShellDestination(icon:, label:, atEnd:) */],
+  selectedIndex: 0,
+  onSelect: go,
+  body: Km1Panes(children: [                          // 幅 880 以上は横、それより狭いと上下
+    Km1Pane(
+      title: '12\u00a0月\u00a02\u00a0日（水）',
+      note: '12:05\u00a0現在',                          // 今の状態。説明文は書かない
+      actions: [FilledButton(onPressed: addEvent, child: const Text('予定を追加'))],   // primary は 1 つ
+      flush: true,                                     // 一覧・表・目盛りは面の端まで使う
+      child: Km1TimeGrid(label: '今日の予定', days: const ['12/2（水）'], events: today, now: (day: 0, minute: 725), flush: true),
     ),
-  ),
+    Km1Pane(
+      title: 'この先',
+      flush: true,
+      child: Column(children: [
+        Km1ListGroup(title: '12/3（木）', children: const [      // 見出しは左のセル。行の間の線も引く
+          Km1ListItem(time: '17:00', title: '統計演習 レポート\u00a03', description: 'Moodle に提出',
+              metaWidget: Km1Badge('締め切り', appearance: Km1BadgeAppearance.danger)),
+        ]),
+      ]),
+    ),
+  ]),
 )
 ```
 
-`Km1Page` の中の `Km1ListItem`・`Km1ListSectionHeader` は、左右の余白が 0 になり、題名と縦にそろう。中で `ListView` などが自分で縦に流れるときは `scrollable: false`、表や時間割のように 720 より広く使うときは `wide: true`。
+`Km1Page` の中で `ListView` などが自分で縦に流れるときは `scrollable: false`、表や時間割のように 720 より広く使うときは `wide: true`。
 
 **HTML のクラスと Flutter の部品**（どちらで作っても同じ見た目になる組み合わせ）:
 
 | HTML | Flutter |
 |---|---|
 | `km1-shell`・`km1-shell__nav`・`km1-shell__main`・`km1-shell__aside` | `Km1Shell(appName:, destinations:, selectedIndex:, onSelect:, body:, aside:)` |
-| `km1-page`・`km1-page__head` | `Km1Page` |
+| `km1-panes`・`km1-pane`・`km1-pane__head` | `Km1Panes`・`Km1Pane(title:, note:, actions:, flush:, flex:, width:)`・`Km1PaneHead` |
+| `km1-page`・`km1-page__head` | `Km1Page`（面が 1 つの画面） |
+| `km1-lsec`（見出しセルつきのまとまり） | `Km1ListGroup(title:, children:)` |
+| `km1-li--now`・`km1-tg__ev--next`・`--past` | `Km1ListItem(now: true)`・`Km1TimeGridEvent(state: Km1EventState.next, until:)` |
+| `km1-form--cells`・`km1-fcells` | `Km1FormCells(children: [Km1Field(…)])` |
 | `km1-setgroup`・`km1-setrow`（設定の一覧） | `Km1SettingGroup(title:, children:)`・`Km1SettingRow(title:, description:, control:)`（スイッチは `switchValue:`・`onSwitch:`。アプリ独自のスイッチの絵にするときは `switchBuilder:`） |
 | `km1-btn--primary`・`--secondary`・`--subtle` | `FilledButton`・`OutlinedButton`・`TextButton.icon`（subtle はアイコンつき） |
 | `km1-card`・`km1-card--accent` | `Km1Card`・`Km1Card(accent: true)` |
@@ -383,7 +396,7 @@ KM1_SHOTS=1 KM1_FONT_JP=<Noto Sans JP の ttf・otf・ttc か、そのフォル�
 
 `check:` を渡すと、幅ごとの確かめ（題名と一覧の左端がそろう、primary が 1 つ、押す所の高さなど）を足せる。例は `verify/flutter/test/starter_test.dart`。
 
-- **一覧の行の右に置く札は短く:** 全角 4 字まで（「明日」「あと 3 日」。`List` の README、D62）。長い札や、時刻の範囲（「17:00〜21:30」）を題名と並べると 320px で折れる。時刻の範囲は題名に入れ、札は行から外して主役の帯で示す。
+- **一覧の行の右に置く札は短く:** 全角 4 字まで（「明日」「あと 3 日」。`List` の README、D62）。長い札や、時刻の範囲（「17:00〜21:30」）を題名と並べると 320px で折れる。時刻の範囲は題名に入れる。
 
 ### 5.4 PowerPoint・Word・PDF
 
@@ -407,16 +420,28 @@ node <KM1>/gen/shoot_page.js <単体の HTML>        # 7 章の幅とダーク�
 
 画面を **320・375・768・1280px** の幅と **ダーク** で撮って見る。Flutter は 5.3 節の「撮る」。単体の HTML は `node <KM1>/gen/shoot_page.js <ファイル>` が、ページと同じ場所の `shots/` に 6 枚撮る（375px はタッチとして 44px の部品で開く）。撮った画像は全部開いて見る。撮るだけで見ないのは、確認したことにならない。撮れない環境なら、撮っていないと報告する。
 
-1. 主役が 1 つで、いちばん大きく濃いか。ほかのまとまりが同じ重さで並んでいないか。
-2. 時刻の列・分類の帯・題名・右端の札が、縦に一直線にそろっているか（1px のずれも目立つ組み方）。
-3. まとまりの中より、まとまりの間の方が広いか。
-4. 同じ値を 1 画面に 2 回出していないか。
-5. 文言が全部本物の内容か。部品や画面の説明をしていないか。
-6. 状態を色だけで伝えていないか（文言かアイコンがあるか）。
-7. 狭い幅で、ボタンの文字が 2 行にならず、横にはみ出していないか。
-8. ダークで主役の帯が明るくなっていないか、へこんだ穴のような面がないか。
-9. キーボード（Tab・Enter・Esc）だけで全部操作でき、フォーカスが見えるか。
-10. 10 秒以上かかる処理に、工程と時間の見込みが出るか。
+**AI っぽく見えないかの問い（D72）。** 研究と記事で重なっていた点と、KM1 で作った画面を並べて効いた点から決めた。1 つでも「いいえ」なら直す。
+
+1. **同じことを 2 回言っていないか。** 帯と一覧、見出しと札、題名と説明で同じ中身を出していないか。
+2. **数字と日付のつじつまが合うか。** 曜日・合計・残り時間・件数を計算して確かめたか。
+3. **余った場所を残していないか。** 右半分や下が大きく空くなら、用事の途中で見たくなるものがないか。飾りで埋めていないか。
+4. **まとまりの中は狭く、間は広いか。**
+5. **最初に見る所が 1 つか。** 目を細めて見て、いちばん濃い所が用事の答えか。
+6. **画面の形がその用事で決まっているか。** 中身を別のアプリに入れ替えても成り立つ形なら、手本（2.3 節）から組み直す。
+7. **説明文は、決まりか結果を知らせるときだけか。** 名前の言い換えになっていないか。
+8. **色・線・札が、ほかと違うものだけに付いているか。** 全部の行に付いた印はないか。
+9. **言葉がそのアプリのものか。** 用事をする人がふだん使う言葉か。部品や画面の説明をしていないか。
+10. **定番の飾りも、逃げ先の定番も使っていないか。** 紫のグラデーションや角の丸いカードだけでなく、クリーム色の地に明朝、黒地に蛍光の 1 色も同じ。
+11. **操作の形は見慣れたものか。** 個性は組み方と中身に出し、ボタン・欄・スイッチの形では出さない。
+12. **空・待ち・失敗の画面まであるか。** 10 秒以上かかる処理に、工程と時間の見込みが出るか。
+
+**誰でも使えるかの確かめ**
+
+- 時刻の列・見出しセル・題名・補足の列・右端の札が、縦に一直線にそろっているか（1px のずれも目立つ組み方）。
+- 状態を色だけで伝えていないか（文言かアイコンがあるか）。
+- 狭い幅で、ボタンの文字が 2 行にならず、横にはみ出していないか。
+- ダークで紺の塗りが明るくなっていないか、へこんだ穴のような面がないか。
+- キーボード（Tab・Enter・Esc）だけで全部操作でき、フォーカスが見えるか。
 
 ## 8. 迷ったとき / When unsure
 

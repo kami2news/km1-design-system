@@ -17,7 +17,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | 対象 | 実装の単位 | 部品 | 検証（`verification.md` の番号）/ Verification |
 |---|---|---|---|
 | Web | `components/bundle.js`・`bundle.css` | 見本のある部品 64（公開 74） | headless Chrome の自動検査と利用シナリオは済み（W1）。実際のブラウザは未実施（W2） |
-| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 62 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
+| Flutter | `km1_theme.dart`・`km1_widgets.dart` | KM1 専用の 67 部品と、テーマを当てた標準の部品 | 文法と API 名の照合のみ。解析・ビルド・実際の画面は未実施（F1） |
 | WinUI 3 | `KM1.xaml` | 部品なし。標準のボタンやスイッチが KM1 の紺になる | 文法とキー名の照合のみ。ビルド未実施（N2） |
 | Jetpack Compose | `Km1Theme.kt` | `Km1PrimaryButton` だけ | 文法と関数名の照合のみ。ビルド未実施（A1） |
 | SwiftUI | `KM1Theme.swift` | `Km1PrimaryButtonStyle` だけ | 文法のみ。ビルド未実施（I1・M1） |
@@ -102,9 +102,11 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `BottomSheet` | ◎ | ◯ `showKm1BottomSheet` | 640 以上は `Dialog` |
 | `Popover` | ◎ | ◯ `MenuAnchor`（テーマが面・縁・角丸 4）か小さい `showDialog` | |
 | `Tooltip` | ◎ | ◯ `Tooltip`（テーマが面 surface・縁・角丸 4・shadow-8・12px の文字、出るまで 0.5 秒） | 2026-12-05 に △ から上げた |
-| `Page`（画面の骨組み） | ◎ `.km1-page` のクラス | ◎ `Km1Page` | 題名の行・まとまりの間 32・幅 720 で左寄せ（D54）。中の一覧は題名と縦にそろう |
-| `Shell`（アプリの外枠） | ◎ `.km1-shell` のクラス | ◎ `Km1Shell` | 1024px 以上は左に移動の列・右に補助の列、未満は下に移動のタブ（D63） |
-| `SettingRow`（設定の一覧） | ◎ `.km1-setgroup`・`.km1-setrow` のクラス | ◎ `Km1SettingGroup`・`Km1SettingRow` | 左に名前と説明、右に操作。狭い列ではスイッチ以外が下に回る（D64） |
+| `Page`（画面の骨組み） | ◎ `.km1-page` のクラス | ◎ `Km1Page` | 面の頭（題名 16/24・今の状態・操作）・まとまりの間 20・幅 720 で左寄せ（D54・D67） |
+| `Panes`・`Pane`（面） | ◎ `.km1-panes`・`.km1-pane` のクラス | ◎ `Km1Panes`・`Km1Pane`・`Km1PaneHead` | 画面を線で 1〜3 に仕切る。幅 880 未満は上下に並ぶ（D67） |
+| 見出しセル | ◎ `.km1-lsec`・`.km1-form--cells`・`.km1-cells` のクラス | ◎ `Km1ListGroup`・`Km1FormCells` | 見出しは左の淡いセル。狭いと上に回る（D68） |
+| `Shell`（アプリの外枠） | ◎ `.km1-shell` のクラス | ◎ `Km1Shell` | 1024px 以上は上に紺の帯 1 本、未満は下に移動のタブ（D67） |
+| `SettingRow`（設定の一覧） | ◎ `.km1-setgroup`・`.km1-setrow` のクラス | ◎ `Km1SettingGroup`・`Km1SettingRow` | まとまりの名前は左のセル、右に名前と補足・操作（D64・D68）。狭い列ではスイッチ以外が下に回る |
 | `Figure`（塗らない大きな数） | ◎ `.km1-fig` のクラス | ◎ `Km1Figure` | 小見出し 12/18・数 40/52・単位 20/28（D56） |
 | `Field`（ラベル・補足・欄・エラー） | ◎ `.km1-field` のクラス | ◎ `Km1Field` | `TextField` などを包む。赤い縁は `InputDecoration(error: SizedBox.shrink())`（D56） |
 | `Card` | ◎ | ◎ `Km1Card` | `accent` つき。`Card`（テーマ）も薄い縁＋小さな影（D46） |

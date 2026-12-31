@@ -170,12 +170,15 @@ html{font-family:var(--font-sans)}
 .km1-menu__item--danger:hover,.km1-menu__item--danger:active{background:var(--danger-tint)}
 .km1-menu__item--disabled{color:var(--ink-disabled);cursor:not-allowed}
 .km1-menu__item--disabled:hover{background:transparent}
-.km1-table-wrap{position:relative;overflow-x:auto;border:1px solid var(--stroke);border-radius:var(--radius-md)}/* position:relative がないと、読み上げ用の隠れた文字が箱の外に出て、ページごと横に広がる / keeps visually-hidden text inside the scroll box */
+.km1-table-wrap{position:relative;overflow-x:auto;border:1px solid var(--stroke)}/* position:relative がないと、読み上げ用の隠れた文字が箱の外に出て、ページごと横に広がる / keeps visually-hidden text inside the scroll box */
 .km1-table-wrap:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
 .km1-table{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);color:var(--ink);background:var(--surface)}
 .km1-table__caption{padding:var(--space-md) var(--space-md);text-align:left;font-weight:600;caption-side:top}
 .km1-table th,.km1-table td{height:var(--control-height);padding:var(--space-xs) var(--space-md);border-bottom:1px solid var(--stroke-subtle);text-align:left;vertical-align:middle;box-sizing:border-box}
-.km1-table thead th{border-bottom:var(--stroke-thick) solid var(--ink);color:var(--ink-secondary);font-weight:600;white-space:nowrap}
+/* 表（D68）: 見出しの行も見出しセル（淡い地）。列の境に細い線 / header row uses the same quiet cell, columns are ruled */
+.km1-table thead th{border-bottom:1px solid var(--stroke);background:color-mix(in srgb,var(--ink) 4%,var(--surface));color:var(--ink);font-weight:600;white-space:nowrap}
+.km1-table :is(th,td)+:is(th,td){border-left:1px solid var(--stroke-subtle)}
+.km1-table tfoot :is(th,td){border-top:1px solid var(--stroke);border-bottom:0;background:color-mix(in srgb,var(--ink) 4%,var(--surface));font-weight:600}
 .km1-table tbody th{font-weight:600}
 .km1-table tbody tr:last-child>*{border-bottom:0}
 .km1-table tbody tr:hover>*{background:var(--surface-hover)}
@@ -421,6 +424,20 @@ button.km1-tt__item:focus-visible{outline:2px solid var(--focus-ring);outline-of
 .km1-tg__ev--allday{position:static;flex-direction:row;align-items:center;gap:var(--space-xs);min-height:24px}
 .km1-tg__ev--deadline{flex-direction:row;align-items:center;gap:var(--space-xs);padding-top:0;padding-bottom:0;border-left-color:var(--warning-ink);background:var(--warning-tint);z-index:1}
 .km1-tg__ev--tentative{background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--km1-cat) 40%,transparent) 6px 8px)}
+/* 面の中では枠を外す。次の予定は紺で塗り、済んだ予定は灰色にする（D70）/ borderless in a pane; next is navy, past is quiet */
+.km1-tg--flush{border:0;border-radius:0}
+.km1-tg--flush .km1-tg__scroll{max-height:none}
+.km1-tg--flush .km1-tg__grid{margin-top:var(--space-sm)}
+.km1-tg .km1-tg__ev--past,[data-theme="dark"] .km1-tg .km1-tg__ev--past{border-left-color:var(--stroke);background:color-mix(in srgb,var(--ink) 8%,var(--surface));color:var(--ink-secondary)}
+.km1-tg .km1-tg__ev--next,[data-theme="dark"] .km1-tg .km1-tg__ev--next{border-left-color:var(--brand-band);background:var(--brand-band);color:var(--on-brand)}
+.km1-tg .km1-tg__ev--past :is(.km1-tg__sub,.km1-tg__time){color:var(--ink-secondary)}
+.km1-tg .km1-tg__ev--next :is(.km1-tg__sub,.km1-tg__time){color:var(--on-brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .km1-tg .km1-tg__ev--past{background:color-mix(in srgb,var(--ink) 8%,var(--surface))}:root:not([data-theme="light"]) .km1-tg .km1-tg__ev--next{background:var(--brand-band)}}
+/* 次の予定の中だけ、題名と残り時間を大きくする。主役はここに出す / the main figure lives inside the next event */
+.km1-tg__ev--next .km1-tg__title{font:600 16px/24px var(--font-sans)}
+.km1-tg__ev--next .km1-tg__sub{font-size:14px;line-height:20px}
+.km1-tg__until{position:absolute;right:var(--space-md);top:var(--space-xs);font:600 28px/36px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.km1-tg__until small{font:400 14px/20px var(--font-sans);margin:0 var(--space-xs)}
 button.km1-tg__ev{cursor:pointer}
 button.km1-tg__ev:hover{box-shadow:inset 0 0 0 1px var(--stroke-strong)}
 button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px;z-index:3}
@@ -502,7 +519,7 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-form__actions--start{justify-content:flex-start}
 @media (max-width:479px){.km1-form__actions{flex-direction:column;align-items:stretch}}
 .km1-fgroup{display:flex;flex-direction:column;gap:var(--space-xs);margin:0;padding:0;border:0;min-width:0}
-.km1-fgroup__title{margin:0;padding:0 0 var(--space-sm-nudge);border-bottom:2px solid var(--brand-stroke);font:600 16px/24px var(--font-sans);color:var(--ink)}
+.km1-fgroup__title{margin:0;font:600 16px/24px var(--font-sans);color:var(--ink)}
 .km1-fgroup__desc{margin:0;font:400 14px/24px var(--font-sans);color:var(--ink-secondary)}
 .km1-fgroup__body{display:flex;flex-direction:column;gap:var(--space-xl);margin-top:var(--space-md)}
 .km1-form--contained .km1-fgroup__body{gap:var(--space-lg)}
@@ -526,6 +543,21 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-input--time{width:128px}
 @media (max-width:479px){.km1-radiogroup--inline .km1-radio{flex-basis:calc(50% - var(--space-xxl) / 2)} .km1-frow>.km1-field:has(.km1-input--date){flex-basis:100%} .km1-frow .km1-input--date{width:100%} .km1-frow>.km1-field:has(.km1-input--time){flex:1 1 0;min-width:0} .km1-frow .km1-input--time{width:100%}}
 @container km1form (max-width:479px){.km1-radiogroup--inline .km1-radio{flex-basis:calc(50% - var(--space-xxl) / 2)} .km1-frow>.km1-field:has(.km1-input--date){flex-basis:100%} .km1-frow .km1-input--date{width:100%} .km1-frow>.km1-field:has(.km1-input--time){flex:1 1 0;min-width:0} .km1-frow .km1-input--time{width:100%}}
+/* 見出しセルのフォーム（D68）: 欄の名前を左のセルに置き、欄を線で仕切る。狭い所ではラベルが上に戻る
+   Form in header cells: labels on the left; labels go back on top in narrow columns */
+.km1-form--cells{gap:var(--space-lg);max-width:none}
+.km1-form--cells .km1-fcells{border:1px solid var(--stroke)}
+.km1-form--cells .km1-fcells>*{position:relative;box-sizing:border-box;padding:var(--space-sm) var(--space-md) var(--space-md)}
+.km1-form--cells .km1-fcells>*+*{border-top:1px solid var(--stroke)}
+.km1-form--cells .km1-radiogroup__legend{float:left}/* 枠の線の上に見出しが乗らないように / keep the legend off the border */
+@container (min-width:560px){
+.km1-form--cells .km1-fcells>*{padding:var(--space-sm) var(--space-md) var(--space-sm) calc(128px + var(--space-md));min-height:calc(var(--control-height) + 2 * var(--space-sm))}
+.km1-form--cells .km1-fcells>*::before{content:"";position:absolute;inset:0 auto 0 0;box-sizing:border-box;width:128px;background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-right:1px solid var(--stroke)}
+.km1-form--cells .km1-fcells>*>.km1-label,.km1-form--cells .km1-fcells>*>.km1-radiogroup__legend{position:absolute;left:var(--space-md);top:calc(var(--space-sm) + (var(--control-height) - 20px) / 2);max-width:104px}
+.km1-form--cells .km1-radio{min-height:var(--control-height)}}
+.km1-frow--plain{align-items:center;gap:var(--space-sm)}
+.km1-frow--plain .km1-frow__sep{padding:0}
+@container (max-width:479px){.km1-frow--plain>.km1-input--date{flex:1 1 100%;width:100%}.km1-frow--plain>.km1-input--time{flex:1 1 0;min-width:0;width:auto}}
 .km1-errsum{display:flex;flex-direction:column;gap:var(--space-sm);padding:var(--space-lg);border:1px solid var(--danger-ink);border-left-width:4px;border-radius:var(--radius-md);background:var(--danger-tint);color:var(--ink);font-family:var(--font-sans)}
 .km1-errsum:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 .km1-errsum__title{display:flex;align-items:center;gap:var(--space-xs);margin:0;font:600 16px/24px var(--font-sans)}
@@ -564,17 +596,17 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 /* 分類の帯（D44）: 行の左端に分類色の帯。色だけで伝えず、分類名を文字でも出す / category band, always paired with text */
 .km1-li__cat{flex:none;align-self:flex-start;width:var(--space-sm);height:20px;background:var(--km1-cat)}
 .km1-li__cat.km1-pat{--km1-pat-c:var(--km1-cat)}
-.km1-li__time{flex:none;min-width:3.25em;font:600 16px/24px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink);align-self:flex-start}
+.km1-li__time{flex:none;min-width:3em;text-align:right;font:400 14px/20px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink);align-self:flex-start}
 /* 時刻の列がある行は、1 行目の高さ（24px）にそろえる / rows with a time column align to its first line */
-.km1-li__time~.km1-li__cat,.km1-li__time~.km1-li__text,.km1-li__time~.km1-li__meta{align-self:flex-start;margin-top:2px}
+.km1-li__time~.km1-li__cat,.km1-li__time~.km1-li__text,.km1-li__time~.km1-li__meta{align-self:flex-start}
 /* 2 行の行を 52px（一覧の 2 行の高さ）に保つため、題名と説明の間は詰める / keep two-line rows at 52px */
 .km1-li__time~.km1-li__text{gap:0}
 @media (forced-colors:active){.km1-li__cat{background:CanvasText}}
-.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-lg) var(--space-lg) var(--space-sm-nudge);font:600 16px/24px var(--font-sans);color:var(--ink);border-bottom:var(--stroke-thick) solid var(--brand-stroke)}
+.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-sm) var(--space-lg);font:600 14px/20px var(--font-sans);color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-bottom:1px solid var(--stroke)}
 .km1-lsec+.km1-lsec .km1-lsec__head{margin-top:var(--space-sm)}
 .km1-lsec__count{font:600 14px/20px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink-secondary)}
 .km1-lsec__note{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
-.km1-lsec__head--sticky{position:sticky;top:0;z-index:1;background:var(--surface)}
+.km1-lsec__head--sticky{position:sticky;top:0;z-index:1}
 @media (forced-colors:active){.km1-li--selected{outline:2px solid Highlight;outline-offset:-2px}}
 /* ExpansionEditor */
 .km1-xe{border:1px solid var(--stroke-subtle);border-radius:var(--radius-md);background:var(--surface);font-family:var(--font-sans);color:var(--ink)}
@@ -765,29 +797,60 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-field>.km1-seg{align-self:flex-start;max-width:100%}
 /* 画面の骨組み（D54）: 題名の行と、まとまりの間 32px。単体の HTML で題名やまとまりの間を手で書くと値がずれるので、このクラスを使う
    Page frame: title row and 32px between groups, so single-file pages need no hand-written layout values */
-/* アプリの外枠（D63）: 1024px 以上は左に移動の列（240）と右に補助の列（280、1366px 以上は 320）。1024px 未満は下に移動のタブで、補助の列は出さない */
+/* アプリの外枠（D67。D63 を改めた）: 1024px 以上は上に紺の帯 1 本（アプリの名前・行き先・設定）。その下を面（km1-pane）で縦に仕切る。
+   1024px 未満は下に移動のタブで、補助の面は出さない / one navy bar on top, panes below; bottom tabs under 1024px */
 .km1-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"main" "nav";min-height:100vh;background:var(--surface);font-family:var(--font-sans);color:var(--ink)}
-.km1-shell__main{grid-area:main;box-sizing:border-box;min-width:0;padding:var(--space-xxl) var(--space-lg);container-type:inline-size}
+.km1-shell__main{grid-area:main;display:grid;grid-template-columns:minmax(0,1fr);box-sizing:border-box;min-width:0;container-type:inline-size}
+.km1-shell__main>.km1-page{align-self:start}
 .km1-shell__nav{grid-area:nav;position:sticky;bottom:0;z-index:2}
-.km1-shell__app{display:none;margin:0;padding:0 var(--space-md);font:600 16px/22px var(--font-sans);color:var(--ink)}
+.km1-shell__app{display:none;margin:0;font:600 14px/20px var(--font-sans);color:var(--on-brand);white-space:nowrap}
 .km1-shell__aside{display:none}
-@media (min-width:640px){.km1-shell__main{padding:var(--space-xxxl) var(--space-xxl)}}
-@media (min-width:1024px){.km1-shell{grid-template-columns:240px minmax(0,1fr);grid-template-rows:none;grid-template-areas:"nav main"}
-.km1-shell__nav{position:sticky;top:0;bottom:auto;align-self:start;box-sizing:border-box;height:100vh;display:flex;flex-direction:column;gap:var(--space-lg);padding:var(--space-lg) var(--space-sm);background:var(--surface-subtle);border-right:1px solid var(--stroke-subtle);overflow-y:auto}
-.km1-shell__nav .km1-nav{display:flex;flex-direction:column;width:auto;flex:1;padding:0;border:0;background:transparent}
-.km1-shell__nav .km1-nav__list{flex:1}
-.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 280px;grid-template-areas:"nav main aside"}
-.km1-shell__aside{grid-area:aside;display:block;box-sizing:border-box;padding:var(--space-xxxl) var(--space-xl);border-left:1px solid var(--stroke-subtle)}
-.km1-shell__app{display:block}
-.km1-shell__nav .km1-nav__li--end{margin-top:auto}}
-@media (min-width:1366px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 320px}}
-/* 選んでいる移動先の印: 左に紺の筋（D66）/ selected destination: a navy bar on the left */
-@media (min-width:1024px){.km1-shell__nav .km1-nav__item--selected{position:relative} .km1-shell__nav .km1-nav__item--selected::before{content:"";position:absolute;left:0;top:var(--space-sm);bottom:var(--space-sm);width:var(--stroke-accent);border-radius:var(--radius-sm);background:var(--brand-stroke)}}
-/* 設定の一覧（D64）: 見出しの下に太い罫、1 行ずつ「名前と説明」と右に操作、行の間に細い罫。狭い列では操作が下に回る（スイッチは右のまま） */
-.km1-setgroup{display:flex;flex-direction:column;margin:0}
-.km1-setgroup__title{margin:0;padding-bottom:var(--space-sm-nudge);border-bottom:2px solid var(--brand-stroke);font:600 16px/24px var(--font-sans);color:var(--ink)}
-.km1-setrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-xxl);row-gap:var(--space-sm);box-sizing:border-box;min-height:calc(var(--control-height) + 2 * var(--space-md));padding:var(--space-md) 0;border-bottom:1px solid var(--stroke-subtle)}
-.km1-setrow__text{display:flex;flex-direction:column;gap:2px;min-width:0}
+@media (min-width:1024px){.km1-shell{grid-template-rows:auto 1fr;grid-template-areas:"nav" "main"}
+.km1-shell--aside{grid-template-columns:minmax(0,13fr) minmax(280px,7fr);grid-template-areas:"nav nav" "main aside"}
+.km1-shell__nav{top:0;bottom:auto;box-sizing:border-box;display:flex;align-items:stretch;gap:var(--space-xxl);min-height:40px;padding:0 var(--space-lg);background:var(--brand-band)}
+.km1-shell__app{display:block;align-self:center}
+.km1-shell__nav .km1-nav{display:flex;flex:1;width:auto;padding:0;border:0;background:transparent}
+.km1-shell__nav .km1-nav__list{flex:1;flex-direction:row;gap:0}
+.km1-shell__nav .km1-nav__li--end{margin-left:auto}
+.km1-shell__nav .km1-nav__icon{display:none}
+.km1-shell__nav .km1-nav__item{min-height:40px;padding:0 var(--space-lg);border:0;border-radius:0;color:var(--on-brand);position:relative}
+.km1-shell__nav .km1-nav__item:hover{background:var(--brand-pressed);color:var(--on-brand)}
+.km1-shell__nav .km1-nav__item:focus-visible{outline-color:var(--on-brand);outline-offset:-4px}
+.km1-shell__nav .km1-nav__item--selected{background:var(--brand-pressed);color:var(--on-brand)}
+.km1-shell__nav .km1-nav__item--selected::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--on-brand)}
+.km1-shell__aside{grid-area:aside;display:block;container-type:inline-size;min-width:0;border-left:1px solid var(--stroke)}}
+/* 面（D67）: 画面を縦の線で 1〜3 に仕切る。面の頭は 48px の 1 行（題名・今の状態・操作）。箱で囲まず、面どうしは線 1 本で接する
+   Panes: the screen is divided by single lines, never by floating cards */
+.km1-panes{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.km1-pane{container-type:inline-size;min-width:0;box-sizing:border-box}
+.km1-pane+.km1-pane{border-top:1px solid var(--stroke)}
+@container (min-width:880px){.km1-panes--2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.km1-panes--main{grid-template-columns:minmax(0,13fr) minmax(0,7fr)}.km1-panes--index{grid-template-columns:240px minmax(0,1fr)}
+.km1-panes--2>.km1-pane+.km1-pane,.km1-panes--main>.km1-pane+.km1-pane,.km1-panes--index>.km1-pane+.km1-pane{border-top:0;border-left:1px solid var(--stroke)}}
+.km1-pane__head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-md);box-sizing:border-box;min-height:calc(var(--control-height) + 2 * var(--space-sm) + 1px);padding:var(--space-sm) var(--space-lg);border-bottom:1px solid var(--stroke)}
+.km1-pane__title{margin:0;font:600 16px/24px var(--font-sans);color:var(--ink)}
+.km1-pane__note{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
+.km1-pane__actions{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-left:auto}
+@container (max-width:339px){.km1-pane__actions{margin-left:0}}/* 折り返したら題名の左端にそろえる / align with the title once wrapped */
+.km1-pane__body{padding:var(--space-lg)}
+.km1-pane__body--flush{padding:0}
+/* 読む・答える面（D68 の例外）: 表にせず、中身そのものを大きく置く / reading and answering: the content itself is the figure, never a table */
+.km1-read{display:flex;flex-direction:column;gap:var(--space-xl);max-inline-size:var(--content-width);font:400 16px/26px var(--font-sans);color:var(--ink)}
+.km1-read>*{margin:0;max-inline-size:40em}
+.km1-read__lead{font:600 28px/40px var(--font-sans);text-wrap:pretty}
+/* 見出しセル（D68）: 見出しは左の淡いセル、中身は右。見出しの下の太い罫はやめた。狭い所では見出しが上に来る
+   Header cells: the heading sits in a quiet cell on the left, the content on the right */
+.km1-cells{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.km1-cells th{box-sizing:border-box;width:128px;padding:var(--space-md);border:1px solid var(--stroke);background:color-mix(in srgb,var(--ink) 4%,var(--surface));font-weight:600;text-align:left;vertical-align:top}
+.km1-cells td{padding:var(--space-md);border:1px solid var(--stroke);vertical-align:top;overflow-wrap:anywhere}
+@media (max-width:479px){.km1-cells th{width:88px;padding:var(--space-sm)}.km1-cells td{padding:var(--space-sm)}}
+/* 設定の一覧（D64・D68）: まとまりの名前は左の見出しセル、右に 1 行ずつ「名前・補足」と操作。狭い列では見出しが上に回る */
+.km1-setgroup{display:grid;grid-template-columns:minmax(0,1fr);margin:0;border:1px solid var(--stroke)}
+.km1-setgroup+.km1-setgroup{margin-top:-1px}
+.km1-setgroup__title{margin:0;padding:var(--space-md);background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-bottom:1px solid var(--stroke);font:600 14px/20px var(--font-sans);color:var(--ink)}
+@container (min-width:560px){.km1-setgroup{grid-template-columns:128px minmax(0,1fr)}.km1-setgroup>*{grid-column:2}.km1-setgroup>.km1-setgroup__title{grid-column:1;grid-row:1/span 40;border-bottom:0;border-right:1px solid var(--stroke)}}
+.km1-setrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-xxl);row-gap:var(--space-sm);box-sizing:border-box;min-height:calc(var(--control-height) + 2 * var(--space-sm));padding:var(--space-sm) var(--space-md);border-bottom:1px solid var(--stroke-subtle)}
+.km1-setrow:last-child{border-bottom:0}
+.km1-setrow__text{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-md);min-width:0}
 .km1-setrow__name{font:400 14px/20px var(--font-sans);color:var(--ink)}
 .km1-setrow__desc{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
 .km1-setrow__control{display:flex;justify-content:flex-end;min-width:0}
@@ -796,16 +859,42 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-setrow:not(:has(.km1-setrow__switch)) .km1-setrow__control{justify-content:flex-start}}
 @container (max-width:479px){.km1-setrow:not(:has(.km1-setrow__switch)){grid-template-columns:minmax(0,1fr)}
 .km1-setrow:not(:has(.km1-setrow__switch)) .km1-setrow__control{justify-content:flex-start}}
-.km1-page{display:flex;flex-direction:column;gap:var(--space-xxxl);max-inline-size:var(--content-width);font-family:var(--font-sans);color:var(--ink)}
+.km1-page{display:flex;flex-direction:column;gap:var(--space-xl);box-sizing:border-box;max-inline-size:var(--content-width);font-family:var(--font-sans);color:var(--ink)}
+/* 外枠の中では、題名の行が面の頭になる / inside the shell the title row becomes the pane head */
+.km1-shell__main>.km1-page{max-inline-size:none;padding:0 var(--space-lg) var(--space-xxl)}
+.km1-shell__main .km1-page__title{font:600 16px/24px var(--font-sans)}
+.km1-shell__main>.km1-page>.km1-page__head{margin:0 calc(-1 * var(--space-lg));padding:var(--space-sm) var(--space-lg);min-height:48px;box-sizing:border-box;border-bottom:1px solid var(--stroke)}
+.km1-shell__main>.km1-page>:not(.km1-page__head){max-inline-size:var(--content-width)}
+.km1-shell__main>.km1-page--wide>:not(.km1-page__head){max-inline-size:none}
 .km1-page--wide{max-inline-size:none}
-.km1-page__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-md)}
-.km1-page__title{margin:0;font:600 28px/36px var(--font-sans);color:var(--ink)}
+.km1-page__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-xs) var(--space-md)}
+.km1-page__head>:first-child:not(.km1-page__title){display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-md)}
+.km1-page__title{margin:0;font:600 20px/28px var(--font-sans);color:var(--ink)}
 :lang(ja) .km1-page__title{font-feature-settings:"palt" 1}
 .km1-page__sub{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
 .km1-page__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin-left:auto}
-.km1-page .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
-.km1-page .km1-lsec+.km1-lsec{margin-top:var(--space-xxxl)}
-.km1-page .km1-li__primary{padding-left:0;padding-right:0}
+/* 一覧のまとまり（D68・D69）: 見出しは左のセル、行は 1 段で、補足は右の列にそろえる / grouped lists: header cell on the left, one line per row */
+.km1-page .km1-list:has(>.km1-lsec),.km1-pane .km1-list:has(>.km1-lsec){border:1px solid var(--stroke)}
+.km1-pane__body--flush .km1-list:has(>.km1-lsec){border-width:0 0 1px}
+.km1-page .km1-lsec+.km1-lsec,.km1-pane .km1-lsec+.km1-lsec{border-top:1px solid var(--stroke);margin:0}
+.km1-page .km1-lsec .km1-lsec__head,.km1-pane .km1-lsec .km1-lsec__head{margin:0;padding:var(--space-sm-nudge) var(--space-md)}
+.km1-page .km1-lsec__list>.km1-li:last-child,.km1-pane .km1-lsec__list>.km1-li:last-child{border-bottom:0}
+.km1-page .km1-li__primary,.km1-pane .km1-li__primary{padding-left:var(--space-md);padding-right:var(--space-md)}
+@container (min-width:480px){
+.km1-page .km1-lsec,.km1-pane .km1-lsec{display:grid;grid-template-columns:var(--km1-th,96px) minmax(0,1fr)}
+.km1-page .km1-lsec .km1-lsec__head,.km1-pane .km1-lsec .km1-lsec__head{flex-direction:column;gap:0;border-bottom:0;border-right:1px solid var(--stroke)}
+.km1-page .km1-li__text,.km1-pane .km1-li__text{flex-direction:row;align-items:baseline;gap:var(--space-md)}
+.km1-page .km1-li__title,.km1-pane .km1-li__title{flex:3 1 0;min-width:0}
+.km1-page .km1-li__desc,.km1-pane .km1-li__desc{flex:2 1 0;min-width:0}
+/* 札のある一覧では、札のない行にも同じ幅を空け、補足の列を縦にそろえる / keep the note column aligned when only some rows have a badge */
+.km1-page .km1-lsec__list .km1-li__meta,.km1-pane .km1-lsec__list .km1-li__meta{box-sizing:border-box;min-width:var(--km1-meta,72px);justify-content:flex-end}
+.km1-page .km1-list:has(.km1-lsec .km1-li__meta) .km1-li__primary:not(:has(.km1-li__meta))::after,.km1-pane .km1-list:has(.km1-lsec .km1-li__meta) .km1-li__primary:not(:has(.km1-li__meta))::after{content:"";flex:none;width:var(--km1-meta,72px)}}
+/* いま・次の 1 行（D70）: 別の帯を作らず、その行を紺で塗る。1 画面に 1 つ / the one row that matters now, filled in place */
+.km1-li--now,.km1-li--now .km1-li__primary,.km1-li--now .km1-li__primary:hover{background:var(--brand-band)}
+.km1-li--now :is(.km1-li__time,.km1-li__title,.km1-li__desc,.km1-li__meta){color:var(--on-brand)}
+.km1-li--now .km1-li__title{font-weight:600}
+.km1-li--now .km1-li__primary:focus-visible{outline-color:var(--on-brand)}
+@media (forced-colors:active){.km1-li--now{outline:2px solid Highlight;outline-offset:-2px}}
 /* ===== 2026-12-01 置き換えの検証で足した部品（D50）===== */
 /* Segmented: 枠で囲んだ横並び。選んだものは紺の塗りに白い文字 / boxed row, the chosen option in navy */
 .km1-seg{display:inline-flex;border:1px solid var(--stroke-strong);border-radius:var(--radius-md);overflow:hidden;font-family:var(--font-sans);background:var(--surface)}

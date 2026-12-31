@@ -7,6 +7,7 @@ import 'package:km1_verify/add_event_screen.dart';
 import 'package:km1_verify/budget_screen.dart';
 import 'package:km1_verify/km1_theme.dart';
 import 'package:km1_verify/km1_widgets.dart';
+import 'package:km1_verify/practice_screen.dart';
 import 'package:km1_verify/settings_screen.dart';
 
 import 'km1_shots.dart';
@@ -29,14 +30,34 @@ void main() {
     expect(find.byType(FilledButton), findsNothing); // その場で効くので確定のボタンはない
   });
   km1ScreenTests('budget', () => const BudgetScreen(), check: (t, size, dark) async {
-    expect(find.byType(Km1Readout), findsOneWidget); // 計器は 1 つ
+    expect(find.byType(Km1Figure), findsOneWidget); // 主役の数は 1 つ
+    expect(find.byType(FilledButton), findsOneWidget);
+  });
+  km1ScreenTests('practice', () => const PracticeScreen(), check: (t, size, dark) async {
     expect(find.byType(FilledButton), findsOneWidget);
   });
 
-  testWidgets('今月の支出: 予算を超えた分類は文言でも書く', (t) async {
+  testWidgets('家計簿: 通帳のいちばん下の残り・主役の数・計が同じで、超過は文言でも書く', (t) async {
     await _pump(t, const BudgetScreen());
-    expect(find.text('予算超え 2,800\u00a0円'), findsOneWidget);
-    expect(find.text('交際'), findsWidgets);
+    expect(find.text('19,539'), findsNWidgets(3));
+    expect(find.text('2,800\u00a0超過'), findsOneWidget);
+  });
+
+  testWidgets('問題を解く: 選ばずに押すと知らせ、答え合わせのあとは選び直せず、次へ進む', (t) async {
+    await _pump(t, const PracticeScreen());
+    await t.tap(find.text('答え合わせ'));
+    await t.pump();
+    expect(find.text('答えを 1 つ選んでください。'), findsOneWidget);
+    await t.tap(find.text('10\u00a0cm'));
+    await t.tap(find.text('答え合わせ'));
+    await t.pump();
+    expect(find.textContaining('正解。答えは'), findsOneWidget);
+    await t.tap(find.text('1\u00a0m'), warnIfMissed: false);
+    await t.pump();
+    expect(find.textContaining('不正解'), findsNothing);
+    await t.tap(find.text('次の問題'));
+    await t.pump();
+    expect(find.textContaining('飽和していない空気のかたまり'), findsOneWidget);
   });
 
   group('予定を追加', () {
@@ -47,17 +68,17 @@ void main() {
       await t.pumpAndSettle();
       expect(saved, isNull);
       expect(find.byType(Km1ErrorSummary), findsOneWidget);
-      expect(find.text('タイトルを入力してください。'), findsWidgets);
-      expect(find.text('種類を選んでください。'), findsWidgets);
+      expect(find.text('題名を入力してください。'), findsWidgets);
+      expect(find.text('種類を選んでください。'), findsNothing); // 種類は初期値がある
     });
 
     testWidgets('欄を離れたときは、その欄だけ確かめる', (t) async {
       await _pump(t, const AddEventScreen());
       await t.tap(find.byType(TextField).first);
       await t.pump();
-      await t.tap(find.byType(TextField).at(1)); // タイトルから日付へ
+      await t.tap(find.byType(TextField).at(1)); // 題名から日付へ
       await t.pump();
-      expect(find.text('タイトルを入力してください。'), findsOneWidget);
+      expect(find.text('題名を入力してください。'), findsOneWidget);
       expect(find.text('種類を選んでください。'), findsNothing);
       expect(find.byType(Km1ErrorSummary), findsNothing);
     });
@@ -96,7 +117,7 @@ void main() {
     testWidgets('スイッチはその場で効く（行を押しても切り替わる）', (t) async {
       Settings? last;
       await _pump(t, SettingsScreen(onChanged: (s) => last = s));
-      await t.tap(find.text('授業の開始前の通知'));
+      await t.tap(find.text('授業の 10\u00a0分前'));
       await t.pump();
       expect(last?.classReminder, isTrue);
     });

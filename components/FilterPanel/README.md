@@ -4,7 +4,7 @@
 
 利用側が渡すもの: `groups`（`{key, title, type: 'check' | 'radio' | 'range', options: [{value, label, count}], unit}`）、`value`（キーごとの値）、`onChange(key, value)`、`resultCount`、`onApply`、`onReset`。
 
-- 条件のまとまりは、見出しの下の太い罫で区切る（案内表示、D47）。選択肢の行は 44px。
+- 条件のまとまりは、見出しと 1px の罫で区切る。選択肢の行は 44px。
 - 件数が 0 の選択肢は押せない（薄い文字）。選んでいて 0 になったものは外せるよう残す。
 - 下のボタンは「24 件を表示」。0 件なら押せず「当てはまるものがない」と書く。
 - 範囲（価格など）は「下限 〜 上限」の 2 つの欄と単位。

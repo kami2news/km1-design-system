@@ -4,10 +4,10 @@
 /* 主役は「何が送れていないか」。未送信の予定を件数つきで一番上に、送れた内容はその下に */
 .of{display:flex;flex-direction:column;gap:var(--space-xxxl);font-family:var(--font-sans);color:var(--ink)}
 .of h2,.of h3,.of p{margin:0}
-.of__hd{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;padding-bottom:var(--space-sm-nudge);border-bottom:var(--stroke-thick) solid var(--ink)}
+.of__hd{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;padding:var(--space-sm) var(--space-md);background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-bottom:1px solid var(--stroke)}
 .of__h{font:600 16px/24px var(--font-sans)}
 .of__sub{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
-.of .km1-li__primary{padding-left:0;padding-right:0}
+.of .km1-li__primary{padding-left:var(--space-md);padding-right:var(--space-md)}
 .of__top{display:flex;flex-direction:column;gap:var(--space-xxl)}
 </style>
 <script>

@@ -1,0 +1,95 @@
+<!-- KM1 の単体 HTML の見本「問題を解く」— 読む・答える型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
+     作り方: python3 gen/km1_single.py new starter/practice.html --title "天気の問題集" --body starter/src/practice.html
+     設計メモ（AGENTS.md 2.3 節）:
+       用事 = 1 問ずつ読んで答える
+       手本 = 問題集の 1 ページ（問題文がいちばん大きい）
+       主役 = 問題文。読む・答える画面は見出しセルの表にしない（D68 の例外）
+       次の一歩 = 答え合わせ（答えたあとは「次の問題」）
+       面 = 2 つ（目次・問題）。狭い画面では問題が先 -->
+<div class="km1-shell">
+  <div class="km1-shell__nav">
+    <p class="km1-shell__app">天気の問題集</p>
+    <nav class="km1-nav km1-nav--auto" aria-label="メイン">
+      <ul class="km1-nav__list">
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item km1-nav__item--selected" aria-current="page"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-edit"/></svg></span><span class="km1-nav__label">解く</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-list"/></svg></span><span class="km1-nav__label">まちがえた問題</span></a></li>
+      <li class="km1-nav__li km1-nav__li--end"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-settings"/></svg></span><span class="km1-nav__label">設定</span></a></li>
+      </ul>
+    </nav>
+  </div>
+  <main class="km1-shell__main">
+    <div class="km1-panes km1-panes--index">
+    <section class="km1-pane index" aria-labelledby="t-index">
+      <header class="km1-pane__head"><h2 id="t-index" class="km1-pane__title">大気のしくみ</h2></header>
+      <ol role="list" class="km1-list km1-list--dividers" id="index">
+        <li class="km1-li" data-i="0"><button type="button" class="km1-li__primary"><span class="km1-li__time">1</span><span class="km1-li__text"><span class="km1-li__title">気圧と海面</span></span><span class="km1-li__meta"><span class="res"></span></span></button></li>
+        <li class="km1-li" data-i="1"><button type="button" class="km1-li__primary"><span class="km1-li__time">2</span><span class="km1-li__text"><span class="km1-li__title">空気の冷え方</span></span><span class="km1-li__meta"><span class="res"></span></span></button></li>
+        <li class="km1-li" data-i="2"><button type="button" class="km1-li__primary"><span class="km1-li__time">3</span><span class="km1-li__text"><span class="km1-li__title">雨の雲</span></span><span class="km1-li__meta"><span class="res"></span></span></button></li>
+      </ol>
+    </section>
+    <section class="km1-pane" aria-labelledby="t-q">
+      <header class="km1-pane__head"><h1 id="t-q" class="km1-pane__title"><span id="no" class="km1-num">1</span>&nbsp;問目</h1><p class="km1-pane__note">全 <span class="km1-num">3</span>&nbsp;問</p></header>
+      <div class="km1-pane__body quiz">
+        <form id="form" class="km1-read">
+          <p id="q" class="km1-read__lead"></p>
+          <fieldset class="km1-radiogroup" aria-labelledby="q"><div id="opts"></div></fieldset>
+          <div class="row"><button id="go" type="submit" class="km1-btn km1-btn--primary">答え合わせ</button><p id="msg" class="km1-hint km1-hint--error" role="alert"></p></div>
+          <div id="ans" class="ans" role="status" hidden><p id="ans-h" class="ans__h"></p><p id="ans-t"></p></div>
+        </form>
+      </div>
+    </section>
+    </div>
+  </main>
+</div>
+
+<style>
+/* この画面だけの組み方。値はトークンだけ */
+.quiz{padding:var(--space-xxxl) var(--space-xxl)}
+.quiz .km1-radio{font-size:16px;line-height:24px;min-height:44px;gap:var(--space-md)}
+.quiz .row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-md)}
+.quiz .row p,.ans p{margin:0}
+.ans{border-top:1px solid var(--stroke);padding-top:var(--space-lg)}
+.ans[hidden]{display:none}
+.ans__h{font-weight:600}
+.index .km1-li__time{min-width:var(--space-lg)}
+.res{font:400 14px/20px var(--font-sans)}
+@media (max-width:1023px){.index{order:1;border-top:1px solid var(--stroke)} .quiz{padding:var(--space-xl) var(--space-lg)}}
+</style>
+<script>
+(() => {
+  const Q = [{"q": "気圧が 10&nbsp;hPa 下がると、海面はおよそどれだけ上がりますか。", "o": ["1&nbsp;cm", "10&nbsp;cm", "50&nbsp;cm", "1&nbsp;m"], "a": 1, "t": "気圧が 1&nbsp;hPa 下がると、海面は約 1&nbsp;cm 上がります。これを吸い上げといい、台風の高潮の原因の 1 つです。"}, {"q": "飽和していない空気のかたまりが 1&nbsp;km 上がると、気温はおよそどれだけ下がりますか。", "o": ["約 3&nbsp;℃", "約 5&nbsp;℃", "約 10&nbsp;℃", "約 20&nbsp;℃"], "a": 2, "t": "飽和していない空気は、周りと熱をやり取りせずに 100&nbsp;m 上がるごとに約 1&nbsp;℃ 下がります。飽和した空気は、水蒸気が水になるときの熱で下がり方が小さくなります。"}, {"q": "前線の近くで弱い雨が長く続くとき、空を広くおおっている雲はどれですか。", "o": ["巻雲", "高積雲", "乱層雲", "積乱雲"], "a": 2, "t": "乱層雲は空の広い範囲をおおい、しとしとと続く雨や雪を降らせます。短い時間に強く降るのは積乱雲です。"}];
+  const $ = id => document.getElementById(id), done = [];
+  let i = 0;
+  const show = n => {
+    i = n;
+    $('no').textContent = n + 1; $('q').innerHTML = Q[n].q; $('msg').textContent = ''; $('ans').hidden = true;
+    $('opts').innerHTML = Q[n].o.map((o, k) => `<label class="km1-radio"><input type="radio" class="km1-radio__dot" name="o" value="${k}"><span>${o}</span></label>`).join('');
+    $('go').textContent = '答え合わせ';
+    for (const li of $('index').children) {
+      const on = +li.dataset.i === n;
+      li.firstElementChild.toggleAttribute('aria-current', on);
+      li.querySelector('.res').textContent = done[li.dataset.i] || '';
+    }
+    if (done[n]) check(null);
+  };
+  // pick が null のときは、前に答えた問題の解説だけを出す / null: revisit an answered question
+  const check = pick => {
+    const c = Q[i];
+    if (pick !== null) done[i] = pick === c.a ? '正解' : '不正解';
+    $('ans-h').innerHTML = `${done[i]}。答えは「${c.o[c.a]}」`; $('ans-t').innerHTML = c.t; $('ans').hidden = false;
+    $('index').children[i].querySelector('.res').textContent = done[i];
+    $('go').textContent = i + 1 < Q.length ? '次の問題' : '1 問目に戻る';
+  };
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    if (done[i]) { show((i + 1) % Q.length); return; }
+    const p = document.querySelector('input[name=o]:checked');
+    if (!p) { $('msg').textContent = '答えを 1 つ選んでください。'; return; }
+    $('msg').textContent = ''; check(+p.value);
+  });
+  // 答えたあとは選び直せない。選んだ答えは薄くせずに残す / answers are locked but stay readable
+  for (const ev of ['click', 'keydown']) $('opts').addEventListener(ev, e => { if (done[i] && e.key !== 'Tab') e.preventDefault(); });
+  $('index').addEventListener('click', e => { const li = e.target.closest('.km1-li'); if (li) show(+li.dataset.i); });
+  show(0);
+})();
+</script>

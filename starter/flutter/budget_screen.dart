@@ -1,149 +1,211 @@
-// KM1 の Flutter の見本「今月の支出」— 計器の型。AI はこの組み方を写して始める（AGENTS.md 5.3）。
-// The Flutter gauge starter: an amount read against its limit (Km1Readout), with per-category meters.
+// KM1 の Flutter の見本「家計簿」— 上限と比べて読む量の型。AI はこの組み方を写して始める（AGENTS.md 5.3）。
+// The Flutter ledger starter: running balance on the left, what is left of the budget on the right.
 //
-// 設計メモ（AGENTS.md 2.3）:
-//   主役        = 今月の支出が予算のどこまで来たか（上限を言える量なので計器）
-//   主役の見せ方 = 計器（Km1Readout）。主役の帯は置かない（1 画面にどちらか 1 つ）
-//   次の一歩    = 記録を追加（primary は 1 つ）
-//   画面の型    = 一覧（計器の下に、分類ごとの予算と最近の記録）
-//   まとまり    = 分類ごとの予算・最近の記録
-//   使う部品    = Km1Page・Km1Readout・Km1Meter（compact）・Km1ListSectionHeader・Km1ListItem
+// 設計メモ（AGENTS.md 2.3 節）:
+//   用事     = 使った記録を付ける。月末まであといくら使えるか見る
+//   手本     = 預金通帳（日付・内容・使った額・残り）
+//   主役     = 残りの額（Km1Figure）。通帳のいちばん下の行と同じ数になる
+//   次の一歩 = 記録を追加
+//   面       = 2 つ（記録・残り）
+//   使う部品 = Km1Shell・Km1Panes・Km1Figure・Km1Meter・Table（見出しの行は context.km1Cell）
 //
-// 計器が合うのは上限か目標を言える量だけ（patterns.md「計器が合う所・合わない所」）。件数・残高・時刻には使わない。
-// 予算を超えたら、色だけでなく文言でも書く（「予算超え 2,800 円」）。
+// 金額の列は右寄せ・等幅の数字。単位は列の見出しに 1 回だけ書く。予算を超えた分は「超過」と文字でも書く。
 import 'package:material_ui/material_ui.dart';
 
+import 'km1_icons_b.dart';
 import 'km1_theme.dart';
 import 'km1_widgets.dart';
 
 /// 3 桁ごとの区切り / thousands separators
 String yen(num v) => v.round().toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
 
-class BudgetLine {
-  const BudgetLine(this.name, this.spent, this.budget, this.color);
-  final String name;
-  final int spent;
-  final int budget;
-  final Color color;
-}
-
 class Expense {
-  const Expense(this.date, this.title, this.kind, this.amount, this.color);
+  const Expense(this.date, this.week, this.title, this.kind, this.amount);
   final String date;
+  final String week;
   final String title;
   final String kind;
   final int amount;
-  final Color color;
 }
 
 class BudgetScreen extends StatelessWidget {
-  const BudgetScreen({super.key, this.onAdd});
+  const BudgetScreen({super.key, this.onAdd, this.onNavigate});
 
   final VoidCallback? onAdd;
+  final ValueChanged<int>? onNavigate;
 
-  // 中身は本物の内容で（AGENTS.md 4.3）/ real content
-  static const budget = 119000;
-  static const daysLeft = 27; // 12/4 から月末まで
-  static const lines = [
-    BudgetLine('食費', 28400, 40000, Km1Category.marigold),
-    BudgetLine('交通', 9600, 15000, Km1Category.blue),
-    BudgetLine('日用品', 20600, 30000, Km1Category.teal),
-    BudgetLine('交際', 12800, 10000, Km1Category.grape),
-  ];
-  static const recent = [
-    Expense('12/4', '学食 昼', '食費', 520, Km1Category.marigold),
-    Expense('12/3', 'サークルの打ち上げ', '交際', 4800, Km1Category.grape),
-    Expense('12/3', 'IC カードのチャージ', '交通', 3000, Km1Category.blue),
-    Expense('12/2', 'ドラッグストア', '日用品', 2140, Km1Category.teal),
+  // 計・残り・1 日あたりは下の記録から計算し、手で書かない / totals are computed, never typed
+  static const budgets = {'食費': 30000, '交通': 8000, '日用品': 5000, '交際': 10000};
+  static const daysLeft = 13; // 12/18 から月末まで
+  static const records = [
+    Expense('12/1', '火', 'スーパー', '食費', 2380),
+    Expense('12/1', '火', '学食 昼', '食費', 480),
+    Expense('12/2', '水', 'ドラッグストア', '日用品', 2140),
+    Expense('12/3', '木', 'IC カードのチャージ', '交通', 3000),
+    Expense('12/3', '木', 'サークルの打ち上げ', '交際', 4800),
+    Expense('12/4', '金', '学食 昼', '食費', 520),
+    Expense('12/6', '日', 'スーパー', '食費', 3126),
+    Expense('12/8', '火', '学食 昼', '食費', 480),
+    Expense('12/9', '水', '洗剤と電球', '日用品', 1254),
+    Expense('12/11', '金', '定食屋', '食費', 890),
+    Expense('12/12', '土', '映画と夕食', '交際', 5200),
+    Expense('12/13', '日', 'スーパー', '食費', 2871),
+    Expense('12/15', '火', '学食 昼', '食費', 520),
+    Expense('12/16', '水', 'IC カードのチャージ', '交通', 3000),
+    Expense('12/18', '金', '友人の誕生日', '交際', 2800),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final c = context.km1;
-    final spent = lines.fold<int>(0, (s, l) => s + l.spent);
-    final left = budget - spent;
-    return Scaffold(
-      body: SafeArea(
-        child: Km1Page(
-          title: '今月の支出',
-          subtitle: '12/1〜12/4（金）',
+    final total = budgets.values.fold<int>(0, (a, b) => a + b);
+    final spent = records.fold<int>(0, (a, r) => a + r.amount);
+    final left = total - spent;
+    return Km1Shell(
+      appName: '家計簿',
+      destinations: const [
+        Km1ShellDestination(icon: Km1BIconName.list, label: '記録'),
+        Km1ShellDestination(icon: Km1BIconName.calendar, label: '月ごと'),
+        Km1ShellDestination(icon: Km1BIconName.edit, label: '予算'),
+        Km1ShellDestination(icon: Km1BIconName.settings, label: '設定', atEnd: true),
+      ],
+      selectedIndex: 0,
+      onSelect: onNavigate ?? (_) {},
+      body: Km1Panes(children: [
+        Km1Pane(
+          title: '12\u00a0月の記録',
           actions: [FilledButton(onPressed: onAdd ?? () {}, child: const Text('記録を追加'))],
-          children: [
-            // 主役: 計器。上限（予算）に対する位置で読む / the gauge, read against the budget
-            Km1Readout(
-              label: '今月の支出',
-              value: spent.toDouble(),
-              unit: '円',
-              max: budget.toDouble(),
-              limitText: '予算 ${yen(budget)}',
-              format: yen,
-              items: [
-                Km1ReadoutItem(left >= 0 ? '残り' : '超過', '${yen(left.abs())} 円', danger: left < 0),
-                Km1ReadoutItem('1 日の目安', left > 0 ? '${yen(left / daysLeft)} 円' : '予算超え', danger: left <= 0),
-              ],
-            ),
-            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Km1ListSectionHeader(title: '分類ごとの予算', count: lines.length),
-              for (var i = 0; i < lines.length; i++) ...[
-                if (i > 0) Divider(height: 1, thickness: 1, color: c.strokeSubtle),
-                _LineRow(line: lines[i]),
-              ],
-            ]),
-            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Km1ListSectionHeader(title: '最近の記録', count: recent.length),
-              for (var i = 0; i < recent.length; i++) ...[
-                if (i > 0) Divider(height: 1, thickness: 1, color: c.strokeSubtle),
-                Km1ListItem(
-                  time: recent[i].date,
-                  title: recent[i].title,
-                  description: recent[i].kind,
-                  category: recent[i].color,
-                  // 金額は本文の大きさで、桁をそろえる / amounts at body size with tabular figures
-                  metaWidget: Text('${yen(recent[i].amount)} 円', style: Km1Text.body1.copyWith(color: c.ink, fontFeatures: const [FontFeature.tabularFigures()])),
-                ),
-              ],
-            ]),
-          ],
+          flex: 13,
+          flush: true,
+          child: _Book(total: total),
         ),
-      ),
+        Km1Pane(
+          title: '予算',
+          flex: 7,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Km1Figure(label: '月末までに使える額', value: yen(left), unit: '円'),
+            const SizedBox(height: Km1Space.md),
+            Km1Meter(label: '予算のうち使った額', value: spent.toDouble(), max: total.toDouble(), valueText: '${yen(spent)}\u00a0円 / ${yen(total)}\u00a0円', tone: Km1MeterTone.brand, showRow: false, ticks: false),
+            const SizedBox(height: Km1Space.md),
+            Text('あと $daysLeft\u00a0日。1\u00a0日 ${yen(left ~/ daysLeft)}\u00a0円まで', style: Km1Text.body1.copyWith(color: context.km1.ink)),
+            const SizedBox(height: Km1Space.xl),
+            _Kinds(total: total, spent: spent),
+          ]),
+        ),
+      ]),
     );
   }
 }
 
-/// 分類ごとの予算の 1 行: 名前と額、その下に細い計器。超えたら文言でも書く / one category: name, amount, compact meter
-class _LineRow extends StatelessWidget {
-  const _LineRow({required this.line});
-  final BudgetLine line;
+/// 罫の引き方と、見出しの行・数の列の書き方をそろえた表 / a ruled table with a quiet header row
+class _Ledger extends StatelessWidget {
+  const _Ledger({required this.head, required this.rows, required this.numeric, this.widths = const {}, this.foot = false, this.framed = false});
+  final List<String> head;
+  final List<List<Widget>> rows;
+
+  /// ここから右の列は数 / columns from this index are numeric
+  final int numeric;
+  final Map<int, TableColumnWidth> widths;
+
+  /// 最後の行は計 / the last row is a total
+  final bool foot;
+  final bool framed;
 
   @override
   Widget build(BuildContext context) {
     final c = context.km1;
-    final over = line.spent > line.budget;
-    final text = '${yen(line.spent)} 円 / ${yen(line.budget)} 円';
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Km1Space.sm),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-          Container(width: Km1Size.strokeAccent, height: 16, color: line.color),
-          const SizedBox(width: Km1Space.sm),
-          Expanded(child: Text(line.name, style: Km1Text.body1Strong.copyWith(color: c.ink))),
-          Text(text, style: Km1Text.body1.copyWith(color: c.ink, fontFeatures: const [FontFeature.tabularFigures()])),
-        ]),
-        const SizedBox(height: Km1Space.xs),
-        Km1Meter(
-          label: line.name,
-          value: line.spent.toDouble(),
-          max: line.budget.toDouble(),
-          valueText: over ? '$text、予算超え' : text,
-          compact: true,
-          showRow: false,
-        ),
-        // 超えたことは色だけでなく文言でも。狭い幅でも折れないよう、計器の下に 1 行で / say it in words, on its own line
-        if (over) ...[
-          const SizedBox(height: Km1Space.xs),
-          Text('予算超え ${yen(line.spent - line.budget)} 円', style: Km1Text.caption1.copyWith(color: c.dangerInk, fontWeight: FontWeight.w600)),
-        ],
-      ]),
+    final h = context.km1Target;
+    final cell = BoxDecoration(color: context.km1Cell);
+    Widget box(int i, Widget w, {bool strong = false}) => Container(
+          constraints: BoxConstraints(minHeight: h),
+          alignment: i >= numeric ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+          padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm, vertical: Km1Space.xs),
+          child: DefaultTextStyle.merge(
+            style: (strong ? Km1Text.body1Strong : Km1Text.body1).copyWith(color: c.ink, fontFeatures: const [FontFeature.tabularFigures()]),
+            child: w,
+          ),
+        );
+    return Table(
+      columnWidths: widths,
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      border: framed
+          ? TableBorder.all(color: c.stroke)
+          : TableBorder(horizontalInside: BorderSide(color: c.strokeSubtle), verticalInside: BorderSide(color: c.strokeSubtle), bottom: BorderSide(color: c.stroke)),
+      children: [
+        TableRow(decoration: cell, children: [for (var i = 0; i < head.length; i++) box(i, Text(head[i], textAlign: i >= numeric ? TextAlign.end : null), strong: true)]),
+        for (var r = 0; r < rows.length; r++)
+          TableRow(
+            decoration: foot && r == rows.length - 1 ? cell : null,
+            children: [for (var i = 0; i < head.length; i++) box(i, rows[r][i], strong: foot && r == rows.length - 1)],
+          ),
+      ],
+    );
+  }
+}
+
+/// 通帳: 上から順に引いて、残りを書く / a running balance
+class _Book extends StatelessWidget {
+  const _Book({required this.total});
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, box) {
+      // 狭い画面では曜日と分類を出さない（分類ごとの計は次の面で見られる）/ drop weekday and category when narrow
+      final wide = box.maxWidth >= Km1Breakpoint.md;
+      var left = total;
+      final rows = <List<Widget>>[
+        [Text(wide ? '12/1（火）' : '12/1'), const Text('予算'), if (wide) const SizedBox.shrink(), const SizedBox.shrink(), Text(yen(total))],
+      ];
+      var last = '12/1';
+      for (final r in BudgetScreen.records) {
+        left -= r.amount;
+        rows.add([
+          Text(r.date == last ? '' : (wide ? '${r.date}（${r.week}）' : r.date)),
+          Text(r.title),
+          if (wide) Text(r.kind),
+          Text(yen(r.amount)),
+          Text(yen(left)),
+        ]);
+        last = r.date;
+      }
+      return _Ledger(
+        head: ['日付', '内容', if (wide) '分類', wide ? '使った（円）' : '使った\n（円）', wide ? '残り（円）' : '残り\n（円）'],
+        numeric: wide ? 3 : 2,
+        widths: wide
+            ? const {0: FlexColumnWidth(3), 1: FlexColumnWidth(5), 2: FlexColumnWidth(2), 3: FlexColumnWidth(3), 4: FlexColumnWidth(3)}
+            : const {0: FixedColumnWidth(56), 1: FlexColumnWidth(), 2: FixedColumnWidth(68), 3: FixedColumnWidth(76)},
+        rows: rows,
+      );
+    });
+  }
+}
+
+/// 分類ごとの使った額・予算・残り / per category
+class _Kinds extends StatelessWidget {
+  const _Kinds({required this.total, required this.spent});
+  final int total;
+  final int spent;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    Widget rest(int v) => v >= 0
+        ? Text(yen(v))
+        : Text('${yen(-v)}\u00a0超過', style: TextStyle(color: c.dangerInk, fontWeight: FontWeight.w600));
+    return _Ledger(
+      head: const ['分類', '使った', '予算', '残り'],
+      numeric: 1,
+      framed: true,
+      foot: true,
+      widths: const {0: FlexColumnWidth(4), 1: FlexColumnWidth(4), 2: FlexColumnWidth(4), 3: FlexColumnWidth(5)},
+      rows: [
+        for (final b in BudgetScreen.budgets.entries)
+          () {
+            final u = BudgetScreen.records.where((r) => r.kind == b.key).fold<int>(0, (a, r) => a + r.amount);
+            return [Text(b.key, style: const TextStyle(fontWeight: FontWeight.w600)), Text(yen(u)), Text(yen(b.value)), rest(b.value - u)];
+          }(),
+        [const Text('計'), Text(yen(spent)), Text(yen(total)), rest(total - spent)],
+      ],
     );
   }
 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>今月の支出</title>
+<title>家計簿</title>
 <!-- KM1 の部分（data-km1）は手で直さない。新しくするときは python3 gen/km1_single.py update このファイル -->
 <style data-km1="tokens">
 /* KM1 tokens.css — tokens.json から自動生成。直接編集しない。 / Generated from tokens.json; do not edit by hand.
@@ -611,12 +611,15 @@ html{font-family:var(--font-sans)}
 .km1-menu__item--danger:hover,.km1-menu__item--danger:active{background:var(--danger-tint)}
 .km1-menu__item--disabled{color:var(--ink-disabled);cursor:not-allowed}
 .km1-menu__item--disabled:hover{background:transparent}
-.km1-table-wrap{position:relative;overflow-x:auto;border:1px solid var(--stroke);border-radius:var(--radius-md)}/* position:relative がないと、読み上げ用の隠れた文字が箱の外に出て、ページごと横に広がる / keeps visually-hidden text inside the scroll box */
+.km1-table-wrap{position:relative;overflow-x:auto;border:1px solid var(--stroke)}/* position:relative がないと、読み上げ用の隠れた文字が箱の外に出て、ページごと横に広がる / keeps visually-hidden text inside the scroll box */
 .km1-table-wrap:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
 .km1-table{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);color:var(--ink);background:var(--surface)}
 .km1-table__caption{padding:var(--space-md) var(--space-md);text-align:left;font-weight:600;caption-side:top}
 .km1-table th,.km1-table td{height:var(--control-height);padding:var(--space-xs) var(--space-md);border-bottom:1px solid var(--stroke-subtle);text-align:left;vertical-align:middle;box-sizing:border-box}
-.km1-table thead th{border-bottom:var(--stroke-thick) solid var(--ink);color:var(--ink-secondary);font-weight:600;white-space:nowrap}
+/* 表（D68）: 見出しの行も見出しセル（淡い地）。列の境に細い線 / header row uses the same quiet cell, columns are ruled */
+.km1-table thead th{border-bottom:1px solid var(--stroke);background:color-mix(in srgb,var(--ink) 4%,var(--surface));color:var(--ink);font-weight:600;white-space:nowrap}
+.km1-table :is(th,td)+:is(th,td){border-left:1px solid var(--stroke-subtle)}
+.km1-table tfoot :is(th,td){border-top:1px solid var(--stroke);border-bottom:0;background:color-mix(in srgb,var(--ink) 4%,var(--surface));font-weight:600}
 .km1-table tbody th{font-weight:600}
 .km1-table tbody tr:last-child>*{border-bottom:0}
 .km1-table tbody tr:hover>*{background:var(--surface-hover)}
@@ -862,6 +865,20 @@ button.km1-tt__item:focus-visible{outline:2px solid var(--focus-ring);outline-of
 .km1-tg__ev--allday{position:static;flex-direction:row;align-items:center;gap:var(--space-xs);min-height:24px}
 .km1-tg__ev--deadline{flex-direction:row;align-items:center;gap:var(--space-xs);padding-top:0;padding-bottom:0;border-left-color:var(--warning-ink);background:var(--warning-tint);z-index:1}
 .km1-tg__ev--tentative{background-image:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--km1-cat) 40%,transparent) 6px 8px)}
+/* 面の中では枠を外す。次の予定は紺で塗り、済んだ予定は灰色にする（D70）/ borderless in a pane; next is navy, past is quiet */
+.km1-tg--flush{border:0;border-radius:0}
+.km1-tg--flush .km1-tg__scroll{max-height:none}
+.km1-tg--flush .km1-tg__grid{margin-top:var(--space-sm)}
+.km1-tg .km1-tg__ev--past,[data-theme="dark"] .km1-tg .km1-tg__ev--past{border-left-color:var(--stroke);background:color-mix(in srgb,var(--ink) 8%,var(--surface));color:var(--ink-secondary)}
+.km1-tg .km1-tg__ev--next,[data-theme="dark"] .km1-tg .km1-tg__ev--next{border-left-color:var(--brand-band);background:var(--brand-band);color:var(--on-brand)}
+.km1-tg .km1-tg__ev--past :is(.km1-tg__sub,.km1-tg__time){color:var(--ink-secondary)}
+.km1-tg .km1-tg__ev--next :is(.km1-tg__sub,.km1-tg__time){color:var(--on-brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .km1-tg .km1-tg__ev--past{background:color-mix(in srgb,var(--ink) 8%,var(--surface))}:root:not([data-theme="light"]) .km1-tg .km1-tg__ev--next{background:var(--brand-band)}}
+/* 次の予定の中だけ、題名と残り時間を大きくする。主役はここに出す / the main figure lives inside the next event */
+.km1-tg__ev--next .km1-tg__title{font:600 16px/24px var(--font-sans)}
+.km1-tg__ev--next .km1-tg__sub{font-size:14px;line-height:20px}
+.km1-tg__until{position:absolute;right:var(--space-md);top:var(--space-xs);font:600 28px/36px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.km1-tg__until small{font:400 14px/20px var(--font-sans);margin:0 var(--space-xs)}
 button.km1-tg__ev{cursor:pointer}
 button.km1-tg__ev:hover{box-shadow:inset 0 0 0 1px var(--stroke-strong)}
 button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px;z-index:3}
@@ -943,7 +960,7 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-form__actions--start{justify-content:flex-start}
 @media (max-width:479px){.km1-form__actions{flex-direction:column;align-items:stretch}}
 .km1-fgroup{display:flex;flex-direction:column;gap:var(--space-xs);margin:0;padding:0;border:0;min-width:0}
-.km1-fgroup__title{margin:0;padding:0 0 var(--space-sm-nudge);border-bottom:2px solid var(--brand-stroke);font:600 16px/24px var(--font-sans);color:var(--ink)}
+.km1-fgroup__title{margin:0;font:600 16px/24px var(--font-sans);color:var(--ink)}
 .km1-fgroup__desc{margin:0;font:400 14px/24px var(--font-sans);color:var(--ink-secondary)}
 .km1-fgroup__body{display:flex;flex-direction:column;gap:var(--space-xl);margin-top:var(--space-md)}
 .km1-form--contained .km1-fgroup__body{gap:var(--space-lg)}
@@ -967,6 +984,21 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 .km1-input--time{width:128px}
 @media (max-width:479px){.km1-radiogroup--inline .km1-radio{flex-basis:calc(50% - var(--space-xxl) / 2)} .km1-frow>.km1-field:has(.km1-input--date){flex-basis:100%} .km1-frow .km1-input--date{width:100%} .km1-frow>.km1-field:has(.km1-input--time){flex:1 1 0;min-width:0} .km1-frow .km1-input--time{width:100%}}
 @container km1form (max-width:479px){.km1-radiogroup--inline .km1-radio{flex-basis:calc(50% - var(--space-xxl) / 2)} .km1-frow>.km1-field:has(.km1-input--date){flex-basis:100%} .km1-frow .km1-input--date{width:100%} .km1-frow>.km1-field:has(.km1-input--time){flex:1 1 0;min-width:0} .km1-frow .km1-input--time{width:100%}}
+/* 見出しセルのフォーム（D68）: 欄の名前を左のセルに置き、欄を線で仕切る。狭い所ではラベルが上に戻る
+   Form in header cells: labels on the left; labels go back on top in narrow columns */
+.km1-form--cells{gap:var(--space-lg);max-width:none}
+.km1-form--cells .km1-fcells{border:1px solid var(--stroke)}
+.km1-form--cells .km1-fcells>*{position:relative;box-sizing:border-box;padding:var(--space-sm) var(--space-md) var(--space-md)}
+.km1-form--cells .km1-fcells>*+*{border-top:1px solid var(--stroke)}
+.km1-form--cells .km1-radiogroup__legend{float:left}/* 枠の線の上に見出しが乗らないように / keep the legend off the border */
+@container (min-width:560px){
+.km1-form--cells .km1-fcells>*{padding:var(--space-sm) var(--space-md) var(--space-sm) calc(128px + var(--space-md));min-height:calc(var(--control-height) + 2 * var(--space-sm))}
+.km1-form--cells .km1-fcells>*::before{content:"";position:absolute;inset:0 auto 0 0;box-sizing:border-box;width:128px;background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-right:1px solid var(--stroke)}
+.km1-form--cells .km1-fcells>*>.km1-label,.km1-form--cells .km1-fcells>*>.km1-radiogroup__legend{position:absolute;left:var(--space-md);top:calc(var(--space-sm) + (var(--control-height) - 20px) / 2);max-width:104px}
+.km1-form--cells .km1-radio{min-height:var(--control-height)}}
+.km1-frow--plain{align-items:center;gap:var(--space-sm)}
+.km1-frow--plain .km1-frow__sep{padding:0}
+@container (max-width:479px){.km1-frow--plain>.km1-input--date{flex:1 1 100%;width:100%}.km1-frow--plain>.km1-input--time{flex:1 1 0;min-width:0;width:auto}}
 .km1-errsum{display:flex;flex-direction:column;gap:var(--space-sm);padding:var(--space-lg);border:1px solid var(--danger-ink);border-left-width:4px;border-radius:var(--radius-md);background:var(--danger-tint);color:var(--ink);font-family:var(--font-sans)}
 .km1-errsum:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
 .km1-errsum__title{display:flex;align-items:center;gap:var(--space-xs);margin:0;font:600 16px/24px var(--font-sans)}
@@ -1005,17 +1037,17 @@ button.km1-tg__ev:focus-visible{outline:2px solid var(--focus-ring);outline-offs
 /* 分類の帯（D44）: 行の左端に分類色の帯。色だけで伝えず、分類名を文字でも出す / category band, always paired with text */
 .km1-li__cat{flex:none;align-self:flex-start;width:var(--space-sm);height:20px;background:var(--km1-cat)}
 .km1-li__cat.km1-pat{--km1-pat-c:var(--km1-cat)}
-.km1-li__time{flex:none;min-width:3.25em;font:600 16px/24px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink);align-self:flex-start}
+.km1-li__time{flex:none;min-width:3em;text-align:right;font:400 14px/20px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink);align-self:flex-start}
 /* 時刻の列がある行は、1 行目の高さ（24px）にそろえる / rows with a time column align to its first line */
-.km1-li__time~.km1-li__cat,.km1-li__time~.km1-li__text,.km1-li__time~.km1-li__meta{align-self:flex-start;margin-top:2px}
+.km1-li__time~.km1-li__cat,.km1-li__time~.km1-li__text,.km1-li__time~.km1-li__meta{align-self:flex-start}
 /* 2 行の行を 52px（一覧の 2 行の高さ）に保つため、題名と説明の間は詰める / keep two-line rows at 52px */
 .km1-li__time~.km1-li__text{gap:0}
 @media (forced-colors:active){.km1-li__cat{background:CanvasText}}
-.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-lg) var(--space-lg) var(--space-sm-nudge);font:600 16px/24px var(--font-sans);color:var(--ink);border-bottom:var(--stroke-thick) solid var(--brand-stroke)}
+.km1-lsec__head{display:flex;align-items:baseline;gap:var(--space-sm);margin:0;padding:var(--space-sm) var(--space-lg);font:600 14px/20px var(--font-sans);color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-bottom:1px solid var(--stroke)}
 .km1-lsec+.km1-lsec .km1-lsec__head{margin-top:var(--space-sm)}
 .km1-lsec__count{font:600 14px/20px var(--font-sans-en);font-variant-numeric:tabular-nums;color:var(--ink-secondary)}
 .km1-lsec__note{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
-.km1-lsec__head--sticky{position:sticky;top:0;z-index:1;background:var(--surface)}
+.km1-lsec__head--sticky{position:sticky;top:0;z-index:1}
 @media (forced-colors:active){.km1-li--selected{outline:2px solid Highlight;outline-offset:-2px}}
 /* ExpansionEditor */
 .km1-xe{border:1px solid var(--stroke-subtle);border-radius:var(--radius-md);background:var(--surface);font-family:var(--font-sans);color:var(--ink)}
@@ -1206,29 +1238,60 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-field>.km1-seg{align-self:flex-start;max-width:100%}
 /* 画面の骨組み（D54）: 題名の行と、まとまりの間 32px。単体の HTML で題名やまとまりの間を手で書くと値がずれるので、このクラスを使う
    Page frame: title row and 32px between groups, so single-file pages need no hand-written layout values */
-/* アプリの外枠（D63）: 1024px 以上は左に移動の列（240）と右に補助の列（280、1366px 以上は 320）。1024px 未満は下に移動のタブで、補助の列は出さない */
+/* アプリの外枠（D67。D63 を改めた）: 1024px 以上は上に紺の帯 1 本（アプリの名前・行き先・設定）。その下を面（km1-pane）で縦に仕切る。
+   1024px 未満は下に移動のタブで、補助の面は出さない / one navy bar on top, panes below; bottom tabs under 1024px */
 .km1-shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;grid-template-areas:"main" "nav";min-height:100vh;background:var(--surface);font-family:var(--font-sans);color:var(--ink)}
-.km1-shell__main{grid-area:main;box-sizing:border-box;min-width:0;padding:var(--space-xxl) var(--space-lg);container-type:inline-size}
+.km1-shell__main{grid-area:main;display:grid;grid-template-columns:minmax(0,1fr);box-sizing:border-box;min-width:0;container-type:inline-size}
+.km1-shell__main>.km1-page{align-self:start}
 .km1-shell__nav{grid-area:nav;position:sticky;bottom:0;z-index:2}
-.km1-shell__app{display:none;margin:0;padding:0 var(--space-md);font:600 16px/22px var(--font-sans);color:var(--ink)}
+.km1-shell__app{display:none;margin:0;font:600 14px/20px var(--font-sans);color:var(--on-brand);white-space:nowrap}
 .km1-shell__aside{display:none}
-@media (min-width:640px){.km1-shell__main{padding:var(--space-xxxl) var(--space-xxl)}}
-@media (min-width:1024px){.km1-shell{grid-template-columns:240px minmax(0,1fr);grid-template-rows:none;grid-template-areas:"nav main"}
-.km1-shell__nav{position:sticky;top:0;bottom:auto;align-self:start;box-sizing:border-box;height:100vh;display:flex;flex-direction:column;gap:var(--space-lg);padding:var(--space-lg) var(--space-sm);background:var(--surface-subtle);border-right:1px solid var(--stroke-subtle);overflow-y:auto}
-.km1-shell__nav .km1-nav{display:flex;flex-direction:column;width:auto;flex:1;padding:0;border:0;background:transparent}
-.km1-shell__nav .km1-nav__list{flex:1}
-.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 280px;grid-template-areas:"nav main aside"}
-.km1-shell__aside{grid-area:aside;display:block;box-sizing:border-box;padding:var(--space-xxxl) var(--space-xl);border-left:1px solid var(--stroke-subtle)}
-.km1-shell__app{display:block}
-.km1-shell__nav .km1-nav__li--end{margin-top:auto}}
-@media (min-width:1366px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 320px}}
-/* 選んでいる移動先の印: 左に紺の筋（D66）/ selected destination: a navy bar on the left */
-@media (min-width:1024px){.km1-shell__nav .km1-nav__item--selected{position:relative} .km1-shell__nav .km1-nav__item--selected::before{content:"";position:absolute;left:0;top:var(--space-sm);bottom:var(--space-sm);width:var(--stroke-accent);border-radius:var(--radius-sm);background:var(--brand-stroke)}}
-/* 設定の一覧（D64）: 見出しの下に太い罫、1 行ずつ「名前と説明」と右に操作、行の間に細い罫。狭い列では操作が下に回る（スイッチは右のまま） */
-.km1-setgroup{display:flex;flex-direction:column;margin:0}
-.km1-setgroup__title{margin:0;padding-bottom:var(--space-sm-nudge);border-bottom:2px solid var(--brand-stroke);font:600 16px/24px var(--font-sans);color:var(--ink)}
-.km1-setrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-xxl);row-gap:var(--space-sm);box-sizing:border-box;min-height:calc(var(--control-height) + 2 * var(--space-md));padding:var(--space-md) 0;border-bottom:1px solid var(--stroke-subtle)}
-.km1-setrow__text{display:flex;flex-direction:column;gap:2px;min-width:0}
+@media (min-width:1024px){.km1-shell{grid-template-rows:auto 1fr;grid-template-areas:"nav" "main"}
+.km1-shell--aside{grid-template-columns:minmax(0,13fr) minmax(280px,7fr);grid-template-areas:"nav nav" "main aside"}
+.km1-shell__nav{top:0;bottom:auto;box-sizing:border-box;display:flex;align-items:stretch;gap:var(--space-xxl);min-height:40px;padding:0 var(--space-lg);background:var(--brand-band)}
+.km1-shell__app{display:block;align-self:center}
+.km1-shell__nav .km1-nav{display:flex;flex:1;width:auto;padding:0;border:0;background:transparent}
+.km1-shell__nav .km1-nav__list{flex:1;flex-direction:row;gap:0}
+.km1-shell__nav .km1-nav__li--end{margin-left:auto}
+.km1-shell__nav .km1-nav__icon{display:none}
+.km1-shell__nav .km1-nav__item{min-height:40px;padding:0 var(--space-lg);border:0;border-radius:0;color:var(--on-brand);position:relative}
+.km1-shell__nav .km1-nav__item:hover{background:var(--brand-pressed);color:var(--on-brand)}
+.km1-shell__nav .km1-nav__item:focus-visible{outline-color:var(--on-brand);outline-offset:-4px}
+.km1-shell__nav .km1-nav__item--selected{background:var(--brand-pressed);color:var(--on-brand)}
+.km1-shell__nav .km1-nav__item--selected::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--on-brand)}
+.km1-shell__aside{grid-area:aside;display:block;container-type:inline-size;min-width:0;border-left:1px solid var(--stroke)}}
+/* 面（D67）: 画面を縦の線で 1〜3 に仕切る。面の頭は 48px の 1 行（題名・今の状態・操作）。箱で囲まず、面どうしは線 1 本で接する
+   Panes: the screen is divided by single lines, never by floating cards */
+.km1-panes{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.km1-pane{container-type:inline-size;min-width:0;box-sizing:border-box}
+.km1-pane+.km1-pane{border-top:1px solid var(--stroke)}
+@container (min-width:880px){.km1-panes--2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.km1-panes--main{grid-template-columns:minmax(0,13fr) minmax(0,7fr)}.km1-panes--index{grid-template-columns:240px minmax(0,1fr)}
+.km1-panes--2>.km1-pane+.km1-pane,.km1-panes--main>.km1-pane+.km1-pane,.km1-panes--index>.km1-pane+.km1-pane{border-top:0;border-left:1px solid var(--stroke)}}
+.km1-pane__head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs) var(--space-md);box-sizing:border-box;min-height:calc(var(--control-height) + 2 * var(--space-sm) + 1px);padding:var(--space-sm) var(--space-lg);border-bottom:1px solid var(--stroke)}
+.km1-pane__title{margin:0;font:600 16px/24px var(--font-sans);color:var(--ink)}
+.km1-pane__note{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
+.km1-pane__actions{display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-left:auto}
+@container (max-width:339px){.km1-pane__actions{margin-left:0}}/* 折り返したら題名の左端にそろえる / align with the title once wrapped */
+.km1-pane__body{padding:var(--space-lg)}
+.km1-pane__body--flush{padding:0}
+/* 読む・答える面（D68 の例外）: 表にせず、中身そのものを大きく置く / reading and answering: the content itself is the figure, never a table */
+.km1-read{display:flex;flex-direction:column;gap:var(--space-xl);max-inline-size:var(--content-width);font:400 16px/26px var(--font-sans);color:var(--ink)}
+.km1-read>*{margin:0;max-inline-size:40em}
+.km1-read__lead{font:600 28px/40px var(--font-sans);text-wrap:pretty}
+/* 見出しセル（D68）: 見出しは左の淡いセル、中身は右。見出しの下の太い罫はやめた。狭い所では見出しが上に来る
+   Header cells: the heading sits in a quiet cell on the left, the content on the right */
+.km1-cells{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.km1-cells th{box-sizing:border-box;width:128px;padding:var(--space-md);border:1px solid var(--stroke);background:color-mix(in srgb,var(--ink) 4%,var(--surface));font-weight:600;text-align:left;vertical-align:top}
+.km1-cells td{padding:var(--space-md);border:1px solid var(--stroke);vertical-align:top;overflow-wrap:anywhere}
+@media (max-width:479px){.km1-cells th{width:88px;padding:var(--space-sm)}.km1-cells td{padding:var(--space-sm)}}
+/* 設定の一覧（D64・D68）: まとまりの名前は左の見出しセル、右に 1 行ずつ「名前・補足」と操作。狭い列では見出しが上に回る */
+.km1-setgroup{display:grid;grid-template-columns:minmax(0,1fr);margin:0;border:1px solid var(--stroke)}
+.km1-setgroup+.km1-setgroup{margin-top:-1px}
+.km1-setgroup__title{margin:0;padding:var(--space-md);background:color-mix(in srgb,var(--ink) 4%,var(--surface));border-bottom:1px solid var(--stroke);font:600 14px/20px var(--font-sans);color:var(--ink)}
+@container (min-width:560px){.km1-setgroup{grid-template-columns:128px minmax(0,1fr)}.km1-setgroup>*{grid-column:2}.km1-setgroup>.km1-setgroup__title{grid-column:1;grid-row:1/span 40;border-bottom:0;border-right:1px solid var(--stroke)}}
+.km1-setrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-xxl);row-gap:var(--space-sm);box-sizing:border-box;min-height:calc(var(--control-height) + 2 * var(--space-sm));padding:var(--space-sm) var(--space-md);border-bottom:1px solid var(--stroke-subtle)}
+.km1-setrow:last-child{border-bottom:0}
+.km1-setrow__text{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-md);min-width:0}
 .km1-setrow__name{font:400 14px/20px var(--font-sans);color:var(--ink)}
 .km1-setrow__desc{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
 .km1-setrow__control{display:flex;justify-content:flex-end;min-width:0}
@@ -1237,16 +1300,42 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-setrow:not(:has(.km1-setrow__switch)) .km1-setrow__control{justify-content:flex-start}}
 @container (max-width:479px){.km1-setrow:not(:has(.km1-setrow__switch)){grid-template-columns:minmax(0,1fr)}
 .km1-setrow:not(:has(.km1-setrow__switch)) .km1-setrow__control{justify-content:flex-start}}
-.km1-page{display:flex;flex-direction:column;gap:var(--space-xxxl);max-inline-size:var(--content-width);font-family:var(--font-sans);color:var(--ink)}
+.km1-page{display:flex;flex-direction:column;gap:var(--space-xl);box-sizing:border-box;max-inline-size:var(--content-width);font-family:var(--font-sans);color:var(--ink)}
+/* 外枠の中では、題名の行が面の頭になる / inside the shell the title row becomes the pane head */
+.km1-shell__main>.km1-page{max-inline-size:none;padding:0 var(--space-lg) var(--space-xxl)}
+.km1-shell__main .km1-page__title{font:600 16px/24px var(--font-sans)}
+.km1-shell__main>.km1-page>.km1-page__head{margin:0 calc(-1 * var(--space-lg));padding:var(--space-sm) var(--space-lg);min-height:48px;box-sizing:border-box;border-bottom:1px solid var(--stroke)}
+.km1-shell__main>.km1-page>:not(.km1-page__head){max-inline-size:var(--content-width)}
+.km1-shell__main>.km1-page--wide>:not(.km1-page__head){max-inline-size:none}
 .km1-page--wide{max-inline-size:none}
-.km1-page__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-md)}
-.km1-page__title{margin:0;font:600 28px/36px var(--font-sans);color:var(--ink)}
+.km1-page__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-xs) var(--space-md)}
+.km1-page__head>:first-child:not(.km1-page__title){display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-md)}
+.km1-page__title{margin:0;font:600 20px/28px var(--font-sans);color:var(--ink)}
 :lang(ja) .km1-page__title{font-feature-settings:"palt" 1}
 .km1-page__sub{margin:0;font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
 .km1-page__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-sm);margin-left:auto}
-.km1-page .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
-.km1-page .km1-lsec+.km1-lsec{margin-top:var(--space-xxxl)}
-.km1-page .km1-li__primary{padding-left:0;padding-right:0}
+/* 一覧のまとまり（D68・D69）: 見出しは左のセル、行は 1 段で、補足は右の列にそろえる / grouped lists: header cell on the left, one line per row */
+.km1-page .km1-list:has(>.km1-lsec),.km1-pane .km1-list:has(>.km1-lsec){border:1px solid var(--stroke)}
+.km1-pane__body--flush .km1-list:has(>.km1-lsec){border-width:0 0 1px}
+.km1-page .km1-lsec+.km1-lsec,.km1-pane .km1-lsec+.km1-lsec{border-top:1px solid var(--stroke);margin:0}
+.km1-page .km1-lsec .km1-lsec__head,.km1-pane .km1-lsec .km1-lsec__head{margin:0;padding:var(--space-sm-nudge) var(--space-md)}
+.km1-page .km1-lsec__list>.km1-li:last-child,.km1-pane .km1-lsec__list>.km1-li:last-child{border-bottom:0}
+.km1-page .km1-li__primary,.km1-pane .km1-li__primary{padding-left:var(--space-md);padding-right:var(--space-md)}
+@container (min-width:480px){
+.km1-page .km1-lsec,.km1-pane .km1-lsec{display:grid;grid-template-columns:var(--km1-th,96px) minmax(0,1fr)}
+.km1-page .km1-lsec .km1-lsec__head,.km1-pane .km1-lsec .km1-lsec__head{flex-direction:column;gap:0;border-bottom:0;border-right:1px solid var(--stroke)}
+.km1-page .km1-li__text,.km1-pane .km1-li__text{flex-direction:row;align-items:baseline;gap:var(--space-md)}
+.km1-page .km1-li__title,.km1-pane .km1-li__title{flex:3 1 0;min-width:0}
+.km1-page .km1-li__desc,.km1-pane .km1-li__desc{flex:2 1 0;min-width:0}
+/* 札のある一覧では、札のない行にも同じ幅を空け、補足の列を縦にそろえる / keep the note column aligned when only some rows have a badge */
+.km1-page .km1-lsec__list .km1-li__meta,.km1-pane .km1-lsec__list .km1-li__meta{box-sizing:border-box;min-width:var(--km1-meta,72px);justify-content:flex-end}
+.km1-page .km1-list:has(.km1-lsec .km1-li__meta) .km1-li__primary:not(:has(.km1-li__meta))::after,.km1-pane .km1-list:has(.km1-lsec .km1-li__meta) .km1-li__primary:not(:has(.km1-li__meta))::after{content:"";flex:none;width:var(--km1-meta,72px)}}
+/* いま・次の 1 行（D70）: 別の帯を作らず、その行を紺で塗る。1 画面に 1 つ / the one row that matters now, filled in place */
+.km1-li--now,.km1-li--now .km1-li__primary,.km1-li--now .km1-li__primary:hover{background:var(--brand-band)}
+.km1-li--now :is(.km1-li__time,.km1-li__title,.km1-li__desc,.km1-li__meta){color:var(--on-brand)}
+.km1-li--now .km1-li__title{font-weight:600}
+.km1-li--now .km1-li__primary:focus-visible{outline-color:var(--on-brand)}
+@media (forced-colors:active){.km1-li--now{outline:2px solid Highlight;outline-offset:-2px}}
 /* ===== 2026-12-01 置き換えの検証で足した部品（D50）===== */
 /* Segmented: 枠で囲んだ横並び。選んだものは紺の塗りに白い文字 / boxed row, the chosen option in navy */
 .km1-seg{display:inline-flex;border:1px solid var(--stroke-strong);border-radius:var(--radius-md);overflow:hidden;font-family:var(--font-sans);background:var(--surface)}
@@ -1435,136 +1524,94 @@ body{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}
 @media (min-width:640px){.app{padding:var(--space-xxxl) var(--space-xxl)}}
 </style>
 <style>
-/* 分類ごとの予算の行だけ、この画面で組む。値はトークンだけ */
-.km1-page section > .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
-.lines{margin:0;padding:0;list-style:none}
-.lines .row{padding:var(--space-sm) 0;border-bottom:1px solid var(--stroke-subtle)}
-.lines .km1-meter__label{display:inline-flex;align-items:center;gap:var(--space-sm);font-weight:600;color:var(--ink)}
-.lines .cat{inline-size:var(--stroke-accent,4px);block-size:var(--space-lg);background:var(--c)}
-.lines .over{margin:var(--space-xs) 0 0;font:600 12px/18px var(--font-sans);color:var(--danger-ink)}
-.amt{font:400 14px/20px var(--font-sans-en);color:var(--ink)}
+/* この画面だけの組み方。値はトークンだけ */
+.book{border-width:0 0 1px}
+.book td:first-child{white-space:nowrap}
+@media (max-width:479px){.book .u{display:block} .wd,.book :is(th,td):nth-child(3){display:none} .km1-table :is(th,td){padding-left:var(--space-sm);padding-right:var(--space-sm)}}
+.left{display:flex;flex-direction:column;gap:var(--space-md)}
+.left .km1-fig{margin:0}
+.left .note{margin:0 0 var(--space-md);font:400 14px/20px var(--font-sans);color:var(--ink)}
+.over .km1-table__num:last-child{color:var(--danger-ink);font-weight:600}
 </style>
 </head>
 <body>
-<svg data-km1="icons" data-icons="" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
-<main class="app">
-<!-- KM1 の単体 HTML の見本「今月の支出」— 計器の型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
-     作り方: python3 gen/km1_single.py new starter/budget.html --title "今月の支出" --body starter/src/budget.html
-     設計メモ（AGENTS.md 2.3）:
-       主役 = 今月の支出が予算のどこまで来たか（上限を言える量なので計器）
-       主役の見せ方 = 計器（km1-readout）。主役の帯は置かない（1 画面にどちらか 1 つ）
-       次の一歩 = 記録を追加（primary は 1 つ）
-       画面の型 = 一覧（計器の下に、分類ごとの予算と最近の記録）
-       まとまり = 分類ごとの予算・最近の記録
-       使う部品 = km1-page・km1-readout・km1-meter（compact）・km1-lsec・km1-li（HTML は gen/km1_markup.js で出して写す）
-     計器が合うのは上限か目標を言える量だけ。予算を超えたら、色だけでなく文言でも書く。
-     数が変わるときに回して見せるなら、km1_markup.js Readout が出す km1-roll の形を使う。ここは動かない数なので km1-num で書く。 -->
-<div class="km1-page">
-  <header class="km1-page__head">
-    <div>
-      <h1 class="km1-page__title">今月の支出</h1>
-      <p class="km1-page__sub"><span class="km1-num">12/1〜12/4</span>（金）</p>
-    </div>
-    <div class="km1-page__actions">
-      <button type="button" class="km1-btn km1-btn--primary">記録を追加</button>
-    </div>
-  </header>
-
-  <section class="km1-readout" aria-label="今月の支出">
-    <div class="km1-readout__head"><span>今月の支出</span><span class="km1-num">予算&nbsp;119,000</span></div>
-    <p class="km1-readout__value"><span class="km1-num">71,400</span><span class="km1-readout__unit">円</span></p>
-    <div class="km1-readout__scale">
-      <div class="km1-meter km1-readout__meter">
-        <div class="km1-meter__row"><span class="km1-meter__label">今月の支出</span><span class="km1-meter__value">71,400&nbsp;円 / 119,000&nbsp;円</span></div>
-        <div class="km1-meter__track" role="meter" aria-label="今月の支出" aria-valuemin="0" aria-valuemax="119000" aria-valuenow="71400" aria-valuetext="71,400&nbsp;円 / 119,000&nbsp;円">
-          <span class="km1-meter__bar km1-meter__bar--brand" style="left: 0%; width: 60.0%;"></span>
-        </div>
-        <span class="km1-meter__ticks" aria-hidden="true"></span>
-        <span class="km1-meter__scale" aria-hidden="true"><span>0</span><span>50%</span><span>100%</span></span>
-      </div>
-    </div>
-    <dl class="km1-readout__foot">
-      <div class="km1-readout__cell"><dt>残り</dt><dd class="km1-num">47,600&nbsp;円</dd></div>
-      <div class="km1-readout__cell"><dt>1&nbsp;日の目安</dt><dd class="km1-num">1,763&nbsp;円</dd></div>
-    </dl>
-  </section>
-
-  <section aria-labelledby="sec-lines">
-    <h2 id="sec-lines" class="km1-lsec__head"><span class="km1-lsec__title">分類ごとの予算</span><span class="km1-lsec__count">4&nbsp;件</span></h2>
-    <ul role="list" class="lines">
-      <li class="row">
-        <div class="km1-meter km1-meter--compact">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-marigold)" aria-hidden="true"></span>食費</span><span class="km1-meter__value">28,400&nbsp;円 / 40,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="食費" aria-valuemin="0" aria-valuemax="40000" aria-valuenow="28400" aria-valuetext="28,400&nbsp;円 / 40,000&nbsp;円">
-            <span class="km1-meter__bar km1-meter__bar--context" style="left: 0%; width: 71.0%;"></span>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="km1-meter km1-meter--compact">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-blue)" aria-hidden="true"></span>交通</span><span class="km1-meter__value">9,600&nbsp;円 / 15,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="交通" aria-valuemin="0" aria-valuemax="15000" aria-valuenow="9600" aria-valuetext="9,600&nbsp;円 / 15,000&nbsp;円">
-            <span class="km1-meter__bar km1-meter__bar--context" style="left: 0%; width: 64.0%;"></span>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="km1-meter km1-meter--compact">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-teal)" aria-hidden="true"></span>日用品</span><span class="km1-meter__value">20,600&nbsp;円 / 30,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="日用品" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="20600" aria-valuetext="20,600&nbsp;円 / 30,000&nbsp;円">
-            <span class="km1-meter__bar km1-meter__bar--context" style="left: 0%; width: 68.7%;"></span>
-          </div>
-        </div>
-      </li>
-      <li class="row">
-        <div class="km1-meter km1-meter--compact km1-meter--over">
-          <div class="km1-meter__row"><span class="km1-meter__label"><span class="cat" style="--c:var(--cat-grape)" aria-hidden="true"></span>交際</span><span class="km1-meter__value">12,800&nbsp;円 / 10,000&nbsp;円</span></div>
-          <div class="km1-meter__track" role="meter" aria-label="交際" aria-valuemin="0" aria-valuemax="10000" aria-valuenow="12800" aria-valuetext="12,800&nbsp;円 / 10,000&nbsp;円（予算超え）">
-            <span class="km1-meter__bar km1-meter__bar--danger" style="left: 0%; width: 100.0%;"></span>
-        <span class="km1-meter__limit" aria-hidden="true"></span>
-          </div>
-        </div>
-        <p class="over">予算超え 2,800&nbsp;円</p>
-      </li>
-    </ul>
-  </section>
-
-  <ul role="list" class="km1-list km1-list--dividers" aria-label="最近の記録">
-    <li class="km1-lsec">
-      <h2 id="sec-recent" class="km1-lsec__head"><span class="km1-lsec__title">最近の記録</span><span class="km1-lsec__count">4&nbsp;件</span></h2>
-      <ul role="list" class="km1-lsec__list" aria-labelledby="sec-recent">
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-marigold)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/4</span><span class="km1-li__cat" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">学食 昼</span><span class="km1-li__desc">食費</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">520&nbsp;円</span></span>
-          </div>
-        </li>
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-grape)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/3</span><span class="km1-li__cat" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">サークルの打ち上げ</span><span class="km1-li__desc">交際</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">4,800&nbsp;円</span></span>
-          </div>
-        </li>
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-blue)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/3</span><span class="km1-li__cat" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">IC カードのチャージ</span><span class="km1-li__desc">交通</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">3,000&nbsp;円</span></span>
-          </div>
-        </li>
-        <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
-          <div class="km1-li__primary km1-li__primary--static">
-            <span class="km1-li__time">12/2</span><span class="km1-li__cat" aria-hidden="true"></span>
-            <span class="km1-li__text"><span class="km1-li__title">ドラッグストア</span><span class="km1-li__desc">日用品</span></span>
-            <span class="km1-li__meta"><span class="amt km1-num">2,140&nbsp;円</span></span>
-          </div>
-        </li>
+<svg data-km1="icons" data-icons="calendar,edit,list,settings" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="km1-i-calendar" viewBox="0 0 20 20"><linearGradient id="km1-g-calendar" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="17"><stop style="stop-color:var(--icon-tint-start)"/><stop offset="1" style="stop-color:var(--icon-tint-end)"/></linearGradient><path class="km1-tint" d="M4 4.25H16C16.69 4.25 17.25 4.81 17.25 5.5V15.75C17.25 16.44 16.69 17 16 17H4C3.31 17 2.75 16.44 2.75 15.75V5.5C2.75 4.81 3.31 4.25 4 4.25Z" fill="url(#km1-g-calendar)"/><path d="M7.22 3.53H12.77V2.75Q12.77 2.03 13.5 2.03Q14.23 2.03 14.23 2.75V3.53H16Q17.98 3.53 17.98 5.5V15.75Q17.98 17.73 16 17.73H4Q3.18 17.73 2.6 17.15Q2.02 16.57 2.03 15.75V5.5Q2.03 3.53 4 3.53H5.78V2.75Q5.78 2.03 6.5 2.03Q7.22 2.03 7.22 2.75V3.53ZM3.48 8.73 3.48 15.75Q3.48 15.97 3.63 16.12Q3.78 16.27 4 16.27H16Q16.52 16.27 16.52 15.75V8.73H3.48ZM5.78 4.97H4Q3.47 4.97 3.47 5.5V7.28H16.52V5.5Q16.52 4.97 16 4.97H14.23V5.75Q14.23 6.47 13.5 6.47Q12.77 6.47 12.77 5.75V4.97H7.22V5.75Q7.22 6.47 6.5 6.47Q5.78 6.47 5.78 5.75V4.97Z" fill="currentColor"/></symbol><symbol id="km1-i-calendar-filled" viewBox="0 0 20 20"><path d="M12.63 2.75Q12.63 1.88 13.5 1.88Q14.37 1.88 14.37 2.75V3.38H16Q18.12 3.38 18.12 5.5V15.75Q18.12 17.87 16 17.87H4Q3.12 17.87 2.5 17.25Q1.88 16.63 1.88 15.75L1.88 5.5Q1.88 3.38 4 3.38H5.63V2.75Q5.63 1.88 6.5 1.88Q7.37 1.88 7.37 2.75V3.38H12.63V2.75ZM17 7.28H3Q2.28 7.28 2.28 8Q2.28 8.73 3 8.73H17Q17.73 8.73 17.73 8Q17.73 7.28 17 7.28Z" fill="currentColor"/></symbol><symbol id="km1-i-edit" viewBox="0 0 20 20"><path d="M15.97 3.09 16.91 4.04Q17.62 4.73 17.62 5.72Q17.62 6.72 16.91 7.42L7.61 16.71Q7.47 16.86 7.27 16.91L3.67 17.76Q2.96 17.92 2.79 17.22Q2.76 17.05 2.79 16.88L3.64 13.28Q3.69 13.11 3.81 12.97L11 4.88Q11.04 4.68 11.24 4.49Q11.38 4.34 11.53 4.28L12.56 3.12Q12.57 3.1 12.58 3.09Q13.28 2.38 14.28 2.38Q15.27 2.38 15.97 3.09ZM11.84 6.11 5.01 13.79 4.48 16.07 6.73 15.54 14 8.28 11.84 6.11ZM15.03 7.25 15.89 6.38Q16.17 6.11 16.17 5.72Q16.17 5.34 15.89 5.06L14.93 4.11Q14.66 3.83 14.27 3.83Q13.9 3.83 13.63 4.1L12.8 5.03L15.03 7.25Z" fill="currentColor"/></symbol><symbol id="km1-i-edit-filled" viewBox="0 0 20 20"><path d="M17.76 5.72Q17.76 6.78 17.01 7.52L7.72 16.82Q7.54 16.99 7.3 17.05L3.7 17.9Q3.28 18 3.01 17.83Q2.75 17.67 2.65 17.25Q2.61 17.05 2.65 16.85L3.5 13.25Q3.55 13.04 3.7 12.87L12.45 3.02Q12.46 3.01 12.48 2.99Q13.22 2.24 14.28 2.24Q15.33 2.24 16.07 2.99L17.02 3.93Q17.76 4.67 17.76 5.72ZM15.51 7.74 12.26 4.49Q11.75 3.97 11.24 4.49Q10.72 5 11.24 5.51L14.49 8.76Q15 9.28 15.51 8.76Q16.03 8.25 15.51 7.74Z" fill="currentColor"/></symbol><symbol id="km1-i-list" viewBox="0 0 20 20"><path d="M16.5 13.77Q17.23 13.77 17.23 14.5Q17.23 15.23 16.5 15.23H7.5Q6.78 15.23 6.78 14.5Q6.78 13.77 7.5 13.77H16.5ZM16.5 9.27Q17.23 9.27 17.23 10Q17.23 10.73 16.5 10.73H7.5Q6.78 10.73 6.78 10Q6.78 9.27 7.5 9.27H16.5ZM16.5 4.78Q17.23 4.78 17.23 5.5Q17.23 6.22 16.5 6.22H7.5Q6.78 6.22 6.78 5.5Q6.78 4.78 7.5 4.78H16.5ZM4.25 8.9C4.86 8.9 5.35 9.39 5.35 10C5.35 10.61 4.86 11.1 4.25 11.1C3.64 11.1 3.15 10.61 3.15 10C3.15 9.39 3.64 8.9 4.25 8.9ZM4.25 6.6C3.64 6.6 3.15 6.11 3.15 5.5C3.15 4.89 3.64 4.4 4.25 4.4C4.86 4.4 5.35 4.89 5.35 5.5C5.35 6.11 4.86 6.6 4.25 6.6ZM3.15 14.5C3.15 13.89 3.64 13.4 4.25 13.4C4.86 13.4 5.35 13.89 5.35 14.5C5.35 15.11 4.86 15.6 4.25 15.6C3.64 15.6 3.15 15.11 3.15 14.5Z" fill="currentColor"/></symbol><symbol id="km1-i-list-filled" viewBox="0 0 20 20"><path d="M16.5 13.63Q17.37 13.63 17.37 14.5Q17.37 15.37 16.5 15.37H7.5Q6.63 15.37 6.63 14.5Q6.63 13.63 7.5 13.63H16.5ZM17.37 10Q17.37 10.87 16.5 10.87H7.5Q6.63 10.87 6.63 10Q6.63 9.13 7.5 9.13H16.5Q17.37 9.13 17.37 10ZM16.5 6.37H7.5Q6.63 6.37 6.63 5.5Q6.63 4.63 7.5 4.63H16.5Q17.37 4.63 17.37 5.5Q17.37 6.37 16.5 6.37ZM4.25 4.18C4.98 4.18 5.57 4.77 5.57 5.5C5.57 6.23 4.98 6.82 4.25 6.82C3.52 6.82 2.93 6.23 2.93 5.5C2.93 4.77 3.52 4.18 4.25 4.18ZM4.25 11.32C3.52 11.32 2.93 10.73 2.93 10C2.93 9.27 3.52 8.68 4.25 8.68C4.98 8.68 5.57 9.27 5.57 10C5.57 10.73 4.98 11.32 4.25 11.32ZM5.57 14.5C5.57 15.23 4.98 15.82 4.25 15.82C3.52 15.82 2.93 15.23 2.93 14.5C2.93 13.77 3.52 13.18 4.25 13.18C4.98 13.18 5.57 13.77 5.57 14.5Z" fill="currentColor"/></symbol><symbol id="km1-i-settings" viewBox="0 0 20 20"><path d="M8.43 2.94Q8.53 2.33 9.15 2.33L10.85 2.33Q11.47 2.33 11.57 2.94L11.77 4.2L12.84 4.65L13.89 3.9Q14.39 3.54 14.82 3.97L16.03 5.18Q16.46 5.61 16.1 6.11L15.35 7.16L15.8 8.23L17.06 8.43Q17.67 8.53 17.67 9.15V10.85Q17.67 11.47 17.06 11.57L15.8 11.77L15.35 12.84L16.1 13.89Q16.46 14.39 16.03 14.82L14.82 16.03Q14.39 16.46 13.89 16.1L12.84 15.35L11.77 15.8L11.57 17.06Q11.47 17.67 10.85 17.67H9.15Q8.53 17.67 8.43 17.06L8.23 15.8L7.16 15.35L6.11 16.1Q5.61 16.46 5.18 16.03L3.97 14.82Q3.54 14.39 3.9 13.89L4.65 12.84L4.2 11.77L2.94 11.57Q2.33 11.47 2.33 10.85L2.33 9.15Q2.33 8.53 2.94 8.43L4.2 8.23L4.65 7.16L3.9 6.11Q3.54 5.61 3.97 5.18L5.18 3.97Q5.61 3.54 6.11 3.9L7.16 4.65L8.23 4.2L8.43 2.94ZM7.34 6.14Q6.96 6.3 6.64 6.06L5.77 5.43L5.43 5.77L6.06 6.64Q6.3 6.96 6.14 7.34L5.39 9.15Q5.23 9.53 4.83 9.59L3.78 9.76V10.24L4.83 10.41Q5.23 10.47 5.39 10.85L6.14 12.66Q6.3 13.04 6.06 13.36L5.43 14.23L5.77 14.57L6.64 13.94Q6.96 13.7 7.34 13.86L9.15 14.61Q9.53 14.77 9.59 15.17L9.76 16.22H10.24L10.41 15.17Q10.47 14.77 10.85 14.61L12.66 13.86Q13.04 13.7 13.36 13.94L14.23 14.57L14.57 14.23L13.94 13.36Q13.7 13.04 13.86 12.66L14.61 10.85Q14.77 10.47 15.17 10.41L16.22 10.24V9.76L15.17 9.59Q14.77 9.53 14.61 9.15L13.86 7.34Q13.7 6.96 13.94 6.64L14.57 5.77L14.23 5.43L13.36 6.06Q13.04 6.3 12.66 6.14L10.85 5.39Q10.47 5.23 10.41 4.83L10.24 3.78H9.76L9.59 4.83Q9.53 5.23 9.15 5.39L7.34 6.14ZM7.79 7.79Q8.71 6.88 10 6.88Q11.29 6.88 12.21 7.79Q13.12 8.71 13.12 10Q13.12 13.12 10 13.12Q8.44 13.12 7.66 12.34Q6.88 11.56 6.88 10Q6.88 8.71 7.79 7.79ZM10 11.67Q11.67 11.67 11.67 10Q11.67 9.31 11.18 8.82Q10.69 8.33 10 8.33Q9.31 8.32 8.82 8.82Q8.33 9.31 8.32 10Q8.32 11.67 10 11.67Z" fill="currentColor"/></symbol><symbol id="km1-i-settings-filled" viewBox="0 0 20 20"><path d="M11.9 4.1 12.83 4.48 13.8 3.78Q14.4 3.35 14.93 3.87L16.13 5.07Q16.65 5.6 16.22 6.2L15.52 7.17L15.9 8.1L17.09 8.29Q17.82 8.41 17.82 9.15V10.85Q17.82 11.59 17.09 11.71L15.9 11.9L15.52 12.83L16.22 13.8Q16.65 14.4 16.13 14.93L14.93 16.13Q14.4 16.65 13.8 16.22L12.83 15.52L11.9 15.9L11.71 17.09Q11.59 17.82 10.85 17.82H9.15Q8.41 17.82 8.29 17.09L8.1 15.9L7.17 15.52L6.2 16.22Q5.6 16.65 5.07 16.13L3.87 14.93Q3.35 14.4 3.78 13.8L4.48 12.83L4.1 11.9L2.91 11.71Q2.18 11.59 2.18 10.85V9.15Q2.18 8.41 2.91 8.29L4.1 8.1L4.48 7.17L3.78 6.2Q3.35 5.6 3.87 5.07L5.07 3.87Q5.6 3.35 6.2 3.78L7.17 4.48L8.1 4.1L8.29 2.91Q8.41 2.18 9.15 2.18H10.85Q11.59 2.18 11.71 2.91L11.9 4.1ZM6.88 10Q6.88 11.56 7.66 12.34Q8.44 13.12 10 13.12Q13.12 13.12 13.12 10Q13.12 8.71 12.21 7.79Q11.29 6.88 10 6.88Q8.71 6.88 7.79 7.79Q6.88 8.71 6.88 10ZM8.32 10Q8.33 9.31 8.82 8.82Q9.31 8.32 10 8.33Q10.69 8.33 11.18 8.82Q11.67 9.31 11.67 10Q11.67 11.67 10 11.67Q8.32 11.67 8.32 10Z" fill="currentColor"/></symbol></svg>
+<!-- KM1 の単体 HTML の見本「家計簿」— 上限と比べて読む量の型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
+     作り方: python3 gen/km1_single.py new starter/budget.html --title "家計簿" --body starter/src/budget.html
+     設計メモ（AGENTS.md 2.3 節）:
+       用事 = 使った記録を付ける。月末まであといくら使えるか見る
+       手本 = 預金通帳（日付・内容・使った額・残り）
+       主役 = 残りの額。通帳のいちばん下の行と、右の面の計器が同じ数を指す
+       次の一歩 = 記録を追加
+       面 = 2 つ（記録・残り）
+     金額の列は右寄せ・等幅の数字。単位は列の見出しに 1 回だけ書く。予算を超えた分は「超過」と文字でも書く。 -->
+<div class="km1-shell">
+  <div class="km1-shell__nav">
+    <p class="km1-shell__app">家計簿</p>
+    <nav class="km1-nav km1-nav--auto" aria-label="メイン">
+      <ul class="km1-nav__list">
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item km1-nav__item--selected" aria-current="page"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-list"/></svg></span><span class="km1-nav__label">記録</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-calendar"/></svg></span><span class="km1-nav__label">月ごと</span></a></li>
+      <li class="km1-nav__li"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-edit"/></svg></span><span class="km1-nav__label">予算</span></a></li>
+      <li class="km1-nav__li km1-nav__li--end"><a href="#" class="km1-nav__item"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-settings"/></svg></span><span class="km1-nav__label">設定</span></a></li>
       </ul>
-    </li>
-  </ul>
+    </nav>
+  </div>
+  <main class="km1-shell__main">
+    <div class="km1-panes km1-panes--main">
+    <section class="km1-pane" aria-labelledby="t-rec">
+      <header class="km1-pane__head">
+        <h1 id="t-rec" class="km1-pane__title"><span class="km1-num">12</span>&nbsp;月の記録</h1>
+        <div class="km1-pane__actions"><button type="button" class="km1-btn km1-btn--primary">記録を追加</button></div>
+      </header>
+      <div class="km1-pane__body km1-pane__body--flush">
+      <div class="km1-table-wrap book" role="region" aria-labelledby="t-rec" tabindex="0">
+        <table class="km1-table">
+          <thead><tr><th scope="col">日付</th><th scope="col">内容</th><th scope="col">分類</th><th scope="col" class="km1-table__num">使った<span class="u">（円）</span></th><th scope="col" class="km1-table__num">残り<span class="u">（円）</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="km1-num">12/1</span><span class="wd">（火）</span></td><td>予算</td><td></td><td></td><td class="km1-table__num">53,000</td></tr>
+            <tr><td></td><td>スーパー</td><td>食費</td><td class="km1-table__num">2,380</td><td class="km1-table__num">50,620</td></tr>
+            <tr><td></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">480</td><td class="km1-table__num">50,140</td></tr>
+            <tr><td><span class="km1-num">12/2</span><span class="wd">（水）</span></td><td>ドラッグストア</td><td>日用品</td><td class="km1-table__num">2,140</td><td class="km1-table__num">48,000</td></tr>
+            <tr><td><span class="km1-num">12/3</span><span class="wd">（木）</span></td><td>IC カードのチャージ</td><td>交通</td><td class="km1-table__num">3,000</td><td class="km1-table__num">45,000</td></tr>
+            <tr><td></td><td>サークルの打ち上げ</td><td>交際</td><td class="km1-table__num">4,800</td><td class="km1-table__num">40,200</td></tr>
+            <tr><td><span class="km1-num">12/4</span><span class="wd">（金）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">520</td><td class="km1-table__num">39,680</td></tr>
+            <tr><td><span class="km1-num">12/6</span><span class="wd">（日）</span></td><td>スーパー</td><td>食費</td><td class="km1-table__num">3,126</td><td class="km1-table__num">36,554</td></tr>
+            <tr><td><span class="km1-num">12/8</span><span class="wd">（火）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">480</td><td class="km1-table__num">36,074</td></tr>
+            <tr><td><span class="km1-num">12/9</span><span class="wd">（水）</span></td><td>洗剤と電球</td><td>日用品</td><td class="km1-table__num">1,254</td><td class="km1-table__num">34,820</td></tr>
+            <tr><td><span class="km1-num">12/11</span><span class="wd">（金）</span></td><td>定食屋</td><td>食費</td><td class="km1-table__num">890</td><td class="km1-table__num">33,930</td></tr>
+            <tr><td><span class="km1-num">12/12</span><span class="wd">（土）</span></td><td>映画と夕食</td><td>交際</td><td class="km1-table__num">5,200</td><td class="km1-table__num">28,730</td></tr>
+            <tr><td><span class="km1-num">12/13</span><span class="wd">（日）</span></td><td>スーパー</td><td>食費</td><td class="km1-table__num">2,871</td><td class="km1-table__num">25,859</td></tr>
+            <tr><td><span class="km1-num">12/15</span><span class="wd">（火）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">520</td><td class="km1-table__num">25,339</td></tr>
+            <tr><td><span class="km1-num">12/16</span><span class="wd">（水）</span></td><td>IC カードのチャージ</td><td>交通</td><td class="km1-table__num">3,000</td><td class="km1-table__num">22,339</td></tr>
+            <tr><td><span class="km1-num">12/18</span><span class="wd">（金）</span></td><td>友人の誕生日</td><td>交際</td><td class="km1-table__num">2,800</td><td class="km1-table__num">19,539</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </section>
+    <section class="km1-pane" aria-labelledby="t-left">
+      <header class="km1-pane__head"><h2 id="t-left" class="km1-pane__title">予算</h2></header>
+      <div class="km1-pane__body left">
+        <div class="km1-fig"><span class="km1-fig__label">月末までに使える額</span><span><span class="km1-fig__value">19,539</span><span class="km1-fig__unit">円</span></span></div>
+        <div class="km1-meter__track" role="meter" aria-label="予算のうち使った額" aria-valuemin="0" aria-valuemax="53000" aria-valuenow="33461" aria-valuetext="33,461&nbsp;円 / 53,000&nbsp;円"><span class="km1-meter__bar km1-meter__bar--brand" style="left:0;width:63.1%"></span></div>
+        <p class="note">あと <span class="km1-num">13</span>&nbsp;日。<span class="km1-num">1</span>&nbsp;日 <span class="km1-num">1,503</span>&nbsp;円まで</p>
+        <div class="km1-table-wrap" role="region" aria-label="分類ごとの予算" tabindex="0">
+        <table class="km1-table">
+          <thead><tr><th scope="col">分類</th><th scope="col" class="km1-table__num">使った</th><th scope="col" class="km1-table__num">予算</th><th scope="col" class="km1-table__num">残り</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">食費</th><td class="km1-table__num">11,267</td><td class="km1-table__num">30,000</td><td class="km1-table__num">18,733</td></tr>
+            <tr><th scope="row">交通</th><td class="km1-table__num">6,000</td><td class="km1-table__num">8,000</td><td class="km1-table__num">2,000</td></tr>
+            <tr><th scope="row">日用品</th><td class="km1-table__num">3,394</td><td class="km1-table__num">5,000</td><td class="km1-table__num">1,606</td></tr>
+            <tr class="over"><th scope="row">交際</th><td class="km1-table__num">12,800</td><td class="km1-table__num">10,000</td><td class="km1-table__num">2,800&nbsp;超過</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">計</th><td class="km1-table__num">33,461</td><td class="km1-table__num">53,000</td><td class="km1-table__num">19,539</td></tr></tfoot>
+        </table>
+        </div>
+      </div>
+    </section>
+    </div>
+  </main>
 </div>
-</main>
 </body>
 </html>

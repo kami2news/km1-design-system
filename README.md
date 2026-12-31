@@ -54,7 +54,7 @@ KM1 は上から順に「画面 → 部品 → 値」の 3 層でできている
 - **Web（React）:** `tokens.css` と `components/bundle.css`・`components/bundle.js` を読み込む。見本のある部品 64 個（公開している部品は全部で 74 個）と、フォームの状態をまとめる `useForm`、選択の状態をまとめる `useSelection` を `window.KM1` に収録。
 - **React を使わない単体の HTML:** `python3 gen/km1_single.py new app.html --title "題名" --body 中身.html` で、`tokens.css`・`bundle.css`・使うアイコンを埋め込んだ 1 ファイルを作る。見本は `starter/today.html`。手順は「プラットフォーム」の「Web」と `AGENTS.md` 5 章。
 - **作ったものの検査:** `python3 gen/aicheck.py <ファイル>` が、KM1 の値から外れた所と AI がやりがちな形（グラデーション・大きな丸み・浮いたカード・絵文字・宣伝文句など）を、直し方つきで出す。
-- **Flutter:** パッケージで入れる。pubspec に `km1: git: {url: https://github.com/kami2news/km1-design-system, path: flutter/km1, ref: km1-flutter-v1.7.0}` と書き、`import 'package:km1/km1.dart';`、`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark())`。詳しくは「プラットフォーム」の「Flutter」。
+- **Flutter:** パッケージで入れる。pubspec に `km1: git: {url: https://github.com/kami2news/km1-design-system, path: flutter/km1, ref: km1-flutter-v2.0.0}` と書き、`import 'package:km1/km1.dart';`、`MaterialApp(theme: Km1Theme.light(), darkTheme: Km1Theme.dark())`。詳しくは「プラットフォーム」の「Flutter」。
 - **WinUI 3・Jetpack Compose・SwiftUI:** `KM1.xaml`・`Km1Theme.kt`・`KM1Theme.swift`（テーマだけ。実験的）。
 - **Word・PowerPoint・PDF:** KM1 ではなく [DS1](https://github.com/kami2news/ds1-document-standard) で作る。
 - **値を変える:** `tokens.json` が正本。直したら `gen/` の道具で生成物を作り直し、`bash gen/check_all.sh` で全部の検査を流す（「検証」）。
@@ -74,7 +74,7 @@ KM1 は上から順に「画面 → 部品 → 値」の 3 層でできている
 | `brand/`・`dist/logo/` | ロゴと表示バッジの生成の道具と、SVG・PNG |
 | `dist/` | 配布物: KM1 の冊子の PDF（本編と部品カタログ。組みは DS1 の道具）、`KM1_icons.zip` |
 | `gen/` | 生成と検査の道具（`check_all.sh` が入口）。作ったものの検査 `aicheck.py`、単体の HTML を作る `km1_single.py`、部品の HTML を出す `km1_markup.js`、作った画面を撮る `shoot_page.js` |
-| `starter/` | 単体の HTML の見本（`today.html`）と、その中身（`src/today.html`） |
+| `starter/` | 単体の HTML の見本 5 枚（予定・フォーム・設定・帳簿・問題）と、その中身（`src/`） |
 | `AGENTS.md`・`CLAUDE.md` | AI が KM1 で作るときの入口 |
 | `verify/` | Windows 実機用の検証セット |
 | `*.md` | 本編の文書（上の「読む順」） |

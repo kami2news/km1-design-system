@@ -32,6 +32,6 @@ const SHOTS = [[320, 'light', true], [375, 'light', true], [768, 'light', false]
     if (msg.length) bad = 1; await p.close();
   }
   await b.close();
-  console.log('撮った画像を全部開いて、AGENTS.md 7 章の 10 項目を見る / open every image and go through AGENTS.md §7');
+  console.log('撮った画像を全部開いて、AGENTS.md 7 章の問いを見る / open every image and go through AGENTS.md §7');
   process.exit(bad);
 })();

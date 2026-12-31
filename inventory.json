@@ -150,7 +150,7 @@
     ]
   },
   "flutter": {
-    "widgets": 53,
+    "widgets": 67,
     "names": [
       "Km1EmptyState",
       "Km1Progress",
@@ -173,6 +173,8 @@
       "Km1ConditionalField",
       "Km1ErrorSummary",
       "Km1FormActions",
+      "Km1RadioRow",
+      "Km1FieldRow",
       "Km1ListItem",
       "Km1ListSectionHeader",
       "Km1ContextualActionBar",
@@ -204,7 +206,19 @@
       "Km1Alert",
       "Km1Figure",
       "Km1Field",
-      "Km1Link"
+      "Km1Link",
+      "Km1Shell",
+      "Km1SettingGroup",
+      "Km1SettingRow",
+      "Km1Select",
+      "Km1Accordion",
+      "Km1AccordionItem",
+      "Km1Toolbar",
+      "Km1Panes",
+      "Km1Pane",
+      "Km1PaneHead",
+      "Km1ListGroup",
+      "Km1FormCells"
     ]
   }
 }
