@@ -85,6 +85,9 @@
   --brand-ink:var(--brand-700);
   --brand-tint:var(--brand-50);
   --brand-stroke:var(--brand-700);
+  --form-rule:#bcc1df;
+  --form-rule-strong:#707ab9;
+  --form-cell:#f3f4f9;
   --focus-ring:var(--gray-0);
   --info-ink:var(--blue-700);
   --info-tint:var(--blue-50);
@@ -274,6 +277,9 @@
   --brand-ink:var(--brand-200);
   --brand-tint:var(--brand-dark-tint);
   --brand-stroke:var(--brand-300);
+  --form-rule:#404562;
+  --form-rule-strong:#646fb8;
+  --form-cell:#31333d;
   --focus-ring:var(--gray-100);
   --info-ink:var(--blue-400);
   --info-tint:var(--blue-dark-tint);
@@ -388,6 +394,9 @@
   --brand-ink:var(--brand-200);
   --brand-tint:var(--brand-dark-tint);
   --brand-stroke:var(--brand-300);
+  --form-rule:#404562;
+  --form-rule-strong:#646fb8;
+  --form-cell:#31333d;
   --focus-ring:var(--gray-100);
   --info-ink:var(--blue-400);
   --info-tint:var(--blue-dark-tint);

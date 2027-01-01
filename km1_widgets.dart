@@ -14,7 +14,7 @@
 //   Km1Segmented, Km1PeriodPager, Km1Meter, Km1Timeline, Km1ScrollStrip, Km1Conversation, Km1Message, Km1DayDivider,
 //   Km1RollingNumber, Km1Readout, Km1NewHighlight, Km1FilterBar, Km1FilterPanel, Km1CompareTray, Km1CompareTable,
 //   Km1Page, Km1Alert, Km1Figure, Km1Field, Km1Link, Km1Shell, Km1SettingGroup, Km1SettingRow, Km1Select,
-//   Km1Accordion, Km1AccordionItem, Km1Toolbar, Km1Panes, Km1Pane, Km1PaneHead, Km1ListGroup, Km1FormCells
+//   Km1Accordion, Km1AccordionItem, Km1Toolbar, Km1Task, Km1Panes, Km1Pane, Km1PaneHead, Km1ListGroup, Km1FormCells
 //
 // Km1TimeGrid は親で高さを決めて使う（SizedBox や Expanded の中）。
 // Km1TimeGrid needs a bounded height from its parent (SizedBox, Expanded).
@@ -38,8 +38,8 @@ extension Km1Context on BuildContext {
   /// 端末ごとの部品の高さ / Control height for this platform
   double get km1Target => Km1Theme.targetFor(defaultTargetPlatform);
 
-  /// 見出しセルの面（D68）。文字の色を 4% 重ねるので、ダークでもへこんで見えない / quiet header-cell fill
-  Color get km1Cell => Color.alphaBlend(km1.ink.withValues(alpha: .04), km1.surface);
+  /// 見出しセルの面（D68）。刷り色の淡い地 / quiet header-cell fill in the form ink
+  Color get km1Cell => km1.formCell;
 
   bool get km1ReduceMotion => MediaQuery.disableAnimationsOf(this);
 }
@@ -654,7 +654,7 @@ class Km1Table<T> extends StatelessWidget {
             alignment: col.numeric ? Alignment.centerRight : Alignment.centerLeft,
             padding: EdgeInsets.symmetric(horizontal: Km1Space.md, vertical: density.itemGap / 2),
             child: DefaultTextStyle.merge(
-              style: (header ? Km1Text.body1Strong.copyWith(color: c.ink) : Km1Text.body1.copyWith(color: c.ink))
+              style: (header ? Km1Text.body1Strong.copyWith(color: c.brandInk) : Km1Text.body1.copyWith(color: c.ink))
                   .copyWith(fontFeatures: col.numeric ? const [FontFeature.tabularFigures()] : null),
               child: child,
             ),
@@ -754,7 +754,7 @@ class Km1Table<T> extends StatelessWidget {
                 child: Semantics(header: true, child: Text(caption, style: Km1Text.body1Strong.copyWith(color: c.ink))),
               ),
               // 見出しの行も見出しセル（D68）/ the header row uses the same quiet cell
-              Container(decoration: BoxDecoration(color: context.km1Cell, border: Border(top: BorderSide(color: c.stroke), bottom: BorderSide(color: c.stroke))), child: header),
+              Container(decoration: BoxDecoration(color: context.km1Cell, border: Border(top: BorderSide(color: c.formRule), bottom: BorderSide(color: c.formRuleStrong))), child: header),
               body,
             ]),
           );
@@ -1067,7 +1067,7 @@ class Km1Timetable extends StatelessWidget {
         decoration: BoxDecoration(
           color: Km1Category.tint(s.color, b),
           borderRadius: BorderRadius.circular(Km1Radius.md),
-          border: Border(left: BorderSide(color: s.color, width: Km1Size.strokeAccent)),
+          border: Border.all(color: s.color),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
           Row(mainAxisSize: MainAxisSize.min, children: [
@@ -1305,13 +1305,17 @@ class Km1TimeGridEvent {
     this.tentative = false,
     this.state = Km1EventState.normal,
     this.until,
+    this.till,
   });
 
   /// 済んだ予定は灰色、次の予定は紺で塗る（D70。次は 1 画面に 1 つ）/ past is quiet, next is filled navy
   final Km1EventState state;
 
-  /// 次の予定の右上に大きく出す残り（「あと」「55」「分」）/ the figure inside the next event
-  final ({String before, String value, String after})? until;
+  /// 次の予定の右上に大きく出す残り（「あと」と分の数）/ the figure inside the next event
+  final ({String before, int minutes})? until;
+
+  /// 日をまたぐ予定の本当の終わり（翌 2:00 なら 1560）。[end] は 1440 で切って渡す / real end past midnight; clamp [end] to 1440
+  final int? till;
 
   /// days の位置（0 始まり）/ Index into days
   final int day;
@@ -1334,7 +1338,10 @@ class Km1TimeGridEvent {
   final bool tentative;
 }
 
-String _km1Hm(int m) => '${m ~/ 60}:${(m % 60).toString().padLeft(2, '0')}';
+/// 長さを言葉にする（「2 時間 40 分」）/ a duration in words
+String km1Duration(int m) => [if (m >= 60) '${m ~/ 60}\u00a0時間', if (m % 60 != 0 || m < 60) '${m % 60}\u00a0分'].join('\u00a0');
+
+String _km1Hm(int m) => m > 1440 ? '翌\u00a0${_km1Hm(m - 1440)}' : '${m ~/ 60}:${(m % 60).toString().padLeft(2, '0')}';
 
 class Km1TimeGrid extends StatelessWidget {
   const Km1TimeGrid({
@@ -1348,7 +1355,16 @@ class Km1TimeGrid extends StatelessWidget {
     this.now,
     this.onSelect,
     this.flush = false,
+    this.showFree = false,
+    this.onPick,
   });
+
+  /// 1 時間以上あく所に長さを書く。[now] があれば、それより後だけ（1 日のときだけ）/ label gaps of an hour or more (single day)
+  final bool showFree;
+
+  /// 空いている所を押したとき、30 分きざみの分を渡す。同じことを欄でもできるようにしておく（キーボード）
+  /// Tapping an empty slot reports the minute, snapped to 30. Keep an equivalent field for keyboard users
+  final ValueChanged<int>? onPick;
 
   /// 面（Km1Pane）の中に 1 日分を置くとき。枠と日の見出しを出さず、高さは時間の分だけ取る（親が縦に流す）
   /// One day inside a pane: no frame, no day heading, natural height (the pane scrolls)
@@ -1374,44 +1390,75 @@ class Km1TimeGrid extends StatelessWidget {
   String _semantic(Km1TimeGridEvent e) {
     // 見えている文字の順（題名・時刻・補足）のあとに日付（WCAG 2.5.3）/ visible text in order, then the day
     final timed = !e.deadline && !e.allDay;
-    final vis = '${e.title}${timed ? ' ${_km1Hm(e.start ?? 0)}〜${_km1Hm(e.end ?? 0)}' : ''}${e.sub == null ? '' : ' ${e.sub}'}';
-    final left = e.until == null ? '' : '、${e.until!.before} ${e.until!.value} ${e.until!.after}';
+    final vis = '${e.title}${timed ? ' ${_km1Hm(e.start ?? 0)}〜${_km1Hm(e.till ?? e.end ?? 0)}' : ''}${e.sub == null ? '' : ' ${e.sub}'}';
+    final left = e.until == null ? '' : '、${e.until!.before} ${km1Duration(e.until!.minutes)}';
     final tail = e.allDay ? ' 終日' : (e.deadline ? ' ${_km1Hm(e.start ?? 0)} 締め切り' : '');
     return '$vis、${days[e.day]}$tail$left';
   }
 
-  Widget _event(BuildContext context, Km1TimeGridEvent e, {bool compact = false}) {
+  Widget _event(BuildContext context, Km1TimeGridEvent e, {bool compact = false, bool short = false, bool split = false}) {
     final c = context.km1;
     final b = Theme.of(context).brightness;
     final next = e.state == Km1EventState.next;
     final past = e.state == Km1EventState.past;
-    final barColor = e.deadline ? c.warningInk : (next ? c.brandBand : (past ? c.stroke : e.color));
+    // 面の中の 1 日（flush）では、書き込んだ予定は刷り色の淡い地。次だけ塗り、済んだものと書きかけは塗らない（D70）
+    // In a pane: entries sit on the form ink, only the next one is filled, past and draft ones are not
+    final draft = flush && e.tentative;
+    final edge = e.deadline
+        ? c.warningInk
+        : next
+            ? c.brandBand
+            : past
+                ? c.formRule
+                : draft
+                    ? c.brandStroke
+                    : (flush ? c.formRuleStrong : e.color);
     final fill = e.deadline
         ? c.warningTint
         : next
             ? c.brandBand
-            : past
-                ? Color.alphaBlend(c.ink.withValues(alpha: .08), c.surface)
-                : Color.alphaBlend(Km1Category.tint(e.color, b), c.surface); // 目盛りの線を透かさない / hide the hour lines
+            : past || draft
+                ? c.surface
+                : flush
+                    ? c.formCell
+                    : Color.alphaBlend(Km1Category.tint(e.color, b), c.surface); // 目盛りの線を透かさない / hide the hour lines
     final ink = next ? c.onBrand : (past ? c.inkSecondary : c.ink);
-    final small = (next ? Km1Text.body1 : Km1Text.caption1.copyWith(height: 16 / 12)).copyWith(color: ink);
-    final name = (next ? Km1Text.subtitle2 : Km1Text.caption1.copyWith(height: 16 / 12, fontWeight: FontWeight.w600)).copyWith(color: ink);
-    final u = e.until;
+    final tiny = Km1Text.caption1.copyWith(height: short ? 1 : 16 / 12);
+    final small = (flush && !short ? Km1Text.body1 : tiny).copyWith(color: ink);
+    final name = (short
+            ? tiny.copyWith(fontWeight: FontWeight.w600)
+            : next && !split
+                ? Km1Text.subtitle1
+                : flush
+                    ? Km1Text.body1Strong
+                    : tiny.copyWith(fontWeight: FontWeight.w600))
+        .copyWith(color: ink, fontWeight: past ? FontWeight.w400 : null);
+    final u = split || short ? null : e.until;
+    final place = '${e.sub == null || e.sub!.isEmpty ? '' : '${e.sub}　'}${_km1Hm(e.till ?? e.end ?? 0)} まで';
     final content = Container(
-      padding: EdgeInsets.fromLTRB(Km1Space.sm, compact ? 0 : 2, Km1Space.xs, compact ? 0 : 2),
+      padding: flush && !compact
+          ? EdgeInsets.symmetric(horizontal: Km1Space.md, vertical: short ? 0 : Km1Space.xs)
+          : EdgeInsets.fromLTRB(Km1Space.sm, compact || short ? 0 : 2, Km1Space.xs, compact || short ? 0 : 2),
       decoration: BoxDecoration(
         color: fill,
-        borderRadius: BorderRadius.circular(Km1Radius.sm),
-        border: Border(left: BorderSide(color: barColor, width: Km1Size.strokeAccent)),
+        borderRadius: BorderRadius.circular(flush ? Km1Radius.md : Km1Radius.sm),
+        border: Border.all(color: edge, width: draft ? 2 : 1),
       ),
-      foregroundDecoration: e.tentative ? _Km1Hatch(e.color.withValues(alpha: .4)) : null,
+      foregroundDecoration: e.tentative && !flush ? _Km1Hatch(e.color.withValues(alpha: .4)) : null,
       clipBehavior: Clip.hardEdge,
       child: compact || e.deadline || e.allDay
           ? Row(children: [
               if (e.deadline) ...[Icon(Km1Icons.flag16Filled, size: Km1Size.iconSm, color: c.warningInk), const SizedBox(width: Km1Space.xs)],
               Expanded(child: Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: Km1Text.caption1.copyWith(height: 16 / 12, color: c.ink, fontWeight: FontWeight.w600))),
             ])
-          : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          : short
+              // 40 分より短い予定は、題名と終わりを 1 行に / entries under 40 minutes fit on one line
+              ? Row(children: [
+                  Flexible(child: Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: name)),
+                  const SizedBox(width: Km1Space.sm),
+                  Flexible(child: Text(flush ? place : '${_km1Hm(e.start ?? 0)}〜${_km1Hm(e.till ?? e.end ?? 0)}', maxLines: 1, overflow: TextOverflow.ellipsis, style: small)),
+                ])
+              : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
                 // 短い予定では下がはみ出すので、入る分だけ見せる / short events show only what fits
                 child: SingleChildScrollView(
@@ -1424,10 +1471,11 @@ class Km1TimeGrid extends StatelessWidget {
                     ]),
                     // 面の中の 1 日では、始まりは目盛りで分かるので、場所と終わりを 1 行に / one line inside a pane
                     if (flush)
-                      Text('${e.sub == null ? '' : '${e.sub}　'}${_km1Hm(e.end ?? 0)} まで', maxLines: 1, overflow: TextOverflow.ellipsis, style: small)
+                      Text(place, maxLines: 1, overflow: TextOverflow.ellipsis, style: small)
                     else ...[
-                      Text('${_km1Hm(e.start ?? 0)}〜${_km1Hm(e.end ?? 0)}', maxLines: 1, overflow: TextOverflow.clip, style: small),
+                      // 入りきらないときは時刻から隠れる（目盛りで分かるため）/ the time is the first to go; the scale shows it
                       if (e.sub != null) Text(e.sub!, maxLines: 1, overflow: TextOverflow.ellipsis, style: small),
+                      Text('${_km1Hm(e.start ?? 0)}〜${_km1Hm(e.till ?? e.end ?? 0)}', maxLines: 1, overflow: TextOverflow.clip, style: small),
                     ],
                   ]),
                 ),
@@ -1435,11 +1483,18 @@ class Km1TimeGrid extends StatelessWidget {
               if (u != null)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Km1Space.sm),
-                  child: Text.rich(TextSpan(children: [
-                    TextSpan(text: '${u.before}\u00a0', style: Km1Text.body1),
-                    TextSpan(text: u.value, style: Km1Text.title.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
-                    TextSpan(text: '\u00a0${u.after}', style: Km1Text.body1),
-                  ]), style: TextStyle(color: ink)),
+                  child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: '${u.before}\u00a0', style: Km1Text.body1),
+                      for (final (v, unit) in [if (u.minutes >= 60) (u.minutes ~/ 60, '時間'), if (u.minutes % 60 != 0 || u.minutes < 60) (u.minutes % 60, '分')]) ...[
+                        TextSpan(text: '$v', style: Km1Text.largeTitle.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                        TextSpan(text: '\u00a0$unit\u00a0', style: Km1Text.body1),
+                      ],
+                    ]),
+                    style: TextStyle(color: ink),
+                    maxLines: 1,
+                    softWrap: false,
+                  ),
                 ),
             ]),
     );
@@ -1461,6 +1516,21 @@ class Km1TimeGrid extends StatelessWidget {
     const hoursWidth = 56.0;
     final allDay = events.where((e) => e.allDay).toList();
     final total = (endHour - startHour) * hh;
+
+    // 1 時間以上あく所。いまから次の予定までは「あと」に出ているので書かない / gaps of an hour or more, except the one the figure already tells
+    List<(int, int)> gaps(List<Km1TimeGridEvent> timed) {
+      final from = (now?.minute ?? s0).clamp(s0, e0);
+      var end = from;
+      final out = <(int, int)>[];
+      final list = timed.where((e) => !e.deadline).toList();
+      for (final e in list) {
+        final told = end == from && e.until != null;
+        if (e.start! - end >= 60 && !told) out.add((end, e.start!));
+        if (e.end! > end) end = e.end!;
+      }
+      if (list.isEmpty && e0 - end >= 60) out.add((end, e0));
+      return out;
+    }
 
     Widget dayColumn(int d) {
       // 締め切りは見えている高さ（24）を時間の幅として、ほかの予定と同じ列分けに入れる（Web と同じ。D40）
@@ -1512,14 +1582,33 @@ class Km1TimeGrid extends StatelessWidget {
           return SizedBox(
             height: total,
             child: Stack(clipBehavior: Clip.none, children: [
+              if (onPick != null)
+                Positioned.fill(
+                  child: ExcludeSemantics(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTapUp: (d) => onPick!(((s0 + d.localPosition.dy / ppm) ~/ 30 * 30).clamp(0, 1380)),
+                    ),
+                  ),
+                ),
+              if (showFree)
+                for (final (a, b) in gaps(timed))
+                  Positioned(
+                    top: (a - s0) * ppm,
+                    left: Km1Space.md,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Km1Space.xs),
+                      child: Text('${km1Duration(b - a)}あき', style: Km1Text.body1.copyWith(color: c.inkSecondary)),
+                    ),
+                  ),
               for (final e in timed.where((e) => !e.deadline))
                 if (e.end! > s0 && e.start! < e0)
                   Positioned(
                     top: (e.start!.clamp(s0, e0) - s0) * ppm,
-                    height: ((e.end!.clamp(s0, e0) - e.start!.clamp(s0, e0)) * ppm).clamp(20.0, total),
-                    left: w / cols[e]! * col[e]! + 2,
-                    width: w / cols[e]! - 4,
-                    child: _event(context, e),
+                    height: ((e.end!.clamp(s0, e0) - e.start!.clamp(s0, e0)) * ppm).clamp(this.flush ? 14.0 : 20.0, total),
+                    left: w / cols[e]! * col[e]! + (this.flush ? 0 : 2),
+                    width: w / cols[e]! - (this.flush && cols[e] == 1 ? Km1Space.lg : 4),
+                    child: _event(context, e, short: (e.end! - e.start!) * ppm < 38, split: cols[e]! > 1),
                   ),
               for (final e in timed.where((e) => e.deadline))
                 Positioned(top: (e.start! - s0) * ppm - 12, height: 24, left: w / cols[e]! * col[e]! + 2, width: w / cols[e]! - 4, child: _event(context, e, compact: true)),
@@ -1550,7 +1639,7 @@ class Km1TimeGrid extends StatelessWidget {
                       Positioned(
                         top: (hr - startHour) * hh + (hr == startHour ? 0 : -8),
                         right: Km1Space.xs,
-                        child: Text('$hr:00', style: Km1Text.caption1.copyWith(height: 16 / 12, color: c.inkSecondary)),
+                        child: Text('$hr:00', style: Km1Text.caption1.copyWith(height: 16 / 12, color: c.brandInk)),
                       ),
                   ]),
                 ),
@@ -1558,7 +1647,7 @@ class Km1TimeGrid extends StatelessWidget {
               for (var d = 0; d < days.length; d++)
                 Expanded(
                   child: CustomPaint(
-                    painter: _Km1HourLines(hh: flush ? hh * 2 : hh, line: c.strokeSubtle),
+                    painter: _Km1HourLines(hh: flush ? hh * 2 : hh, line: c.formRule),
                     child: dayColumn(d),
                   ),
                 ),
@@ -2007,14 +2096,14 @@ class Km1FormCells extends StatelessWidget {
       // 線は見出しセルの面の上に引く / rules are drawn over the cell fill
       return DecoratedBox(
         position: DecorationPosition.foreground,
-        decoration: BoxDecoration(border: Border.all(color: c.stroke)),
+        decoration: BoxDecoration(border: Border.all(color: c.formRuleStrong)),
         child: _Km1CellScope(
           beside: box.maxWidth >= 560,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
             for (var i = 0; i < children.length; i++)
               DecoratedBox(
                 position: DecorationPosition.foreground,
-                decoration: BoxDecoration(border: i == 0 ? null : Border(top: BorderSide(color: c.stroke))),
+                decoration: BoxDecoration(border: i == 0 ? null : Border(top: BorderSide(color: c.formRule))),
                 child: children[i],
               ),
           ]),
@@ -2050,7 +2139,7 @@ class _Km1CellRow extends StatelessWidget {
         top: 0,
         bottom: 0,
         width: width,
-        child: DecoratedBox(decoration: BoxDecoration(color: context.km1Cell, border: BorderDirectional(end: BorderSide(color: c.stroke)))),
+        child: DecoratedBox(decoration: BoxDecoration(color: context.km1Cell, border: BorderDirectional(end: BorderSide(color: c.formRule)))),
       ),
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SizedBox(width: width, child: Padding(padding: labelPadding, child: label)),
@@ -2211,12 +2300,7 @@ class _Km1ErrorSummaryState extends State<Km1ErrorSummary> {
           decoration: BoxDecoration(
             color: c.dangerTint,
             borderRadius: BorderRadius.circular(Km1Radius.md),
-            border: Border(
-              left: BorderSide(color: hc ? c.ink : c.dangerInk, width: 4),
-              top: BorderSide(color: hc ? c.ink : c.dangerInk),
-              right: BorderSide(color: hc ? c.ink : c.dangerInk),
-              bottom: BorderSide(color: hc ? c.ink : c.dangerInk),
-            ),
+            border: Border.all(color: hc ? c.ink : c.dangerInk),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
             Semantics(
@@ -2508,8 +2592,8 @@ class Km1ListItem extends StatelessWidget {
     );
     return Container(
       decoration: BoxDecoration(color: now ? c.brandBand : (selected ? c.brandTint : null)),
-      // 選んでも文字の位置をずらさない / the selection rule never shifts the text
-      foregroundDecoration: selected ? BoxDecoration(border: Border(left: BorderSide(color: c.brand, width: 3))) : null,
+      // 選んだ行は淡い面と細い枠で示す。文字の位置はずらさない / tint plus a hairline, no shift
+      foregroundDecoration: selected ? BoxDecoration(border: Border.all(color: c.brandStroke)) : null,
       child: Row(children: [
         if (selectable)
           SizedBox(
@@ -2620,10 +2704,10 @@ class Km1ListSectionHeader extends StatelessWidget {
       header: true,
       // 淡いセルに 1 行（D68。太い罫はやめた）/ a quiet strip, no thick rule
       child: Container(
-        decoration: BoxDecoration(color: context.km1Cell, border: Border(bottom: BorderSide(color: c.stroke))),
+        decoration: BoxDecoration(color: context.km1Cell, border: Border(bottom: BorderSide(color: c.formRule))),
         padding: EdgeInsets.symmetric(horizontal: Km1Page.isFlush(context) ? Km1Space.md : Km1Space.lg, vertical: Km1Space.sm),
         child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-          Flexible(child: Text(title, style: Km1Text.body1Strong.copyWith(color: c.ink), overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(title, style: Km1Text.body1Strong.copyWith(color: c.brandInk), overflow: TextOverflow.ellipsis)),
           if (count != null) ...[
             const SizedBox(width: Km1Space.sm),
             Text('$count\u00a0件', style: Km1Text.body1.copyWith(color: c.inkSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
@@ -2658,13 +2742,13 @@ class Km1ListGroup extends StatelessWidget {
       final beside = box.maxWidth >= Km1Breakpoint.md;
       final rows = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) Divider(height: 1, thickness: 1, color: c.strokeSubtle),
+          if (i > 0) Divider(height: 1, thickness: 1, color: c.formRule),
           children[i],
         ],
       ]);
       return DecoratedBox(
         position: DecorationPosition.foreground,
-        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.stroke))),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.formRule))),
         child: _Km1CellScope(
           beside: beside,
           child: beside
@@ -2674,7 +2758,7 @@ class Km1ListGroup extends StatelessWidget {
                   label: Semantics(
                     header: true,
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(title, style: Km1Text.body1Strong.copyWith(color: c.ink)),
+                      Text(title, style: Km1Text.body1Strong.copyWith(color: c.brandInk)),
                       if (count != null) Text('$count\u00a0件', style: Km1Text.body1.copyWith(color: c.inkSecondary)),
                     ]),
                   ),
@@ -2846,7 +2930,7 @@ class Km1Field extends StatelessWidget {
       TextSpan(text: label, children: [
         if (required) TextSpan(text: '　※必須', style: TextStyle(color: c.dangerInk, fontWeight: FontWeight.w400)),
       ]),
-      style: Km1Text.body1Strong.copyWith(color: c.ink),
+      style: Km1Text.body1Strong.copyWith(color: cell == null ? c.ink : c.brandInk),
     );
     final beside = cell?.beside ?? false;
     final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
@@ -3002,10 +3086,11 @@ class Km1Page extends StatelessWidget {
   static bool isFlush(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_Km1PageScope>() != null;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, box) {
+    final inset = Km1PaneHead.insetFor(box.maxWidth);
     final body = _Km1PageScope(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(Km1Space.lg, Km1Space.xl, Km1Space.lg, Km1Space.xxl),
+        padding: EdgeInsets.fromLTRB(inset, Km1Space.sm, inset, Km1Space.xxl),
         child: Align(
           alignment: AlignmentDirectional.topStart,
           child: ConstrainedBox(
@@ -3021,60 +3106,70 @@ class Km1Page extends StatelessWidget {
       Km1PaneHead(title: title, note: subtitle, actions: actions),
       Expanded(child: scrollable ? SingleChildScrollView(child: body) : body),
     ]);
-  }
+  });
 }
 
-/// 面の頭（D67）: 題名・今の状態・操作を 1 行に置き、下に線を 1 本引く。HTML の `.km1-pane__head` と同じ。
-/// Pane head: title, current state and actions on one line over a hairline.
+/// 面の頭（D67）: 題名（20/28）・今の状態・操作を 1 行に置く。下に線は引かない。HTML の `.km1-pane__head` と同じ。
+/// Pane head: title, current state and actions on one line, no rule below.
 class Km1PaneHead extends StatelessWidget {
   const Km1PaneHead({super.key, required this.title, this.note, this.actions = const []});
 
   final String title;
 
-  /// 今の状態（「12:05 現在」）。説明文は書かない / current state, not a description
+  /// 今の状態（「12:05 現在」）か、その面でできること 1 つ。説明文は書かない / current state, not a description
   final String? note;
 
   /// primary は 1 画面に 1 つ / one primary per screen
   final List<Widget> actions;
 
+  /// 面の左右の余白: 幅 440 以上は 24、それより狭いと 16 / side padding of a pane
+  static double insetFor(double width) => width >= 440 ? Km1Space.xxl : Km1Space.lg;
+
   @override
   Widget build(BuildContext context) {
     final c = context.km1;
     final text = Wrap(spacing: Km1Space.md, crossAxisAlignment: WrapCrossAlignment.center, children: [
-      Semantics(header: true, child: Text(title, style: Km1Text.subtitle2.copyWith(color: c.ink))),
+      Semantics(header: true, child: Text(title, style: Km1Text.subtitle1.copyWith(color: c.ink))),
       if (note != null) Text(note!, style: Km1Text.body1.copyWith(color: c.inkSecondary, fontFeatures: const [FontFeature.tabularFigures()])),
     ]);
-    return Container(
-      constraints: BoxConstraints(minHeight: Km1Theme.targetFor(Theme.of(context).platform) + 2 * Km1Space.sm + 1),
-      padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg, vertical: Km1Space.sm),
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.stroke))),
-      alignment: AlignmentDirectional.centerStart,
-      child: actions.isEmpty
-          ? text
-          // 1 行に入らないときは、操作が題名の下に回る / actions wrap below the title when they don't fit
-          : SizedBox(
-              width: double.infinity,
-              child: OverflowBar(
-                alignment: MainAxisAlignment.spaceBetween,
-                overflowAlignment: OverflowBarAlignment.start,
-                overflowSpacing: Km1Space.sm,
-                spacing: Km1Space.md,
-                children: [
-                  text,
-                  Wrap(spacing: Km1Space.sm, runSpacing: Km1Space.sm, alignment: WrapAlignment.end, children: actions),
-                ],
+    return LayoutBuilder(builder: (context, box) {
+      final inset = insetFor(box.maxWidth);
+      return Container(
+        constraints: BoxConstraints(minHeight: Km1Theme.targetFor(Theme.of(context).platform)),
+        padding: EdgeInsets.fromLTRB(inset, inset == Km1Space.lg ? Km1Space.md : Km1Space.lg, inset, inset == Km1Space.lg ? Km1Space.sm : Km1Space.md),
+        alignment: AlignmentDirectional.centerStart,
+        child: actions.isEmpty
+            ? text
+            // 1 行に入らないときは、操作が題名の下に回る / actions wrap below the title when they don't fit
+            : SizedBox(
+                width: double.infinity,
+                child: OverflowBar(
+                  alignment: MainAxisAlignment.spaceBetween,
+                  overflowAlignment: OverflowBarAlignment.start,
+                  overflowSpacing: Km1Space.sm,
+                  spacing: Km1Space.md,
+                  children: [
+                    text,
+                    Wrap(spacing: Km1Space.sm, runSpacing: Km1Space.sm, alignment: WrapAlignment.end, children: actions),
+                  ],
+                ),
               ),
-            ),
-    );
+      );
+    });
   }
 }
 
 /// 面（D67）: 画面を縦の線で仕切った 1 つ。HTML の `.km1-pane` と同じ。箱で囲まず、となりの面とは線 1 本で接する。
 /// One pane of a [Km1Panes] screen; panes meet at a single line, never as floating cards.
 class Km1Pane extends StatelessWidget {
-  const Km1Pane({super.key, required this.title, this.note, this.actions = const [], required this.child, this.flush = false, this.flex = 1, this.width});
+  const Km1Pane({super.key, this.title, this.semanticLabel, this.note, this.actions = const [], required this.child, this.flush = false, this.fill = false, this.flex = 1, this.width})
+      : assert(title != null || semanticLabel != null, '題名を出さない面には、読み上げの名前を付ける / name a pane without a title');
 
-  final String title;
+  /// 省くと頭を出さない（手帳の日付の欄、問題文の面など、中身がそのまま始まる面）/ omit for panes whose content starts at once
+  final String? title;
+
+  /// 題名を出さない面の、読み上げの名前 / accessible name when there is no title
+  final String? semanticLabel;
   final String? note;
   final List<Widget> actions;
   final Widget child;
@@ -3082,20 +3177,30 @@ class Km1Pane extends StatelessWidget {
   /// 一覧・表・時間の目盛りのように、面の端まで使うとき / edge to edge (lists, tables, time grids)
   final bool flush;
 
+  /// 広い画面で、中身を面の高さいっぱいに伸ばす（答えの段など）/ stretch the content to the pane height when wide
+  final bool fill;
+
   /// 広い画面での幅の割合 / width share on wide screens
   final int flex;
 
   /// 目次など、幅を決めておく面（[flex] より優先）/ fixed width, e.g. an index
   final double? width;
 
-  Widget _body() => Padding(padding: flush ? EdgeInsets.zero : const EdgeInsets.all(Km1Space.lg), child: child);
+  Widget _named(Widget w) => title != null ? w : Semantics(container: true, explicitChildNodes: true, label: semanticLabel, child: w);
+
+  Widget _body() => flush
+      ? child
+      : LayoutBuilder(builder: (context, box) {
+          final inset = Km1PaneHead.insetFor(box.maxWidth);
+          return Padding(padding: EdgeInsets.fromLTRB(inset, title == null ? inset : Km1Space.sm, inset, Km1Space.xxl), child: child);
+        });
 
   @override
   Widget build(BuildContext context) => _Km1PageScope(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          Km1PaneHead(title: title, note: note, actions: actions),
+        child: _named(Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          if (title != null) Km1PaneHead(title: title!, note: note, actions: actions),
           _body(),
-        ]),
+        ])),
       );
 }
 
@@ -3123,7 +3228,7 @@ class Km1Panes extends StatelessWidget {
             for (var k = 0; k < order.length; k++)
               DecoratedBox(
                 position: DecorationPosition.foreground,
-                decoration: BoxDecoration(border: k == 0 ? null : Border(top: BorderSide(color: c.stroke))),
+                decoration: BoxDecoration(border: k == 0 ? null : Border(top: BorderSide(color: c.formRuleStrong))),
                 child: children[order[k]],
               ),
           ]),
@@ -3138,12 +3243,19 @@ class Km1Panes extends StatelessWidget {
   Widget _side(Km1Colors c, Km1Pane p, int i) {
     final body = DecoratedBox(
       position: DecorationPosition.foreground,
-      decoration: BoxDecoration(border: i == 0 ? null : BorderDirectional(start: BorderSide(color: c.stroke))),
+      decoration: BoxDecoration(border: i == 0 ? null : BorderDirectional(start: BorderSide(color: c.formRuleStrong))),
       child: _Km1PageScope(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Km1PaneHead(title: p.title, note: p.note, actions: p.actions),
-          Expanded(child: SingleChildScrollView(primary: false, child: p._body())),
-        ]),
+        child: p._named(Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (p.title != null) Km1PaneHead(title: p.title!, note: p.note, actions: p.actions),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) => SingleChildScrollView(
+                primary: false,
+                child: ConstrainedBox(constraints: BoxConstraints(minHeight: p.fill ? box.maxHeight : 0), child: p._body()),
+              ),
+            ),
+          ),
+        ])),
       ),
     );
     return p.width != null ? SizedBox(width: p.width, child: body) : Expanded(flex: p.flex, child: body);
@@ -4999,10 +5111,51 @@ class Km1ShellDestination {
   final bool atEnd;
 }
 
-/// アプリの外枠（D67。D63 を改めた）。HTML の `.km1-shell` と同じ。
-/// 1024 以上: 上に紺の帯 1 本（アプリの名前・移動先・右端に設定）。補助の列（[aside]）は右に、線 1 本で接する。
+/// 作業の外枠（D67）。HTML の `.km1-task` と同じ。1 つの作業だけをする画面（予定を足す・問題を解く・読む）に使う。
+/// 移動先を出さず、戻る先・題名・進みだけを 1 行に置く。
+/// Task frame for screens with a single job: the way back, the title and progress, no destinations.
+class Km1Task extends StatelessWidget {
+  const Km1Task({super.key, required this.title, required this.backLabel, required this.onBack, required this.body, this.end});
+
+  final String title;
+
+  /// 戻る先の名前（「予定表」）。「戻る」とだけ書かない / where it goes back to
+  final String backLabel;
+  final VoidCallback onBack;
+  final Widget body;
+
+  /// 右の端。進み（「1 / 3 問」）など / progress, at the end
+  final Widget? end;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final wide = MediaQuery.sizeOf(context).width >= Km1Breakpoint.lg;
+    return Scaffold(
+      backgroundColor: c.surface,
+      body: SafeArea(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: Km1Space.md, vertical: wide ? Km1Space.md : Km1Space.sm),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.formRuleStrong))),
+            child: Row(children: [
+              TextButton.icon(onPressed: onBack, icon: const Km1BIcon(Km1BIconName.arrowLeft, inherit: true), label: Text(backLabel)),
+              const SizedBox(width: Km1Space.md),
+              Expanded(child: Semantics(header: true, child: Text(title, style: (wide ? Km1Text.subtitle1 : Km1Text.subtitle2).copyWith(color: c.ink)))),
+              if (end != null) ...[const SizedBox(width: Km1Space.md), end!],
+            ]),
+          ),
+          Expanded(child: body),
+        ]),
+      ),
+    );
+  }
+}
+
+/// アプリの外枠（D67。D63 を改めた）。HTML の `.km1-shell` と同じ。行き来する画面に使う。
+/// 1024 以上: 上に 1 行（左の端にアプリ名の紺の札、移動先、右の端に設定）。補助の列（[aside]）は右に、線 1 本で接する。
 /// 1024 未満: 下に移動のタブ（NavigationBar）。補助の列は出さない（ほかの画面でも見られる情報だけを置く）。
-/// App shell matching `.km1-shell`: one navy bar on top from 1024, optional aside; bottom tabs below 1024, no aside.
+/// App shell matching `.km1-shell`: a navy name plate and plain destinations on one line from 1024; bottom tabs below.
 class Km1Shell extends StatelessWidget {
   const Km1Shell({
     super.key,
@@ -5014,7 +5167,7 @@ class Km1Shell extends StatelessWidget {
     this.aside,
   }) : assert(destinations.length >= 2 && destinations.length <= 6, '移動先は 2〜6 個 / 2–6 destinations');
 
-  /// アプリの名前（帯の左端に出す）/ App name at the start of the bar
+  /// アプリの名前（左の端の紺の札に出す）/ App name on the plate
   final String appName;
   final List<Km1ShellDestination> destinations;
   final int selectedIndex;
@@ -5026,8 +5179,8 @@ class Km1Shell extends StatelessWidget {
   /// 補助の列（広い画面だけ）/ Supplementary column, wide screens only
   final Widget? aside;
 
-  /// 上の帯の高さ / height of the top bar
-  static const double barHeight = 40.0;
+  /// 上の 1 行の高さ / height of the top line
+  static const double barHeight = 44.0;
 
   @override
   Widget build(BuildContext context) {
@@ -5059,17 +5212,19 @@ class Km1Shell extends StatelessWidget {
           selected: sel,
           button: true,
           child: Material(
-            color: sel ? c.brandPressed : Colors.transparent,
+            color: Colors.transparent,
             child: InkWell(
               onTap: () => onSelect(i),
-              hoverColor: c.brandPressed,
-              focusColor: c.brandPressed,
+              hoverColor: c.surfaceHover,
+              focusColor: c.surfaceHover,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg),
-                // 選んでいる先は、面・白い太い線・太字の 3 つで示す / fill, a white rule and weight mark the current one
-                foregroundDecoration: sel ? BoxDecoration(border: Border(bottom: BorderSide(color: c.onBrand, width: Km1Size.strokeAccent))) : null,
-                alignment: Alignment.center,
-                child: Text(d.label, style: (sel ? Km1Text.body1Strong : Km1Text.body1).copyWith(color: c.onBrand)),
+                // 選んでいる先は、下の太い線・太字・色で示す / a thick rule, weight and color mark the current one
+                child: Container(
+                  foregroundDecoration: sel ? BoxDecoration(border: Border(bottom: BorderSide(color: c.brandStroke, width: Km1Size.strokeAccent))) : null,
+                  alignment: Alignment.center,
+                  child: Text(d.label, style: (sel ? Km1Text.body1Strong : Km1Text.body1).copyWith(color: sel ? c.brandInk : c.ink)),
+                ),
               ),
             ),
           ),
@@ -5079,11 +5234,14 @@ class Km1Shell extends StatelessWidget {
       final target = Km1Theme.targetFor(Theme.of(context).platform);
       final bar = Container(
         height: target > barHeight ? target : barHeight,
-        color: c.brandBand,
-        padding: const EdgeInsets.symmetric(horizontal: Km1Space.lg),
+        decoration: BoxDecoration(color: c.surface, border: Border(bottom: BorderSide(color: c.formRuleStrong))),
         child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Center(child: Text(appName, style: Km1Text.body1Strong.copyWith(color: c.onBrand))),
-          const SizedBox(width: Km1Space.xxl),
+          Container(
+            color: c.brandBand,
+            padding: const EdgeInsets.symmetric(horizontal: Km1Space.xl),
+            alignment: Alignment.center,
+            child: Text(appName, style: Km1Text.body1Strong.copyWith(color: c.onBrand)),
+          ),
           for (var i = 0; i < destinations.length; i++) if (!destinations[i].atEnd) item(i),
           const Spacer(),
           for (var i = 0; i < destinations.length; i++) if (destinations[i].atEnd) item(i),
@@ -5102,7 +5260,7 @@ class Km1Shell extends StatelessWidget {
                       Expanded(
                         flex: 7,
                         child: DecoratedBox(
-                          decoration: BoxDecoration(border: Border(left: BorderSide(color: c.stroke))),
+                          decoration: BoxDecoration(border: Border(left: BorderSide(color: c.formRuleStrong))),
                           child: SingleChildScrollView(primary: false, child: _Km1PageScope(child: aside!)),
                         ),
                       ),
@@ -5128,17 +5286,17 @@ class Km1SettingGroup extends StatelessWidget {
     final c = context.km1;
     return LayoutBuilder(builder: (context, box) {
       final beside = box.maxWidth >= 560;
-      final name = Semantics(header: true, child: Text(title, style: Km1Text.body1Strong.copyWith(color: c.ink)));
+      final name = Semantics(header: true, child: Text(title, style: Km1Text.body1Strong.copyWith(color: c.brandInk)));
       final rows = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) Divider(height: 1, thickness: 1, color: c.strokeSubtle),
+          if (i > 0) Divider(height: 1, thickness: 1, color: c.formRule),
           children[i],
         ],
       ]);
       // 線は見出しセルの面の上に引く / rules are drawn over the cell fill
       return DecoratedBox(
         position: DecorationPosition.foreground,
-        decoration: BoxDecoration(border: Border.all(color: c.stroke)),
+        decoration: BoxDecoration(border: Border.all(color: c.formRuleStrong)),
         child: _Km1CellScope(
           beside: beside,
           child: beside
@@ -5146,7 +5304,7 @@ class Km1SettingGroup extends StatelessWidget {
               : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
                   Container(
                     padding: const EdgeInsets.all(Km1Space.md),
-                    decoration: BoxDecoration(color: context.km1Cell, border: Border(bottom: BorderSide(color: c.stroke))),
+                    decoration: BoxDecoration(color: context.km1Cell, border: Border(bottom: BorderSide(color: c.formRule))),
                     child: name,
                   ),
                   rows,

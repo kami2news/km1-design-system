@@ -3,12 +3,11 @@
 //
 // 設計メモ（AGENTS.md 2.3 節）:
 //   用事     = 空いている時間に予定を入れる
-//   手本     = 申込書（左に欄の名前、右に書く所）。横にその日の予定を出し、重なりを見て決められるようにする
-//   主役     = 記入欄。欄の名前は左の見出しセル（Km1FormCells）
+//   手本     = 申込書（左に欄の名前、右に書く所）。横にその日の時間を出し、重なりを見て決められるようにする
+//   主役     = 記入欄。書いている予定は、横の目盛りに太い枠で出る
 //   次の一歩 = 保存（primary は 1 つ。引き返すのはキャンセル）
-//   面       = 2 つ（記入欄・その日の予定）
-//   必須     = メモ以外の全部。多いほうに印を付けず、書かなくてよい欄に「なくてもよい」と書く
-//   使う部品 = Km1Shell・Km1Panes・Km1FormCells・Km1Field・Km1RadioRow・Km1FieldRow・Km1ErrorSummary・Km1FormActions・Km1TimeGrid
+//   外枠     = 1 つの作業だけの画面（Km1Task）。行き先は出さず、戻る先だけを置く
+//   必須     = 題名・日時・種類。書かなくてよい欄に「なくてもよい」と書く
 //
 // 確かめ方（patterns.md「入力の確認とエラー」）:
 //   欄を離れたとき、その欄だけを確かめる。一度エラーが出た欄は、直している最中に毎回確かめる。
@@ -17,42 +16,46 @@
 // 必要: Flutter 3.35 以降（RadioGroup）。
 import 'package:material_ui/material_ui.dart';
 
-import 'km1_icons_b.dart';
 import 'km1_theme.dart';
 import 'km1_widgets.dart';
+import 'today_screen.dart' show Plan, dayTitle, hm, hoursFor, samplePlans, timedOn;
 
 /// 保存する予定 / The event to save
 class NewEvent {
-  const NewEvent({required this.title, required this.kind, required this.date, required this.start, required this.end, this.memo = ''});
+  const NewEvent({required this.title, required this.kind, required this.date, required this.start, required this.end, this.place = '', this.repeat = '', this.memo = ''});
   final String title;
   final String kind;
   final String date;
   final String start;
   final String end;
+  final String place;
+
+  /// ''・'毎週'・'毎月'
+  final String repeat;
   final String memo;
 }
 
 class AddEventScreen extends StatefulWidget {
-  const AddEventScreen({super.key, this.onSave, this.onCancel, this.onNavigate});
+  AddEventScreen({super.key, this.onSave, this.onCancel, List<Plan>? plans}) : plans = plans ?? samplePlans;
 
   final ValueChanged<NewEvent>? onSave;
   final VoidCallback? onCancel;
 
-  /// 外枠の移動先を選んだとき / when a shell destination is chosen
-  final ValueChanged<int>? onNavigate;
+  /// もう入っている予定 / existing plans
+  final List<Plan> plans;
 
   @override
   State<AddEventScreen> createState() => _AddEventScreenState();
 }
 
-enum _F { title, kind, date, start, end, memo }
+enum _F { title, kind, date, start, end, place, memo }
 
 class _AddEventScreenState extends State<AddEventScreen> {
   static const kinds = ['授業', 'バイト', 'サークル', 'その他'];
-  static const labels = {_F.title: '題名', _F.kind: '種類', _F.date: '日付', _F.start: '開始', _F.end: '終了', _F.memo: 'メモ'};
+  static const labels = {_F.title: '題名', _F.kind: '種類', _F.date: '日付', _F.start: '開始', _F.end: '終了', _F.place: '場所', _F.memo: 'メモ'};
 
   final _text = {
-    for (final f in [_F.title, _F.memo]) f: TextEditingController(),
+    for (final f in [_F.title, _F.place, _F.memo]) f: TextEditingController(),
     _F.date: TextEditingController(text: '2026/12/2'),
     _F.start: TextEditingController(text: '15:00'),
     _F.end: TextEditingController(text: '16:00'),
@@ -61,6 +64,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
   final _errors = <_F, String>{};
   final _touched = <_F>{};
   String? _kind = kinds.first;
+  String _repeat = '';
   int _summaryKey = 0;
   bool _showSummary = false;
 
@@ -118,6 +122,8 @@ class _AddEventScreenState extends State<AddEventScreen> {
         final e = _minutes(v), s = _minutes(_text[_F.start]!.text);
         if (e == null) return '終了は「10:30」の形で入力してください。';
         if (s != null && e <= s) return '終了は開始（${_text[_F.start]!.text.trim()}）より後にしてください。';
+      case _F.place:
+        break;
       case _F.memo:
         if (v.length > 200) return 'メモは 200 字以内にしてください（いま ${v.length} 字）。';
     }
@@ -150,6 +156,8 @@ class _AddEventScreenState extends State<AddEventScreen> {
           date: _text[_F.date]!.text.trim(),
           start: _text[_F.start]!.text.trim(),
           end: _text[_F.end]!.text.trim(),
+          place: _text[_F.place]!.text.trim(),
+          repeat: _repeat,
           memo: _text[_F.memo]!.text.trim(),
         ),
       );
@@ -180,43 +188,45 @@ class _AddEventScreenState extends State<AddEventScreen> {
     );
   }
 
-  /// いま書いている予定を、その日の目盛りに出す / the event being written, drawn into the day
-  List<Km1TimeGridEvent> get _day {
-    if (_text[_F.date]!.text.trim() != '2026/12/2') return const [];
-    final s = _minutes(_text[_F.start]!.text), e = _minutes(_text[_F.end]!.text);
-    final t = _text[_F.title]!.text.trim();
-    return [
-      ...booked,
-      if (s != null && e != null && e > s && s >= 540 && e <= 1260)
-        Km1TimeGridEvent(day: 0, title: t.isEmpty ? '新しい予定' : t, start: s, end: e, tentative: true),
-    ];
+  DateTime? get _when {
+    final m = _date.firstMatch(_text[_F.date]!.text.trim());
+    if (m == null) return null;
+    final d = DateTime(int.parse(m[1]!), int.parse(m[2]!), int.parse(m[3]!));
+    return d.month == int.parse(m[2]!) ? d : null; // 2/30 のような日は通さない / reject impossible dates
   }
 
-  // その日の予定（見本の中身）/ sample bookings for the day
-  static const booked = [
-    Km1TimeGridEvent(day: 0, title: '環境分析化学', sub: 'W3-205', start: 600, end: 650, color: Km1Category.teal),
-    Km1TimeGridEvent(day: 0, title: '統計演習', sub: 'W2-101', start: 780, end: 890, color: Km1Category.teal),
-    Km1TimeGridEvent(day: 0, title: 'アルバイト', sub: 'レジ', start: 1050, end: 1230, color: Km1Category.darkOrange),
-  ];
+  void _pick(int m) => setState(() {
+        _text[_F.start]!.text = hm(m);
+        _text[_F.end]!.text = hm((m + 60).clamp(0, 1439));
+        for (final f in [_F.start, _F.end]) {
+          if (_errors.containsKey(f)) _check(f);
+        }
+      });
+
+  /// 名前と欄を並べたラジオの組 / a radio row inside a cell
+  Widget _radios(Map<String, String> options, String? value, ValueChanged<String?> onChanged, {FocusNode? node}) => RadioGroup<String>(
+        groupValue: value,
+        onChanged: onChanged,
+        child: Focus(focusNode: node, child: Km1RadioRow<String>(options: options)),
+      );
 
   @override
   Widget build(BuildContext context) {
-    final date = _date.firstMatch(_text[_F.date]!.text.trim());
-    return Km1Shell(
-      appName: 'スケジュール',
-      destinations: const [
-        Km1ShellDestination(icon: Km1BIconName.home, label: '今日'),
-        Km1ShellDestination(icon: Km1BIconName.calendar, label: '予定表'),
-        Km1ShellDestination(icon: Km1BIconName.timetable, label: '時間割'),
-        Km1ShellDestination(icon: Km1BIconName.deadline, label: '締め切り'),
-        Km1ShellDestination(icon: Km1BIconName.settings, label: '設定', atEnd: true),
-      ],
-      selectedIndex: 1,
-      onSelect: widget.onNavigate ?? (_) {},
+    final c = context.km1;
+    final day = _when, s = _minutes(_text[_F.start]!.text), e = _minutes(_text[_F.end]!.text);
+    final list = day == null ? const <({Plan plan, int s, int e, int till})>[] : timedOn(day, widget.plans);
+    final fresh = day != null && s != null && e != null && e > s;
+    // 重なりは止めずに知らせる / clashes are told, not blocked
+    final hit = [if (fresh) ...list.where((x) => x.s < e && s < x.e)];
+    final (from, to) = hoursFor([...list.map((x) => (x.s, x.e)), if (fresh) (s, e)]);
+    final title = _text[_F.title]!.text.trim();
+    return Km1Task(
+      title: '予定を追加',
+      backLabel: '予定表',
+      onBack: widget.onCancel ?? () {},
       body: Km1Panes(children: [
         Km1Pane(
-          title: '予定を追加',
-          flex: 13,
+          semanticLabel: '記入欄',
           child: Km1Form(children: [
             if (_showSummary && _errors.isNotEmpty)
               Km1ErrorSummary(
@@ -231,29 +241,36 @@ class _AddEventScreenState extends State<AddEventScreen> {
               Km1Field(
                 label: '日時',
                 error: _error(_F.date) ?? _error(_F.start) ?? _error(_F.end),
-                // 日付・開始〜終了を 1 行に（狭い幅は日付が 1 行目）/ date and times on one line
-                child: Km1FieldRow(children: [
-                  Km1FieldRowItem(width: Km1FieldRowItem.date, fullWhenNarrow: true, child: _input(_F.date, type: TextInputType.datetime)),
-                  Km1FieldRowItem(width: 96, child: _input(_F.start, type: TextInputType.datetime)),
-                  Km1FieldRowItem.separator('〜'),
-                  Km1FieldRowItem(width: 96, child: _input(_F.end, type: TextInputType.datetime)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  // 日付・開始〜終了を 1 行に（狭い幅は日付が 1 行目）/ date and times on one line
+                  Km1FieldRow(children: [
+                    Km1FieldRowItem(width: 128, fullWhenNarrow: true, child: _input(_F.date, type: TextInputType.datetime)),
+                    Km1FieldRowItem(width: 72, child: _input(_F.start, type: TextInputType.datetime)),
+                    Km1FieldRowItem.separator('〜'),
+                    Km1FieldRowItem(width: 72, child: _input(_F.end, type: TextInputType.datetime)),
+                  ]),
+                  if (hit.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: Km1Space.xs),
+                      child: Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          '${hit.first.plan.title}（${hm(hit.first.s)}〜${hm(hit.first.e)}）${hit.length > 1 ? 'など ${hit.length}\u00a0件' : ''}と重なっています',
+                          style: Km1Text.caption1.copyWith(color: c.warningInk),
+                        ),
+                      ),
+                    ),
                 ]),
               ),
+              Km1Field(label: '場所', child: _input(_F.place)),
               Km1Field(
                 label: labels[_F.kind]!,
                 error: _error(_F.kind),
                 // 5 件以下から 1 つは、全部見せるラジオ（AGENTS.md 3.4）/ ≤5 options: radios
-                child: RadioGroup<String>(
-                  groupValue: _kind,
-                  onChanged: (v) => setState(() {
-                    _kind = v;
-                    _touched.add(_F.kind);
-                    _check(_F.kind);
-                  }),
-                  child: Focus(focusNode: _node[_F.kind], child: Km1RadioRow<String>(options: {for (final k in kinds) k: k})),
-                ),
+                child: _radios({for (final k in kinds) k: k}, _kind, (v) => setState(() => _kind = v), node: _node[_F.kind]),
               ),
-              Km1Field(label: 'メモ', hint: 'なくてもよい。200\u00a0字まで', error: _error(_F.memo), child: _input(_F.memo, maxLines: 3)),
+              Km1Field(label: 'くり返し', child: _radios(const {'': 'しない', '毎週': '毎週', '毎月': '毎月'}, _repeat, (v) => setState(() => _repeat = v ?? ''))),
+              Km1Field(label: 'メモ', hint: 'なくてもよい。200\u00a0字まで', error: _error(_F.memo), child: _input(_F.memo, maxLines: 4)),
             ]),
             // 画面のフォームは左寄せで主ボタンを先に（D65）/ page form: primary first, left-aligned
             Km1FormActions(
@@ -266,10 +283,21 @@ class _AddEventScreenState extends State<AddEventScreen> {
           ]),
         ),
         Km1Pane(
-          title: date == null ? 'その日の予定' : '${date[2]}/${date[3]} の予定',
-          flex: 7,
+          title: day == null ? '日付が決まると、その日が出ます' : dayTitle(day),
+          note: day == null ? null : '空いている所を押すと、時刻が決まります',
           flush: true,
-          child: Km1TimeGrid(label: 'その日の予定', days: const ['12/2（水）'], events: _day, startHour: 9, endHour: 21, flush: true),
+          child: Km1TimeGrid(
+            label: 'その日の時間',
+            days: [day == null ? '日付なし' : dayTitle(day)],
+            startHour: from,
+            endHour: to,
+            flush: true,
+            onPick: _pick,
+            events: [
+              for (final x in list) Km1TimeGridEvent(day: 0, title: x.plan.title, sub: x.plan.place, start: x.s, end: x.e, till: x.till),
+              if (fresh) Km1TimeGridEvent(day: 0, title: title.isEmpty ? '新しい予定' : title, sub: _text[_F.place]!.text.trim(), start: s, end: e, tentative: true),
+            ],
+          ),
         ),
       ]),
     );

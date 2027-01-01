@@ -334,6 +334,18 @@
       "$value": "{color.brand-300}",
       "$description": "選択状態・入力フォーカス下罫線。surface 上で 3:1 以上。"
     },
+    "form-rule": {
+      "$value": "#404562",
+      "$description": "刷り色の罫。画面の枠組み（目盛り・表・見出しセル・まとまりの区切り）に使う。操作できる物の縁には使わない（stroke-strong）。"
+    },
+    "form-rule-strong": {
+      "$value": "#646fb8",
+      "$description": "刷り色の濃い罫。面どうしの境、表の見出しの下、用紙の外枠。"
+    },
+    "form-cell": {
+      "$value": "#31333d",
+      "$description": "見出しセルと、書き込んだ予定の地。文字は ink / brand-ink。"
+    },
     "focus-ring": {
       "$value": "{color.gray-100}",
       "$description": "キーボードフォーカスの 2px 実線リング。全ての面の上で 3:1 以上。"

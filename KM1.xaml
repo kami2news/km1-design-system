@@ -70,6 +70,9 @@
       <SolidColorBrush x:Key="KM1BrandInkBrush" Color="#FF10218B" />
       <SolidColorBrush x:Key="KM1BrandTintBrush" Color="#FFECEFFC" />
       <SolidColorBrush x:Key="KM1BrandStrokeBrush" Color="#FF10218B" />
+      <SolidColorBrush x:Key="KM1FormRuleBrush" Color="#FFBCC1DF" />
+      <SolidColorBrush x:Key="KM1FormRuleStrongBrush" Color="#FF707AB9" />
+      <SolidColorBrush x:Key="KM1FormCellBrush" Color="#FFF3F4F9" />
       <SolidColorBrush x:Key="KM1FocusRingBrush" Color="#FF000000" />
       <SolidColorBrush x:Key="KM1InfoInkBrush" Color="#FF0F6CBD" />
       <SolidColorBrush x:Key="KM1InfoTintBrush" Color="#FFEBF3FC" />
@@ -125,6 +128,9 @@
       <SolidColorBrush x:Key="KM1BrandInkBrush" Color="#FF99A6FF" />
       <SolidColorBrush x:Key="KM1BrandTintBrush" Color="#FF333543" />
       <SolidColorBrush x:Key="KM1BrandStrokeBrush" Color="#FF7A8CF5" />
+      <SolidColorBrush x:Key="KM1FormRuleBrush" Color="#FF404562" />
+      <SolidColorBrush x:Key="KM1FormRuleStrongBrush" Color="#FF646FB8" />
+      <SolidColorBrush x:Key="KM1FormCellBrush" Color="#FF31333D" />
       <SolidColorBrush x:Key="KM1FocusRingBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="KM1InfoInkBrush" Color="#FF479EF5" />
       <SolidColorBrush x:Key="KM1InfoTintBrush" Color="#FF253341" />
@@ -171,6 +177,9 @@
       <SolidColorBrush x:Key="KM1BrandInkBrush" Color="{ThemeResource SystemColorHotlightColor}" />
       <SolidColorBrush x:Key="KM1BrandTintBrush" Color="{ThemeResource SystemColorWindowColor}" />
       <SolidColorBrush x:Key="KM1BrandStrokeBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+      <SolidColorBrush x:Key="KM1FormRuleBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="KM1FormRuleStrongBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+      <SolidColorBrush x:Key="KM1FormCellBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1FocusRingBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1InfoInkBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
       <SolidColorBrush x:Key="KM1InfoTintBrush" Color="{ThemeResource SystemColorWindowColor}" />

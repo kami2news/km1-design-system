@@ -2,19 +2,19 @@
 // The Flutter settings starter: settings that apply at once, plus an irreversible delete with a confirmation.
 //
 // 設計メモ（AGENTS.md 2.3 節）:
-//   用事     = 通知と見え方を変える。予定を手元に残す
-//   手本     = 端末の設定の画面
+//   用事     = 通知を変えて、いつ何が届くようになったかを確かめる。見え方を変える。予定を手元に残す
+//   手本     = 設定の表と、届くものの一覧。変えた結果を横で見て決められるようにする
 //   主役     = なし。よく変える通知を上に置く
 //   次の一歩 = なし。変えたらその場で効くので、確定のボタンを置かない
-//   面       = 1 つ。まとまりの名前は左の見出しセル（Km1SettingGroup）
-//   使う部品 = Km1Shell・Km1Page・Km1SettingGroup・Km1SettingRow・Km1Segmented・Km1Alert・AlertDialog
+//   外枠     = 行き来する画面（Km1Shell）。面は 2 つ（設定・次に届く通知）
 //
 // 部品の選び方（AGENTS.md 3.4）: その場で効くオン・オフは Switch、見せ方を 2〜4 個から選ぶのは Km1Segmented、
 // 取り消せない削除は確認ダイアログ（見出しに対象の名前、実行は danger、フォーカスはキャンセルから）。
 import 'package:material_ui/material_ui.dart';
 
-import 'km1_icons_b.dart';
+import 'km1_theme.dart';
 import 'km1_widgets.dart';
+import 'today_screen.dart' show Plan, hm, samplePlans, scheduleDestinations, week;
 
 enum WeekStart { sunday, monday }
 
@@ -22,7 +22,7 @@ enum Appearance { system, light, dark }
 
 /// 設定の値。保存は呼ぶ側で（shared_preferences など）/ Values; persistence is up to the caller
 class Settings {
-  const Settings({this.dueReminder = true, this.classReminder = false, this.weekStart = WeekStart.monday, this.appearance = Appearance.system});
+  const Settings({this.dueReminder = true, this.classReminder = true, this.weekStart = WeekStart.monday, this.appearance = Appearance.system});
   final bool dueReminder;
   final bool classReminder;
   final WeekStart weekStart;
@@ -37,7 +37,12 @@ class Settings {
 }
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, this.initial = const Settings(), this.onChanged, this.onExport, this.onDeleteAll, this.onNavigate});
+  SettingsScreen({super.key, this.initial = const Settings(), this.onChanged, this.onExport, this.onDeleteAll, this.onNavigate, DateTime? now, List<Plan>? plans})
+      : now = now ?? DateTime(2026, 12, 2, 12, 5),
+        plans = plans ?? samplePlans;
+
+  final DateTime now;
+  final List<Plan> plans;
 
   final Settings initial;
 
@@ -87,23 +92,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  /// 次に届く通知。スイッチを変えるとすぐ変わる / upcoming notices; they follow the switches at once
+  List<(DateTime, String, String)> get _notices {
+    if (_deleted) return const [];
+    DateTime at(DateTime d, int m, [int day = 0]) => DateTime(d.year, d.month, d.day + day, 0, m);
+    final all = [
+      for (final p in widget.plans) ...[
+        if (p.due && _s.dueReminder) ...[(at(p.date, 1200, -1), p.title, '明日が締め切り'), (at(p.date, 540), p.title, '今日が締め切り')],
+        if (p.lesson && _s.classReminder) (at(p.date, p.start! - 10), p.title, '${hm(p.start!)} から ${p.place}'),
+      ],
+    ].where((n) => n.$1.isAfter(widget.now)).toList()
+      ..sort((a, b) => a.$1.compareTo(b.$1));
+    return all.take(8).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
-    // 外枠（D63）。補助の列はなし / app shell, no aside
+    final c = context.km1;
+    final notices = _notices;
     return Km1Shell(
       appName: 'スケジュール',
-      destinations: const [
-        Km1ShellDestination(icon: Km1BIconName.home, label: '今日'),
-        Km1ShellDestination(icon: Km1BIconName.calendar, label: '予定表'),
-        Km1ShellDestination(icon: Km1BIconName.timetable, label: '時間割'),
-        Km1ShellDestination(icon: Km1BIconName.deadline, label: '締め切り'),
-        Km1ShellDestination(icon: Km1BIconName.settings, label: '設定', atEnd: true),
-      ],
+      destinations: scheduleDestinations,
       selectedIndex: 4,
       onSelect: widget.onNavigate ?? (_) {},
-      body: Km1Page(
-        title: '設定',
-        children: [
+      body: Km1Panes(children: [
+        Km1Pane(
+          title: '設定',
+          flex: 13,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: Km1Space.xl, children: [
           if (_deleted)
             Km1Alert(status: Km1AlertStatus.success, title: '予定と締め切りをすべて削除しました', onClose: () => setState(() => _deleted = false)),
           // まとまりの名前は左のセル、1 行ずつ「名前と補足」と右に操作 / settings list
@@ -162,8 +178,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
           ]),
-        ],
-      ),
+          ]),
+        ),
+        Km1Pane(
+          title: '次に届く通知',
+          flex: 7,
+          flush: true,
+          child: LayoutBuilder(builder: (context, box) {
+            final inset = Km1PaneHead.insetFor(box.maxWidth);
+            final body = Km1Text.body1.copyWith(color: c.ink, fontFeatures: const [FontFeature.tabularFigures()]);
+            if (notices.isEmpty) return Padding(padding: EdgeInsets.symmetric(horizontal: inset), child: Text('届く通知はありません', style: body));
+            final scale = MediaQuery.textScalerOf(context);
+            return DecoratedBox(
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: c.formRule))),
+              child: Column(children: [
+                for (final (at, title, why) in notices)
+                  MergeSemantics(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: inset, vertical: Km1Space.md),
+                      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.formRule))),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        ConstrainedBox(constraints: BoxConstraints(minWidth: scale.scale(56)), child: Text('${at.month}/${at.day} ${week[at.weekday - 1]}', style: body)),
+                        const SizedBox(width: Km1Space.md),
+                        ConstrainedBox(constraints: BoxConstraints(minWidth: scale.scale(44)), child: Text(hm(at.hour * 60 + at.minute), textAlign: TextAlign.end, style: body)),
+                        const SizedBox(width: Km1Space.md),
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(title, style: body),
+                            Text(why, style: body.copyWith(color: c.inkSecondary)),
+                          ]),
+                        ),
+                      ]),
+                    ),
+                  ),
+              ]),
+            );
+          }),
+        ),
+      ]),
     );
   }
 }

@@ -1,33 +1,46 @@
 <!-- @dsCard group="画面の例 / Screen patterns" height=780 -->
 <div id="r"></div>
 <style>
-/* 「今日」の画面。面 2 つを線 1 本で仕切り、見出しは左のセルに置く（D67〜D71）。値は部品とトークンだけ */
+/* 「今日」の画面。手帳の見開き: 左に 1 日の時間、右に日付ごとの欄。面・目盛りは KM1 の部品、日付の欄だけがこの画面の形（D67・D73）。値はトークンだけ */
 .td{container-type:inline-size;font-family:var(--font-sans);color:var(--ink)}
+.td__days,.td__day__list{list-style:none;margin:0;padding:0}
+.td__day{display:grid;grid-template-columns:88px minmax(0,1fr);box-sizing:border-box;min-height:60px;border-bottom:1px solid var(--form-rule)}
+.td__day__date{display:flex;align-items:baseline;gap:var(--space-xs);margin:0;padding:var(--space-sm) 0 0 var(--space-xxl);font:400 14px/20px var(--font-sans);color:var(--ink)}
+.td__day__n{font:400 20px/28px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.td__day--sat .td__day__date{color:var(--info-ink)}
+.td__day--sun .td__day__date{color:var(--danger-ink)}
+.td__day__list{padding:var(--space-md) var(--space-xxl) var(--space-sm) 0}
+.td__plan{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:var(--space-md);align-items:baseline;font:400 14px/24px var(--font-sans);color:var(--ink)}
+.td__plan__t{text-align:right;font-family:var(--font-sans-en);font-variant-numeric:tabular-nums}
+.td__plan__n{display:flex;flex-wrap:wrap;column-gap:var(--space-md);min-width:0;overflow-wrap:anywhere}
+.td__plan__p{color:var(--ink-secondary)}
+.td__plan__d{color:var(--danger-ink);font-weight:600;white-space:nowrap}
 </style>
 <script>
 var h=React.createElement,F=window.KM1;
 var today=[
-  {day:0,start:'10:00',end:'10:50',title:'環境分析化学',sub:'W3-205',cat:'teal',state:'past'},
-  {day:0,start:'13:00',end:'14:50',title:'統計演習',sub:'W2-101',state:'next',until:{before:'あと',value:'55',after:'分'}},
-  {day:0,start:'17:30',end:'20:30',title:'アルバイト',sub:'レジ',cat:'dark-orange'}];
+  {day:0,start:'10:00',end:'10:50',title:'環境分析化学',sub:'W3-205',state:'past'},
+  {day:0,start:'13:00',end:'14:50',title:'統計演習',sub:'W2-101',state:'next',until:{before:'あと',minutes:55}},
+  {day:0,start:'17:30',end:'20:30',title:'アルバイト',sub:'レジ'}];
 var next=[
-  ['12/3（木）',[['9:00','気象学','W5-201'],['13:00','地球化学実験','実験棟 2F'],['17:00','統計演習 レポート 3','Moodle に提出','締め切り']]],
-  ['12/4（金）',[['11:00','英語 IV','W4-302'],['17:30','アルバイト','レジ']]],
-  ['12/5（土）',[['11:00','アルバイト','売り場']]],
-  ['12/7（月）',[['10:00','地球化学 小テスト','W3-104　第 5〜7 回'],['13:00','データ解析','PC 教室 2']]]];
+  [3,'木',[['9:00','気象学','W5-201'],['13:00','地球化学実験','実験棟 2F'],['17:00','統計演習 レポート 3','Moodle に提出','締め切り']]],
+  [4,'金',[['11:00','英語 IV','W4-302'],['17:30','アルバイト','レジ']]],
+  [5,'土',[['11:00','アルバイト','売り場']]],
+  [6,'日',[]],
+  [7,'月',[['10:00','地球化学 小テスト','W3-104'],['13:00','データ解析','PC 教室 2']]],
+  [8,'火',[['9:00','リモートセンシング','W5-201']]],
+  [9,'水',[]]];
+function Day(p){var d=p.d,cls='td__day'+(d[1]==='土'?' td__day--sat':d[1]==='日'?' td__day--sun':'');
+  return h('li',{className:cls},h('h3',{className:'td__day__date'},h('span',{className:'td__day__n'},d[0]),d[1]),
+    h('ul',{role:'list',className:'td__day__list'},d[2].map(function(r){return h('li',{key:r[0]+r[1],className:'td__plan'},h('span',{className:'td__plan__t'},r[0]),
+      h('span',{className:'td__plan__n'},h('span',null,r[1]),h('span',{className:'td__plan__p'},r[2])),r[3]?h('span',{className:'td__plan__d'},r[3]):null);})));}
 function Today(){
   return h('div',{className:'td'},h('div',{className:'km1-panes km1-panes--2'},
-    h('section',{className:'km1-pane'},
-      h('header',{className:'km1-pane__head'},h('h2',{className:'km1-pane__title'},'12 月 2 日（水）'),
-        h('p',{className:'km1-pane__note'},h('span',{className:'km1-num'},'12:05'),' 現在'),
+    h('section',{className:'km1-pane','aria-labelledby':'td-t'},
+      h('header',{className:'km1-pane__head'},h('h2',{id:'td-t',className:'km1-pane__title'},'12 月 2 日 水曜日'),
         h('div',{className:'km1-pane__actions'},h(F.Button,{appearance:'primary'},'予定を追加'))),
-      h(F.TimeGrid,{label:'今日の予定',flush:true,days:[{date:'2026-12-02',label:'12/2（水）'}],events:today,startHour:9,endHour:21,now:'2026-12-02T12:05'})),
-    h('section',{className:'km1-pane'},
-      h('header',{className:'km1-pane__head'},h('h2',{className:'km1-pane__title'},'この先')),
-      h('div',{className:'km1-pane__body km1-pane__body--flush'},
-        h(F.List,{label:'この先の予定'},next.map(function(d){
-          return h(F.ListSection,{key:d[0],title:d[0]},d[1].map(function(r){
-            return h(F.ListItem,{key:r[0]+r[1],time:r[0],title:r[1],description:r[2],meta:r[3]?h(F.Badge,{appearance:'danger'},r[3]):undefined});}));}))))));
+      h(F.TimeGrid,{label:'今日の時間',flush:true,showFree:true,days:[{date:'2026-12-02',label:'12/2（水）'}],events:today,startHour:9,endHour:21,now:'2026-12-02T12:05'})),
+    h('section',{className:'km1-pane','aria-label':'このあと 7 日'},h('ol',{role:'list',className:'td__days'},next.map(function(d){return h(Day,{key:d[0],d:d});})))));
 }
 ReactDOM.createRoot(document.getElementById('r')).render(h(Today));
 </script>

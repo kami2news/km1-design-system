@@ -82,10 +82,10 @@ def page(title, body, names, offline):
     # 中身の <style> は head に移す / move the fragment's own <style> into <head>
     own = '\n'.join(m.group(0).strip() for m in re.finditer(r'<style(?![^>]*data-km1)[^>]*>.*?</style>', body, re.S))
     body = re.sub(r'\s*<style(?![^>]*data-km1)[^>]*>.*?</style>\s*', '\n', body, flags=re.S)
-    # 外枠（.km1-shell、D63）を使う画面は外枠が main を持つので、.app で包まない / shell pages bring their own main
+    # 外枠（.km1-shell・.km1-task、D67）を使う画面は外枠が main を持つので、.app で包まない / shell pages bring their own main
     def wrap(b):
         b = b.strip()
-        return b if 'km1-shell' in b else '<main class="app">\n' + b + '\n</main>'
+        return b if 'km1-shell' in b or 'km1-task' in b else '<main class="app">\n' + b + '\n</main>'
     return f'''<!doctype html>
 <html lang="ja">
 <head>

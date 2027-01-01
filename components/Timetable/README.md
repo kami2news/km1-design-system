@@ -2,7 +2,7 @@
 
 ## 使い方 / Usage
 - 表の名前（`caption`）は必須。行は `periods`（`{label: '1限', time: '9:00〜9:50'}`）、列は `days`（既定は月〜金）。
-- 予定は `items` に `{day, period, title, sub?, cat?}` で渡す（`day`・`period` は 0 始まりの位置）。`cat` は分類色の名前（`teal`、`pumpkin` など）で、左の帯と淡い塗りになる。文字は常に `ink`。
+- 予定は `items` に `{day, period, title, sub?, cat?}` で渡す（`day`・`period` は 0 始まりの位置）。`cat` は分類色の名前（`teal`、`pumpkin` など）で、縁と淡い塗りになる。文字は常に `ink`。
 - 分類色だけで区別させない。授業名を `title` に、場所や種類を `sub` に必ず書く。
 - `onSelect` を渡すと各コマがボタンになる。押したらプレビューを出す（いきなり編集にしない）。
 - `today` に列の位置を渡すと、その曜日の見出しに線が付き、読み上げでも「今日」と伝わる。

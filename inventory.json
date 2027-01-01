@@ -150,7 +150,7 @@
     ]
   },
   "flutter": {
-    "widgets": 67,
+    "widgets": 68,
     "names": [
       "Km1EmptyState",
       "Km1Progress",
@@ -214,6 +214,7 @@
       "Km1Accordion",
       "Km1AccordionItem",
       "Km1Toolbar",
+      "Km1Task",
       "Km1Panes",
       "Km1Pane",
       "Km1PaneHead",

@@ -1,15 +1,11 @@
-<!-- KM1 の単体 HTML の見本「設定」— その場で効く設定の型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
-     作り方: python3 gen/km1_single.py new starter/settings.html --title "設定" --body starter/src/settings.html --icons home,calendar,timetable,deadline,settings,download,delete
-     設計メモ（AGENTS.md 2.3）:
-       主役 = なし（数のない画面。帯も計器も置かない）
-       主役の見せ方 = 一覧の先頭（よく変える通知を上に）
-       次の一歩 = なし。変えたらその場で効くので、確定のボタンを置かない（AGENTS.md 3.4）
-       画面の型 = 設定（見出しで分けたまとまり）
-       まとまり = 通知・表示・データ
-       外枠 = km1-shell（D63。補助の列なし）
-       使う部品 = km1-shell・km1-page・km1-setgroup・km1-setrow（D64）・km1-seg・km1-btn・km1-dialog・km1-alert（HTML は gen/km1_markup.js で出して写す）
-     部品の選び方（AGENTS.md 3.4）: その場で効くオン・オフは km1-switch、見せ方を 2〜4 個から選ぶのは km1-seg（見える見出しを付ける）、
-     取り消せない削除は確認ダイアログ（見出しに対象の名前、実行は danger、フォーカスはキャンセルから）。 -->
+<!-- KM1 の単体 HTML の見本「設定」— その場で効く設定の型。AI はこの作り方を写して始める（AGENTS.md 5.1）。
+     作り方: python3 gen/km1_single.py new starter/settings.html --title "設定" --body starter/src/settings.html
+     設計メモ（AGENTS.md 2.3 節）:
+       用事 = 通知を変えて、いつ何が届くようになったかを確かめる。見え方を変える。予定を手元に残す
+       手本 = 設定の表と、届くものの一覧。変えた結果を横で見て決められるようにする
+       主役 = なし。よく変える通知を上に置く
+       次の一歩 = なし。変えたらその場で効くので、確定のボタンを置かない
+       外枠 = 行き来する画面（km1-shell）。面は 2 つ（設定・次に届く通知） -->
 <div class="km1-shell">
   <div class="km1-shell__nav">
     <p class="km1-shell__app">スケジュール</p>
@@ -24,11 +20,10 @@
     </nav>
   </div>
   <main class="km1-shell__main">
-    <div class="km1-page">
-      <header class="km1-page__head">
-        <h1 class="km1-page__title">設定</h1>
-      </header>
-
+    <div class="km1-panes km1-panes--main">
+      <section class="km1-pane" aria-labelledby="t-set">
+        <header class="km1-pane__head"><h1 id="t-set" class="km1-pane__title">設定</h1></header>
+        <div class="km1-pane__body sets">
       <div id="deleted" class="km1-alert km1-alert--success" role="status" hidden>
         <div class="km1-alert__body"><p class="km1-alert__title"><span class="km1-alert__kind">成功：</span>予定と締め切りをすべて削除しました</p></div>
       </div>
@@ -41,7 +36,7 @@
         </div>
         <div class="km1-setrow">
           <div class="km1-setrow__text"><span class="km1-setrow__name" id="class-name">授業の&nbsp;10&nbsp;分前</span></div>
-          <div class="km1-setrow__control"><span class="km1-setrow__switch"><span class="km1-switch__state" aria-hidden="true">オフ</span><input id="class" type="checkbox" role="switch" class="km1-switch__track" aria-labelledby="class-name"></span></div>
+          <div class="km1-setrow__control"><span class="km1-setrow__switch"><span class="km1-switch__state" aria-hidden="true">オン</span><input id="class" type="checkbox" role="switch" class="km1-switch__track" checked aria-labelledby="class-name"></span></div>
         </div>
       </section>
 
@@ -68,6 +63,13 @@
           <div class="km1-setrow__control"><button type="button" id="ask-delete" class="km1-btn km1-btn--secondary" aria-describedby="del-desc">すべて削除</button></div>
         </div>
       </section>
+        </div>
+      </section>
+      <section class="km1-pane" aria-labelledby="t-notice">
+        <header class="km1-pane__head"><h2 id="t-notice" class="km1-pane__title">次に届く通知</h2></header>
+        <p id="no-notice" class="none" hidden>届く通知はありません</p>
+        <ol role="list" id="notices" class="notes" aria-live="polite"></ol>
+      </section>
     </div>
   </main>
 </div>
@@ -81,8 +83,48 @@
   </div>
 </dialog>
 
+<style>
+/* この画面だけの組み方。値はトークンだけ */
+.sets{display:flex;flex-direction:column;gap:var(--space-xl)}
+.sets .km1-setgroup+.km1-setgroup{margin-top:0}
+.none{margin:0;padding:0 var(--space-xxl);font:400 14px/24px var(--font-sans)}
+.notes{list-style:none;margin:0;padding:0}
+.note{display:grid;grid-template-columns:56px 44px minmax(0,1fr);column-gap:var(--space-md);box-sizing:border-box;padding:var(--space-md) var(--space-xxl);border-bottom:1px solid var(--form-rule);font:400 14px/20px var(--font-sans)}
+.note:first-child{border-top:1px solid var(--form-rule)}
+.note__d,.note__h{font-family:var(--font-sans-en);font-variant-numeric:tabular-nums;white-space:nowrap}
+.note__h{text-align:right}
+.note__t,.note__w{display:block;overflow-wrap:anywhere}
+.note__w{color:var(--ink-secondary)}
+@container (max-width:479px){.note{padding-left:var(--space-lg);padding-right:var(--space-lg)}}
+</style>
+
 <script>
 (() => {
+  // 予定。アプリのデータに差し替える所。end のないものは締め切り、start のないものは時刻が決まっていない
+  // Replace with your data. No end = a deadline; no start = no fixed time
+  const plans = window.plans || [
+    { date: '2026-12-02', start: '10:00', end: '10:50', title: '環境分析化学', place: 'W3-205', lesson: true },
+    { date: '2026-12-02', start: '13:00', end: '14:50', title: '統計演習', place: 'W2-101', lesson: true },
+    { date: '2026-12-02', start: '17:30', end: '20:30', title: 'アルバイト', place: 'レジ' },
+    { date: '2026-12-03', start: '9:00', end: '10:50', title: '気象学', place: 'W5-201', lesson: true },
+    { date: '2026-12-03', start: '13:00', end: '16:20', title: '地球化学実験', place: '実験棟\u00a02F', lesson: true },
+    { date: '2026-12-03', start: '17:00', title: '統計演習 レポート\u00a03', place: 'Moodle に提出' },
+    { date: '2026-12-04', start: '11:00', end: '12:50', title: '英語 IV', place: 'W4-302', lesson: true },
+    { date: '2026-12-04', start: '17:30', end: '20:30', title: 'アルバイト', place: 'レジ' },
+    { date: '2026-12-05', start: '11:00', end: '20:30', title: 'アルバイト', place: '売り場' },
+    { date: '2026-12-07', start: '10:00', end: '10:50', title: '地球化学 小テスト', place: 'W3-104', lesson: true },
+    { date: '2026-12-07', start: '13:00', end: '14:50', title: 'データ解析', place: 'PC 教室\u00a02', lesson: true },
+    { date: '2026-12-08', start: '9:00', end: '10:50', title: 'リモートセンシング', place: 'W5-201', lesson: true },
+    { date: '2026-12-08', start: '14:00', end: '15:30', title: '研究室見学', place: '3 号館\u00a04F' },
+    { date: '2026-12-12', title: 'サークル 会計報告', place: '領収書がそろってから' },
+  ];
+  const now = new Date(window.now || '2026-12-02T12:05');
+  const WEEK = '日月火水木金土', NB = '\u00a0';
+  const mins = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   // 設定はその場で保存する。localStorage は使えない環境があるので try で包む / save at once; storage may be unavailable
   const KEY = 'km1-starter-settings';
   let s = {};
@@ -91,12 +133,33 @@
 
   // スイッチ: 状態の言葉も変える / switches update their state word
   for (const id of ['due', 'class']) {
-    const el = document.getElementById(id);
-    if (id in s) el.checked = s[id];
-    const word = () => { el.parentElement.querySelector('.km1-switch__state').textContent = el.checked ? 'オン' : 'オフ'; };
+    const sw = document.getElementById(id);
+    if (id in s) sw.checked = s[id];
+    const word = () => { sw.parentElement.querySelector('.km1-switch__state').textContent = sw.checked ? 'オン' : 'オフ'; };
     word();
-    el.addEventListener('change', () => { s[id] = el.checked; save(); word(); });
+    sw.addEventListener('change', () => { s[id] = sw.checked; save(); word(); notices(); });
   }
+
+  // 変えた結果を、右の「次に届く通知」にすぐ出す / the effect of the switches, shown at once
+  const notices = () => {
+    const at = (date, m) => new Date(`${date.replace(/-/g, '/')} ${hm(m)}`), out = [];
+    for (const p of plans) {
+      if (!p.end && document.getElementById('due').checked) {
+        out.push([new Date(at(p.date, 1200) - 864e5), '明日が締め切り', p.title], [at(p.date, 540), '今日が締め切り', p.title]);
+      }
+      if (p.lesson && document.getElementById('class').checked) {
+        out.push([at(p.date, mins(p.start) - 10), `${p.start} から ${p.place}`, p.title]);
+      }
+    }
+    const next = out.filter(n => n[0] > now).sort((a, b) => a[0] - b[0]).slice(0, 8);
+    document.getElementById('notices').replaceChildren(...next.map(([d, why, title]) => {
+      const li = el('li', 'note'), body = el('span');
+      body.append(el('span', 'note__t', title), el('span', 'note__w', why));
+      li.append(el('span', 'note__d', `${d.getMonth() + 1}/${d.getDate()} ${WEEK[d.getDay()]}`), el('span', 'note__h', hm(d.getHours() * 60 + d.getMinutes())), body);
+      return li;
+    }));
+    document.getElementById('no-notice').hidden = next.length > 0;
+  };
 
   // 切り替え: 押すか、矢印キーで選ぶ（tabindex は選んだものだけ 0）/ segmented: click or arrow keys, roving tabindex
   for (const seg of document.querySelectorAll('.km1-seg')) {
@@ -123,6 +186,8 @@
     });
   }
 
+  notices();
+
   document.getElementById('export').addEventListener('click', () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' }));
@@ -137,6 +202,7 @@
   document.getElementById('do-delete').addEventListener('click', () => {
     s = {}; try { localStorage.removeItem(KEY); } catch (e) { /* なし */ }
     dlg.close();
+    plans.length = 0; notices();
     document.getElementById('deleted').hidden = false;
   });
 })();

@@ -1,16 +1,19 @@
 # 変更履歴 / Changelog
 
-## 2027-01-01 — 画面の顔を変える（D67〜D72、提案）/ A new face for screens (proposed)
+## 2027-01-01 — 画面の顔を変える（D67〜D75、提案）/ A new face for screens (proposed)
 
 KM1 で作った画面がどれも同じ顔で、AI が作ったように見えたため、飾りではなく組み方を変えた。
 
-- **外枠（既定の見た目が変わる）:** `.km1-shell`・`Km1Shell` は、1024px 以上で左の淡い列をやめ、上に紺の帯 1 本（40px）。Flutter の `Km1Shell.sidebarWidth`・`asideWidth`・`asideWidthWide` を消し、`barHeight` を足した。
-- **面:** `.km1-panes`（`--2`・`--main`・`--index`）・`.km1-pane`、Flutter の `Km1Panes`・`Km1Pane`・`Km1PaneHead`。`Km1Page` の題名の行も同じ面の頭（16/24）になり、まとまりの間は 20。
+- **刷り色:** `form-rule`・`form-rule-strong`・`form-cell` を足した。一覧・設定・記入欄・表・時間の目盛りの罫と見出しのセルに使う（前は `stroke` と灰色のセル）。
+- **外枠（既定の見た目が変わる）:** `.km1-shell`・`Km1Shell` は、1024px 以上で左の淡い列をやめ、上に移動先の 1 行（44px。左端に紺の名札）。1 つの作業だけの画面に `.km1-task`・`Km1Task` を足した。Flutter の `Km1Shell.sidebarWidth`・`asideWidth`・`asideWidthWide` を消し、`barHeight` を足した。
+- **左の筋をやめた:** `TimeGrid`・`Timetable` の予定、一覧で選んだ行、縦の `Nav`、`ErrorSummary`。縁は 4 辺とも 1px。
+- **面:** `.km1-panes`（`--2`・`--main`・`--index`）・`.km1-pane`、Flutter の `Km1Panes`・`Km1Pane`・`Km1PaneHead`。面の頭は 20/28。`Km1Pane` は題名を省ける（`semanticLabel`）、高さいっぱいに伸ばせる（`fill`）。
 - **見出しセル:** 一覧（`.km1-lsec`・`Km1ListGroup`）、設定（`.km1-setgroup`・`Km1SettingGroup`）、フォーム（`.km1-form--cells`・`Km1FormCells`）、項目と中身（`.km1-cells`）、表の見出しの行。見出しの下の太い紺の罫はなくした。
 - **行:** 面の中では 1 段。時刻は 14/20 の右寄せ。いま・次の行は `.km1-li--now`・`Km1ListItem(now: true)`。
-- **`TimeGrid`:** `flush`（面の中に 1 日分）、`state`（済み・次）、`until`（残り）。React・Flutter とも。
+- **`TimeGrid`:** `flush`（面の中に 1 日分）、`state`（済み・次）、`until`（残り。時間と分への直しは部品がする）、`showFree`（空きの長さ）、Flutter の `onPick`（空いている所を押す）と `till`（日をまたぐ予定の終わり）。入りきらない行はつぶさずに隠し、場所を時刻より先に出す。
 - **読む・答える:** `.km1-read`・`.km1-read__lead`。
-- **見本:** 今日・予定を追加・設定・家計簿を組み直し、「問題を解く」（`practice`）を足した。HTML と Flutter の両方。数字は計算して合わせた。
+- **見本:** 今日（手帳の見開き）・予定を追加（申込書と、その日の目盛り）・設定（次に届く通知つき）・家計簿（通帳）・問題を解く（問題集の見開き）を組み直した。HTML と Flutter の両方。数字は計算して合わせ、空・長い・多い・重なる・日をまたぐ中身でも崩れないことを試験にした。
+- **見本の日付の間違い:** `ScreenAddEvent`・`Dialog`・`Card` の見本で、曜日が日付と合っていなかった。直した。
 - **見本の検査:** `gen/startercheck.py` を足した。`starter/*.html` の中身が `starter/src/` と同じかを見る（`budget.html` の中身が古いまま検査を通っていた）。
 - **Flutter のパッケージ:** 2.0.0（既定の見た目と定数が変わるため）。前の見た目で使うアプリは `km1-flutter-v1.7.0` に固定したままでよい。
 

@@ -1,11 +1,12 @@
-<!-- KM1 の単体 HTML の見本「今日」。AI はこの組み方を写して始める（AGENTS.md 5 章）。
+<!-- KM1 の単体 HTML の見本「今日」。AI はこの作り方を写して始める（AGENTS.md 5 章）。形は用事で変わるので、ほかの画面に写さない。
      作り方: python3 gen/km1_single.py new starter/today.html --title "今日の予定" --body starter/src/today.html
      設計メモ（AGENTS.md 2.3 節）:
-       用事 = 次にどこへ行くか、今日あいている時間はどこか
-       手本 = 手帳の 1 日のページと、壁の予定表
-       主役 = 今日の目盛り。次の予定だけを紺で塗る（別の帯は作らない）
+       用事 = 次にどこへ行くか、今日と近い日のどこがあいているか
+       手本 = 手帳の見開き（左に 1 日の時間、右に日付ごとの欄）
+       主役 = 次の予定。目盛りの中のその 1 件だけを紺で塗る
        次の一歩 = 予定を追加
-       面 = 2 つ（今日・この先）。狭い画面では上下に並ぶ -->
+       外枠 = 行き来する画面（km1-shell）。面は 2 つ（今日・このあと 10 日）
+       この画面だけの形 = 日付の欄（.day）。何もない日も空けたまま残すので、あいている日が見て分かる -->
 <div class="km1-shell">
   <div class="km1-shell__nav">
     <p class="km1-shell__app">スケジュール</p>
@@ -21,93 +22,172 @@
   </div>
   <main class="km1-shell__main">
     <div class="km1-panes km1-panes--2">
-    <section class="km1-pane" aria-labelledby="t-today">
-      <header class="km1-pane__head">
-        <h1 id="t-today" class="km1-pane__title"><span class="km1-num">12</span>&nbsp;月&nbsp;<span class="km1-num">2</span>&nbsp;日（水）</h1>
-        <p class="km1-pane__note"><span class="km1-num">12:05</span>&nbsp;現在</p>
-        <div class="km1-pane__actions"><button type="button" class="km1-btn km1-btn--primary">予定を追加</button></div>
-      </header>
-      <section class="km1-tg km1-tg--day km1-tg--flush" aria-label="今日の予定" style="--km1-cols:1;--km1-tg-half:56px">
-        <div class="km1-tg__grid" style="height:672px">
-          <div class="km1-tg__hours" aria-hidden="true">
-            <div class="km1-tg__hour" style="top:0.00%">9:00</div>
-            <div class="km1-tg__hour" style="top:8.33%">10:00</div>
-            <div class="km1-tg__hour" style="top:16.67%">11:00</div>
-            <div class="km1-tg__hour" style="top:25.00%">12:00</div>
-            <div class="km1-tg__hour" style="top:33.33%">13:00</div>
-            <div class="km1-tg__hour" style="top:41.67%">14:00</div>
-            <div class="km1-tg__hour" style="top:50.00%">15:00</div>
-            <div class="km1-tg__hour" style="top:58.33%">16:00</div>
-            <div class="km1-tg__hour" style="top:66.67%">17:00</div>
-            <div class="km1-tg__hour" style="top:75.00%">18:00</div>
-            <div class="km1-tg__hour" style="top:83.33%">19:00</div>
-            <div class="km1-tg__hour" style="top:91.67%">20:00</div>
+      <section class="km1-pane" aria-labelledby="t-today">
+        <header class="km1-pane__head">
+          <h1 id="t-today" class="km1-pane__title"></h1>
+          <div class="km1-pane__actions"><button type="button" class="km1-btn km1-btn--primary">予定を追加</button></div>
+        </header>
+        <ul id="due" class="due" aria-label="今日中" hidden></ul>
+        <section class="km1-tg km1-tg--day km1-tg--flush" aria-label="今日の時間" style="--km1-cols:1;--km1-tg-half:56px">
+          <div class="km1-tg__grid">
+            <div class="km1-tg__hours" aria-hidden="true" id="hours"></div>
+            <div class="km1-tg__col" role="group" aria-labelledby="t-today" id="col"></div>
           </div>
-          <div class="km1-tg__col" role="group" aria-label="12/2（水）">
-            <div class="km1-tg__ev km1-tg__ev--past" style="--km1-cat:var(--cat-teal);top:8.33%;height:6.99%;left:0;width:calc(100% - 8px)"><span class="km1-tg__title">環境分析化学</span><span class="km1-tg__sub">W3-205　10:50 まで</span></div>
-            <div class="km1-tg__ev km1-tg__ev--next" style="--km1-cat:var(--cat-teal);top:33.33%;height:15.33%;left:0;width:calc(100% - 8px)"><span class="km1-tg__title">統計演習</span><span class="km1-tg__sub">W2-101　14:50 まで</span><span class="km1-tg__until"><small>あと</small>55<small>分</small></span></div>
-            <div class="km1-tg__ev" style="--km1-cat:var(--cat-dark-orange);top:70.83%;height:25.00%;left:0;width:calc(100% - 8px)"><span class="km1-tg__title">アルバイト</span><span class="km1-tg__sub">レジ　20:30 まで</span></div>
-            <div class="km1-tg__now" style="top:25.74%"></div>
-          </div>
-        </div>
+        </section>
       </section>
-    </section>
-    <section class="km1-pane" aria-labelledby="t-next">
-      <header class="km1-pane__head">
-        <h2 id="t-next" class="km1-pane__title">この先</h2>
-      </header>
-      <div class="km1-pane__body km1-pane__body--flush">
-      <ul role="list" class="km1-list km1-list--dividers" style="--km1-th:112px">
-        <li class="km1-lsec">
-          <h3 id="d3" class="km1-lsec__head"><span><span class="km1-num">12/3</span>（木）</span></h3>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="d3">
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">9:00</span><span class="km1-li__text"><span class="km1-li__title">気象学</span><span class="km1-li__desc">W5-201</span></span></div></li>
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">13:00</span><span class="km1-li__text"><span class="km1-li__title">地球化学実験</span><span class="km1-li__desc">実験棟 2F</span></span></div></li>
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">17:00</span><span class="km1-li__text"><span class="km1-li__title">統計演習 レポート&nbsp;3</span><span class="km1-li__desc">Moodle に提出</span></span><span class="km1-li__meta"><span class="km1-badge km1-badge--danger">締め切り</span></span></div></li>
-          </ul>
-        </li>
-        <li class="km1-lsec">
-          <h3 id="d4" class="km1-lsec__head"><span><span class="km1-num">12/4</span>（金）</span></h3>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="d4">
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">11:00</span><span class="km1-li__text"><span class="km1-li__title">英語 IV</span><span class="km1-li__desc">W4-302</span></span></div></li>
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">17:30</span><span class="km1-li__text"><span class="km1-li__title">アルバイト</span><span class="km1-li__desc">レジ</span></span></div></li>
-          </ul>
-        </li>
-        <li class="km1-lsec">
-          <h3 id="d5" class="km1-lsec__head"><span><span class="km1-num">12/5</span>（土）</span></h3>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="d5">
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">11:00</span><span class="km1-li__text"><span class="km1-li__title">アルバイト</span><span class="km1-li__desc">売り場</span></span></div></li>
-          </ul>
-        </li>
-        <li class="km1-lsec">
-          <h3 id="d6" class="km1-lsec__head"><span><span class="km1-num">12/6</span>（日）</span></h3>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="d6">
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time"></span><span class="km1-li__text"><span class="km1-li__title">予定なし</span><span class="km1-li__desc"></span></span></div></li>
-          </ul>
-        </li>
-        <li class="km1-lsec">
-          <h3 id="d7" class="km1-lsec__head"><span><span class="km1-num">12/7</span>（月）</span></h3>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="d7">
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">10:00</span><span class="km1-li__text"><span class="km1-li__title">地球化学 小テスト</span><span class="km1-li__desc">W3-104　第 5〜7&nbsp;回</span></span><span class="km1-li__meta"><span class="km1-badge km1-badge--neutral">試験</span></span></div></li>
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">13:00</span><span class="km1-li__text"><span class="km1-li__title">データ解析</span><span class="km1-li__desc">PC 教室 2</span></span></div></li>
-          </ul>
-        </li>
-        <li class="km1-lsec">
-          <h3 id="d8" class="km1-lsec__head"><span><span class="km1-num">12/8</span>（火）</span></h3>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="d8">
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">9:00</span><span class="km1-li__text"><span class="km1-li__title">リモートセンシング</span><span class="km1-li__desc">W5-201</span></span></div></li>
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">14:00</span><span class="km1-li__text"><span class="km1-li__title">研究室見学</span><span class="km1-li__desc">3 号館 4F</span></span></div></li>
-          </ul>
-        </li>
-        <li class="km1-lsec">
-          <h3 id="d12" class="km1-lsec__head"><span><span class="km1-num">12/12</span>（土）</span></h3>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="d12">
-            <li class="km1-li"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time"></span><span class="km1-li__text"><span class="km1-li__title">サークル 会計報告</span><span class="km1-li__desc">領収書がそろってから</span></span><span class="km1-li__meta"><span class="km1-badge km1-badge--neutral">締め切り</span></span></div></li>
-          </ul>
-        </li>
-      </ul>
-      </div>
-    </section>
+      <section class="km1-pane" aria-labelledby="t-next">
+        <h2 id="t-next" class="km1-sr">このあと 10 日</h2>
+        <ol role="list" class="days" id="days"></ol>
+      </section>
     </div>
   </main>
 </div>
+
+<style>
+/* この画面だけの形: 手帳の日付の欄。値はトークンだけ / this screen's own form: planner day rows, tokens only */
+.days,.day__list,.due{list-style:none;margin:0;padding:0}
+.day{display:grid;grid-template-columns:88px minmax(0,1fr);box-sizing:border-box;min-height:60px;border-bottom:1px solid var(--form-rule)}
+.day__date{display:flex;align-items:baseline;gap:var(--space-xs);margin:0;padding:var(--space-sm) 0 0 var(--space-xxl);font:400 14px/20px var(--font-sans);color:var(--ink)}
+.day__n{font:400 20px/28px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.day--sat .day__date{color:var(--info-ink)}
+.day--sun .day__date{color:var(--danger-ink)}
+.day__list{padding:var(--space-md) var(--space-xxl) var(--space-sm) 0}
+.plan{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:var(--space-md);align-items:baseline;font:400 14px/24px var(--font-sans);color:var(--ink)}
+.plan__t{text-align:right;font-family:var(--font-sans-en);font-variant-numeric:tabular-nums}
+.plan__n{display:flex;flex-wrap:wrap;column-gap:var(--space-md);min-width:0;overflow-wrap:anywhere}
+.plan__p{color:var(--ink-secondary)}
+.plan__d{color:var(--danger-ink);font-weight:600;white-space:nowrap}
+.due{padding:0 var(--space-lg) var(--space-sm) var(--space-md)}
+@container (min-width:440px){.plan{grid-template-columns:44px minmax(0,1fr) 60px}.plan__d{text-align:right}.plan__n{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+@container (max-width:439px){.day{grid-template-columns:64px minmax(0,1fr)}.day__date{padding-left:var(--space-lg)}.day__list{padding-right:var(--space-lg)}}
+/* 重なって細くなった予定は、題名を小さいままにする */
+.km1-tg .split .km1-tg__title{font:600 14px/20px var(--font-sans)}
+/* 40 分より短い予定は、題名と終わりを 1 行に / entries under 40 minutes fit on one line */
+</style>
+
+<script>
+(() => {
+  // 予定。アプリのデータに差し替える所。end のないものは締め切り、start のないものは時刻が決まっていない
+  // Replace with your data. No end = a deadline; no start = no fixed time
+  const plans = window.plans || [
+    { date: '2026-12-02', start: '10:00', end: '10:50', title: '環境分析化学', place: 'W3-205', lesson: true },
+    { date: '2026-12-02', start: '13:00', end: '14:50', title: '統計演習', place: 'W2-101', lesson: true },
+    { date: '2026-12-02', start: '17:30', end: '20:30', title: 'アルバイト', place: 'レジ' },
+    { date: '2026-12-03', start: '9:00', end: '10:50', title: '気象学', place: 'W5-201', lesson: true },
+    { date: '2026-12-03', start: '13:00', end: '16:20', title: '地球化学実験', place: '実験棟\u00a02F', lesson: true },
+    { date: '2026-12-03', start: '17:00', title: '統計演習 レポート\u00a03', place: 'Moodle に提出' },
+    { date: '2026-12-04', start: '11:00', end: '12:50', title: '英語 IV', place: 'W4-302', lesson: true },
+    { date: '2026-12-04', start: '17:30', end: '20:30', title: 'アルバイト', place: 'レジ' },
+    { date: '2026-12-05', start: '11:00', end: '20:30', title: 'アルバイト', place: '売り場' },
+    { date: '2026-12-07', start: '10:00', end: '10:50', title: '地球化学 小テスト', place: 'W3-104', lesson: true },
+    { date: '2026-12-07', start: '13:00', end: '14:50', title: 'データ解析', place: 'PC 教室\u00a02', lesson: true },
+    { date: '2026-12-08', start: '9:00', end: '10:50', title: 'リモートセンシング', place: 'W5-201', lesson: true },
+    { date: '2026-12-08', start: '14:00', end: '15:30', title: '研究室見学', place: '3 号館\u00a04F' },
+    { date: '2026-12-12', title: 'サークル 会計報告', place: '領収書がそろってから' },
+  ];
+  const now = new Date(window.now || '2026-12-02T12:05');
+  const WEEK = '日月火水木金土', NB = '\u00a0';
+  const mins = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  const hm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  // 1 日の目盛り。重なる予定は横に分ける / one day on a time scale; overlapping entries share the width
+  const HOUR = 56;
+  const range = list => [Math.min(540, ...list.map(p => Math.floor(p.s / 60) * 60)), Math.max(1260, ...list.map(p => Math.ceil(p.e / 60) * 60))];
+  const lanes = list => {
+    let group = [], end = -1;
+    const close = () => { const n = Math.max(0, ...group.map(p => p.lane)) + 1; group.forEach(p => { p.of = n; }); group = []; };
+    for (const p of list) {
+      if (p.s >= end) close();
+      const used = group.filter(q => q.e > p.s).map(q => q.lane);
+      p.lane = 0; while (used.includes(p.lane)) p.lane++;
+      group.push(p); end = Math.max(group.length > 1 ? end : -1, p.e);
+    }
+    close();
+    return list;
+  };
+  const place = (box, s, e, [a, b], lane = 0, of = 1) => {
+    box.style.top = (s - a) / (b - a) * 100 + '%'; box.style.height = (e - s) / (b - a) * 100 + '%';
+    box.style.left = lane / of * 100 + '%'; box.style.width = `calc(${100 / of}% - ${of > 1 ? 4 : 16}px)`;
+  };
+  const scale = (col, hours, [a, b]) => {
+    col.parentElement.style.height = (b - a) / 60 * HOUR + 'px';
+    for (let h = a; h < b; h += 60) { const t = el('div', 'km1-tg__hour', hm(h)); t.style.top = (h - a) / (b - a) * 100 + '%'; hours.append(t); }
+  };
+  const entry = (p, cls, r) => {
+    const box = el('div', 'km1-tg__ev ' + cls);
+    if (p.e - p.s < 40) box.classList.add('km1-tg__ev--short');
+    box.append(el('span', 'km1-tg__title', p.title), el('span', 'km1-tg__sub', `${p.place ? p.place + '　' : ''}${until(p.till ?? p.e)} まで`));
+    place(box, p.s, p.e, r, p.lane, p.of);
+    if (p.of > 1) box.classList.add('split');
+    return box;
+  };
+  // その日の予定。日をまたぐ予定は 24:00 で切って描き、till に本当の終わり（翌 2:00 なら 1560）を持つ。前の日から続く分は 0:00 から出す
+  // Entries crossing midnight are drawn to 24:00 but keep their real end in `till`; yesterday's spill starts at 0:00
+  const timed = date => {
+    const span = p => { const a = mins(p.start), b = mins(p.end); return [a, b <= a ? b + 1440 : b]; };
+    const [y, m, d] = date.split('-').map(Number), before = key(new Date(y, m - 1, d - 1)), has = p => p.start && p.end;
+    return lanes([
+      ...plans.filter(p => p.date === before && has(p) && span(p)[1] > 1440).map(p => ({ ...p, s: 0, e: span(p)[1] - 1440, till: span(p)[1] - 1440 })),
+      ...plans.filter(p => p.date === date && has(p)).map(p => ({ ...p, s: span(p)[0], e: Math.min(1440, span(p)[1]), till: span(p)[1] })),
+    ].sort((a, b) => a.s - b.s || b.e - a.e));
+  };
+  const until = m => m > 1440 ? `翌 ${hm(m - 1440)}` : hm(m);
+
+  // 予定 1 行（手帳の欄と「今日中」で共通）/ one written line
+  const line = p => {
+    const li = el('li', 'plan'), n = el('span', 'plan__n');
+    n.append(el('span', '', p.title), el('span', 'plan__p', p.place));
+    li.append(el('span', 'plan__t', p.start || ''), n);
+    if (!p.end) li.append(el('span', 'plan__d', '締め切り'));
+    return li;
+  };
+  const order = (x, y) => (mins(x.start) ?? 1440) - (mins(y.start) ?? 1440);
+
+  // 左: 今日 / today
+  const today = key(now), t = now.getHours() * 60 + now.getMinutes();
+  document.getElementById('t-today').textContent = `${now.getMonth() + 1}${NB}月${NB}${now.getDate()}${NB}日 ${WEEK[now.getDay()]}曜日`;
+  const list = timed(today), r = range(list), col = document.getElementById('col');
+  scale(col, document.getElementById('hours'), r);
+  // 主役は、いまの予定か、なければ次の予定 / the figure: what is on now, otherwise what is next
+  const main = list.find(p => p.s <= t && t < p.e) || list.find(p => p.s > t);
+  const length = m => (m >= 60 ? `${Math.floor(m / 60)}${NB}時間` : '') + (m >= 60 && m % 60 ? NB : '') + (m % 60 || m < 60 ? `${m % 60}${NB}分` : '');
+  for (const p of list) {
+    const box = entry(p, p === main ? 'km1-tg__ev--next' : p.e <= t ? 'km1-tg__ev--past' : 'km1-tg__ev--plain', r);
+    if (p === main && p.of === 1 && p.e - p.s >= 60) {
+      const on = p.s <= t, m = (on ? p.till : p.s) - t, u = el('span', 'km1-tg__until');
+      const small = s => el('small', '', s);
+      u.append(small(on ? '終わりまで' : 'あと'));
+      if (m >= 60) u.append(String(Math.floor(m / 60)), small('時間'));
+      if (m % 60 || m < 60) u.append(String(m % 60), small('分'));
+      box.append(u);
+    }
+    col.append(box);
+  }
+  // 1 時間以上あく所に、長さを書く / label gaps of an hour or more
+  const free = (a, b) => {
+    if (b - a < 60) return;
+    const f = el('div', 'km1-tg__free', `${length(b - a)}あき`); f.style.top = (a - r[0]) / (r[1] - r[0]) * 100 + '%'; col.append(f);
+  };
+  let end = Math.max(t, r[0]);
+  for (const p of list) { if (p.s > end && (end > t || p !== main)) free(end, p.s); end = Math.max(end, p.e); }
+  if (!list.length) free(end, r[1]);
+  if (t >= r[0] && t < r[1]) { const n = el('div', 'km1-tg__now'); n.style.top = (t - r[0]) / (r[1] - r[0]) * 100 + '%'; col.append(n);
+    // 夜は「いま」が画面の下に隠れるので、開いたときに見える所まで送る / bring "now" into view late in the day
+    if (n.getBoundingClientRect().top > innerHeight - 160) scrollTo(0, n.getBoundingClientRect().top - innerHeight / 3);
+  }
+  const due = plans.filter(p => p.date === today && !p.end).sort(order);
+  document.getElementById('due').append(...due.map(line)); document.getElementById('due').hidden = !due.length;
+
+  // 右: このあと 10 日。何もない日も残す / the next ten days, empty ones included
+  for (let i = 1; i <= 10; i++) {
+    const d = add(now, i), li = el('li', 'day' + ({ 6: ' day--sat', 0: ' day--sun' }[d.getDay()] || ''));
+    const h = el('h3', 'day__date'); h.append(el('span', 'day__n', d.getDate() === 1 ? `${d.getMonth() + 1}/1` : String(d.getDate())), WEEK[d.getDay()]);
+    const ul = el('ul', 'day__list'); ul.setAttribute('role', 'list');
+    const items = plans.filter(p => p.date === key(d)).sort(order);
+    if (items.length) ul.append(...items.map(line)); else { const no = el('li', 'km1-sr', '予定なし'); ul.append(no); }
+    li.append(h, ul); document.getElementById('days').append(li);
+  }
+})();
+</script>

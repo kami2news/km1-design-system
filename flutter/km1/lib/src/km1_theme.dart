@@ -54,6 +54,9 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     required this.brandInk,
     required this.brandTint,
     required this.brandStroke,
+    required this.formRule,
+    required this.formRuleStrong,
+    required this.formCell,
     required this.focusRing,
     required this.infoInk,
     required this.infoTint,
@@ -99,6 +102,9 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
   final Color brandInk;
   final Color brandTint;
   final Color brandStroke;
+  final Color formRule;
+  final Color formRuleStrong;
+  final Color formCell;
   final Color focusRing;
   final Color infoInk;
   final Color infoTint;
@@ -144,6 +150,9 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     brandInk: Color(0xFF10218B),
     brandTint: Color(0xFFECEFFC),
     brandStroke: Color(0xFF10218B),
+    formRule: Color(0xFFBCC1DF),
+    formRuleStrong: Color(0xFF707AB9),
+    formCell: Color(0xFFF3F4F9),
     focusRing: Color(0xFF000000),
     infoInk: Color(0xFF0F6CBD),
     infoTint: Color(0xFFEBF3FC),
@@ -190,6 +199,9 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     brandInk: Color(0xFF99A6FF),
     brandTint: Color(0xFF333543),
     brandStroke: Color(0xFF7A8CF5),
+    formRule: Color(0xFF404562),
+    formRuleStrong: Color(0xFF646FB8),
+    formCell: Color(0xFF31333D),
     focusRing: Color(0xFFFFFFFF),
     infoInk: Color(0xFF479EF5),
     infoTint: Color(0xFF253341),
@@ -237,6 +249,9 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
     Color? brandInk,
     Color? brandTint,
     Color? brandStroke,
+    Color? formRule,
+    Color? formRuleStrong,
+    Color? formCell,
     Color? focusRing,
     Color? infoInk,
     Color? infoTint,
@@ -282,6 +297,9 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
         brandInk: brandInk ?? this.brandInk,
         brandTint: brandTint ?? this.brandTint,
         brandStroke: brandStroke ?? this.brandStroke,
+        formRule: formRule ?? this.formRule,
+        formRuleStrong: formRuleStrong ?? this.formRuleStrong,
+        formCell: formCell ?? this.formCell,
         focusRing: focusRing ?? this.focusRing,
         infoInk: infoInk ?? this.infoInk,
         infoTint: infoTint ?? this.infoTint,
@@ -331,6 +349,9 @@ class Km1Colors extends ThemeExtension<Km1Colors> {
       brandInk: Color.lerp(brandInk, other.brandInk, t)!,
       brandTint: Color.lerp(brandTint, other.brandTint, t)!,
       brandStroke: Color.lerp(brandStroke, other.brandStroke, t)!,
+      formRule: Color.lerp(formRule, other.formRule, t)!,
+      formRuleStrong: Color.lerp(formRuleStrong, other.formRuleStrong, t)!,
+      formCell: Color.lerp(formCell, other.formCell, t)!,
       focusRing: Color.lerp(focusRing, other.focusRing, t)!,
       infoInk: Color.lerp(infoInk, other.infoInk, t)!,
       infoTint: Color.lerp(infoTint, other.infoTint, t)!,

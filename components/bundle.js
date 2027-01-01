@@ -573,6 +573,8 @@ function Avatar(p){
 }
 
 function hm(s){var m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?(+m[1])*60+(+m[2]):null;}
+// 長さの書き方「55 分」「2 時間」「2 時間 10 分」/ a duration in words
+function fmtDur(min){var H=Math.floor(min/60),M=min%60;return (H?H+'\u00a0時間':'')+(H&&M?'\u00a0':'')+(M||!H?M+'\u00a0分':'');}
 function fmtHm(min){return Math.floor(min/60)+':'+pad(min%60);}
 function layoutDay(evs){
   var s=evs.slice().sort(function(a,b){return a._s-b._s||b._e-a._e;}),out=[],cluster=[],cEnd=-1;
@@ -587,15 +589,21 @@ function TimeGrid(p){
   var allDay=evs.filter(function(e){return e.allDay;}),timed=evs.filter(function(e){return !e.allDay;});
   var nowDay=-1,nowMin=null;if(p.now){var nm=/^(\d{4}-\d{2}-\d{2})T(\d{1,2}:\d{2})/.exec(p.now);if(nm){days.forEach(function(dd,i){if(dd.date===nm[1])nowDay=i;});nowMin=hm(nm[2]);}}
   function dayLabel(i){return days[i]?days[i].label:'';}
-  // 名前は見えている文字の順（題名・時刻・補足）のあとに日付（WCAG 2.5.3）/ visible text in order, then the day
-  function evLabel(e){var timed=e.kind!=='deadline'&&!e.allDay,vis=e.title+(timed?' '+e.start+'〜'+e.end:'')+(e.sub?' '+e.sub:'');return vis+'、'+dayLabel(e.day)+(e.allDay?' 終日':e.kind==='deadline'?' '+e.start+' 締め切り':'')+(e.until?'、'+e.until.before+' '+e.until.value+' '+e.until.after:'');}
-  function body(e){return [e.kind==='deadline'?icon16('flag','km1-tg__flag'):null,e.pattern?h('span',{key:'t',className:'km1-tg__evhead'},h(CategoryMark,{color:e.cat||'blue',pattern:e.pattern}),h('span',{className:'km1-tg__title'},e.title)):h('span',{key:'t',className:'km1-tg__title'},e.title),
-    e.kind!=='deadline'&&!e.allDay?[' ',h('span',{key:'m',className:'km1-tg__time'},e.start+'〜'+e.end)]:null,e.sub?[' ',h('span',{key:'s',className:'km1-tg__sub'},e.sub)]:null,e.until?[' ',h('span',{key:'u',className:'km1-tg__until'},h('small',null,e.until.before),e.until.value,h('small',null,e.until.after))]:null];}  // 空白で区切り、文字としてつながらないように / spaces keep words apart in the text
-  function item(e,style,cls){var a={className:cx('km1-tg__ev',e.kind==='deadline'&&'km1-tg__ev--deadline',e.tentative&&'km1-tg__ev--tentative',e.state&&'km1-tg__ev--'+e.state,cls),style:Object.assign({'--km1-cat':'var(--cat-'+(e.cat||'blue')+')'},style),'aria-label':evLabel(e)};
-    return typeof p.onSelect==='function'?h('button',Object.assign({key:e._i,type:'button',onClick:function(){p.onSelect(e);}},a),body(e)):h('div',Object.assign({key:e._i,role:'listitem'},a),body(e));}
+  // 名前は見えている文字の順（題名・補足・時刻）のあとに日付（WCAG 2.5.3）/ visible text in order, then the day
+  function where(e){return (e.sub?e.sub+'　':'')+e.end+' まで';}  // flush は目盛りに始まりが見えるので、場所と終わりだけ書く / the scale shows the start
+  function evLabel(e){var timed=e.kind!=='deadline'&&!e.allDay,vis=e.title+(p.flush&&timed?' '+where(e):(e.sub?' '+e.sub:'')+(timed?' '+e.start+'〜'+e.end:''));return vis+'、'+dayLabel(e.day)+(e.allDay?' 終日':e.kind==='deadline'?' '+e.start+' 締め切り':'')+(e.until?'、'+e.until.before+'\u00a0'+fmtDur(e.until.minutes):'');}
+  function until(u){var H=Math.floor(u.minutes/60),M=u.minutes%60;return [h('small',{key:'b'},u.before),H?[H,h('small',{key:'h'},'時間')]:null,M||!H?[M,h('small',{key:'m'},'分')]:null];}
+  // 題名・補足・時刻の 3 行が入らない高さでは、時刻を省く（目盛りで分かり、読み上げの名前には入っている）/ drop the time when three lines do not fit
+  function body(e,ht){return [e.kind==='deadline'?icon16('flag','km1-tg__flag'):null,e.pattern?h('span',{key:'t',className:'km1-tg__evhead'},h(CategoryMark,{color:e.cat||'blue',pattern:e.pattern}),h('span',{className:'km1-tg__title'},e.title)):h('span',{key:'t',className:'km1-tg__title'},e.title),
+    p.flush&&e.kind!=='deadline'&&!e.allDay?[' ',h('span',{key:'w',className:'km1-tg__sub'},where(e))]:null,e.sub&&!(p.flush&&e.kind!=='deadline'&&!e.allDay)?[' ',h('span',{key:'s',className:'km1-tg__sub'},e.sub)]:null,!p.flush&&e.kind!=='deadline'&&!e.allDay&&!(e.sub&&ht<54)?[' ',h('span',{key:'m',className:'km1-tg__time'},e.start+'〜'+e.end)]:null,e.until?[' ',h('span',{key:'u',className:'km1-tg__until'},until(e.until))]:null];}  // 空白で区切り、文字としてつながらないように / spaces keep words apart in the text
+  function item(e,style,cls){var a={className:cx('km1-tg__ev',e.kind==='deadline'&&'km1-tg__ev--deadline',e.tentative&&'km1-tg__ev--tentative',e.kind!=='deadline'&&!e.allDay&&hm(e.end)-hm(e.start)<40&&'km1-tg__ev--short',e.state?'km1-tg__ev--'+e.state:p.flush&&!e.cat&&e.kind!=='deadline'&&'km1-tg__ev--plain',cls),style:Object.assign({'--km1-cat':'var(--cat-'+(e.cat||'blue')+')'},style),'aria-label':evLabel(e)};
+    return typeof p.onSelect==='function'?h('button',Object.assign({key:e._i,type:'button',onClick:function(){p.onSelect(e);}},a),body(e,parseFloat(style.height))):h('div',Object.assign({key:e._i,role:'listitem'},a),body(e,parseFloat(style.height)));}
+  // 1 時間以上あく所（いまより後だけ）/ gaps of an hour or more, from now on
+  function gaps(list){var t=nowMin==null?-1:nowMin,at=Math.max(t,sh*60),out=[],evs=list.filter(function(e){return e.kind!=='deadline';});
+    evs.forEach(function(e){if(e._s-at>=60&&(at>t||e.state!=='next'))out.push([at,e._s]);at=Math.max(at,e._e);});if(!evs.length&&eh*60-at>=60)out.push([at,eh*60]);return out;}
   var hours=[];for(var k=sh;k<eh;k++)hours.push(k);
   var total=(eh-sh)*60*ppm;
-  return h('section',{className:cx('km1-tg',days.length===1&&'km1-tg--day',p.flush&&'km1-tg--flush',p.className),'aria-label':p.label,style:{'--km1-cols':days.length,'--km1-tg-half':(hh/2)+'px','--km1-tg-height':p.height?p.height+'px':undefined}},
+  return h('section',{className:cx('km1-tg',days.length===1&&'km1-tg--day',p.flush&&'km1-tg--flush',p.className),'aria-label':p.label,style:{'--km1-cols':days.length,'--km1-tg-half':(p.flush?hh:hh/2)+'px','--km1-tg-height':p.height?p.height+'px':undefined}},
     h('div',{className:'km1-tg__scroll'},
       h('div',{className:'km1-tg__inner'},
         p.flush?null:h('div',{className:'km1-tg__head','aria-hidden':'true'},h('div',{className:'km1-tg__corner'}),days.map(function(dd,i){return h('div',{key:i,className:cx('km1-tg__dayhead',i===nowDay&&'km1-tg__dayhead--today')},dd.label);})),
@@ -609,6 +617,7 @@ function TimeGrid(p){
             // Deadlines take their visible 24px as a time span and join the same column split; overlaying hides and blocks the event below
             var half=12/ppm,list=layoutDay(timed.filter(function(e){return e.day===i;}).map(function(e){var s=hm(e.start);if(e.kind==='deadline')return Object.assign(e,{_mark:s,_s:s-half,_e:s+half});var en=hm(e.end);return Object.assign(e,{_s:Math.max(s,sh*60),_e:Math.min(Math.max(en,s+1),eh*60)});}).filter(function(e){return e.kind==='deadline'?(e._mark>=sh*60&&e._mark<eh*60):(e._e>sh*60&&e._s<eh*60);}));
             return h('div',{key:i,className:'km1-tg__col',role:typeof p.onSelect==='function'?'group':'list','aria-label':dd.label+(i===nowDay?'（今日）':'')},
+              p.showFree&&days.length===1?gaps(list.slice().sort(function(a,b){return a._s-b._s;})).map(function(g){return h('div',{key:'f'+g[0],className:'km1-tg__free',role:typeof p.onSelect==='function'?undefined:'listitem',style:{top:((g[0]-sh*60)*ppm)+'px'}},fmtDur(g[1]-g[0])+'あき');}):null,
               list
                 .sort(function(a,b){return a._s-b._s;}).map(function(e){var top=e.kind==='deadline'?(e._mark-sh*60)*ppm-12:(e._s-sh*60)*ppm,ht=Math.max((e._e-e._s)*ppm,20);
                 return item(e,{top:top+'px',height:(e.kind==='deadline'?24:ht)+'px',left:'calc('+(e._col/e._cols*100)+'% + 2px)',width:'calc('+(100/e._cols)+'% - 4px)'});}),

@@ -1,12 +1,13 @@
-<!-- KM1 の単体 HTML の見本「家計簿」— 上限と比べて読む量の型。AI はこの組み方を写して始める（AGENTS.md 5.1）。
+<!-- KM1 の単体 HTML の見本「家計簿」— 記録と、上限と比べて読む量の型。AI はこの作り方を写して始める（AGENTS.md 5.1）。
      作り方: python3 gen/km1_single.py new starter/budget.html --title "家計簿" --body starter/src/budget.html
      設計メモ（AGENTS.md 2.3 節）:
        用事 = 使った記録を付ける。月末まであといくら使えるか見る
-       手本 = 預金通帳（日付・内容・使った額・残り）
-       主役 = 残りの額。通帳のいちばん下の行と、右の面の計器が同じ数を指す
+       手本 = 預金通帳（日付・内容・使った額・残り。1 行ごとに残りが減る）
+       主役 = 月末までに使える額。通帳のいちばん下の行と同じ数になる
        次の一歩 = 記録を追加
-       面 = 2 つ（記録・残り）
-     金額の列は右寄せ・等幅の数字。単位は列の見出しに 1 回だけ書く。予算を超えた分は「超過」と文字でも書く。 -->
+       外枠 = 行き来する画面（km1-shell）。面は 2 つ（通帳・使える額）。狭い画面では使える額が先
+       この画面だけの形 = 5 行ごとに濃い罫を引く通帳（.book）
+     計・残り・1 日あたりは記録から計算し、手で書かない。予算を超えた分は「超過」と文字でも書く。 -->
 <div class="km1-shell">
   <div class="km1-shell__nav">
     <p class="km1-shell__app">家計簿</p>
@@ -21,68 +22,104 @@
   </div>
   <main class="km1-shell__main">
     <div class="km1-panes km1-panes--main">
-    <section class="km1-pane" aria-labelledby="t-rec">
-      <header class="km1-pane__head">
-        <h1 id="t-rec" class="km1-pane__title"><span class="km1-num">12</span>&nbsp;月の記録</h1>
-        <div class="km1-pane__actions"><button type="button" class="km1-btn km1-btn--primary">記録を追加</button></div>
-      </header>
-      <div class="km1-pane__body km1-pane__body--flush">
-      <div class="km1-table-wrap book" role="region" aria-labelledby="t-rec" tabindex="0">
-        <table class="km1-table">
-          <thead><tr><th scope="col">日付</th><th scope="col">内容</th><th scope="col">分類</th><th scope="col" class="km1-table__num">使った<span class="u">（円）</span></th><th scope="col" class="km1-table__num">残り<span class="u">（円）</span></th></tr></thead>
-          <tbody>
-            <tr><td><span class="km1-num">12/1</span><span class="wd">（火）</span></td><td>予算</td><td></td><td></td><td class="km1-table__num">53,000</td></tr>
-            <tr><td></td><td>スーパー</td><td>食費</td><td class="km1-table__num">2,380</td><td class="km1-table__num">50,620</td></tr>
-            <tr><td></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">480</td><td class="km1-table__num">50,140</td></tr>
-            <tr><td><span class="km1-num">12/2</span><span class="wd">（水）</span></td><td>ドラッグストア</td><td>日用品</td><td class="km1-table__num">2,140</td><td class="km1-table__num">48,000</td></tr>
-            <tr><td><span class="km1-num">12/3</span><span class="wd">（木）</span></td><td>IC カードのチャージ</td><td>交通</td><td class="km1-table__num">3,000</td><td class="km1-table__num">45,000</td></tr>
-            <tr><td></td><td>サークルの打ち上げ</td><td>交際</td><td class="km1-table__num">4,800</td><td class="km1-table__num">40,200</td></tr>
-            <tr><td><span class="km1-num">12/4</span><span class="wd">（金）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">520</td><td class="km1-table__num">39,680</td></tr>
-            <tr><td><span class="km1-num">12/6</span><span class="wd">（日）</span></td><td>スーパー</td><td>食費</td><td class="km1-table__num">3,126</td><td class="km1-table__num">36,554</td></tr>
-            <tr><td><span class="km1-num">12/8</span><span class="wd">（火）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">480</td><td class="km1-table__num">36,074</td></tr>
-            <tr><td><span class="km1-num">12/9</span><span class="wd">（水）</span></td><td>洗剤と電球</td><td>日用品</td><td class="km1-table__num">1,254</td><td class="km1-table__num">34,820</td></tr>
-            <tr><td><span class="km1-num">12/11</span><span class="wd">（金）</span></td><td>定食屋</td><td>食費</td><td class="km1-table__num">890</td><td class="km1-table__num">33,930</td></tr>
-            <tr><td><span class="km1-num">12/12</span><span class="wd">（土）</span></td><td>映画と夕食</td><td>交際</td><td class="km1-table__num">5,200</td><td class="km1-table__num">28,730</td></tr>
-            <tr><td><span class="km1-num">12/13</span><span class="wd">（日）</span></td><td>スーパー</td><td>食費</td><td class="km1-table__num">2,871</td><td class="km1-table__num">25,859</td></tr>
-            <tr><td><span class="km1-num">12/15</span><span class="wd">（火）</span></td><td>学食 昼</td><td>食費</td><td class="km1-table__num">520</td><td class="km1-table__num">25,339</td></tr>
-            <tr><td><span class="km1-num">12/16</span><span class="wd">（水）</span></td><td>IC カードのチャージ</td><td>交通</td><td class="km1-table__num">3,000</td><td class="km1-table__num">22,339</td></tr>
-            <tr><td><span class="km1-num">12/18</span><span class="wd">（金）</span></td><td>友人の誕生日</td><td>交際</td><td class="km1-table__num">2,800</td><td class="km1-table__num">19,539</td></tr>
-          </tbody>
+      <section class="km1-pane rec" aria-labelledby="t-rec">
+        <header class="km1-pane__head">
+          <h1 id="t-rec" class="km1-pane__title"></h1>
+          <div class="km1-pane__actions"><button type="button" class="km1-btn km1-btn--primary">記録を追加</button></div>
+        </header>
+        <table class="book">
+          <thead><tr><th scope="col">日付</th><th scope="col">内容</th><th scope="col" class="kind">分類</th><th scope="col" class="num">使った額<span class="u">（円）</span></th><th scope="col" class="num">残り<span class="u">（円）</span></th></tr></thead>
+          <tbody id="book"></tbody>
         </table>
-      </div>
-      </div>
-    </section>
-    <section class="km1-pane" aria-labelledby="t-left">
-      <header class="km1-pane__head"><h2 id="t-left" class="km1-pane__title">予算</h2></header>
-      <div class="km1-pane__body left">
-        <div class="km1-fig"><span class="km1-fig__label">月末までに使える額</span><span><span class="km1-fig__value">19,539</span><span class="km1-fig__unit">円</span></span></div>
-        <div class="km1-meter__track" role="meter" aria-label="予算のうち使った額" aria-valuemin="0" aria-valuemax="53000" aria-valuenow="33461" aria-valuetext="33,461&nbsp;円 / 53,000&nbsp;円"><span class="km1-meter__bar km1-meter__bar--brand" style="left:0;width:63.1%"></span></div>
-        <p class="note">あと <span class="km1-num">13</span>&nbsp;日。<span class="km1-num">1</span>&nbsp;日 <span class="km1-num">1,503</span>&nbsp;円まで</p>
-        <div class="km1-table-wrap" role="region" aria-label="分類ごとの予算" tabindex="0">
-        <table class="km1-table">
-          <thead><tr><th scope="col">分類</th><th scope="col" class="km1-table__num">使った</th><th scope="col" class="km1-table__num">予算</th><th scope="col" class="km1-table__num">残り</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">食費</th><td class="km1-table__num">11,267</td><td class="km1-table__num">30,000</td><td class="km1-table__num">18,733</td></tr>
-            <tr><th scope="row">交通</th><td class="km1-table__num">6,000</td><td class="km1-table__num">8,000</td><td class="km1-table__num">2,000</td></tr>
-            <tr><th scope="row">日用品</th><td class="km1-table__num">3,394</td><td class="km1-table__num">5,000</td><td class="km1-table__num">1,606</td></tr>
-            <tr class="over"><th scope="row">交際</th><td class="km1-table__num">12,800</td><td class="km1-table__num">10,000</td><td class="km1-table__num">2,800&nbsp;超過</td></tr>
-          </tbody>
-          <tfoot><tr><th scope="row">計</th><td class="km1-table__num">33,461</td><td class="km1-table__num">53,000</td><td class="km1-table__num">19,539</td></tr></tfoot>
-        </table>
-        </div>
-      </div>
-    </section>
+        <p id="none" class="none" hidden>まだ記録がありません。使ったら「記録を追加」から付けます。</p>
+      </section>
+      <section class="km1-pane left" aria-labelledby="t-left">
+        <h2 id="t-left" class="left__name"></h2>
+        <p class="left__n"><span id="left"></span><span class="left__u">円</span></p>
+        <p id="pace" class="left__pace"></p>
+        <ul role="list" id="kinds" class="kinds"></ul>
+      </section>
     </div>
   </main>
 </div>
 
 <style>
-/* この画面だけの組み方。値はトークンだけ */
-.book{border-width:0 0 1px}
+/* この画面だけの形: 通帳。値はトークンだけ / this screen's own form: a passbook, tokens only */
+.book{width:100%;border-collapse:collapse;font:400 14px/20px var(--font-sans);color:var(--ink)}
+.book :is(th,td){box-sizing:border-box;height:36px;padding:var(--space-xs) var(--space-md);border-bottom:1px solid var(--form-rule);text-align:left;overflow-wrap:anywhere}
+.book :is(th,td)+:is(th,td){border-left:1px solid var(--form-rule)}
+.book th{border-bottom-color:var(--form-rule-strong);font:400 12px/18px var(--font-sans);color:var(--brand-ink);white-space:nowrap}
+.book tr:nth-child(5n)>td{border-bottom-color:var(--form-rule-strong)}
+.book :is(th,td):first-child{padding-left:var(--space-xxl)}
 .book td:first-child{white-space:nowrap}
-@media (max-width:479px){.book .u{display:block} .wd,.book :is(th,td):nth-child(3){display:none} .km1-table :is(th,td){padding-left:var(--space-sm);padding-right:var(--space-sm)}}
-.left{display:flex;flex-direction:column;gap:var(--space-md)}
-.left .km1-fig{margin:0}
-.left .note{margin:0 0 var(--space-md);font:400 14px/20px var(--font-sans);color:var(--ink)}
-.over .km1-table__num:last-child{color:var(--danger-ink);font-weight:600}
+.book .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.book td.num,.book td:first-child{font-family:var(--font-sans-en)}
+.book tbody tr:last-child .num:last-child{font-weight:600}
+.none{margin:0;padding:var(--space-lg) var(--space-xxl);font:400 14px/24px var(--font-sans)}
+.left{padding:var(--space-lg) var(--space-xxl) var(--space-xxl)}
+.left p,.left__name{margin:0}
+.left__name{font:600 14px/20px var(--font-sans);color:var(--ink)}
+.left__n{font:600 40px/52px var(--font-sans-en);font-variant-numeric:tabular-nums;white-space:nowrap}
+.left__u{margin-left:var(--space-xs);font:400 16px/24px var(--font-sans)}
+.left__pace{font:400 14px/20px var(--font-sans)}
+.kinds{display:flex;flex-direction:column;gap:var(--space-xl);margin:var(--space-xxxl) 0 0;padding:0;list-style:none;font:400 14px/20px var(--font-sans)}
+.kinds__row{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-sm);margin-bottom:var(--space-xs)}
+.kinds__of{color:var(--ink-secondary);font-variant-numeric:tabular-nums}
+.kinds__rest{margin-left:auto;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:8px;border:1px solid var(--form-rule-strong)}
+.bar span{position:absolute;inset:0 auto 0 0;background:var(--brand-stroke)}
+.over{color:var(--danger-ink);font-weight:600}
+.bar--over{border-color:var(--danger-ink)}.bar--over span{background:var(--danger-ink)}
+@media (min-width:1280px){.left__n--short{font-size:68px;line-height:84px}}
+@container (max-width:879px){.rec{order:1}.km1-panes>.left+.rec,.rec{border-top:1px solid var(--form-rule-strong)}.km1-panes .left{border-top:0}}
+@container (max-width:439px){.none{padding-left:var(--space-lg);padding-right:var(--space-lg)}}
+@media (max-width:439px){.km1-panes .left{padding-left:var(--space-lg);padding-right:var(--space-lg)}}
+@container (max-width:479px){.book .kind{display:none}.book .u{display:block}.book :is(th,td){padding-left:var(--space-sm);padding-right:var(--space-sm)}.book :is(th,td):first-child{padding-left:var(--space-lg)}.book :is(th,td):last-child{padding-right:var(--space-lg)}}
 </style>
+
+<script>
+(() => {
+  // 記録と予算。アプリのデータに差し替える所 / replace with your data
+  const today = window.today || '2026-12-18';
+  const budget = window.budget || { '食費': 30000, '交通': 8000, '日用品': 5000, '交際': 10000 };
+  const records = window.records || [
+    ['2026-12-01', 'スーパー', '食費', 2380], ['2026-12-01', '学食 昼', '食費', 480], ['2026-12-02', 'ドラッグストア', '日用品', 2140],
+    ['2026-12-03', 'IC カードのチャージ', '交通', 3000], ['2026-12-03', 'サークルの打ち上げ', '交際', 4800], ['2026-12-04', '学食 昼', '食費', 520],
+    ['2026-12-06', 'スーパー', '食費', 3126], ['2026-12-08', '学食 昼', '食費', 480], ['2026-12-09', '洗剤と電球', '日用品', 1254],
+    ['2026-12-11', '定食屋', '食費', 890], ['2026-12-12', '映画と夕食', '交際', 5200], ['2026-12-13', 'スーパー', '食費', 2871],
+    ['2026-12-15', '学食 昼', '食費', 520], ['2026-12-16', 'IC カードのチャージ', '交通', 3000], ['2026-12-18', '友人の誕生日', '交際', 2800],
+  ];
+  const NB = '\u00a0', $ = id => document.getElementById(id);
+  const yen = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ja-JP');
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const day = s => { const d = new Date(s.replace(/-/g, '/')); return `${d.getMonth() + 1}/${d.getDate()} ${'日月火水木金土'[d.getDay()]}`; };
+  const now = new Date(today.replace(/-/g, '/')), last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const total = Object.values(budget).reduce((a, b) => a + b, 0);
+  $('t-rec').textContent = `${now.getMonth() + 1}${NB}月の記録`;
+
+  // 通帳: 上から順に引く。同じ日は日付を 1 回だけ書く / running balance, each date written once
+  let left = total, seen = '';
+  const row = (date, what, kind, used, rest) => {
+    const tr = el('tr'); tr.append(el('td', '', date), el('td', '', what), el('td', 'kind', kind), el('td', 'num', used), el('td', 'num', rest)); $('book').append(tr);
+  };
+  const first = today.slice(0, 8) + '01';
+  row(day(first), '予算', '', '', yen(total)); seen = first;
+  for (const [date, what, kind, used] of records) { left -= used; row(date === seen ? '' : day(date), what, kind, yen(used), yen(left)); seen = date; }
+  $('none').hidden = records.length > 0;
+
+  // 使える額 / what is left
+  const days = last - now.getDate();
+  $('t-left').textContent = left < 0 ? '使いすぎた額' : days ? '月末までに使える額' : '今月の残り';
+  $('left').textContent = yen(Math.abs(left));
+  $('left').parentElement.classList.toggle('over', left < 0);
+  $('left').parentElement.classList.toggle('left__n--short', yen(left).length <= 7);
+  $('pace').textContent = left < 0 ? `予算は ${yen(total)}${NB}円でした` : days ? `あと ${days}${NB}日。1${NB}日 ${yen(Math.floor(left / days))}${NB}円まで` : '';
+  for (const [name, max] of Object.entries(budget)) {
+    const used = records.filter(r => r[2] === name).reduce((a, r) => a + r[3], 0), over = used > max;
+    const li = el('li'), head = el('div', 'kinds__row'), bar = el('div', 'bar' + (over ? ' bar--over' : '')), fill = el('span');
+    head.append(el('span', '', name), el('span', 'kinds__of', `${yen(used)} / ${yen(max)}`), el('span', 'kinds__rest' + (over ? ' over' : ''), over ? `${yen(used - max)}${NB}円超過` : `残り ${yen(max - used)}${NB}円`));
+    fill.style.width = (max ? Math.min(1, used / max) : used ? 1 : 0) * 100 + '%'; bar.append(fill); bar.setAttribute('aria-hidden', 'true');
+    li.append(head, bar); $('kinds').append(li);
+  }
+})();
+</script>
