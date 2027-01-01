@@ -103,7 +103,7 @@ KM1-COV-001。どの部品が、どのプラットフォームで、どこまで
 | `Popover` | ◎ | ◯ `MenuAnchor`（テーマが面・縁・角丸 4）か小さい `showDialog` | |
 | `Tooltip` | ◎ | ◯ `Tooltip`（テーマが面 surface・縁・角丸 4・shadow-8・12px の文字、出るまで 0.5 秒） | 2026-12-05 に △ から上げた |
 | `Page`（画面の骨組み） | ◎ `.km1-page` のクラス | ◎ `Km1Page` | 題名の行・まとまりの間 32・幅 720 で左寄せ（D54）。中の一覧は題名と縦にそろう |
-| `Shell`（アプリの外枠） | ◎ `.km1-shell` のクラス | ◎ `Km1Shell` | 1024px 以上は左に移動の列・右に補助の列、未満は下に移動のタブ（D63） |
+| `Shell`（アプリの外枠） | ◎ `.km1-shell` のクラス | ◎ `Km1Shell` | 1024px 以上は左に移動の列・右に補助の列、未満は下に移動のタブ（D63）。補助の列は 360px に広げる・狭い画面で下に続ける指定がある（D67） |
 | `SettingRow`（設定の一覧） | ◎ `.km1-setgroup`・`.km1-setrow` のクラス | ◎ `Km1SettingGroup`・`Km1SettingRow` | 左に名前と説明、右に操作。狭い列ではスイッチ以外が下に回る（D64） |
 | `Figure`（塗らない大きな数） | ◎ `.km1-fig` のクラス | ◎ `Km1Figure` | 小見出し 12/18・数 40/52・単位 20/28（D56） |
 | `Field`（ラベル・補足・欄・エラー） | ◎ `.km1-field` のクラス | ◎ `Km1Field` | `TextField` などを包む。赤い縁は `InputDecoration(error: SizedBox.shrink())`（D56） |

@@ -6,12 +6,12 @@
        次の一歩 = 保存（primary は 1 つ。引き返すのはキャンセル）
        画面の型 = フォーム（patterns.md「フォーム」「入力の確認とエラー」）
        まとまり = 予定・日時・補足
-       外枠 = km1-shell（D63。補助の列なし）
+       外枠 = km1-shell（D63）。右の列にその日の予定を出し、書いた時刻がどこに入るかを見せる。重なりは止めずに知らせる（D67）
        使う部品 = km1-shell・km1-page・km1-form・km1-fgroup・km1-field・km1-radiogroup--inline・km1-frow・km1-input--date/--time・km1-errsum・km1-form__actions--start（D65。HTML は gen/km1_markup.js で出して写す）
        組み方（D65）: まとまりの見出しの下に太い罫。5 件以下の選択肢は横に並べる。日付・開始〜終了は 1 行に、端末の入力欄（type=date・time）で。保存は左に先に置く。
      確かめ方: 欄を離れたらその欄だけ。一度エラーが出た欄は直している最中に毎回。保存で全部を確かめて上に一覧を出し、そこへフォーカス。
      保存ボタンは押せないようにしない。 -->
-<div class="km1-shell">
+<div class="km1-shell km1-shell--aside km1-shell--aside-lg">
   <div class="km1-shell__nav">
     <p class="km1-shell__app">スケジュール</p>
     <nav class="km1-nav km1-nav--auto" aria-label="メイン">
@@ -62,22 +62,23 @@
         <div class="km1-frow">
           <div class="km1-field">
             <label class="km1-label" for="date">日付<span class="km1-req" aria-hidden="true"> ※必須</span></label>
-            <input id="date" name="date" class="km1-input km1-input--date" type="date" required>
+            <input id="date" name="date" class="km1-input km1-input--date" type="date" value="2026-12-02" required>
           </div>
           <div class="km1-field">
             <label class="km1-label" for="start">開始<span class="km1-req" aria-hidden="true"> ※必須</span></label>
-            <input id="start" name="start" class="km1-input km1-input--time" type="time" required>
+            <input id="start" name="start" class="km1-input km1-input--time" type="time" value="15:00" required>
           </div>
           <span class="km1-frow__sep" aria-hidden="true">〜</span>
           <div class="km1-field">
             <label class="km1-label" for="end">終了<span class="km1-req" aria-hidden="true"> ※必須</span></label>
-            <input id="end" name="end" class="km1-input km1-input--time" type="time" required>
+            <input id="end" name="end" class="km1-input km1-input--time" type="time" value="16:00" required>
           </div>
         </div>
         <div class="km1-frow__errors">
           <span id="date-error" class="km1-hint km1-hint--error" hidden></span>
           <span id="start-error" class="km1-hint km1-hint--error" hidden></span>
           <span id="end-error" class="km1-hint km1-hint--error" hidden></span>
+          <span id="clash" class="clash" role="status"></span>
         </div>
       </div>
     </section>
@@ -105,6 +106,10 @@
   </div>
 </div>
   </main>
+  <aside class="km1-shell__aside" aria-labelledby="day-title">
+    <h2 id="day-title" class="km1-lsec__head"><span class="km1-lsec__title" id="day-name"></span></h2>
+    <div id="scale" class="sc"></div>
+  </aside>
 </div>
 
 <script>
@@ -148,6 +153,45 @@
   }
   document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', () => show('kind')));
 
+  // 右のその日の予定: 書いた時刻がすぐ入る。空いている所を押すと 1 時間の枠になる / the day beside the form
+  const plans = {
+    '2026-12-02': [['10:00', '10:50', '環境分析化学', 'W3-205', '授業'], ['13:00', '14:50', '統計演習', 'W2-101', '授業'], ['17:30', '21:30', 'アルバイト', 'レジ', 'バイト']],
+    '2026-12-03': [['9:00', '10:50', '気象学', 'W5-201', '授業'], ['13:00', '16:10', '地球化学実験', '実験棟\u00a02F', '授業'], ['18:00', '22:00', 'アルバイト', 'レジ', 'バイト']],
+    '2026-12-04': [['11:00', '12:30', '英語 IV', 'W4-302', '授業'], ['17:30', '21:30', 'アルバイト', '売り場', 'バイト']],
+    '2026-12-06': [['10:00', '11:30', 'サークル 定例会', '部室棟\u00a03F', 'サークル']],
+  };
+  const look = { 授業: ['teal', 'vertical'], バイト: ['dark-orange', 'crosshatch'], サークル: ['berry', 'diagonal'] };
+  const H0 = 8, H1 = 22, scale = document.getElementById('scale');
+  const hhmm = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+  const box = (a, b, title, sub, kind, draft) => {
+    const from = Math.max(mins(a), H0 * 60), to = Math.min(mins(b), H1 * 60); if (to <= from) return;
+    const e = document.createElement('div'); e.className = 'sc__ev' + (draft ? ' sc__ev--new' : '') + (to - from < 50 ? ' sc__ev--short' : '');
+    e.style.setProperty('--a', (from / 60 - H0)); e.style.setProperty('--n', (to - from) / 60);
+    const c = look[kind]; if (c) { e.style.setProperty('--km1-cat', `var(--cat-${c[0]})`); const p = document.createElement('span'); p.className = 'sc__cat km1-pat'; p.dataset.pattern = c[1]; p.setAttribute('aria-hidden', 'true'); e.append(p); }
+    const t = document.createElement('p'); const n = document.createElement('span'); n.className = 'sc__name'; n.textContent = title;
+    const w = document.createElement('span'); w.className = 'sc__sub'; w.textContent = `${sub ? sub + '　' : ''}${hhmm(mins(b))}\u00a0まで`; t.append(n, ' ', w); e.append(t); scale.append(e);
+  };
+  const draw = () => {
+    scale.textContent = ''; scale.style.setProperty('--h', H1 - H0);
+    for (let h = H0; h < H1; h++) { const l = document.createElement('span'); l.className = 'sc__hour'; l.style.setProperty('--a', h - H0); l.textContent = h + ':' + '00'; scale.append(l); }
+    const d = val('date'), list = plans[d] || [], s = mins(val('start')), e = mins(val('end'));
+    const dt = d ? new Date(...d.split('-').map((x, i) => +x - (i === 1))) : null;
+    document.getElementById('day-name').textContent = dt ? `${dt.getMonth() + 1}/${dt.getDate()}（${'日月火水木金土'[dt.getDay()]}）の予定` : '日付を選ぶと、その日の予定が出ます';
+    for (const p of list) box(...p);
+    const ok = s !== null && e !== null && e > s;
+    if (ok) box(val('start'), val('end'), val('title') || '新しい予定', '', val('kind'), true);
+    const hit = ok ? list.filter(p => mins(p[0]) < e && mins(p[1]) > s) : [];
+    document.getElementById('clash').textContent = hit.length ? `${hit.map(p => `${p[2]}（${p[0]}〜${p[1]}）`).join('、')}と重なっています。このまま保存もできます。` : '';
+  };
+  document.getElementById('form').addEventListener('input', draw);
+  scale.addEventListener('click', ev => {
+    if (ev.target.closest('.sc__ev')) return;
+    const r = scale.getBoundingClientRect(), m = H0 * 60 + Math.floor((ev.clientY - r.top) / r.height * (H1 - H0) * 2) * 30;
+    const z = x => hhmm(x).padStart(5, '0'); document.getElementById('start').value = z(m); document.getElementById('end').value = z(Math.min(m + 60, 23 * 60 + 59));
+    for (const id of ['start', 'end']) if (errs[id]) show(id); draw();
+  });
+  draw();
+
   const sum = document.getElementById('errsum');
   document.getElementById('form').addEventListener('submit', e => {
     e.preventDefault();
@@ -173,3 +217,20 @@
   document.getElementById('cancel').addEventListener('click', () => history.back());
 })();
 </script>
+
+<style>
+/* その日の目盛り。分類は一覧と同じ、模様つきの帯で示す。値はトークンだけ */
+.sc{--hh:calc(var(--space-xxl) * 2 + var(--space-xs));position:relative;margin-top:var(--space-md);height:calc(var(--h) * var(--hh));cursor:pointer;background:repeating-linear-gradient(to bottom,var(--stroke-subtle) 0 1px,transparent 1px var(--hh)) 48px 0 no-repeat}/* km1-allow: GRADIENT 1 時間ごとの線 */
+.sc__hour{position:absolute;left:0;top:calc(var(--a) * var(--hh));font:400 12px/18px var(--font-sans-en);color:var(--ink-secondary);font-variant-numeric:tabular-nums}
+.sc__ev{position:absolute;left:48px;right:0;top:calc(var(--a) * var(--hh));height:calc(var(--n) * var(--hh));box-sizing:border-box;display:flex;gap:var(--space-sm);overflow:hidden;border:1px solid var(--stroke);border-radius:var(--radius-md);background:var(--surface);cursor:default}
+.sc__cat{flex:none;width:var(--space-sm)}
+.sc__ev p{min-width:0;margin:0;padding:2px var(--space-sm) 0 0}
+.sc__ev p:first-child{padding-left:var(--space-sm)}
+.sc__ev p span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc__name{font:600 14px/20px var(--font-sans)}
+.sc__sub{font:400 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.sc__ev--short p{display:flex;gap:var(--space-sm);align-items:center;padding-top:0}
+.sc__ev--new{border:2px solid var(--brand-stroke);background:var(--brand-tint)}
+.sc__ev--new .sc__name{color:var(--brand-ink)}
+.clash{font:400 14px/20px var(--font-sans);color:var(--warning-ink)}
+</style>

@@ -60,6 +60,12 @@ void main() {
     expect(add.left, greaterThan(title.right));
   });
 
+  testWidgets('主役の帯に出した予定を、一覧に繰り返さない（D67）', (t) async {
+    await pump(t, const Size(1280, 900));
+    expect(find.text('統計演習'), findsOneWidget);
+    expect(find.text('アルバイト'), findsNWidgets(2)); // 今日と明日
+  });
+
   testWidgets('外枠: 1024 以上は移動の列と補助の列、狭いと下のタブ（D63）', (t) async {
     await pump(t, const Size(1280, 900));
     expect(find.byType(NavigationBar), findsNothing);

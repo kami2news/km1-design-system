@@ -7,7 +7,7 @@
 //   次の一歩    = なし。変えたらその場で効くので、確定のボタンを置かない（AGENTS.md 3.4）
 //   画面の型    = 設定（見出しで分けたまとまりに、1 行ずつ「名前と説明」＋「操作」）
 //   まとまり    = 通知・表示・データ
-//   外枠        = Km1Shell（D63。補助の列なし）
+//   外枠        = Km1Shell（D63）。右の列に「次に届く通知」を出し、変えた結果がその場で分かる。狭い画面では下に続ける（D67）
 //   使う部品    = Km1Shell・Km1Page・Km1SettingGroup・Km1SettingRow（D64）・Km1Segmented・Km1Alert・AlertDialog
 //
 // 部品の選び方（AGENTS.md 3.4）: その場で効くオン・オフは Switch、見せ方を 2〜4 個から選ぶのは Km1Segmented、
@@ -15,6 +15,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'km1_icons_b.dart';
+import 'km1_theme.dart';
 import 'km1_widgets.dart';
 
 enum WeekStart { sunday, monday }
@@ -90,7 +91,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // 外枠（D63）。補助の列はなし / app shell, no aside
+    final soon = _Soon(settings: _s);
+    // 外枠（D63）/ app shell
     return Km1Shell(
       appName: 'スケジュール',
       destinations: const [
@@ -102,6 +104,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ],
       selectedIndex: 4,
       onSelect: widget.onNavigate ?? (_) {},
+      asideWide: true,
+      aside: soon,
       body: Km1Page(
         title: '設定',
         children: [
@@ -168,8 +172,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
           ]),
+          // 右の列が出ない幅では、下に続ける / below the page when there is no side column
+          if (!Km1Shell.showsAside(context)) soon,
         ],
       ),
     );
+  }
+}
+
+/// 次に届く通知。スイッチから決まる物だけを出す / What will arrive, from the switches
+class _Soon extends StatelessWidget {
+  const _Soon({required this.settings});
+  final Settings settings;
+
+  // (日, 時刻, 題名, 中身, 締め切りの通知か)
+  static const _notes = [
+    ('12/2（水）', '12:50', '統計演習', '13:00 から W2-101', false),
+    ('12/2（水）', '20:00', '統計演習 レポート\u00a03', '明日が締め切り', true),
+    ('12/3（木）', '8:50', '気象学', '9:00 から W5-201', false),
+    ('12/3（木）', '9:00', '統計演習 レポート\u00a03', '今日\u00a017:00 まで', true),
+    ('12/3（木）', '12:50', '地球化学実験', '13:00 から 実験棟\u00a02F', false),
+    ('12/4（金）', '20:00', '地球化学 小テスト', '明日、終日', true),
+    ('12/5（土）', '9:00', '地球化学 小テスト', '今日、終日', true),
+    ('12/11（金）', '20:00', 'サークル 会計報告', '明日が締め切り', true),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    final on = [for (final n in _notes) if (n.$5 ? settings.dueReminder : settings.classReminder) n];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      const Km1ListSectionHeader(title: '次に届く通知'),
+      for (var i = 0; i < on.length; i++) ...[
+        if (i == 0 || on[i].$1 != on[i - 1].$1)
+          Padding(
+            padding: const EdgeInsets.only(top: Km1Space.md, bottom: Km1Space.xs),
+            child: Text(on[i].$1, style: Km1Text.caption1.copyWith(color: c.inkSecondary, fontWeight: FontWeight.w600)),
+          ),
+        Km1ListItem(time: on[i].$2, title: on[i].$3, description: on[i].$4),
+        Divider(height: 1, thickness: 1, color: c.strokeSubtle),
+      ],
+      if (on.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: Km1Space.md),
+          child: Text('通知は届きません。締め切りと授業の通知がどちらもオフです。', style: Km1Text.body1.copyWith(color: c.ink)),
+        ),
+    ]);
   }
 }

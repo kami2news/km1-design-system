@@ -4706,6 +4706,7 @@ class Km1Shell extends StatelessWidget {
     required this.onSelect,
     required this.body,
     this.aside,
+    this.asideWide = false,
   }) : assert(destinations.length >= 2 && destinations.length <= 6, '移動先は 2〜6 個 / 2–6 destinations');
 
   /// アプリの名前（移動の列の上に出す）/ App name shown above the sidebar
@@ -4720,9 +4721,17 @@ class Km1Shell extends StatelessWidget {
   /// 補助の列（広い画面だけ）/ Supplementary column, wide screens only
   final Widget? aside;
 
+  /// 1200 以上で補助の列を 360 にする（目盛りや金額の一覧。D67）/ 360 wide from 1200: scales, amounts
+  final bool asideWide;
+
+  /// 補助の列が横に出る幅か。出ない幅で続けて見せたい中身は、Km1Page の最後に置く（HTML の .km1-shell--aside-stack）
+  /// Whether the aside shows beside the content; otherwise append it to the page if it must stay visible
+  static bool showsAside(BuildContext context) => MediaQuery.sizeOf(context).width >= Km1Breakpoint.xl;
+
   static const double sidebarWidth = 240.0;
   static const double asideWidth = 280.0;
   static const double asideWidthWide = 320.0;
+  static const double asideWidthLarge = 360.0;
 
   @override
   Widget build(BuildContext context) {
@@ -4811,7 +4820,7 @@ class Km1Shell extends StatelessWidget {
             Expanded(child: body),
             if (aside != null)
               Container(
-                width: box.maxWidth >= Km1Breakpoint.xxl ? asideWidthWide : asideWidth,
+                width: asideWide && box.maxWidth >= 1200 ? asideWidthLarge : box.maxWidth >= Km1Breakpoint.xxl ? asideWidthWide : asideWidth,
                 decoration: BoxDecoration(border: Border(left: BorderSide(color: c.strokeSubtle))),
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: Km1Space.xl, vertical: Km1Space.xxxl),
