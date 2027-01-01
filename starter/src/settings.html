@@ -10,7 +10,7 @@
        使う部品 = km1-shell・km1-page・km1-setgroup・km1-setrow（D64）・km1-seg・km1-btn・km1-dialog・km1-alert（HTML は gen/km1_markup.js で出して写す）
      部品の選び方（AGENTS.md 3.4）: その場で効くオン・オフは km1-switch、見せ方を 2〜4 個から選ぶのは km1-seg（見える見出しを付ける）、
      取り消せない削除は確認ダイアログ（見出しに対象の名前、実行は danger、フォーカスはキャンセルから）。 -->
-<div class="km1-shell">
+<div class="km1-shell km1-shell--aside">
   <div class="km1-shell__nav">
     <p class="km1-shell__app">スケジュール</p>
     <nav class="km1-nav km1-nav--auto" aria-label="メイン">
@@ -70,6 +70,10 @@
       </section>
     </div>
   </main>
+  <aside class="km1-shell__aside" aria-labelledby="soon">
+    <h2 id="soon" class="km1-lsec__head"><span class="km1-lsec__title">次に届く通知</span></h2>
+    <ul role="list" id="soon-list" class="km1-lsec__list" aria-live="polite"></ul>
+  </aside>
 </div>
 
 <dialog id="confirm" class="km1-dialog" aria-labelledby="confirm-title">
@@ -89,14 +93,39 @@
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* 保存できなくても画面は動く */ } };
 
+  // 次に届く通知: スイッチから決まる物だけを出す / what will arrive, computed from the switches
+  const notes = [   // [日, 時刻, 題名, 中身, どのスイッチ]
+    ['12/2（水）', '12:50', '統計演習', '13:00 から W2-101', 'class'],
+    ['12/2（水）', '20:00', '統計演習 レポート\u00a03', '明日が締め切り', 'due'],
+    ['12/3（木）', '8:50', '気象学', '9:00 から W5-201', 'class'],
+    ['12/3（木）', '9:00', '統計演習 レポート\u00a03', '今日\u00a017:00 まで', 'due'],
+    ['12/3（木）', '12:50', '地球化学実験', '13:00 から 実験棟\u00a02F', 'class'],
+    ['12/3（木）', '20:00', '地球化学 小テスト', '明日\u00a011:00 から', 'due'],
+    ['12/4（金）', '9:00', '地球化学 小テスト', '今日\u00a011:00 から', 'due'],
+    ['12/11（金）', '20:00', 'サークル 会計報告', '明日が締め切り', 'due'],
+  ];
+  const soon = () => {
+    const ul = document.getElementById('soon-list'); ul.textContent = '';
+    const on = notes.filter(n => document.getElementById(n[4]).checked);
+    let day = '';
+    for (const [d, t, title, text] of on) {
+      if (d !== day) { const h = document.createElement('li'); h.className = 'soon__day'; h.textContent = day = d; ul.append(h); }
+      const li = document.createElement('li'); li.className = 'km1-li';
+      li.innerHTML = '<div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time"></span><span class="km1-li__text"><span class="km1-li__title"></span><span class="km1-li__desc"></span></span></div>';
+      const q = c => li.querySelector('.km1-li__' + c); q('time').textContent = t; q('title').textContent = title; q('desc').textContent = text; ul.append(li);
+    }
+    if (!on.length) { const li = document.createElement('li'); li.className = 'soon__none'; li.textContent = '通知は届きません。締め切りと授業の通知がどちらもオフです。'; ul.append(li); }
+  };
+
   // スイッチ: 状態の言葉も変える / switches update their state word
   for (const id of ['due', 'class']) {
     const el = document.getElementById(id);
     if (id in s) el.checked = s[id];
     const word = () => { el.parentElement.querySelector('.km1-switch__state').textContent = el.checked ? 'オン' : 'オフ'; };
     word();
-    el.addEventListener('change', () => { s[id] = el.checked; save(); word(); });
+    el.addEventListener('change', () => { s[id] = el.checked; save(); word(); soon(); });
   }
+  soon();
 
   // 切り替え: 押すか、矢印キーで選ぶ（tabindex は選んだものだけ 0）/ segmented: click or arrow keys, roving tabindex
   for (const seg of document.querySelectorAll('.km1-seg')) {
@@ -141,3 +170,20 @@
   });
 })();
 </script>
+
+<style>
+/* 右の列の見出しと行を、中身の列と同じく左端からそろえる / side column aligns like the main column */
+.km1-shell__aside .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
+.km1-shell__aside .km1-lsec+.km1-lsec{margin-top:var(--space-xxl)}
+.km1-shell__aside .km1-li__primary{padding-left:0;padding-right:0}
+/* 右の列を 360px に広げる / wider side column */
+@media (min-width:1200px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 360px}}
+/* 1024px 未満では、右の列を中身の下に続ける / below 1024px the side column follows the content */
+@media (max-width:1023.98px){.km1-shell--aside{grid-template-rows:auto 1fr auto;grid-template-areas:"main" "aside" "nav"}.km1-shell__aside{display:block;grid-area:aside;box-sizing:border-box;min-width:0;padding:0 var(--space-lg) var(--space-xxl)}}
+@media (min-width:640px) and (max-width:1023.98px){.km1-shell__aside{padding:0 var(--space-xxl) var(--space-xxxl)}}
+/* 通知の一覧だけ、この画面で組む。値はトークンだけ */
+#soon-list{margin:0;padding:0;list-style:none}
+#soon-list .km1-li{border-bottom:1px solid var(--stroke-subtle)}
+.soon__day{padding:var(--space-md) 0 var(--space-xs);font:600 12px/18px var(--font-sans);color:var(--ink-secondary)}
+.soon__none{padding:var(--space-md) 0;font:400 14px/24px var(--font-sans);color:var(--ink)}
+</style>
