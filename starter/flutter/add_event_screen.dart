@@ -7,7 +7,7 @@
 //   次の一歩    = 保存（primary は 1 つ。引き返すのはキャンセル）
 //   画面の型    = フォーム（patterns.md「フォーム」「入力の確認とエラー」）
 //   まとまり    = 予定・日時・メモ
-//   外枠        = Km1Shell（D63。補助の列なし）
+//   外枠        = Km1Shell（D63）。右の列にその日の予定を出し、書いた時刻がどこに入るかを見せる。重なりは止めずに知らせる（D67）
 //   使う部品    = Km1Shell・Km1Page・Km1FormGroup・Km1Field・Km1RadioRow・Km1FieldRow・Km1ErrorSummary・Km1FormActions
 //   組み方（D65）= 見出しの下に太い罫。種類は横に並べる。日付・開始〜終了は 1 行。保存は左に先に置く
 //
@@ -19,6 +19,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'km1_icons_b.dart';
+import 'km1_theme.dart';
 import 'km1_widgets.dart';
 
 /// 保存する予定 / The event to save
@@ -32,8 +33,34 @@ class NewEvent {
   final String memo;
 }
 
+/// その日にもう入っている予定 / An event already on that day
+class DayPlan {
+  const DayPlan(this.date, this.start, this.end, this.title, this.place, this.kind);
+  final String date;
+  final String start;
+  final String end;
+  final String title;
+  final String place;
+  final String kind;
+}
+
 class AddEventScreen extends StatefulWidget {
-  const AddEventScreen({super.key, this.onSave, this.onCancel, this.onNavigate});
+  const AddEventScreen({super.key, this.onSave, this.onCancel, this.onNavigate, this.date = '2026/12/2', this.start = '15:00', this.end = '16:00', this.plans = samplePlans});
+
+  /// 開いた日と、次の空いている時間を先に入れておく / prefilled with the day and the next free hour
+  final String date;
+  final String start;
+  final String end;
+  final List<DayPlan> plans;
+
+  static const samplePlans = [
+    DayPlan('2026/12/2', '10:00', '10:50', '環境分析化学', 'W3-205', '授業'),
+    DayPlan('2026/12/2', '13:00', '14:50', '統計演習', 'W2-101', '授業'),
+    DayPlan('2026/12/2', '17:30', '21:30', 'アルバイト', 'レジ', 'バイト'),
+    DayPlan('2026/12/3', '9:00', '10:50', '気象学', 'W5-201', '授業'),
+    DayPlan('2026/12/3', '13:00', '16:10', '地球化学実験', '実験棟\u00a02F', '授業'),
+    DayPlan('2026/12/3', '18:00', '22:00', 'アルバイト', 'レジ', 'バイト'),
+  ];
 
   final ValueChanged<NewEvent>? onSave;
   final VoidCallback? onCancel;
@@ -51,8 +78,12 @@ class _AddEventScreenState extends State<AddEventScreen> {
   static const kinds = ['授業', 'バイト', 'サークル', 'その他'];
   static const labels = {_F.title: 'タイトル', _F.kind: '種類', _F.date: '日付', _F.start: '開始', _F.end: '終了', _F.memo: 'メモ'};
 
-  final _text = {
-    for (final f in [_F.title, _F.date, _F.start, _F.end, _F.memo]) f: TextEditingController(),
+  late final _text = {
+    _F.title: TextEditingController(),
+    _F.date: TextEditingController(text: widget.date),
+    _F.start: TextEditingController(text: widget.start),
+    _F.end: TextEditingController(text: widget.end),
+    _F.memo: TextEditingController(),
   };
   final _node = {for (final f in _F.values) f: FocusNode()};
   final _errors = <_F, String>{};
@@ -169,10 +200,48 @@ class _AddEventScreenState extends State<AddEventScreen> {
         decoration: InputDecoration(error: err == null ? null : const SizedBox.shrink()),
         // 一度エラーが出た欄は、直している最中に毎回確かめる / re-check while fixing
         onChanged: (_) {
-          if (_errors.containsKey(f)) setState(() => _check(f));
+          // 右の予定と重なりの知らせも、書くたびに変わる / the day beside the form follows every keystroke
+          setState(() {
+            if (_errors.containsKey(f)) _check(f);
+          });
         },
       ),
     );
+  }
+
+  /// その日の予定。日付の書き方（0 の有無）が違っても同じ日として見る / plans of the written day
+  List<DayPlan> get _today {
+    int? key(String s) {
+      final m = _date.firstMatch(s.trim());
+      return m == null ? null : int.parse(m[1]!) * 10000 + int.parse(m[2]!) * 100 + int.parse(m[3]!);
+    }
+
+    final d = key(_text[_F.date]!.text);
+    return d == null ? const [] : [for (final p in widget.plans) if (key(p.date) == d) p];
+  }
+
+  (int, int)? get _range {
+    final s = _minutes(_text[_F.start]!.text), e = _minutes(_text[_F.end]!.text);
+    return s == null || e == null || e <= s ? null : (s, e);
+  }
+
+  /// 重なりは止めずに知らせる / warn, do not block
+  String? get _clash {
+    final r = _range;
+    if (r == null) return null;
+    final hit = [for (final p in _today) if (_minutes(p.start)! < r.$2 && _minutes(p.end)! > r.$1) '${p.title}（${p.start}〜${p.end}）'];
+    return hit.isEmpty ? null : '${hit.join('、')}と重なっています。このまま保存もできます。';
+  }
+
+  void _pick(int minute) {
+    String hm(int m) => '${m ~/ 60}:${(m % 60).toString().padLeft(2, '0')}';
+    setState(() {
+      _text[_F.start]!.text = hm(minute);
+      _text[_F.end]!.text = hm(minute + 60 > 1439 ? 1439 : minute + 60);
+      for (final f in [_F.start, _F.end]) {
+        if (_errors.containsKey(f)) _check(f);
+      }
+    });
   }
 
   @override
@@ -190,6 +259,15 @@ class _AddEventScreenState extends State<AddEventScreen> {
       ],
       selectedIndex: 0,
       onSelect: widget.onNavigate ?? (_) {},
+      asideWide: true,
+      aside: _DayScale(
+        date: _date.hasMatch(_text[_F.date]!.text.trim()) ? _text[_F.date]!.text.trim() : null,
+        plans: [for (final p in _today) (_minutes(p.start)!, _minutes(p.end)!, p.title, p.place, p.kind)],
+        draft: _range,
+        draftTitle: _text[_F.title]!.text.trim(),
+        draftKind: _kind,
+        onPick: _pick,
+      ),
       body: Km1Page(
         title: '予定を追加',
         children: [
@@ -250,6 +328,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                       ),
                     ],
                   ),
+                  if (_clash != null) Semantics(liveRegion: true, child: Text(_clash!, style: Km1Text.body1.copyWith(color: context.km1.warningInk))),
                 ],
               ),
               Km1FormGroup(
@@ -269,5 +348,90 @@ class _AddEventScreenState extends State<AddEventScreen> {
         ],
       ),
     );
+  }
+}
+
+/// その日の目盛り（8:00〜22:00）。分類は一覧と同じ、模様つきの帯で示す。空いている所を押すと、そこから 1 時間の枠になる。
+/// 右の列だけに出す（狭い画面では重なりの知らせで足りる）/ the day beside the form; tap a free slot to set the time
+class _DayScale extends StatelessWidget {
+  const _DayScale({required this.date, required this.plans, required this.draft, required this.draftTitle, required this.draftKind, required this.onPick});
+  final String? date;
+  final List<(int, int, String, String, String?)> plans;
+  final (int, int)? draft;
+  final String draftTitle;
+  final String? draftKind;
+  final ValueChanged<int> onPick;
+
+  static const _from = 8, _to = 22;
+  static const _hour = Km1Space.xxl * 2 + Km1Space.xs; // 50 分の予定に 2 行入る高さ / two lines fit in 50 minutes
+  static const _colors = {'授業': Km1Category.teal, 'バイト': Km1Category.darkOrange, 'サークル': Km1Category.berry};
+  static String _hm(int m) => '${m ~/ 60}:${(m % 60).toString().padLeft(2, '0')}';
+
+  String get _title {
+    if (date == null) return '日付を書くと、その日の予定が出ます';
+    final v = date!.split('/').map(int.parse).toList();
+    return '${v[1]}/${v[2]}（${'月火水木金土日'[DateTime(v[0], v[1], v[2]).weekday - 1]}）の予定';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.km1;
+    Widget? event((int, int, String, String, String?) e, {bool isDraft = false}) {
+      final s = e.$1 < _from * 60 ? _from * 60 : e.$1, end = e.$2 > _to * 60 ? _to * 60 : e.$2;
+      if (end <= s) return null;
+      final color = _colors[e.$5];
+      final sub = Text('${e.$4.isEmpty ? '' : '${e.$4}　'}${_hm(e.$2)}\u00a0まで', maxLines: 1, overflow: TextOverflow.ellipsis, style: Km1Text.caption1.copyWith(color: c.inkSecondary));
+      final name = Text(e.$3, maxLines: 1, overflow: TextOverflow.ellipsis, style: Km1Text.body1Strong.copyWith(color: isDraft ? c.brandInk : c.ink));
+      return Positioned(
+        top: (s / 60 - _from) * _hour,
+        left: Km1Space.xxl * 2,
+        right: 0,
+        height: (end - s) / 60 * _hour,
+        child: Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: isDraft ? c.brandTint : c.surface,
+            border: Border.all(color: isDraft ? c.brandStroke : c.stroke, width: isDraft ? Km1Size.strokeThick : Km1Size.strokeThin),
+            borderRadius: BorderRadius.circular(Km1Radius.md),
+          ),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (color != null) SizedBox(width: Km1Space.sm, child: CustomPaint(painter: Km1PatternPainter(color: color, pattern: km1PatternFor(color), background: c.surface))),
+            const SizedBox(width: Km1Space.sm),
+            Expanded(
+              // 入りきらない行は隠す / lines that do not fit are clipped
+              child: end - s < 50
+                  ? Row(children: [Flexible(child: name), const SizedBox(width: Km1Space.sm), Flexible(child: sub)])
+                  : OverflowBox(
+                      alignment: Alignment.topLeft,
+                      maxHeight: double.infinity,
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [name, sub]),
+                    ),
+            ),
+          ]),
+        ),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Km1ListSectionHeader(title: _title),
+      const SizedBox(height: Km1Space.md),
+      // 時刻はフォームの欄でも書けるので、押す操作は読み上げに出さない / the fields do the same job for assistive tech
+      GestureDetector(
+        excludeFromSemantics: true,
+        behavior: HitTestBehavior.opaque,
+        onTapUp: (d) => onPick(_from * 60 + (d.localPosition.dy / _hour * 2).floor().clamp(0, (_to - _from) * 2 - 1) * 30),
+        child: SizedBox(
+          height: (_to - _from) * _hour,
+          child: Stack(children: [
+            for (var h = _from; h < _to; h++) ...[
+              Positioned(top: (h - _from) * _hour, left: Km1Space.xxl * 2, right: 0, child: Divider(height: 1, thickness: 1, color: c.strokeSubtle)),
+              Positioned(top: (h - _from) * _hour, left: 0, child: Text('$h:00', style: Km1Text.caption1.copyWith(color: c.inkSecondary, fontFeatures: const [FontFeature.tabularFigures()]))),
+            ],
+            for (final p in plans) ?event(p),
+            if (draft != null) ?event((draft!.$1, draft!.$2, draftTitle.isEmpty ? '新しい予定' : draftTitle, '', draftKind), isDraft: true),
+          ]),
+        ),
+      ),
+    ]);
   }
 }

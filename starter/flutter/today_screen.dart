@@ -44,7 +44,7 @@ class TodayScreen extends StatelessWidget {
 
   // 中身は本物の内容で書く（AGENTS.md 4.3）。数と単位の間は改行しない空白（ ）/ real content; NBSP between number and unit
   static const later = [
-    TodayItem(time: '13:00', title: '統計演習', kind: '授業', detail: 'W2-101', category: Km1Category.teal),
+    // 主役の帯に出した予定（13:00 統計演習）は、ここに繰り返さない（D67）/ the band's event is not repeated here
     TodayItem(time: '17:30', title: 'アルバイト', kind: 'バイト', detail: '〜21:30', category: Km1Category.darkOrange),
   ];
   static const tomorrow = [
@@ -106,7 +106,7 @@ class _NextCard extends StatelessWidget {
     return LayoutBuilder(builder: (context, box) {
       final narrow = box.maxWidth < Km1Breakpoint.lg;
       final time = Text('13:00', style: (narrow ? Km1Text.largeTitle : Km1Text.display).copyWith(color: c.onBrand, fontFeatures: tab));
-      final what = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      final what = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
         Text('統計演習', style: Km1Text.subtitle1.copyWith(color: c.onBrand)),
         Text('授業　W2-101', style: Km1Text.body1.copyWith(color: c.onBrand)),
       ]);
@@ -154,7 +154,7 @@ class _Section extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.km1;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Km1ListSectionHeader(title: title, count: items.length),
+      Km1ListSectionHeader(title: title),
       for (var i = 0; i < items.length; i++) ...[
         if (i > 0) Divider(height: 1, thickness: 1, color: c.strokeSubtle),
         Km1ListItem(

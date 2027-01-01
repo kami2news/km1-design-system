@@ -1222,6 +1222,15 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-shell__app{display:block}
 .km1-shell__nav .km1-nav__li--end{margin-top:auto}}
 @media (min-width:1366px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 320px}}
+/* 補助の列の一覧も、中身の列と同じく左右の余白を 0 に（Flutter の Km1Shell と同じ）/ lists in the aside are flush, as in Flutter */
+.km1-shell__aside .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
+.km1-shell__aside .km1-lsec+.km1-lsec{margin-top:var(--space-xxl)}
+.km1-shell__aside .km1-li__primary{padding-left:0;padding-right:0}
+/* 補助の列の指定（D67）: --aside-lg は 1200px 以上で 360px（目盛りや金額の表）。--aside-stack は 1024px 未満で中身の下に続ける
+   aside options: lg is 360px from 1200px; stack puts it below the content on narrow screens */
+@media (min-width:1200px){.km1-shell--aside-lg{grid-template-columns:240px minmax(0,1fr) 360px}}
+@media (max-width:1023.98px){.km1-shell--aside-stack{grid-template-rows:auto 1fr auto;grid-template-areas:"main" "aside" "nav"}.km1-shell--aside-stack .km1-shell__aside{display:block;grid-area:aside;box-sizing:border-box;min-width:0;padding:var(--space-sm) var(--space-lg) var(--space-xxl)}}
+@media (min-width:640px) and (max-width:1023.98px){.km1-shell--aside-stack .km1-shell__aside{padding:0 var(--space-xxl) var(--space-xxxl)}}
 /* 選んでいる移動先の印: 左に紺の筋（D66）/ selected destination: a navy bar on the left */
 @media (min-width:1024px){.km1-shell__nav .km1-nav__item--selected{position:relative} .km1-shell__nav .km1-nav__item--selected::before{content:"";position:absolute;left:0;top:var(--space-sm);bottom:var(--space-sm);width:var(--stroke-accent);border-radius:var(--radius-sm);background:var(--brand-stroke)}}
 /* 設定の一覧（D64）: 見出しの下に太い罫、1 行ずつ「名前と説明」と右に操作、行の間に細い罫。狭い列では操作が下に回る（スイッチは右のまま） */
@@ -1435,15 +1444,6 @@ body{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}
 @media (min-width:640px){.app{padding:var(--space-xxxl) var(--space-xxl)}}
 </style>
 <style>
-/* 右の列の見出しと行を、中身の列と同じく左端からそろえる / side column aligns like the main column */
-.km1-shell__aside .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
-.km1-shell__aside .km1-lsec+.km1-lsec{margin-top:var(--space-xxl)}
-.km1-shell__aside .km1-li__primary{padding-left:0;padding-right:0}
-/* 右の列を 360px に広げる / wider side column */
-@media (min-width:1200px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 360px}}
-/* 1024px 未満では、右の列を中身の下に続ける / below 1024px the side column follows the content */
-@media (max-width:1023.98px){.km1-shell--aside{grid-template-rows:auto 1fr auto;grid-template-areas:"main" "aside" "nav"}.km1-shell__aside{display:block;grid-area:aside;box-sizing:border-box;min-width:0;padding:0 var(--space-lg) var(--space-xxl)}}
-@media (min-width:640px) and (max-width:1023.98px){.km1-shell__aside{padding:0 var(--space-xxl) var(--space-xxxl)}}
 /* 通知の一覧だけ、この画面で組む。値はトークンだけ */
 #soon-list{margin:0;padding:0;list-style:none}
 #soon-list .km1-li{border-bottom:1px solid var(--stroke-subtle)}
@@ -1461,11 +1461,11 @@ body{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}
        次の一歩 = なし。変えたらその場で効くので、確定のボタンを置かない（AGENTS.md 3.4）
        画面の型 = 設定（見出しで分けたまとまり）
        まとまり = 通知・表示・データ
-       外枠 = km1-shell（D63。補助の列なし）
+       外枠 = km1-shell（D63）。右の列に「次に届く通知」を出し、変えた結果がその場で分かる。狭い画面では下に続ける（--aside-stack、D67）
        使う部品 = km1-shell・km1-page・km1-setgroup・km1-setrow（D64）・km1-seg・km1-btn・km1-dialog・km1-alert（HTML は gen/km1_markup.js で出して写す）
      部品の選び方（AGENTS.md 3.4）: その場で効くオン・オフは km1-switch、見せ方を 2〜4 個から選ぶのは km1-seg（見える見出しを付ける）、
      取り消せない削除は確認ダイアログ（見出しに対象の名前、実行は danger、フォーカスはキャンセルから）。 -->
-<div class="km1-shell km1-shell--aside">
+<div class="km1-shell km1-shell--aside km1-shell--aside-lg km1-shell--aside-stack">
   <div class="km1-shell__nav">
     <p class="km1-shell__app">スケジュール</p>
     <nav class="km1-nav km1-nav--auto" aria-label="メイン">
@@ -1555,8 +1555,8 @@ body{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}
     ['12/3（木）', '8:50', '気象学', '9:00 から W5-201', 'class'],
     ['12/3（木）', '9:00', '統計演習 レポート\u00a03', '今日\u00a017:00 まで', 'due'],
     ['12/3（木）', '12:50', '地球化学実験', '13:00 から 実験棟\u00a02F', 'class'],
-    ['12/3（木）', '20:00', '地球化学 小テスト', '明日\u00a011:00 から', 'due'],
-    ['12/4（金）', '9:00', '地球化学 小テスト', '今日\u00a011:00 から', 'due'],
+    ['12/4（金）', '20:00', '地球化学 小テスト', '明日、終日', 'due'],
+    ['12/5（土）', '9:00', '地球化学 小テスト', '今日、終日', 'due'],
     ['12/11（金）', '20:00', 'サークル 会計報告', '明日が締め切り', 'due'],
   ];
   const soon = () => {

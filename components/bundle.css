@@ -781,6 +781,15 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-shell__app{display:block}
 .km1-shell__nav .km1-nav__li--end{margin-top:auto}}
 @media (min-width:1366px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 320px}}
+/* 補助の列の一覧も、中身の列と同じく左右の余白を 0 に（Flutter の Km1Shell と同じ）/ lists in the aside are flush, as in Flutter */
+.km1-shell__aside .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
+.km1-shell__aside .km1-lsec+.km1-lsec{margin-top:var(--space-xxl)}
+.km1-shell__aside .km1-li__primary{padding-left:0;padding-right:0}
+/* 補助の列の指定（D67）: --aside-lg は 1200px 以上で 360px（目盛りや金額の表）。--aside-stack は 1024px 未満で中身の下に続ける
+   aside options: lg is 360px from 1200px; stack puts it below the content on narrow screens */
+@media (min-width:1200px){.km1-shell--aside-lg{grid-template-columns:240px minmax(0,1fr) 360px}}
+@media (max-width:1023.98px){.km1-shell--aside-stack{grid-template-rows:auto 1fr auto;grid-template-areas:"main" "aside" "nav"}.km1-shell--aside-stack .km1-shell__aside{display:block;grid-area:aside;box-sizing:border-box;min-width:0;padding:var(--space-sm) var(--space-lg) var(--space-xxl)}}
+@media (min-width:640px) and (max-width:1023.98px){.km1-shell--aside-stack .km1-shell__aside{padding:0 var(--space-xxl) var(--space-xxxl)}}
 /* 選んでいる移動先の印: 左に紺の筋（D66）/ selected destination: a navy bar on the left */
 @media (min-width:1024px){.km1-shell__nav .km1-nav__item--selected{position:relative} .km1-shell__nav .km1-nav__item--selected::before{content:"";position:absolute;left:0;top:var(--space-sm);bottom:var(--space-sm);width:var(--stroke-accent);border-radius:var(--radius-sm);background:var(--brand-stroke)}}
 /* 設定の一覧（D64）: 見出しの下に太い罫、1 行ずつ「名前と説明」と右に操作、行の間に細い罫。狭い列では操作が下に回る（スイッチは右のまま） */

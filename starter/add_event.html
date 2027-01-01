@@ -1222,6 +1222,15 @@ svg.km1-icon.km1-icon--b{color:var(--icon-ink);flex:none}
 .km1-shell__app{display:block}
 .km1-shell__nav .km1-nav__li--end{margin-top:auto}}
 @media (min-width:1366px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 320px}}
+/* 補助の列の一覧も、中身の列と同じく左右の余白を 0 に（Flutter の Km1Shell と同じ）/ lists in the aside are flush, as in Flutter */
+.km1-shell__aside .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
+.km1-shell__aside .km1-lsec+.km1-lsec{margin-top:var(--space-xxl)}
+.km1-shell__aside .km1-li__primary{padding-left:0;padding-right:0}
+/* 補助の列の指定（D67）: --aside-lg は 1200px 以上で 360px（目盛りや金額の表）。--aside-stack は 1024px 未満で中身の下に続ける
+   aside options: lg is 360px from 1200px; stack puts it below the content on narrow screens */
+@media (min-width:1200px){.km1-shell--aside-lg{grid-template-columns:240px minmax(0,1fr) 360px}}
+@media (max-width:1023.98px){.km1-shell--aside-stack{grid-template-rows:auto 1fr auto;grid-template-areas:"main" "aside" "nav"}.km1-shell--aside-stack .km1-shell__aside{display:block;grid-area:aside;box-sizing:border-box;min-width:0;padding:var(--space-sm) var(--space-lg) var(--space-xxl)}}
+@media (min-width:640px) and (max-width:1023.98px){.km1-shell--aside-stack .km1-shell__aside{padding:0 var(--space-xxl) var(--space-xxxl)}}
 /* 選んでいる移動先の印: 左に紺の筋（D66）/ selected destination: a navy bar on the left */
 @media (min-width:1024px){.km1-shell__nav .km1-nav__item--selected{position:relative} .km1-shell__nav .km1-nav__item--selected::before{content:"";position:absolute;left:0;top:var(--space-sm);bottom:var(--space-sm);width:var(--stroke-accent);border-radius:var(--radius-sm);background:var(--brand-stroke)}}
 /* 設定の一覧（D64）: 見出しの下に太い罫、1 行ずつ「名前と説明」と右に操作、行の間に細い罫。狭い列では操作が下に回る（スイッチは右のまま） */
@@ -1435,12 +1444,6 @@ body{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}
 @media (min-width:640px){.app{padding:var(--space-xxxl) var(--space-xxl)}}
 </style>
 <style>
-/* 右の列の見出しと行を、中身の列と同じく左端からそろえる / side column aligns like the main column */
-.km1-shell__aside .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
-.km1-shell__aside .km1-lsec+.km1-lsec{margin-top:var(--space-xxl)}
-.km1-shell__aside .km1-li__primary{padding-left:0;padding-right:0}
-/* 右の列を 360px に広げる / wider side column */
-@media (min-width:1200px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 360px}}
 /* その日の目盛り。分類は一覧と同じ、模様つきの帯で示す。値はトークンだけ */
 .sc{--hh:calc(var(--space-xxl) * 2 + var(--space-xs));position:relative;margin-top:var(--space-md);height:calc(var(--h) * var(--hh));cursor:pointer;background:repeating-linear-gradient(to bottom,var(--stroke-subtle) 0 1px,transparent 1px var(--hh)) 48px 0 no-repeat}/* km1-allow: GRADIENT 1 時間ごとの線 */
 .sc__hour{position:absolute;left:0;top:calc(var(--a) * var(--hh));font:400 12px/18px var(--font-sans-en);color:var(--ink-secondary);font-variant-numeric:tabular-nums}
@@ -1467,12 +1470,12 @@ body{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}
        次の一歩 = 保存（primary は 1 つ。引き返すのはキャンセル）
        画面の型 = フォーム（patterns.md「フォーム」「入力の確認とエラー」）
        まとまり = 予定・日時・補足
-       外枠 = km1-shell（D63。補助の列なし）
+       外枠 = km1-shell（D63）。右の列にその日の予定を出し、書いた時刻がどこに入るかを見せる。重なりは止めずに知らせる（D67）
        使う部品 = km1-shell・km1-page・km1-form・km1-fgroup・km1-field・km1-radiogroup--inline・km1-frow・km1-input--date/--time・km1-errsum・km1-form__actions--start（D65。HTML は gen/km1_markup.js で出して写す）
        組み方（D65）: まとまりの見出しの下に太い罫。5 件以下の選択肢は横に並べる。日付・開始〜終了は 1 行に、端末の入力欄（type=date・time）で。保存は左に先に置く。
      確かめ方: 欄を離れたらその欄だけ。一度エラーが出た欄は直している最中に毎回。保存で全部を確かめて上に一覧を出し、そこへフォーカス。
      保存ボタンは押せないようにしない。 -->
-<div class="km1-shell km1-shell--aside">
+<div class="km1-shell km1-shell--aside km1-shell--aside-lg">
   <div class="km1-shell__nav">
     <p class="km1-shell__app">スケジュール</p>
     <nav class="km1-nav km1-nav--auto" aria-label="メイン">
@@ -1618,8 +1621,8 @@ body{margin:0;min-height:100vh;background:var(--surface);color:var(--ink)}
   const plans = {
     '2026-12-02': [['10:00', '10:50', '環境分析化学', 'W3-205', '授業'], ['13:00', '14:50', '統計演習', 'W2-101', '授業'], ['17:30', '21:30', 'アルバイト', 'レジ', 'バイト']],
     '2026-12-03': [['9:00', '10:50', '気象学', 'W5-201', '授業'], ['13:00', '16:10', '地球化学実験', '実験棟\u00a02F', '授業'], ['18:00', '22:00', 'アルバイト', 'レジ', 'バイト']],
-    '2026-12-04': [['11:00', '11:50', '地球化学 小テスト', 'W3-104', '授業'], ['17:30', '21:30', 'アルバイト', '売り場', 'バイト']],
-    '2026-12-05': [['10:00', '11:30', 'サークル 定例会', '部室棟\u00a03F', 'サークル']],
+    '2026-12-04': [['11:00', '12:30', '英語 IV', 'W4-302', '授業'], ['17:30', '21:30', 'アルバイト', '売り場', 'バイト']],
+    '2026-12-06': [['10:00', '11:30', 'サークル 定例会', '部室棟\u00a03F', 'サークル']],
   };
   const look = { 授業: ['teal', 'vertical'], バイト: ['dark-orange', 'crosshatch'], サークル: ['berry', 'diagonal'] };
   const H0 = 8, H1 = 22, scale = document.getElementById('scale');

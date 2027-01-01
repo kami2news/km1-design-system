@@ -38,9 +38,9 @@ function Today(){
         h('div',{className:'td__body'},h('p',{className:'td__what'},'気象学'),h('p',{className:'td__sub'},'授業　W5-201')),
         h('p',{className:'td__in'},h('span',{className:'td__inN'},'40'),h('span',{className:'td__inU'},'分後')))),
     h(F.List,{label:'このあとと締め切り'},
-      h(F.ListSection,{title:'このあと',count:later.length,headingLevel:2},later.map(function(r){
+      h(F.ListSection,{title:'このあと',headingLevel:2},later.map(function(r){
         return h(F.ListItem,{key:r[1],time:r[0],category:r[3],title:r[1],meta:h('span',{className:'td__meta'},r[2])});})),
-      h(F.ListSection,{title:'締め切り',count:dues.length,headingLevel:2},dues.map(function(d){
+      h(F.ListSection,{title:'締め切り',headingLevel:2},dues.map(function(d){
         return h(F.ListItem,{key:d[1],time:d[0],category:d[5],title:d[1],description:d[2],meta:h(F.Badge,{appearance:d[4]},d[3])});}))));
 }
 ReactDOM.createRoot(document.getElementById('r')).render(h(Today));
