@@ -1,14 +1,23 @@
-<!-- KM1 の単体 HTML の見本「今日」。AI はこの組み方を写して始める（AGENTS.md 5 章）。
-     作り方: python3 gen/km1_single.py new starter/today.html --title "今日の予定" --body starter/src/today.html
-     決めたこと（AGENTS.md 2 章の設計メモ）:
-       主役 = 次の予定まであと何分か（見たら動く数なので主役の帯）
-       次の一歩 = 予定を追加（primary は 1 つ）
-       画面の型 = 一覧（このあと・締め切りの 2 つのまとまりを罫で区切る。カードを並べない）
-       外枠 = .km1-shell（D63）。1024px 以上は左に移動の列、右に補助の列（明日の予定）。1024px 未満は下に移動のタブ。
-              補助の列には、ほかの画面でも見られる情報だけを置く（狭い画面では出さないため） -->
-<div class="km1-shell km1-shell--aside">
+<!-- KM1 の単体 HTML の見本「今日」。
+     設計メモ:
+       用事 = 次にどこへ、何時に行くかを見る
+       手本 = 駅の発車案内。次の 1 本を大きく、続きをその下に小さく、列は時刻・予定・場所・終わり・あと
+       主役 = 案内の先頭の行（時刻 68px）。帯はカードにせず、画面の上の端から端までを使う
+       次の一歩 = 予定を追加
+       この画面だけの形 = 発車案内。中身は予定から計算して出す（いま・次・空き・終わったあと）
+       残した KM1 の顔 = 紺の案内、模様つきの分類、締め切りの段階（赤い札・橙・灰）、左の移動の列
+       やめた形 = 淡い移動の列と選んだ項目の左の印、全部の見出しの太い線、全部同じ重さの 2 段の行 -->
+<div class="km1-shell board-page">
+  <header class="board" aria-labelledby="now-t">
+    <p class="board__app">スケジュール</p>
+    <div class="board__head">
+      <h1 id="now-t" class="board__now"></h1>
+      <p id="doing" class="board__doing"></p>
+      <button type="button" class="km1-btn board__add">予定を追加</button>
+    </div>
+    <div id="board" class="board__body"></div>
+  </header>
   <div class="km1-shell__nav">
-    <p class="km1-shell__app">スケジュール</p>
     <nav class="km1-nav km1-nav--auto" aria-label="メイン">
       <ul class="km1-nav__list">
       <li class="km1-nav__li"><a href="#" class="km1-nav__item km1-nav__item--selected" aria-current="page"><span class="km1-nav__icon"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-home"/></svg></span><span class="km1-nav__label">今日</span></a></li>
@@ -20,134 +29,207 @@
     </nav>
   </div>
   <main class="km1-shell__main">
-    <div class="km1-page">
-      <header class="km1-page__head">
-        <div>
-          <h1 class="km1-page__title">今日</h1>
-          <p class="km1-page__sub"><span class="km1-num">12/2</span>（水）<span class="km1-num">12:05</span>&nbsp;現在</p>
-        </div>
-        <div class="km1-page__actions">
-          <button type="button" class="km1-btn km1-btn--subtle"><svg class="km1-icon km1-icon--b" width="20" height="20" viewBox="0 0 20 20" focusable="false" aria-hidden="true"><use href="#km1-i-timetable"/></svg>時間割</button>
-          <button type="button" class="km1-btn km1-btn--primary">予定を追加</button>
-        </div>
-      </header>
-
-      <section class="km1-card km1-card--accent" aria-labelledby="next-title">
-        <h2 id="next-title" class="km1-card__title">次の予定</h2>
-        <div class="next">
-          <time class="next__time" datetime="2026-12-02T13:00">13:00</time>
-          <div class="next__body">
-            <p class="next__what">統計演習</p>
-            <p class="next__sub">授業　W2-101　14:50&nbsp;まで</p>
-          </div>
-          <p class="next__in"><span class="next__n">55</span><span class="next__u">分後</span></p>
-        </div>
-      </section>
-
-      <ul role="list" class="km1-list km1-list--dividers" aria-label="このあとと締め切り">
-        <li class="km1-lsec">
-          <h2 id="sec-later" class="km1-lsec__head"><span class="km1-lsec__title">このあと</span></h2>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="sec-later">
-            <li class="km1-li gap"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">14:50</span><span class="km1-li__text"><span class="km1-li__title">2&nbsp;時間&nbsp;40&nbsp;分あき</span></span></div></li>
-            <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-dark-orange)">
-              <div class="km1-li__primary km1-li__primary--static">
-                <span class="km1-li__time">17:30</span><span class="km1-li__cat km1-pat" data-pattern="crosshatch" aria-hidden="true"></span>
-                <span class="km1-li__text"><span class="km1-li__title">アルバイト</span><span class="km1-li__desc">バイト　〜21:30</span></span>
-              </div>
-            </li>
-          </ul>
-        </li>
-        <li class="km1-lsec">
-          <h2 id="sec-due" class="km1-lsec__head"><span class="km1-lsec__title">締め切り</span></h2>
-          <ul role="list" class="km1-lsec__list" aria-labelledby="sec-due">
-            <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
-              <div class="km1-li__primary km1-li__primary--static">
-                <span class="km1-li__time">12/3</span><span class="km1-li__cat km1-pat" data-pattern="vertical" aria-hidden="true"></span>
-                <span class="km1-li__text"><span class="km1-li__title">統計演習 レポート&nbsp;3</span><span class="km1-li__desc">授業　17:00 まで</span></span>
-                <span class="km1-li__meta"><span class="km1-badge km1-badge--danger">明日</span></span>
-              </div>
-            </li>
-            <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)">
-              <div class="km1-li__primary km1-li__primary--static">
-                <span class="km1-li__time">12/4</span><span class="km1-li__cat km1-pat" data-pattern="vertical" aria-hidden="true"></span>
-                <span class="km1-li__text"><span class="km1-li__title">地球化学 小テスト</span><span class="km1-li__desc">授業　11:00 から</span></span>
-                <span class="km1-li__meta"><span class="km1-badge km1-badge--warning">あと&nbsp;2&nbsp;日</span></span>
-              </div>
-            </li>
-            <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-berry)">
-              <div class="km1-li__primary km1-li__primary--static">
-                <span class="km1-li__time">12/12</span><span class="km1-li__cat km1-pat" data-pattern="diagonal" aria-hidden="true"></span>
-                <span class="km1-li__text"><span class="km1-li__title">サークル 会計報告</span><span class="km1-li__desc">サークル　23:59 まで</span></span>
-                <span class="km1-li__meta"><span class="km1-badge km1-badge--neutral">あと&nbsp;10&nbsp;日</span></span>
-              </div>
-            </li>
-          </ul>
-        </li>
-      </ul>
+    <div class="below">
+      <section aria-labelledby="due-t"><h2 id="due-t" class="below__t">締め切り</h2><ol role="list" id="due" class="due"></ol></section>
+      <section aria-labelledby="days-t"><h2 id="days-t" class="below__t">明日から</h2><ol role="list" id="days" class="days"></ol></section>
     </div>
   </main>
-  <aside class="km1-shell__aside" aria-label="明日からの予定">
-    <ul role="list" class="km1-list km1-list--dividers">
-      <li class="km1-lsec">
-        <h2 id="d3" class="km1-lsec__head"><span class="km1-lsec__title">明日 <span class="km1-num">12/3</span>（木）</span></h2>
-        <ul role="list" class="km1-lsec__list" aria-labelledby="d3">
-          <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">9:00</span><span class="km1-li__cat km1-pat" data-pattern="vertical" aria-hidden="true"></span><span class="km1-li__text"><span class="km1-li__title">気象学</span><span class="km1-li__desc">W5-201</span></span></div></li>
-          <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">13:00</span><span class="km1-li__cat km1-pat" data-pattern="vertical" aria-hidden="true"></span><span class="km1-li__text"><span class="km1-li__title">地球化学実験</span><span class="km1-li__desc">実験棟&nbsp;2F</span></span></div></li>
-          <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-dark-orange)"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">18:00</span><span class="km1-li__cat km1-pat" data-pattern="crosshatch" aria-hidden="true"></span><span class="km1-li__text"><span class="km1-li__title">アルバイト</span><span class="km1-li__desc">〜22:00</span></span></div></li>
-        </ul>
-      </li>
-      <li class="km1-lsec">
-        <h2 id="d4" class="km1-lsec__head"><span class="km1-lsec__title"><span class="km1-num">12/4</span>（金）</span></h2>
-        <ul role="list" class="km1-lsec__list" aria-labelledby="d4">
-          <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-teal)"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">11:00</span><span class="km1-li__cat km1-pat" data-pattern="vertical" aria-hidden="true"></span><span class="km1-li__text"><span class="km1-li__title">地球化学 小テスト</span><span class="km1-li__desc">W3-104</span></span></div></li>
-          <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-dark-orange)"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">17:30</span><span class="km1-li__cat km1-pat" data-pattern="crosshatch" aria-hidden="true"></span><span class="km1-li__text"><span class="km1-li__title">アルバイト</span><span class="km1-li__desc">〜21:30</span></span></div></li>
-        </ul>
-      </li>
-      <li class="km1-lsec">
-        <h2 id="d5" class="km1-lsec__head"><span class="km1-lsec__title"><span class="km1-num">12/5</span>（土）</span></h2>
-        <ul role="list" class="km1-lsec__list" aria-labelledby="d5">
-          <li class="km1-li km1-li--cat" style="--km1-cat:var(--cat-berry)"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__time">10:00</span><span class="km1-li__cat km1-pat" data-pattern="diagonal" aria-hidden="true"></span><span class="km1-li__text"><span class="km1-li__title">サークル 定例会</span><span class="km1-li__desc">部室棟&nbsp;3F</span></span></div></li>
-        </ul>
-      </li>
-      <li class="km1-lsec">
-        <h2 id="d6" class="km1-lsec__head"><span class="km1-lsec__title"><span class="km1-num">12/6</span>（日）</span></h2>
-        <ul role="list" class="km1-lsec__list" aria-labelledby="d6">
-          <li class="km1-li gap"><div class="km1-li__primary km1-li__primary--static"><span class="km1-li__text"><span class="km1-li__title">予定なし</span></span></div></li>
-        </ul>
-      </li>
-    </ul>
-  </aside>
 </div>
 
+<script>
+(() => {
+  const NB = '\u00a0', W = '日月火水木金土';
+  const data = window.kmData || {};   // 試験で中身を差し替える口
+  const now = data.now || '2026-12-02 12:05';
+  // [日, 始まり, 終わり, 題名, 場所, 分類]
+  const plans = data.plans || [
+    ['2026-12-02', '10:00', '10:50', '環境分析化学', 'W3-205', '授業'],
+    ['2026-12-02', '13:00', '14:50', '統計演習', 'W2-101', '授業'],
+    ['2026-12-02', '17:30', '21:30', 'アルバイト', 'レジ', 'バイト'],
+    ['2026-12-03', '9:00', '10:50', '気象学', 'W5-201', '授業'],
+    ['2026-12-03', '13:00', '16:10', '地球化学実験', '実験棟' + NB + '2F', '授業'],
+    ['2026-12-03', '18:00', '22:00', 'アルバイト', 'レジ', 'バイト'],
+    ['2026-12-04', '11:00', '11:50', '地球化学 小テスト', 'W3-104', '授業'],
+    ['2026-12-04', '17:30', '21:30', 'アルバイト', '売り場', 'バイト'],
+    ['2026-12-05', '10:00', '11:30', 'サークル 定例会', '部室棟' + NB + '3F', 'サークル'],
+    ['2026-12-07', '10:00', '10:50', 'データ解析', 'PC' + NB + '教室', '授業'],
+    ['2026-12-07', '13:00', '14:50', '英語 IV', 'W4-302', '授業'],
+    ['2026-12-08', '9:00', '10:50', 'リモートセンシング', 'W5-201', '授業'],
+  ];
+  // [日, 時刻, 題名, 出す所, 分類]
+  const dues = data.dues || [
+    ['2026-12-03', '17:00', '統計演習 レポート' + NB + '3', 'Moodle', '授業'],
+    ['2026-12-04', '17:00', '地球化学 実験ノート', '実験棟' + NB + '2F', '授業'],
+    ['2026-12-12', '23:59', 'サークル 会計報告', '共有フォルダー', 'サークル'],
+  ];
+  const look = { 授業: ['teal', 'vertical'], バイト: ['dark-orange', 'crosshatch'], サークル: ['berry', 'diagonal'] };
+
+  const day = d => { const [y, m, n] = d.split('-').map(Number); return Date.UTC(y, m - 1, n) / 864e5; };
+  const min = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  const at = (d, t) => day(d) * 1440 + min(t);
+  const date = n => { const x = new Date(n * 864e5); return { m: x.getUTCMonth() + 1, d: x.getUTCDate(), w: W[x.getUTCDay()], i: x.getUTCDay() }; };
+  const [nd, nt] = now.split(' '), today = day(nd), T = at(nd, nt);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const mark = k => { const c = look[k]; if (!c) return el('span', 'mark'); const e = el('span', 'mark km1-pat'); e.dataset.pattern = c[1]; e.style.setProperty('--km1-cat', `var(--cat-${c[0]})`); e.setAttribute('aria-hidden', 'true'); return e; };
+  // 長さ: 数は大きく、単位は小さく / numbers large, units small
+  const span = n => { const h = Math.floor(n / 60), m = n % 60, e = el('span', 'len'); const put = (v, u) => e.append(el('b', '', v), el('span', '', NB + u + (u === '時間' && m ? NB : ''))); if (h) put(h, '時間'); if (m || !h) put(m, '分'); return e; };
+
+  const days_ = n => { const e = el('span', 'len'); e.append(el('b', '', n), NB + '日'); return e; };   // 2 日より先は日で書く
+
+  const all = plans.map(p => { const s = at(p[0], p[1]); let e = at(p[0], p[2]); if (e <= s) e += 1440; return { s, e, st: p[1], en: p[2], over: e >= (day(p[0]) + 1) * 1440 && min(p[2]) > 0, title: p[3], place: p[4], kind: p[5], d: day(p[0]) }; }).sort((a, b) => a.s - b.s || a.e - b.e);
+
+  // ---- 案内 / the board
+  const t0 = date(today);
+  document.getElementById('now-t').append(el('span', 'km1-num', `${t0.m}/${t0.d}`), `（${t0.w}）`, el('span', 'km1-num', nt), NB + '現在');
+  const doing = all.filter(p => p.s <= T && T < p.e), rest = all.filter(p => p.s > T && p.d === today), next = all.find(p => p.s > T);
+  const note = doing.length ? `いま ${doing[0].title}、${doing[0].en} まで${doing.length > 1 ? `（ほか${NB}${doing.length - 1}${NB}件）` : ''}` : !rest.length && next ? '今日の予定は終わりました' : '';
+  document.getElementById('doing').textContent = note;
+  const board = document.getElementById('board');
+  const list = rest.length ? rest : next ? [next] : [];
+  if (!list.length) board.append(el('p', 'board__none', doing.length ? 'このあとの予定はありません' : '予定はまだありません'));
+  else {
+    const h = el('div', 'row row--h'); for (const x of ['時刻', '予定', '場所', '終わり', 'あと']) h.append(el('span', '', x)); h.setAttribute('aria-hidden', 'true'); board.append(h);
+    const ol = el('ol', 'board__list'); ol.setAttribute('role', 'list');
+    const SHOW = 4; let end = Math.max(T, ...doing.map(p => p.e));
+    list.slice(0, SHOW).forEach((p, i) => {
+      if (i && p.s - end >= 60) { const g = el('li', 'gap'); g.append(span(p.s - end), 'あき'); ol.append(g); }
+      const li = el('li', 'row' + (i ? '' : ' row--next'));
+      const t = el('span', 'row__t'); const diff = p.d - today; if (diff) { const q = date(p.d); t.append(el('small', '', diff === 1 ? '明日' : `${q.m}/${q.d}（${q.w}）`)); } t.append(el('time', '', p.st));
+      const n = el('span', 'row__n'); n.append(mark(p.kind), el('span', 'row__title', p.title));
+      const r = el('span', 'row__r'); r.append(el('span', 'row__pre', 'あと' + NB), p.d - today > 1 ? days_(p.d - today) : span(p.s - T));
+      li.append(t, n, el('span', 'row__p', p.place), el('span', 'row__e', `${p.over ? '翌' + NB : ''}${p.en}${NB}まで`), r); ol.append(li); end = Math.max(end, p.e);
+    });
+    board.append(ol);
+    if (list.length > SHOW) { const a = el('a', 'board__more', `ほか${NB}${list.length - SHOW}${NB}件を予定表で見る`); a.href = '#'; board.append(a); }
+  }
+
+  // ---- 締め切り: 近いほど大きく / the nearer, the larger
+  const due = document.getElementById('due');
+  const ds = dues.map(d => ({ a: at(d[0], d[1]), n: day(d[0]) - today, d: day(d[0]), t: d[1], title: d[2], where: d[3], kind: d[4] })).sort((a, b) => a.a - b.a);
+  for (const x of ds.slice(0, 6)) {
+    const late = x.a < T, hot = late || x.n <= 1, li = el('li', 'due__i' + (hot ? ' due__i--hot' : '')), q = date(x.d);
+    const k = late ? ['danger', '過ぎた'] : x.n === 0 ? ['danger', '今日'] : x.n === 1 ? ['danger', '明日'] : [x.n <= 3 ? 'warning' : 'neutral', `あと${NB}${x.n}${NB}日`];
+    const b = el('span', 'due__k'); b.append(el('span', `km1-badge km1-badge--${k[0]}`, k[1]));
+    const n = el('span', 'due__n'); n.append(mark(x.kind), el('span', '', x.title));
+    const w = el('span', 'due__w'); w.append(el('span', 'km1-num', `${q.m}/${q.d}`), `（${q.w}）`, el('span', 'km1-num', x.t), NB + 'まで', '　' + x.where);
+    li.append(b, n, w); due.append(li);
+  }
+  if (ds.length > 6) { const li = el('li', 'due__more'); const a = el('a', 'km1-link', `ほか${NB}${ds.length - 6}${NB}件の締め切りを見る`); a.href = '#'; li.append(a); due.append(li); }
+  if (!ds.length) due.append(el('li', 'none', '近い締め切りはありません'));
+
+  // ---- 明日から: 日付を大きく、明日は全部、先の日は 3 件まで / tomorrow in full
+  const days = document.getElementById('days');
+  for (let i = 1; i <= 6; i++) {
+    const q = date(today + i), ps = all.filter(p => p.d === today + i), li = el('li', 'day' + (i === 1 ? ' day--next' : '') + (q.i === 6 ? ' day--sat' : q.i === 0 ? ' day--sun' : ''));
+    const h = el('h3', 'day__d'); h.append(el('span', 'day__n', q.d), q.w); const ul = el('ul', 'day__l'); ul.setAttribute('role', 'list');
+    const max = i === 1 ? 6 : 3;
+    for (const p of ps.slice(0, max)) { const r = el('li', 'plan'); r.append(el('time', 'plan__t', p.st), mark(p.kind), el('span', 'plan__n', p.title), el('span', 'plan__p', p.place)); ul.append(r); }
+    if (ps.length > max) ul.append(el('li', 'none', `ほか${NB}${ps.length - max}${NB}件`));
+    if (!ps.length) ul.append(el('li', 'none', '予定なし'));
+    li.append(h, ul); days.append(li);
+  }
+})();
+</script>
+
 <style>
-/* 主役の帯の中だけ、この画面で組む。値はトークンと型の表（28/36・68/84 など）だけ */
-.next{display:grid;grid-template-columns:auto 1fr auto;column-gap:var(--space-xxl);align-items:center}
-.next p{margin:0}
-.next__time{font:600 68px/84px var(--font-sans-en);font-variant-numeric:tabular-nums}
-.next__what{font:600 20px/28px var(--font-sans)}
-.next__sub{font:400 14px/20px var(--font-sans)}
-.next__in{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;padding-left:var(--space-xl);border-left:1px solid var(--on-brand-subtle)}
-.next__n{font:600 28px/36px var(--font-sans-en);font-variant-numeric:tabular-nums}
-.next__u{font:400 12px/18px var(--font-sans)}
-@media (max-width:639px){
-  .next{grid-template-columns:1fr auto;row-gap:var(--space-xs)}
-  .next__time{font:600 40px/52px var(--font-sans-en)}
-  .next__body{grid-column:1/-1;grid-row:2}
-  .next__in{grid-row:1;grid-column:2}
+/* 発車案内。端から端までの紺の面に、時刻・予定・場所・終わり・あと の 5 列。値はトークンだけ */
+.km1-shell.board-page{grid-template-rows:auto 1fr auto;grid-template-areas:"board" "main" "nav"}
+.board{grid-area:board;background:var(--brand-band);color:var(--on-brand);font-family:var(--font-sans);padding:var(--space-lg)}
+.board p,.board h1,.board ol{margin:0;padding:0;list-style:none}
+.board__app{display:none;font:600 16px/24px var(--font-sans)}
+.board__head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 var(--space-lg)}
+.board__now{font:600 16px/24px var(--font-sans)}
+.board__doing{grid-row:2;font:400 14px/20px var(--font-sans)}
+.board__doing:empty{display:none}
+.board__add{grid-column:2;grid-row:1;border-color:transparent;background:var(--on-brand);color:var(--brand-900)}
+.board__doing:not(:empty)~.board__add{grid-row:1/span 2}
+.board__add:hover{background:var(--brand-50)}
+.board :focus-visible{outline:2px solid var(--on-brand);outline-offset:2px}
+.board time,.board b,.board .km1-num,.row__e{font-family:var(--font-sans-en);font-variant-numeric:tabular-nums}
+.board .mark.km1-pat{background-color:var(--on-brand)}
+.mark{display:inline-block;flex:none;width:var(--space-sm);align-self:stretch}
+.len b{font-weight:600}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--space-md);align-items:baseline;padding:var(--space-md) 0;border-top:1px solid var(--on-brand-subtle);font:400 14px/20px var(--font-sans)}
+.row--h{display:none}
+.row__t time{font-weight:600;font-size:20px;line-height:28px}
+.row__t small{display:block;font:400 14px/20px var(--font-sans)}
+.row__n{display:flex;gap:var(--space-sm);align-items:baseline;min-width:0;font:600 16px/24px var(--font-sans);overflow-wrap:anywhere}
+.row__t{grid-column:1;grid-row:1}.row__n{grid-column:2;grid-row:1}.row__r{grid-column:3;grid-row:1;text-align:right}
+.row__p{grid-column:2}.row__e{grid-column:3;text-align:right;white-space:nowrap}
+.row:has(.row__t small){align-items:last baseline}
+.row__p,.row__e{grid-row:2}
+.row--next{border-top:0;grid-template-columns:minmax(0,1fr) auto;padding:var(--space-lg) 0}
+.row--next .row__t time{font-size:68px;line-height:72px;letter-spacing:-.02em}
+.row--next .row__r{grid-column:2;align-self:end;padding-bottom:var(--space-sm)}
+.row--next .row__r b{font-size:40px;line-height:52px}
+.row--next .row__n{grid-column:1/-1;grid-row:2;font-size:28px;line-height:36px}
+.row--next .row__p{grid-column:1;grid-row:3;font-size:16px;line-height:24px}
+.row--next .row__e{grid-column:2;grid-row:3;font-size:16px;line-height:24px}
+.row--next:has(.len b+span+b) .row__r b{font-size:28px;line-height:36px}
+@media (max-width:359.98px){.row--next:has(.len b+span+b) .row__t time{font-size:40px;line-height:52px}.row--next:has(.len b+span+b) .row__r b{font-size:20px;line-height:28px}}
+.gap{padding:var(--space-xs) 0;border-top:1px dotted var(--on-brand-subtle);font:400 12px/18px var(--font-sans);text-align:right}
+.gap+.row{border-top-style:dotted}
+.board__none{padding:var(--space-xl) 0 var(--space-sm);font:600 28px/36px var(--font-sans)}
+.board__more{display:inline-block;padding:var(--space-sm) 0;color:var(--on-brand);font:400 14px/20px var(--font-sans)}
+
+/* 移動の列: 面を塗らず、いまの画面は太字と下線で示す */
+.board-page .km1-shell__nav{background:var(--surface)}
+.board-page .km1-nav__item--selected{background:none;border-color:transparent;color:var(--ink);font-weight:600}
+.board-page .km1-shell__nav .km1-nav__item--selected::before{content:none}
+.board-page .km1-nav__item--selected .km1-nav__label{text-decoration:underline 2px var(--brand-stroke);text-underline-offset:6px}
+
+/* 案内の下: 見出しに線を引かず、大きさと余白でまとまりを分ける */
+.below{display:grid;gap:var(--space-xxxl)}
+.below__t{margin:0 0 var(--space-sm);font:600 20px/28px var(--font-sans)}
+.below ol,.below ul,.below h3{margin:0;padding:0;list-style:none}
+.due__i{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:var(--space-md);padding:var(--space-sm) 0;font:400 14px/20px var(--font-sans)}
+.due__i+.due__i{border-top:1px solid var(--stroke-subtle)}
+.due__n{display:flex;gap:var(--space-sm);overflow-wrap:anywhere}
+.due__n>span:last-child{min-width:0}
+.due__w{grid-column:2;color:var(--ink-secondary)}
+.due__i--hot{padding:var(--space-md) 0}
+.due__i--hot .due__n{font:600 20px/28px var(--font-sans)}
+.due__i--hot .due__w{color:var(--ink)}
+.due__i--hot .due__k{padding-top:var(--space-xs)}
+.due__more{padding:var(--space-sm) 0;font:400 14px/20px var(--font-sans)}
+.day{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:var(--space-md);padding:var(--space-md) 0}
+.day+.day{border-top:1px solid var(--stroke-subtle)}
+.day__d{font:400 14px/28px var(--font-sans);color:var(--ink);white-space:nowrap}
+.day__n{display:inline-block;min-width:var(--space-xxxl);margin-right:var(--space-xs);font:600 20px/28px var(--font-sans-en);font-variant-numeric:tabular-nums}
+.day--next .day__n{font-size:28px;line-height:36px}.day--next .day__d{line-height:36px}
+.day--sat .day__d{color:var(--info-ink)}.day--sun .day__d{color:var(--danger-ink)}
+.day__l{padding-top:var(--space-xs)}
+.plan{display:grid;grid-template-columns:var(--space-target) auto minmax(0,1fr) auto;column-gap:var(--space-sm);padding:var(--space-xxs) 0;font:400 14px/20px var(--font-sans)}
+.day--next .plan{font-size:16px;line-height:24px;padding:var(--space-xs) 0}
+.day--next .day__l{padding-top:var(--space-xxs)}
+.plan__t{font-family:var(--font-sans-en);font-variant-numeric:tabular-nums;text-align:right}
+.plan__n{overflow-wrap:anywhere}
+.plan__p{max-width:128px;color:var(--ink-secondary);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.none{font:400 14px/20px var(--font-sans);color:var(--ink-secondary)}
+
+@media (min-width:640px){.board{padding:var(--space-xl) var(--space-xxl)}}
+@media (min-width:880px){
+  .row,.row--next{grid-template-columns:200px minmax(0,1fr) 120px 120px 152px;column-gap:var(--space-lg)}
+  .row .row__n,.row .row__p,.row .row__e,.row .row__r{grid-row:1;padding:0;align-self:auto}
+  .row .row__n{grid-column:2}.row .row__p{grid-column:3}.row .row__e{grid-column:4}.row .row__r{grid-column:5}
+  .row--h>:nth-child(n+4),.row .row__e{text-align:right}
+  .row__pre{display:none}
+  .row{padding:var(--space-sm) 0;font-size:16px;line-height:24px}
+  .row--h{display:grid;border:0;padding:var(--space-sm) 0 0;font-size:12px;line-height:18px}
+  .row__t time{font-size:28px;line-height:36px}.row__n{font-size:20px;line-height:28px}
+  .row--next{padding:0 0 var(--space-md)}
+  .row--next .row__t time{line-height:84px}
+  .row--next .row__p,.row--next .row__e{font-size:20px;line-height:28px}
+  .row--next:has(.len b+span+b) .row__r b{font-size:28px}
+  .gap{padding-left:calc(200px + var(--space-lg));text-align:left}
 }
-/* 外枠の中では、画面の幅でなく中身の列の幅で切り替える（D63）/ inside the shell, switch by the main column width */
-@container (max-width:559px){
-  .next{grid-template-columns:1fr auto;row-gap:var(--space-xs)}
-  .next__time{font:600 40px/52px var(--font-sans-en)}
-  .next__body{grid-column:1/-1;grid-row:2}
-  .next__in{grid-row:1;grid-column:2}
+@media (min-width:1024px){
+  .km1-shell.board-page{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"board board" "nav main"}
+  .board{display:grid;grid-template-columns:200px minmax(0,1fr);padding:var(--space-xl) var(--space-xxxl) var(--space-lg) 0}
+  .board .board__app{display:block;padding-left:var(--space-xl);align-self:center}
+  .board__body{grid-column:2}
+  .board-page .km1-shell__nav{position:static;height:auto;border-right:0;align-self:stretch;padding:var(--space-xxl) var(--space-sm)}
+  .board-page .km1-shell__main{padding:var(--space-xxl) var(--space-xxxl) var(--space-xxxl) 0}
+  .below{grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:var(--space-xxxl) calc(var(--space-xxxl) * 2)}
 }
-/* 右の列の見出しと行を、中身の列と同じく左端からそろえる / side column aligns like the main column */
-.km1-shell__aside .km1-lsec__head{padding:0 0 var(--space-sm-nudge);margin:0}
-.km1-shell__aside .km1-lsec+.km1-lsec{margin-top:var(--space-xxl)}
-.km1-shell__aside .km1-li__primary{padding-left:0;padding-right:0}
-/* 右の列を 360px に広げる / wider side column */
-@media (min-width:1200px){.km1-shell--aside{grid-template-columns:240px minmax(0,1fr) 360px}}
-/* 空いている時間は予定ではないので、字を弱める / free time is not an event */
-.gap .km1-li__title,.gap .km1-li__time{font-weight:400;color:var(--ink-secondary)}
 </style>
